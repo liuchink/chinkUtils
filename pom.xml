@@ -7,7 +7,7 @@
     <groupId>com.github.liuchink.chinkutils</groupId>
     <artifactId>chinkUtils</artifactId>
     <packaging>pom</packaging>
-    <version>0.0.1.RELEASE</version>
+    <version>0.0.2-SNAPSHOT</version>
     <name>chinkUtils</name>
     <description>提供简单、常用的Java工具，对于一些常用组件进行的二次封装</description>
     <url>https://gitee.com/liuchink/chink-toolkit.git</url>
@@ -31,7 +31,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <jdk.version>1.8</jdk.version>
         <zxing.version>3.3.1</zxing.version>
-        <hutool.version>5.7.18</hutool.version>
+        <hutool.version>5.7.19</hutool.version>
         <fastjson.version>1.2.79</fastjson.version>
         <poi.version>3.17</poi.version>
         <logback.version>1.2.10</logback.version>
@@ -242,8 +242,8 @@
                 <groupId>org.codehaus.mojo</groupId>
                 <version>2.5</version>
                 <configuration>
-<!--                                        <newVersion>0.0.1-SNAPSHOT</newVersion>-->
-                    <newVersion>0.0.1.RELEASE</newVersion>
+                                        <newVersion>0.0.2-SNAPSHOT</newVersion>
+<!--                    <newVersion>0.0.1.RELEASE</newVersion>-->
                 </configuration>
             </plugin>
             <plugin>
