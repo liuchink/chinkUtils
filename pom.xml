@@ -7,7 +7,10 @@
     <groupId>com.github.liuchink.chinkutils</groupId>
     <artifactId>chinkUtils</artifactId>
     <packaging>pom</packaging>
-    <version>0.0.1</version>
+    <version>0.0.1.RELEASE</version>
+    <name>chinkUtils</name>
+    <description>提供简单、常用的Java工具，对于一些常用组件进行的二次封装</description>
+    <url>https://gitee.com/liuchink/chink-toolkit.git</url>
     <modules>
         <module>chinkUtils-baidu</module>
         <module>chinkUtils-net</module>
@@ -21,6 +24,7 @@
         <module>chinkUtils-xml</module>
         <module>chinkUtils-wechat-mini</module>
         <module>chinkUtils-wechat-pay</module>
+        <module>chinkUtils-all</module>
     </modules>
 
     <properties>
@@ -238,8 +242,8 @@
                 <groupId>org.codehaus.mojo</groupId>
                 <version>2.5</version>
                 <configuration>
-                    <newVersion>0.0.1-SNAPSHOT</newVersion>
-                    <!--                    <newVersion>0.0.1.RELEASE</newVersion>-->
+<!--                                        <newVersion>0.0.1-SNAPSHOT</newVersion>-->
+                    <newVersion>0.0.1.RELEASE</newVersion>
                 </configuration>
             </plugin>
             <plugin>
