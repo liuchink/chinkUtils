@@ -70,7 +70,7 @@ public final class ChinkWeChatMenuUtils {
 		map.put("button", listWeChatMenuButton);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMenuResult.class,
-				url, postValue, "<HC工具包-素材模块-微信自定义菜单创建接口>").getErrorInfo();
+				url, postValue, "<chink工具包-素材模块-微信自定义菜单创建接口>").getErrorInfo();
 	}
 
 	/**
@@ -90,7 +90,7 @@ public final class ChinkWeChatMenuUtils {
 		String url = "https://api.weixin.qq.com/cgi-bin/get_current_selfmenu_info?access_token="
 				+ accessToken;
 		return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatMenuResult.class,
-				url, "<HC工具包-素材模块-微信自定义菜单查询接口>");
+				url, "<chink工具包-素材模块-微信自定义菜单查询接口>");
 	}
 
 	/**
@@ -109,7 +109,7 @@ public final class ChinkWeChatMenuUtils {
 		String url = "https://api.weixin.qq.com/cgi-bin/menu/delete?access_token="
 				+ accessToken;
 		return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatCommonResult.class,
-				url, "<HC工具包-素材模块-微信自定义菜单删除接口>").getErrorInfo();
+				url, "<chink工具包-素材模块-微信自定义菜单删除接口>").getErrorInfo();
 	}
 
 	// -----------------------个性化菜单-----------------------
@@ -138,7 +138,7 @@ public final class ChinkWeChatMenuUtils {
 		map.put("matchrule", weChatMenuMatchrule);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMenuResult.class,
-				url, postValue, "<HC工具包-素材模块-微信创建个性化菜单>");
+				url, postValue, "<chink工具包-素材模块-微信创建个性化菜单>");
 	}
 
 	/**
@@ -162,7 +162,7 @@ public final class ChinkWeChatMenuUtils {
 		map.put("menuid", menuId);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMenuResult.class,
-				url, postValue, "<HC工具包-素材模块-微信删除个性化菜单>").getErrorInfo();
+				url, postValue, "<chink工具包-素材模块-微信删除个性化菜单>").getErrorInfo();
 	}
 
 	/**
@@ -187,6 +187,6 @@ public final class ChinkWeChatMenuUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				WeChatTestMenuResult.class, url, postValue,
-				"<HC工具包-素材模块-微信测试个性化菜单匹配结果>");
+				"<chink工具包-素材模块-微信测试个性化菜单匹配结果>");
 	}
 }

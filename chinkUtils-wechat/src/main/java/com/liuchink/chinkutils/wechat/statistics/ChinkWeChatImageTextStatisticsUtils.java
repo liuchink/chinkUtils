@@ -64,7 +64,7 @@ public final class ChinkWeChatImageTextStatisticsUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				GetArticleSummaryResult.class, url, postValue,
-				"<HC工具包-统计模块-获取图文群发每日数据>");
+				"<chink工具包-统计模块-获取图文群发每日数据>");
 	}
 
 	/**
@@ -102,7 +102,7 @@ public final class ChinkWeChatImageTextStatisticsUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				GetArticleTotalResult.class, url, postValue,
-				"<HC工具包-统计模块-获取图文群发总数据>");
+				"<chink工具包-统计模块-获取图文群发总数据>");
 	}
 
 	/**
@@ -177,7 +177,7 @@ public final class ChinkWeChatImageTextStatisticsUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				GetUserReadHourResult.class, url, postValue,
-				"<HC工具包-统计模块-获取图文统计分时数据>");
+				"<chink工具包-统计模块-获取图文统计分时数据>");
 	}
 
 	/**
@@ -215,7 +215,7 @@ public final class ChinkWeChatImageTextStatisticsUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				GetUsershareResult.class, url, postValue,
-				"<HC工具包-统计模块-获取图文分享转发数据>");
+				"<chink工具包-统计模块-获取图文分享转发数据>");
 	}
 
 	/**
@@ -253,6 +253,6 @@ public final class ChinkWeChatImageTextStatisticsUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				GetUserShareHourResult.class, url, postValue,
-				"<HC工具包-统计模块-获取图文分享转发分时数据>");
+				"<chink工具包-统计模块-获取图文分享转发分时数据>");
 	}
 }

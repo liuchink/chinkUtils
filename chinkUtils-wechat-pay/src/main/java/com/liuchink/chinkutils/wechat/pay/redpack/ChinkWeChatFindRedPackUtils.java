@@ -74,11 +74,11 @@ public final class ChinkWeChatFindRedPackUtils {
 					ChinkWeChatSingnatureUtils.paySign(weChatFindRedPack, key));
 		}
 		String commonRedPackXml = ChinkXmlUtils.beanToXml(weChatFindRedPack);
-		log.debug("<HC工具包-红包模块-普通红包查询>：请求内容：【{}】->请求内容：" + commonRedPackXml);
+		log.debug("<chink工具包-红包模块-普通红包查询>：请求内容：【{}】->请求内容：" + commonRedPackXml);
 		HttpResponse httpResponse = ChinkOkHttpUtils.doHttpPostWithSsl(
 				"https://api.mch.weixin.qq.com/mmpaymkttransfers/gethbinfo",
 				commonRedPackXml, credentialPath, mchId);
-		log.debug("<HC工具包-红包模块-普通红包查询>：请求内容：【{}】"
+		log.debug("<chink工具包-红包模块-普通红包查询>：请求内容：【{}】"
 				+ httpResponse.getResult().getBody());
 		return ChinkXmlUtils.xmlToBean(httpResponse.getResult().getBody(),
 				WeChatFindRedPackResult.class);

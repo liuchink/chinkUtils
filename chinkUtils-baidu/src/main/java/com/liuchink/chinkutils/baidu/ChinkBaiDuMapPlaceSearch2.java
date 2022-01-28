@@ -38,10 +38,10 @@ public class ChinkBaiDuMapPlaceSearch2 {
 	public static BaiDuMapResponse<PlaceSearchResponse> placeSearch(String url)
 			throws NoSuchAlgorithmException, IOException,
 			KeyManagementException {
-		log.debug("<HC工具包-百度地图-地点检索>：请求报文：【{}】", url);
+		log.debug("<chink工具包-百度地图-地点检索>：请求报文：【{}】", url);
 		HttpResponse httpResponse = ChinkOkHttpUtils.doHttpGet(url);
 		BaiDuMapResponse<PlaceSearchResponse> baiDuMapResponse = new BaiDuMapResponse<>();
-		log.debug("<HC工具包-百度地图-地点检索>：应答报文：【{}】",
+		log.debug("<chink工具包-百度地图-地点检索>：应答报文：【{}】",
 				httpResponse.getResult().getBody());
 		if (httpResponse.getStatus().getCode() == 200) {
 			baiDuMapResponse = JSON.parseObject(

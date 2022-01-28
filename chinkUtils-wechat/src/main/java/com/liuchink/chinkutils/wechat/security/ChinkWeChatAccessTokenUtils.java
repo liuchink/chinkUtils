@@ -54,7 +54,7 @@ public class ChinkWeChatAccessTokenUtils {
 				+ appId + "&secret=" + appSecret;
 		WeChatAccessTokenResult weChatAccessTokenResult = ChinkWeChatSendRequestUtils
 				.sendGetRequest(WeChatAccessTokenResult.class, url,
-						"<HC工具包-安全模块-微信AccessToken>");
+						"<chink工具包-安全模块-微信AccessToken>");
 		weChatAccessTokenResult.setAddTime(new Date());
 		return weChatAccessTokenResult;
 	}
@@ -86,7 +86,7 @@ public class ChinkWeChatAccessTokenUtils {
 				+ accessToken + "&type=wx_card";
 		WeChatApiTicketResult weChatApiTicketResult = ChinkWeChatSendRequestUtils
 				.sendGetRequest(WeChatApiTicketResult.class, url,
-						"<HC工具包-安全模块-微信ApiTicket>");
+						"<chink工具包-安全模块-微信ApiTicket>");
 		weChatApiTicketResult.setAddTime(new Date());
 		return weChatApiTicketResult;
 	}
@@ -120,7 +120,7 @@ public class ChinkWeChatAccessTokenUtils {
 				+ accessToken + "&type=jsapi";
 		WeChatJsApiTicketResult weChatJsApiTicketResult = ChinkWeChatSendRequestUtils
 				.sendGetRequest(WeChatJsApiTicketResult.class, url,
-						"<HC工具包-安全模块-微信JsApiTicket>");
+						"<chink工具包-安全模块-微信JsApiTicket>");
 		weChatJsApiTicketResult.setAddTime(new Date());
 		return weChatJsApiTicketResult;
 	}

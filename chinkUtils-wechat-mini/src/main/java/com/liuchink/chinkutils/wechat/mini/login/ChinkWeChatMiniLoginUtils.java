@@ -55,7 +55,7 @@ public class ChinkWeChatMiniLoginUtils {
 				+ "&grant_type=authorization_code";
 		WeChatMiniJsCode2SessionResult weChatMiniJsCode2SessionResult = ChinkWeChatMiniSendRequestUtils
 				.sendGetRequest(WeChatMiniJsCode2SessionResult.class, url,
-						"<HC工具包-微信小程序-获取JS2Session>");
+						"<chink工具包-微信小程序-获取JS2Session>");
 		weChatMiniJsCode2SessionResult.setAddTime(new Date());
 		return weChatMiniJsCode2SessionResult;
 	}

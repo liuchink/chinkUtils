@@ -62,7 +62,7 @@ public final class ChinkWeChatInterFaceStatisticsUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				GetInterfaceSummaryResult.class, url, postValue,
-				"<HC工具包-统计模块-获取接口分析数据>");
+				"<chink工具包-统计模块-获取接口分析数据>");
 	}
 
 	/**
@@ -101,6 +101,6 @@ public final class ChinkWeChatInterFaceStatisticsUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				GetInterfaceSummaryHourResult.class, url, postValue,
-				"<HC工具包-统计模块-获取接口分析分时数据>");
+				"<chink工具包-统计模块-获取接口分析分时数据>");
 	}
 }

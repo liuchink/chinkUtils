@@ -76,10 +76,10 @@ public final class ChinkWeChatJsApiOrderQueryUtils {
 					ChinkWeChatSingnatureUtils.paySign(weChatOrderQuery, key));
 		}
 		String orderQueryXml = ChinkXmlUtils.beanToXml(weChatOrderQuery);
-		log.debug("<HC工具包-微信支付模块-订单查询>：请求内容：【{}】", orderQueryXml);
+		log.debug("<chink工具包-微信支付模块-订单查询>：请求内容：【{}】", orderQueryXml);
 		HttpResponse httpResponse = ChinkOkHttpUtils.doHttpPost(
 				"https://api.mch.weixin.qq.com/pay/orderquery", orderQueryXml);
-		log.debug("<HC工具包-微信支付模块-订单查询>：应答内容：【{}】",
+		log.debug("<chink工具包-微信支付模块-订单查询>：应答内容：【{}】",
 				httpResponse.getResult().getBody());
 		// 解析返回结果
 		WeChatOrderQueryResult weChatOrderQueryResult = ChinkXmlUtils.xmlToBean(

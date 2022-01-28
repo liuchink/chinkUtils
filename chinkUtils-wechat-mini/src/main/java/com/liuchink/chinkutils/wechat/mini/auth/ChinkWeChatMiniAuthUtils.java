@@ -38,7 +38,7 @@ public class ChinkWeChatMiniAuthUtils {
 				+ accessToken;
 		return ChinkWeChatMiniSendRequestUtils.sendPostRequest(
 				CheckEncryptedDataResult.class, url, encryptedMsgHash,
-				"<HC工具包-微信小程序-检查加密信息是否由微信生成>");
+				"<chink工具包-微信小程序-检查加密信息是否由微信生成>");
 	}
 
 	/**
@@ -61,7 +61,7 @@ public class ChinkWeChatMiniAuthUtils {
 		String url = "https://api.weixin.qq.com/wxa/getpaidunionid?access_token="
 				+ accessToken + "&openid=" + openid;
 		return ChinkWeChatMiniSendRequestUtils.sendGetRequest(
-				GetPaidUnionIdResult.class, url, "<HC工具包-微信小程序-获取该用户的UnionId>");
+				GetPaidUnionIdResult.class, url, "<chink工具包-微信小程序-获取该用户的UnionId>");
 	}
 
 	/**
@@ -85,6 +85,6 @@ public class ChinkWeChatMiniAuthUtils {
 				+ accessToken;
 		return ChinkWeChatMiniSendRequestUtils.sendPostRequest(
 				GetPluginOpenPidResult.class, url, code,
-				"<HC工具包-微信小程序-获得插件用户标志凭证>");
+				"<chink工具包-微信小程序-获得插件用户标志凭证>");
 	}
 }

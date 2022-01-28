@@ -39,10 +39,10 @@ public class ChinkBaiDuMapGeocoding3 {
 	public static BaiDuMapResponse<GeocodingResponse> geocoding(String url)
 			throws NoSuchAlgorithmException, IOException,
 			KeyManagementException {
-		log.debug("<Chink工具包-百度地图-地理编码解析>：请求报文：【{}】", url);
+		log.debug("<chink工具包-百度地图-地理编码解析>：请求报文：【{}】", url);
 		HttpResponse httpResponse = ChinkOkHttpUtils.doHttpGet(url);
 		BaiDuMapResponse<GeocodingResponse> baiDuMapResponse = new BaiDuMapResponse<>();
-		log.debug("<Chink工具包-百度地图-地理编码解析>：应答报文：【{}】",
+		log.debug("<chink工具包-百度地图-地理编码解析>：应答报文：【{}】",
 				httpResponse.getResult().getBody());
 		if (httpResponse.getStatus().getCode() == 200) {
 			baiDuMapResponse = JSON.parseObject(
@@ -74,10 +74,10 @@ public class ChinkBaiDuMapGeocoding3 {
 	public static BaiDuMapResponse<ReverseGeocodingResponse> reverGeocoding(
 			String url) throws NoSuchAlgorithmException, IOException,
 			KeyManagementException {
-		log.debug("<Chink工具包-百度地图-逆地理编码解析>：请求报文：【{}】", url);
+		log.debug("<chink工具包-百度地图-逆地理编码解析>：请求报文：【{}】", url);
 		HttpResponse httpResponse = ChinkOkHttpUtils.doHttpGet(url);
 		BaiDuMapResponse<ReverseGeocodingResponse> baiDuMapResponse = new BaiDuMapResponse<>();
-		log.debug("<Chink工具包-百度地图-逆地理编码解析>：应答报文：【{}】",
+		log.debug("<chink工具包-百度地图-逆地理编码解析>：应答报文：【{}】",
 				httpResponse.getResult().getBody());
 		if (httpResponse.getStatus().getCode() == 200) {
 			baiDuMapResponse = JSON.parseObject(

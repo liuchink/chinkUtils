@@ -33,10 +33,10 @@ public class ChinkBaiDuMapWeather {
 	public static BaiDuMapResponse<WeatherResponse> weather(String url)
 			throws NoSuchAlgorithmException, IOException,
 			KeyManagementException {
-		log.debug("<HC工具包-百度地图-天气>：请求报文：【{}】", url);
+		log.debug("<chink工具包-百度地图-天气>：请求报文：【{}】", url);
 		HttpResponse httpResponse = ChinkOkHttpUtils.doHttpGet(url);
 		BaiDuMapResponse<WeatherResponse> baiDuMapResponse = new BaiDuMapResponse<>();
-		log.debug("<HC工具包-百度地图-天气>：应答报文：【{}】",
+		log.debug("<chink工具包-百度地图-天气>：应答报文：【{}】",
 				httpResponse.getResult().getBody());
 		if (httpResponse.getStatus().getCode() == 200) {
 			baiDuMapResponse = JSON.parseObject(

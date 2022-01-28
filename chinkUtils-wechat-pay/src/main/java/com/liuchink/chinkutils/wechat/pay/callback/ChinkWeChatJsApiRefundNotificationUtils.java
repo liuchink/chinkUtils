@@ -70,13 +70,13 @@ public final class ChinkWeChatJsApiRefundNotificationUtils {
 															 String key) throws NoSuchPaddingException, NoSuchAlgorithmException,
 			IOException, BadPaddingException, IllegalBlockSizeException,
 			InvalidKeyException {
-		log.debug("<HC工具包-微信支付模块-退款结果解析>：接收内容：【{}】", xml);
+		log.debug("<chink工具包-微信支付模块-退款结果解析>：接收内容：【{}】", xml);
 		WeChatRefundNotificationResult weChatRefundNotificationResult = ChinkXmlUtils
 				.xmlToBean(xml, WeChatRefundNotificationResult.class);
 		// 退款结果解密
 		String reqInfo = resultParseDecode(
 				weChatRefundNotificationResult.getReqInfo(), key);
-		log.debug("<HC工具包-微信支付模块-退款结果解析>：解密后内容：【{}】", reqInfo);
+		log.debug("<chink工具包-微信支付模块-退款结果解析>：解密后内容：【{}】", reqInfo);
 		return ChinkXmlUtils.xmlToBean(reqInfo,
 				WeChatRefundNotificationResult.class);
 	}

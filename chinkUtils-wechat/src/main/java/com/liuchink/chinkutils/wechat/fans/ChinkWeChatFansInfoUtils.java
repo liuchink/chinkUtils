@@ -57,7 +57,7 @@ public final class ChinkWeChatFansInfoUtils {
 		String url = "https://api.weixin.qq.com/cgi-bin/user/info?access_token="
 				+ accessToken + "&openid=" + openId + "&lang=zh_CN";
 		return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatFansInfo.class,
-				url, "<HC工具包-粉丝模块-获取微信粉丝信息>");
+				url, "<chink工具包-粉丝模块-获取微信粉丝信息>");
 	}
 
 	/**
@@ -99,7 +99,7 @@ public final class ChinkWeChatFansInfoUtils {
 		String postValue = ChinkFastJsonUtils.toJsonString(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				WeChatFansInfoList.class, url, postValue,
-				"<HC工具包-粉丝模块-批量获取微信粉丝信息>");
+				"<chink工具包-粉丝模块-批量获取微信粉丝信息>");
 	}
 
 	/**
@@ -132,7 +132,7 @@ public final class ChinkWeChatFansInfoUtils {
 				+ accessToken + "&next_openid=" + nextOpenId;
 		return ChinkWeChatSendRequestUtils.sendGetRequest(
 				WeChatOpenIdListResult.class, url,
-				"<HC工具包-粉丝模块-获取微信粉丝openId信息>");
+				"<chink工具包-粉丝模块-获取微信粉丝openId信息>");
 	}
 
 	/**
@@ -168,7 +168,7 @@ public final class ChinkWeChatFansInfoUtils {
 				+ "&grant_type=authorization_code";
 		return ChinkWeChatSendRequestUtils.sendGetRequest(
 				WeChatOauthCodeInfo.class, url,
-				"<HC工具包-粉丝模块-根据OAuth2.0的Code获取OpenId信息>");
+				"<chink工具包-粉丝模块-根据OAuth2.0的Code获取OpenId信息>");
 	}
 
 	/**
@@ -207,7 +207,7 @@ public final class ChinkWeChatFansInfoUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils
 				.sendPostRequest(WeChatCommonResult.class, url, postValue,
-						"<HC工具包-粉丝模块-设置用户备注名>")
+						"<chink工具包-粉丝模块-设置用户备注名>")
 				.getErrorInfo();
 	}
 }

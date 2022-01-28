@@ -71,9 +71,9 @@ public class ChinkWeChatMaterialUtils {
 		WeChatMaterialResult weiXinMaterialResult = new WeChatMaterialResult();
 		String url = "https://api.weixin.qq.com/cgi-bin/media/upload?access_token="
 				+ accessToken + "&type=" + weChatMaterialType;
-		log.debug("<HC工具包-素材模块-上传临时素材文件>：请求内容：【{}】", url);
+		log.debug("<chink工具包-素材模块-上传临时素材文件>：请求内容：【{}】", url);
 		String result = upload(url, file, null);
-		log.debug("<HC工具包-素材模块-上传临时素材文件>：应答内容：【{}】", result);
+		log.debug("<chink工具包-素材模块-上传临时素材文件>：应答内容：【{}】", result);
 		return ChinkWeChatSendRequestUtils
 				.parseResult(WeChatMaterialTempResult.class, result);
 	}
@@ -139,7 +139,7 @@ public class ChinkWeChatMaterialUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(articlesMap);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				WeChatMaterialTempResult.class, url, postValue,
-				"<HC工具包-素材模块-群发的图文素材>");
+				"<chink工具包-素材模块-群发的图文素材>");
 	}
 
 	/**
@@ -218,17 +218,17 @@ public class ChinkWeChatMaterialUtils {
 		String result;
 		if (StringUtils.containsAny(weChatMaterialType.name(), "image", "voice",
 				"thumb")) {
-			log.debug("<HC工具包-素材模块-上传永久素材>：请求内容：【{}】", url);
+			log.debug("<chink工具包-素材模块-上传永久素材>：请求内容：【{}】", url);
 			result = upload(url, file, null);
-			log.debug("<HC工具包-素材模块-上传永久素材>：应答内容：【{}】", result);
+			log.debug("<chink工具包-素材模块-上传永久素材>：应答内容：【{}】", result);
 		} else {
 			Map<String, String> dataMap = Maps.newHashMap();
 			dataMap.put("title", title);
 			dataMap.put("introduction", introduction);
 			String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(dataMap);
-			log.debug("<HC工具包-素材模块-上传永久素材>：请求内容：【{}】", url + "&" + postValue);
+			log.debug("<chink工具包-素材模块-上传永久素材>：请求内容：【{}】", url + "&" + postValue);
 			result = upload(url, file, postValue);
-			log.debug("<HC工具包-素材模块-上传永久素材>：应答内容：【{}】", result);
+			log.debug("<chink工具包-素材模块-上传永久素材>：应答内容：【{}】", result);
 
 		}
 		return ChinkWeChatSendRequestUtils.parseResult(WeChatMaterialResult.class,
@@ -293,7 +293,7 @@ public class ChinkWeChatMaterialUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(articlesMap);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				WeChatMaterialResult.class, url, postValue,
-				"<HC工具包-素材模块-上传永久素材-图文>");
+				"<chink工具包-素材模块-上传永久素材-图文>");
 	}
 
 	/**
@@ -368,7 +368,7 @@ public class ChinkWeChatMaterialUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(dataMap);
 		return ChinkWeChatSendRequestUtils
 				.sendPostRequest(WeChatCommonResult.class, url, postValue,
-						"<HC工具包-素材模块-删除永久素材>")
+						"<chink工具包-素材模块-删除永久素材>")
 				.getErrorInfo();
 	}
 
@@ -398,7 +398,7 @@ public class ChinkWeChatMaterialUtils {
 		String url = "https://api.weixin.qq.com/cgi-bin/material/get_materialcount?access_token="
 				+ accessToken;
 		return ChinkWeChatSendRequestUtils.sendGetRequest(
-				WeChatMaterialCountResult.class, url, "<HC工具包-素材模块-获取素材总数>");
+				WeChatMaterialCountResult.class, url, "<chink工具包-素材模块-获取素材总数>");
 	}
 
 	/**
@@ -433,7 +433,7 @@ public class ChinkWeChatMaterialUtils {
 				.toJsonStringByNoNull(weChatMaterialList);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				WeChatMaterialListResult.class, url, postValue,
-				"<HC工具包-素材模块-获取素材列表>");
+				"<chink工具包-素材模块-获取素材列表>");
 	}
 
 	/**
@@ -468,7 +468,7 @@ public class ChinkWeChatMaterialUtils {
 				.toJsonStringByNoNull(weChatUpdateMaterialMpNews);
 		return ChinkWeChatSendRequestUtils
 				.sendPostRequest(WeChatCommonResult.class, url, postValue,
-						"<HC工具包-素材模块-修改永久图文素材>")
+						"<chink工具包-素材模块-修改永久图文素材>")
 				.getErrorInfo();
 	}
 

@@ -60,7 +60,7 @@ public final class ChinkWeChatUserStatisticsUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				GetUserSumMaryResult.class, url, postValue,
-				"<HC工具包-统计模块-获取用户增减数据>");
+				"<chink工具包-统计模块-获取用户增减数据>");
 	}
 
 	/**
@@ -97,6 +97,6 @@ public final class ChinkWeChatUserStatisticsUtils {
 		map.put("end_date", endDate);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
-				GetUserCumulateResult.class, url, postValue, "<HC工具包-统计模块-获取累计用户数据>");
+				GetUserCumulateResult.class, url, postValue, "<chink工具包-统计模块-获取累计用户数据>");
 	}
 }

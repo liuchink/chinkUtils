@@ -36,6 +36,6 @@ public class ChinkWeChatMiniUniformMessageUtils {
 				+ accessToken;
 		return ChinkWeChatMiniSendRequestUtils.sendPostRequest(SendResult.class,
 				url, ChinkFastJsonUtils.toJsonString(send),
-				"<HC工具包-微信小程序-统一消息服务>");
+				"<chink工具包-微信小程序-统一消息服务>");
 	}
 }

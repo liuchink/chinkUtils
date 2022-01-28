@@ -41,7 +41,7 @@ public final class ChinkWeChatJsApiPayCallBackUtils {
 	 */
 	public static WeChatPayCallBackResult resultParse(String xml)
 			throws DocumentException {
-		log.debug("<HC工具包-微信支付模块-支付结果解析>：接收内容：【{}】", xml);
+		log.debug("<chink工具包-微信支付模块-支付结果解析>：接收内容：【{}】", xml);
 		WeChatPayCallBackResult weChatJsApiCallBackResult = ChinkXmlUtils
 				.xmlToBean(xml, WeChatPayCallBackResult.class);
 		if (WeChatConstant.SUCCESS_STRING

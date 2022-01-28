@@ -90,7 +90,7 @@ public class ChinkWeChatCouponUtils {
 				+ accessToken;
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(weChatCoupon);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
-				CreateCouponResult.class, url, postValue, "<HC工具包-卡券模块-创建卡券>");
+				CreateCouponResult.class, url, postValue, "<chink工具包-卡券模块-创建卡券>");
 	}
 
 	/**
@@ -128,7 +128,7 @@ public class ChinkWeChatCouponUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils
 				.sendPostRequest(WeChatCommonResult.class, url, postValue,
-						"<HC工具包-卡券模块-设置买单>")
+						"<chink工具包-卡券模块-设置买单>")
 				.getErrorInfo();
 	}
 
@@ -174,7 +174,7 @@ public class ChinkWeChatCouponUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils
 				.sendPostRequest(WeChatCommonResult.class, url, postValue,
-						"<HC工具包-卡券模块-设置自助核销>")
+						"<chink工具包-卡券模块-设置自助核销>")
 				.getErrorInfo();
 	}
 
@@ -207,7 +207,7 @@ public class ChinkWeChatCouponUtils {
 				+ accessToken;
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(qrCode);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(QrCodeResult.class, url,
-				postValue, "<HC工具包-卡券模块-创建惠券二维码>");
+				postValue, "<chink工具包-卡券模块-创建惠券二维码>");
 	}
 
 	/**
@@ -244,7 +244,7 @@ public class ChinkWeChatCouponUtils {
 		map.put("code", listCode);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(ImportCodeResult.class,
-				url, postValue, "<HC工具包-卡券模块-导入卡券code>");
+				url, postValue, "<chink工具包-卡券模块-导入卡券code>");
 	}
 
 	/**
@@ -279,7 +279,7 @@ public class ChinkWeChatCouponUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				FindImportCodeResult.class, url, postValue,
-				"<HC工具包-卡券模块-查询导入code数目>");
+				"<chink工具包-卡券模块-查询导入code数目>");
 	}
 
 	/**
@@ -318,7 +318,7 @@ public class ChinkWeChatCouponUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				CheckImportCodeResult.class, url, postValue,
-				"<HC工具包-卡券模块-核查code>");
+				"<chink工具包-卡券模块-核查code>");
 	}
 
 	/**
@@ -353,7 +353,7 @@ public class ChinkWeChatCouponUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils
 				.sendPostRequest(WeChatCommonResult.class, url, postValue,
-						"<HC工具包-卡券模块-图文发送卡券>")
+						"<chink工具包-卡券模块-图文发送卡券>")
 				.getErrorInfo();
 	}
 
@@ -392,7 +392,7 @@ public class ChinkWeChatCouponUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils
 				.sendPostRequest(WeChatCommonResult.class, url, postValue,
-						"<HC工具包-卡券模块-设置测试白名单>")
+						"<chink工具包-卡券模块-设置测试白名单>")
 				.getErrorInfo();
 	}
 
@@ -435,7 +435,7 @@ public class ChinkWeChatCouponUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				FindCouponCodeResult.class, url, postValue,
-				"<HC工具包-卡券模块-线下核销-查询Code接口>");
+				"<chink工具包-卡券模块-线下核销-查询Code接口>");
 	}
 
 	/**
@@ -473,7 +473,7 @@ public class ChinkWeChatCouponUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				DestroyCouponCodeResult.class, url, postValue,
-				"<HC工具包-卡券模块-线下核销-核销Code接口>");
+				"<chink工具包-卡券模块-线下核销-核销Code接口>");
 	}
 
 	/**
@@ -511,7 +511,7 @@ public class ChinkWeChatCouponUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				GetUserCouponResult.class, url, postValue,
-				"<HC工具包-卡券模块-获取用户已领取卡券接口>");
+				"<chink工具包-卡券模块-获取用户已领取卡券接口>");
 	}
 
 	/**
@@ -546,7 +546,7 @@ public class ChinkWeChatCouponUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				CouponDetailResult.class, url, postValue,
-				"<HC工具包-卡券模块-查看卡券详情>");
+				"<chink工具包-卡券模块-查看卡券详情>");
 	}
 
 	/**
@@ -587,7 +587,7 @@ public class ChinkWeChatCouponUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				BatchCouponListResult.class, url, postValue,
-				"<HC工具包-卡券模块-批量查询卡券列表>");
+				"<chink工具包-卡券模块-批量查询卡券列表>");
 	}
 
 	/**
@@ -619,7 +619,7 @@ public class ChinkWeChatCouponUtils {
 				.toJsonStringByNoNull(weChatCoupon.getWeChatCouponCard());
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				UpdateCouponResult.class, url, postValue,
-				"<HC工具包-卡券模块-修改卡券信息>");
+				"<chink工具包-卡券模块-修改卡券信息>");
 	}
 
 	/**
@@ -660,7 +660,7 @@ public class ChinkWeChatCouponUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils
 				.sendPostRequest(WeChatCommonResult.class, url, postValue,
-						"<HC工具包-卡券模块-修改库存接口>")
+						"<chink工具包-卡券模块-修改库存接口>")
 				.getErrorInfo();
 	}
 
@@ -702,7 +702,7 @@ public class ChinkWeChatCouponUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils
 				.sendPostRequest(WeChatCommonResult.class, url, postValue,
-						"<HC工具包-卡券模块-更改Code接口>")
+						"<chink工具包-卡券模块-更改Code接口>")
 				.getErrorInfo();
 	}
 
@@ -738,7 +738,7 @@ public class ChinkWeChatCouponUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils
 				.sendPostRequest(WeChatCommonResult.class, url, postValue,
-						"<HC工具包-卡券模块-删除卡券>")
+						"<chink工具包-卡券模块-删除卡券>")
 				.getErrorInfo();
 	}
 
@@ -780,7 +780,7 @@ public class ChinkWeChatCouponUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils
 				.sendPostRequest(WeChatCommonResult.class, url, postValue,
-						"<HC工具包-卡券模块-设置卡券失效接口>")
+						"<chink工具包-卡券模块-设置卡券失效接口>")
 				.getErrorInfo();
 	}
 
@@ -823,7 +823,7 @@ public class ChinkWeChatCouponUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				StatisticsCouponResult.class, url, postValue,
-				"<HC工具包-卡券模块-拉取卡券概况数据接口>");
+				"<chink工具包-卡券模块-拉取卡券概况数据接口>");
 	}
 
 	/**
@@ -852,7 +852,7 @@ public class ChinkWeChatCouponUtils {
 		String url = "https://api.weixin.qq.com/card/getapplyprotocol?access_token="
 				+ accessToken;
 		return ChinkWeChatSendRequestUtils.sendGetRequest(CategoryResult.class,
-				url, "<HC工具包-卡券模块-卡券开放类目查询>");
+				url, "<chink工具包-卡券模块-卡券开放类目查询>");
 	}
 
 }

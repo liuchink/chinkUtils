@@ -60,7 +60,7 @@ public class ChinkWeChatQrUtils {
 		dateMap.put("action_name", "QR_LIMIT_STR_SCENE");
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(dateMap);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatQrResult.class,
-				url, postValue, "<HC工具包-二维码模块-获取永久带参二维码>");
+				url, postValue, "<chink工具包-二维码模块-获取永久带参二维码>");
 	}
 
 	/**
@@ -100,7 +100,7 @@ public class ChinkWeChatQrUtils {
 		dateMap.put("expire_seconds", seconds);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(dateMap);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatQrResult.class,
-				url, postValue, "<HC工具包-二维码模块-获取临时带参二维码>");
+				url, postValue, "<chink工具包-二维码模块-获取临时带参二维码>");
 	}
 
 	/**
@@ -165,7 +165,7 @@ public class ChinkWeChatQrUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(dateMap);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				WeChatShortUrlResult.class, postUrl, postValue,
-				"<HC工具包-二维码模块-长连接转短连接>");
+				"<chink工具包-二维码模块-长连接转短连接>");
 	}
 
 }

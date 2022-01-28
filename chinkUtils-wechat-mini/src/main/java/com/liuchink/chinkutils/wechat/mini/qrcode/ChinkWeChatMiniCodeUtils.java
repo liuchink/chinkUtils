@@ -57,7 +57,7 @@ public class ChinkWeChatMiniCodeUtils {
 			KeyManagementException {
 		String url = "https://api.weixin.qq.com/wxa/getwxacodeunlimit?access_token="
 				+ accessToken;
-		return sendRequest(url, weChatMiniParamCode, null, "<HC工具包-微信小程序-带参码>");
+		return sendRequest(url, weChatMiniParamCode, null, "<chink工具包-微信小程序-带参码>");
 	}
 
 	/**
@@ -85,7 +85,7 @@ public class ChinkWeChatMiniCodeUtils {
 			KeyManagementException {
 		String url = "https://api.weixin.qq.com/wxa/getwxacodeunlimit?access_token="
 				+ accessToken;
-		return sendRequest(url, weChatMiniParamCode, file, "<HC工具包-微信小程序-带参码>");
+		return sendRequest(url, weChatMiniParamCode, file, "<chink工具包-微信小程序-带参码>");
 	}
 
 	/**
@@ -110,7 +110,7 @@ public class ChinkWeChatMiniCodeUtils {
 			IOException, KeyManagementException {
 		String url = "https//api.weixin.qq.com/cgi-bin/wxaapp/createwxaqrcode?access_token="
 				+ accessToken;
-		return sendRequest(url, weChatMiniQrCode, null, "<HC工具包-微信小程序-二维码>");
+		return sendRequest(url, weChatMiniQrCode, null, "<chink工具包-微信小程序-二维码>");
 	}
 
 	/**
@@ -138,7 +138,7 @@ public class ChinkWeChatMiniCodeUtils {
 			KeyManagementException {
 		String url = "https//api.weixin.qq.com/cgi-bin/wxaapp/createwxaqrcode?access_token="
 				+ accessToken;
-		return sendRequest(url, weChatMiniQrCode, file, "<HC工具包-微信小程序-二维码>");
+		return sendRequest(url, weChatMiniQrCode, file, "<chink工具包-微信小程序-二维码>");
 	}
 
 	/**
@@ -163,7 +163,7 @@ public class ChinkWeChatMiniCodeUtils {
 			IOException, KeyManagementException {
 		String url = "https://api.weixin.qq.com/wxa/getwxacode?access_token="
 				+ accessToken;
-		return sendRequest(url, weChatMiniCode, null, "<HC工具包-微信小程序-二维码>");
+		return sendRequest(url, weChatMiniCode, null, "<chink工具包-微信小程序-二维码>");
 	}
 
 	/**
@@ -191,7 +191,7 @@ public class ChinkWeChatMiniCodeUtils {
 			KeyManagementException {
 		String url = "https://api.weixin.qq.com/wxa/getwxacode?access_token="
 				+ accessToken;
-		return sendRequest(url, weChatMiniCode, file, "<HC工具包-微信小程序-二维码>");
+		return sendRequest(url, weChatMiniCode, file, "<chink工具包-微信小程序-二维码>");
 	}
 
 	/**

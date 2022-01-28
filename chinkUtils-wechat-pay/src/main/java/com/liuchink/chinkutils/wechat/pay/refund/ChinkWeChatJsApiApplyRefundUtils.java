@@ -84,11 +84,11 @@ public final class ChinkWeChatJsApiApplyRefundUtils {
 					ChinkWeChatSingnatureUtils.paySign(weChatApplyRefund, key));
 		}
 		String applyRefundXml = ChinkXmlUtils.beanToXml(weChatApplyRefund);
-		log.debug("<HC工具包-微信支付模块-退款申请>：请求内容：【{}】", applyRefundXml);
+		log.debug("<chink工具包-微信支付模块-退款申请>：请求内容：【{}】", applyRefundXml);
 		HttpResponse httpResponse = ChinkOkHttpUtils.doHttpPostWithSsl(
 				"https://api.mch.weixin.qq.com/secapi/pay/refund",
 				applyRefundXml, credentialPath, mchId);
-		log.debug("<HC工具包-微信支付模块-退款申请>：应答内容：【{}】",
+		log.debug("<chink工具包-微信支付模块-退款申请>：应答内容：【{}】",
 				httpResponse.getResult().getBody());
 		WeChatApplyRefundResult weChatApplyRefundResult = ChinkXmlUtils
 				.xmlToBean(httpResponse.getResult().getBody(),

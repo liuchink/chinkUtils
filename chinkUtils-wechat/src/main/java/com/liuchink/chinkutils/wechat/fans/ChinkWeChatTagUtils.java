@@ -63,7 +63,7 @@ public final class ChinkWeChatTagUtils {
 		tag.put("tag", name);
 		String postValue = ChinkFastJsonUtils.toJsonString(tag);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatTagResult.class,
-				url, postValue, "<HC工具包-标签模块-创建标签>");
+				url, postValue, "<chink工具包-标签模块-创建标签>");
 	}
 
 	/**
@@ -92,7 +92,7 @@ public final class ChinkWeChatTagUtils {
 		String url = "https://api.weixin.qq.com/cgi-bin/tags/get?access_token="
 				+ accessToken;
 		return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatTagResult.class,
-				url, "<HC工具包-标签模块-获取所有标签>");
+				url, "<chink工具包-标签模块-获取所有标签>");
 	}
 
 	/**
@@ -133,7 +133,7 @@ public final class ChinkWeChatTagUtils {
 		String postValue = ChinkFastJsonUtils.toJsonString(tag);
 		return ChinkWeChatSendRequestUtils
 				.sendPostRequest(WeChatCommonResult.class, url, postValue,
-						"<HC工具包-标签模块-更新标签>")
+						"<chink工具包-标签模块-更新标签>")
 				.getErrorInfo();
 	}
 
@@ -172,7 +172,7 @@ public final class ChinkWeChatTagUtils {
 		String postValue = ChinkFastJsonUtils.toJsonString(tag);
 		return ChinkWeChatSendRequestUtils
 				.sendPostRequest(WeChatCommonResult.class, url, postValue,
-						"<HC工具包-标签模块-删除标签>")
+						"<chink工具包-标签模块-删除标签>")
 				.getErrorInfo();
 	}
 
@@ -211,7 +211,7 @@ public final class ChinkWeChatTagUtils {
 		String postValue = ChinkFastJsonUtils.toJsonString(map);
 		return ChinkWeChatSendRequestUtils
 				.sendPostRequest(WeChatCommonResult.class, url, postValue,
-						"<HC工具包-标签模块-批量为用户打标签>")
+						"<chink工具包-标签模块-批量为用户打标签>")
 				.getErrorInfo();
 	}
 
@@ -250,7 +250,7 @@ public final class ChinkWeChatTagUtils {
 		String postValue = ChinkFastJsonUtils.toJsonString(map);
 		return ChinkWeChatSendRequestUtils
 				.sendPostRequest(WeChatCommonResult.class, url, postValue,
-						"<HC工具包-标签模块-批量取消用户标签>")
+						"<chink工具包-标签模块-批量取消用户标签>")
 				.getErrorInfo();
 	}
 
@@ -286,6 +286,6 @@ public final class ChinkWeChatTagUtils {
 		String postValue = ChinkFastJsonUtils.toJsonString(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				WeChatTagIdListResult.class, url, postValue,
-				"<HC工具包-标签模块-获取用户身上的标签列表>");
+				"<chink工具包-标签模块-获取用户身上的标签列表>");
 	}
 }

@@ -57,7 +57,7 @@ public final class ChinkWeChatPassivityUtils {
 				.toJsonStringByNoNull(weChatPassivityBaseMsg);
 		return ChinkWeChatSendRequestUtils
 				.sendPostRequest(WeChatCommonResult.class, url, postValue,
-						"<HC工具包-消息模块-被动消息回复>")
+						"<chink工具包-消息模块-被动消息回复>")
 				.getErrorInfo();
 	}
 }

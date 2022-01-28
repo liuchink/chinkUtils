@@ -54,7 +54,7 @@ public final class ChinkWeChatTemplateUtils {
 		map.put("template_id_short", templateIdShort);
 		String postValue = ChinkFastJsonUtils.toJsonString(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(TemplateIdResult.class,
-				url, postValue, "<HC工具包-模板模块-获得模板ID>");
+				url, postValue, "<chink工具包-模板模块-获得模板ID>");
 	}
 
 	/**
@@ -73,7 +73,7 @@ public final class ChinkWeChatTemplateUtils {
 		String url = "https://api.weixin.qq.com/cgi-bin/template/get_all_private_template?access_token="
 				+ accessToken;
 		return ChinkWeChatSendRequestUtils.sendGetRequest(TemplateListResult.class,
-				url, "<HC工具包-模板模块-获取模板列表>");
+				url, "<chink工具包-模板模块-获取模板列表>");
 	}
 
 	/**
@@ -96,7 +96,7 @@ public final class ChinkWeChatTemplateUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils
 				.sendPostRequest(WeChatCommonResult.class, url, postValue,
-						"<HC工具包-模板模块-删除模板>")
+						"<chink工具包-模板模块-删除模板>")
 				.getErrorInfo();
 	}
 
@@ -139,7 +139,7 @@ public final class ChinkWeChatTemplateUtils {
 		map.put("data", mapDate);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
-				SendTemplateResult.class, url, postValue, "<HC工具包-模板模块-发送模板消息>");
+				SendTemplateResult.class, url, postValue, "<chink工具包-模板模块-发送模板消息>");
 	}
 
 }

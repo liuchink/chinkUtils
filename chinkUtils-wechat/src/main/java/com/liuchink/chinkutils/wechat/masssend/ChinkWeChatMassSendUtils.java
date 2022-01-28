@@ -61,7 +61,7 @@ public final class ChinkWeChatMassSendUtils {
 				+ accessToken;
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(weChatMassTagMsg);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMassResult.class,
-				url, postValue, "<HC工具包-群发模块-根据标签进行群发>");
+				url, postValue, "<chink工具包-群发模块-根据标签进行群发>");
 	}
 
 	/**
@@ -100,7 +100,7 @@ public final class ChinkWeChatMassSendUtils {
 		String postValue = ChinkFastJsonUtils
 				.toJsonStringByNoNull(weChatMassOpenIdMsg);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMassResult.class,
-				url, postValue, "<HC工具包-群发模块-根据openId列表群发>");
+				url, postValue, "<chink工具包-群发模块-根据openId列表群发>");
 	}
 
 	/**
@@ -140,7 +140,7 @@ public final class ChinkWeChatMassSendUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils
 				.sendPostRequest(WeChatCommonResult.class, url, postValue,
-						"<HC工具包-群发模块-删除群发>")
+						"<chink工具包-群发模块-删除群发>")
 				.getErrorInfo();
 	}
 
@@ -177,7 +177,7 @@ public final class ChinkWeChatMassSendUtils {
 		String postValue = ChinkFastJsonUtils
 				.toJsonStringByNoNull(weChatMassPreviewMsg);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMassResult.class,
-				url, postValue, "<HC工具包-群发模块-预览接口>");
+				url, postValue, "<chink工具包-群发模块-预览接口>");
 	}
 
 	/**
@@ -213,7 +213,7 @@ public final class ChinkWeChatMassSendUtils {
 		map.put("msg_id", msgId);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMassResult.class,
-				url, postValue, "<HC工具包-群发模块-查询群发消息发送状态>");
+				url, postValue, "<chink工具包-群发模块-查询群发消息发送状态>");
 	}
 
 	/**
@@ -244,7 +244,7 @@ public final class ChinkWeChatMassSendUtils {
 		String url = "https://api.weixin.qq.com/cgi-bin/message/mass/speed/get?access_token="
 				+ accessToken;
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
-				WeChatMassSpeedResult.class, url, null, "<HC工具包-群发模块-获取发送速度>");
+				WeChatMassSpeedResult.class, url, null, "<chink工具包-群发模块-获取发送速度>");
 	}
 
 	/**
@@ -280,6 +280,6 @@ public final class ChinkWeChatMassSendUtils {
 		map.put("speed", speed);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMassResult.class,
-				url, postValue, "<HC工具包-群发模块-设置发送速度>").getErrorInfo();
+				url, postValue, "<chink工具包-群发模块-设置发送速度>").getErrorInfo();
 	}
 }

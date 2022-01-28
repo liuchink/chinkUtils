@@ -64,7 +64,7 @@ public final class ChinkWeChatMessageStatisticsUtils {
 		map.put("end_date", endDate);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
-				GetUpStreamMsgResult.class, url, postValue, "<HC工具包-统计模块-获取消息发送概况数据>");
+				GetUpStreamMsgResult.class, url, postValue, "<chink工具包-统计模块-获取消息发送概况数据>");
 	}
 
 	/**
@@ -102,7 +102,7 @@ public final class ChinkWeChatMessageStatisticsUtils {
 		map.put("end_date", endDate);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
-				GetUpStreamMsgHourResult.class, url, postValue, "<HC工具包-统计模块-获取消息分送分时数据>");
+				GetUpStreamMsgHourResult.class, url, postValue, "<chink工具包-统计模块-获取消息分送分时数据>");
 	}
 
 	/**
@@ -140,7 +140,7 @@ public final class ChinkWeChatMessageStatisticsUtils {
 		map.put("end_date", endDate);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
-				GetUpStreamMsgWeekResult.class, url, postValue, "<HC工具包-统计模块-获取消息发送周数据>");
+				GetUpStreamMsgWeekResult.class, url, postValue, "<chink工具包-统计模块-获取消息发送周数据>");
 	}
 
 	/**
@@ -178,7 +178,7 @@ public final class ChinkWeChatMessageStatisticsUtils {
 		map.put("end_date", endDate);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
-				GetUpStreamMsgMonthResult.class, url, postValue, "<HC工具包-统计模块-获取消息发送月数据>");
+				GetUpStreamMsgMonthResult.class, url, postValue, "<chink工具包-统计模块-获取消息发送月数据>");
 	}
 
 	/**
@@ -216,7 +216,7 @@ public final class ChinkWeChatMessageStatisticsUtils {
 		map.put("end_date", endDate);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
-				GetUpStreamMsgDistResult.class, url, postValue, "<HC工具包-统计模块-获取消息发送分布数据>");
+				GetUpStreamMsgDistResult.class, url, postValue, "<chink工具包-统计模块-获取消息发送分布数据>");
 	}
 
 	/**
@@ -255,7 +255,7 @@ public final class ChinkWeChatMessageStatisticsUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				GetUpStreamMsgDistWeekResult.class, url, postValue,
-				"<HC工具包-统计模块-获取消息发送分布周数据>");
+				"<chink工具包-统计模块-获取消息发送分布周数据>");
 	}
 
 	/**
@@ -294,6 +294,6 @@ public final class ChinkWeChatMessageStatisticsUtils {
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				GetUpStreamMsgDistMonthResult.class, url, postValue,
-				"<HC工具包-统计模块-获取消息发送分布月数据>");
+				"<chink工具包-统计模块-获取消息发送分布月数据>");
 	}
 }
