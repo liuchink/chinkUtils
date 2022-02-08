@@ -71,12 +71,6 @@ public class ChinkBaiDuMapPlaceSearch2 {
 						httpResponse.getResult().getBody(),
 						new TypeReference<BaiDuMapResp<PlaceSearchResp>>() {
 						});
-				if (baiDuMapResp.getStatus() == 0) {
-					baiDuMapResp = JSON.parseObject(
-							httpResponse.getResult().getBody(),
-							new TypeReference<BaiDuMapResp<PlaceSearchResp>>() {
-							});
-				}
 			} else {
 				baiDuMapResp.setXmlResult(httpResponse.getResult().getBody());
 			}
@@ -124,12 +118,6 @@ public class ChinkBaiDuMapPlaceSearch2 {
 						httpResponse.getResult().getBody(),
 						new TypeReference<BaiDuMapResp<PlaceSearchResp>>() {
 						});
-				if (baiDuMapResp.getStatus() == 0) {
-					baiDuMapResp = JSON.parseObject(
-							httpResponse.getResult().getBody(),
-							new TypeReference<BaiDuMapResp<PlaceSearchResp>>() {
-							});
-				}
 			} else {
 				baiDuMapResp.setXmlResult(httpResponse.getResult().getBody());
 			}
@@ -176,12 +164,6 @@ public class ChinkBaiDuMapPlaceSearch2 {
 						httpResponse.getResult().getBody(),
 						new TypeReference<BaiDuMapResp<PlaceSearchResp>>() {
 						});
-				if (baiDuMapResp.getStatus() == 0) {
-					baiDuMapResp = JSON.parseObject(
-							httpResponse.getResult().getBody(),
-							new TypeReference<BaiDuMapResp<PlaceSearchResp>>() {
-							});
-				}
 			} else {
 				baiDuMapResp.setXmlResult(httpResponse.getResult().getBody());
 			}

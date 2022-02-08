@@ -29,7 +29,7 @@ public class ChinkBaiDuMapPlaceSearch2Test {
 		placeSearchRegionReq.setQuery("ATM机");
 		placeSearchRegionReq.setTag("银行");
 		placeSearchRegionReq.setRegion("北京");
-		placeSearchRegionReq.setAk("0XGtTj444pQ1PN5lRqvH77Ui");
+		placeSearchRegionReq.setAk("0XGtTj444pQ1PN5lRqvH77Ui1");
 		BaiDuMapResp<PlaceSearchResp> placeSearchRespBaiDuMapResp = ChinkBaiDuMapPlaceSearch2
 				.placeSearchRegion(placeSearchRegionReq);
 		log.info("placeSearchRespBaiDuMapResp->{}", ChinkFastJsonUtils
