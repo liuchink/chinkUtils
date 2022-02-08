@@ -1888,7 +1888,6 @@ public class ChinkOkHttpUtils {
 			throws NoSuchAlgorithmException, KeyManagementException,
 			IOException {
 		OkHttpClient client = initOkHttpClient(timeOut, null);
-		log.info("client--------->{}", client);
 		StringBuilder urlStr = new StringBuilder();
 		if (params != null) {
 			urlStr.append(url).append("?");
@@ -2501,7 +2500,6 @@ public class ChinkOkHttpUtils {
 	private static OkHttpClient initOkHttpClient(int timeOut,
 			HttpProxy httpProxy) throws KeyManagementException,
 			NoSuchAlgorithmException, UnknownHostException {
-		log.error("OK_HTTP_CLIENT-->{}", OK_HTTP_CLIENT);
 		TrustAllManager trustAllManager = new TrustAllManager();
 		if (httpProxy != null) {
 			InetAddress inetAddress = InetAddress

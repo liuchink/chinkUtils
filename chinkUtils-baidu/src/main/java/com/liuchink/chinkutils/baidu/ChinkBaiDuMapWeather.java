@@ -6,7 +6,7 @@ import java.security.NoSuchAlgorithmException;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.TypeReference;
-import com.liuchink.chinkutils.baidu.bean.BaiDuMapResponse;
+import com.liuchink.chinkutils.baidu.bean.BaiDuMapResp;
 import com.liuchink.chinkutils.baidu.bean.weather.WeatherResponse;
 import com.liuchink.chinkutils.net.ChinkOkHttpUtils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
@@ -26,33 +26,33 @@ public class ChinkBaiDuMapWeather {
 	 *
 	 * @param url
 	 *            url
-	 * @return com.liuchink.chinkutils.baidu.map.bean.BaiDuMapResponse
+	 * @return com.liuchink.chinkutils.baidu.map.bean.BaiDuMapResp
 	 * @author liugang
 	 * @since 2020/10/27 16:41
 	 */
-	public static BaiDuMapResponse<WeatherResponse> weather(String url)
+	public static BaiDuMapResp<WeatherResponse> weather(String url)
 			throws NoSuchAlgorithmException, IOException,
 			KeyManagementException {
 		log.debug("<chink工具包-百度地图-天气>：请求报文：【{}】", url);
 		HttpResponse httpResponse = ChinkOkHttpUtils.doHttpGet(url);
-		BaiDuMapResponse<WeatherResponse> baiDuMapResponse = new BaiDuMapResponse<>();
+		BaiDuMapResp<WeatherResponse> BaiDuMapResp = new BaiDuMapResp<>();
 		log.debug("<chink工具包-百度地图-天气>：应答报文：【{}】",
 				httpResponse.getResult().getBody());
 		if (httpResponse.getStatus().getCode() == 200) {
-			baiDuMapResponse = JSON.parseObject(
+			BaiDuMapResp = JSON.parseObject(
 					httpResponse.getResult().getBody(),
-					new TypeReference<BaiDuMapResponse<WeatherResponse>>() {
+					new TypeReference<BaiDuMapResp<WeatherResponse>>() {
 					});
-			if (baiDuMapResponse.getStatus() == 0) {
-				baiDuMapResponse = JSON.parseObject(
+			if (BaiDuMapResp.getStatus() == 0) {
+				BaiDuMapResp = JSON.parseObject(
 						httpResponse.getResult().getBody(),
-						new TypeReference<BaiDuMapResponse<WeatherResponse>>() {
+						new TypeReference<BaiDuMapResp<WeatherResponse>>() {
 						});
 			}
 		} else {
-			baiDuMapResponse.setStatus(httpResponse.getStatus().getCode());
-			baiDuMapResponse.setMessage("网络请求错误");
+			BaiDuMapResp.setStatus(httpResponse.getStatus().getCode());
+			BaiDuMapResp.setMessage("网络请求错误");
 		}
-		return baiDuMapResponse;
+		return BaiDuMapResp;
 	}
 }

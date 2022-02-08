@@ -11,7 +11,7 @@ import lombok.Data;
  * @since 2020/9/21 16:13
  */
 @Data
-public class PlaceSearchResponseDetailInfo implements Serializable {
+public class PlaceSearchRespDetail implements Serializable {
 	private static final long serialVersionUID = 4086832737419185096L;
 	private String distance;
 	private String type;

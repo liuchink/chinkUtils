@@ -12,16 +12,17 @@ import lombok.Data;
  * @since 2020/9/21 16:13
  */
 @Data
-public class PlaceSearchResponse implements Serializable {
+public class PlaceSearchResp implements Serializable {
 	private static final long serialVersionUID = 1358852518607665609L;
 
-	public PlaceSearchResponse() {
+	public PlaceSearchResp() {
 		this.baiDuMapLocation = new BaiDuMapLocation();
-		this.placeSearchResponseDetailInfo = new PlaceSearchResponseDetailInfo();
+		this.placeSearchRespDetail = new PlaceSearchRespDetail();
 	}
 
 	private String total;
 	private String name;
+	@JSONField(name = "location")
 	private BaiDuMapLocation baiDuMapLocation;
 	private String address;
 	private String province;
@@ -34,5 +35,5 @@ public class PlaceSearchResponse implements Serializable {
 	private String streetId;
 	private String detail;
 	@JSONField(name = "detail_info")
-	private PlaceSearchResponseDetailInfo placeSearchResponseDetailInfo;
+	private PlaceSearchRespDetail placeSearchRespDetail;
 }
