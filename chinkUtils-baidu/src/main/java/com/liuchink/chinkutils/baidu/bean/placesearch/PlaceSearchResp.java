@@ -1,39 +1,27 @@
 package com.liuchink.chinkutils.baidu.bean.placesearch;
 
 import java.io.Serializable;
+import java.util.List;
 
 import com.alibaba.fastjson.annotation.JSONField;
-import com.liuchink.chinkutils.baidu.bean.BaiDuMapLocation;
+import com.liuchink.chinkutils.baidu.bean.BaiDuMapResp;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
 
 /**
  * @author liugang
  * @since 2020/9/21 16:13
  */
+@EqualsAndHashCode(callSuper = true)
 @Data
-public class PlaceSearchResp implements Serializable {
-	private static final long serialVersionUID = 1358852518607665609L;
+@ToString(callSuper = true)
+public class PlaceSearchResp<T> extends BaiDuMapResp implements Serializable {
 
-	public PlaceSearchResp() {
-		this.baiDuMapLocation = new BaiDuMapLocation();
-		this.placeSearchRespDetail = new PlaceSearchRespDetail();
-	}
-
-	private String total;
-	private String name;
-	@JSONField(name = "location")
-	private BaiDuMapLocation baiDuMapLocation;
-	private String address;
-	private String province;
-	private String city;
-	private String area;
-	private String adcode;
-	private String telephone;
-	private String uid;
-	@JSONField(name = "street_id")
-	private String streetId;
-	private String detail;
-	@JSONField(name = "detail_info")
-	private PlaceSearchRespDetail placeSearchRespDetail;
+	private static final long serialVersionUID = -7973049239617877364L;
+	@JSONField(name = "result_type")
+	private String resultType;
+	private List<T> results;
+	private String xmlResult;
 }

@@ -14,16 +14,15 @@ import lombok.Data;
  * @since 2020/10/27 15:41
  */
 @Data
-public class ReverseGeocodingResponse implements Serializable {
+public class ReverseGeocodingRespResult implements Serializable {
 	private static final long serialVersionUID = -1062254437151599403L;
 
-	public ReverseGeocodingResponse() {
+	public ReverseGeocodingRespResult() {
 		this.location = new BaiDuMapLocation();
-		this.listReverseGeocodingResponseAddressComponent = Lists
-				.newArrayList();
-		this.listReverseGeocodingResponsePois = Lists.newArrayList();
-		this.listReverseGeocodingResponseRoads = Lists.newArrayList();
-		this.listReverseGeocodingResponsePoiRegions = Lists.newArrayList();
+		this.listReverseGeocodingRespAddressComponent = Lists.newArrayList();
+		this.listReverseGeocodingRespPois = Lists.newArrayList();
+		this.listReverseGeocodingRespRoads = Lists.newArrayList();
+		this.listReverseGeocodingRespPoiRegions = Lists.newArrayList();
 
 	}
 
@@ -31,13 +30,13 @@ public class ReverseGeocodingResponse implements Serializable {
 	@JSONField(name = "formatted_address")
 	private String formattedAddress;
 	@JSONField(name = "addressComponent")
-	private List<ReverseGeocodingResponseAddressComponent> listReverseGeocodingResponseAddressComponent;
+	private List<ReverseGeocodingRespAddressComponent> listReverseGeocodingRespAddressComponent;
 	@JSONField(name = "pois")
-	private List<ReverseGeocodingResponsePois> listReverseGeocodingResponsePois;
+	private List<ReverseGeocodingRespPois> listReverseGeocodingRespPois;
 	@JSONField(name = "roads")
-	private List<ReverseGeocodingResponseRoads> listReverseGeocodingResponseRoads;
+	private List<ReverseGeocodingRespRoads> listReverseGeocodingRespRoads;
 	@JSONField(name = "poiRegions")
-	private List<ReverseGeocodingResponsePoiRegions> listReverseGeocodingResponsePoiRegions;
+	private List<ReverseGeocodingRespPoiRegions> listReverseGeocodingRespPoiRegions;
 	@JSONField(name = "sematic_description")
 	private String sematicDescription;
 	private String cityCode;

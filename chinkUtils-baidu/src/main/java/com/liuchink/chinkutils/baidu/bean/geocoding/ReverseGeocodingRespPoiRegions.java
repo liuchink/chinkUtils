@@ -11,7 +11,7 @@ import lombok.Data;
  * @since 2020/10/27 15:41
  */
 @Data
-public class ReverseGeocodingResponsePoiRegions implements Serializable {
+public class ReverseGeocodingRespPoiRegions implements Serializable {
 	private static final long serialVersionUID = 1642748456200220986L;
 	@JSONField(name = "direction_desc")
 	private String directionDesc;

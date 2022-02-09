@@ -15,7 +15,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class PlaceSearchRadiusReq extends PlaceSearchReqBase
+public class PlaceSearchRadiusReq extends PlaceSearchBaseReq
 		implements Serializable {
 	private static final long serialVersionUID = -6967390338073707158L;
 	@JSONField(name = "location")

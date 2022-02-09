@@ -9,7 +9,7 @@ import lombok.Data;
  * @since 2020/10/27 15:41
  */
 @Data
-public class WeatherResponseLocation implements Serializable {
+public class WeatherRespLocation implements Serializable {
 	private static final long serialVersionUID = -367119267325528279L;
 	private String country;
 	private String province;

@@ -14,11 +14,11 @@ import lombok.Data;
  * @since 2020/9/21 16:13
  */
 @Data
-public class PlaceSuggestionResponse implements Serializable {
+public class PlaceSuggestionRespResult implements Serializable {
 	private static final long serialVersionUID = 1676552694729262052L;
 
-	public PlaceSuggestionResponse() {
-		this.listPlaceSuggestionResponseChildren = Lists.newArrayList();
+	public PlaceSuggestionRespResult() {
+		this.listPlaceSuggestionRespChildren = Lists.newArrayList();
 	}
 
 	private String total;
@@ -34,5 +34,5 @@ public class PlaceSuggestionResponse implements Serializable {
 	private String tag;
 	private String address;
 	@JSONField(name = "children")
-	private List<PlaceSuggestionResponseChildren> listPlaceSuggestionResponseChildren;
+	private List<PlaceSuggestionRespChildren> listPlaceSuggestionRespChildren;
 }

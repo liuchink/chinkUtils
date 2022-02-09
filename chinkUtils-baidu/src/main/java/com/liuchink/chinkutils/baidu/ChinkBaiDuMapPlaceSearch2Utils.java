@@ -9,11 +9,7 @@ import org.apache.commons.lang3.StringUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.TypeReference;
-import com.liuchink.chinkutils.baidu.bean.BaiDuMapResp;
-import com.liuchink.chinkutils.baidu.bean.placesearch.PlaceSearchDetailReq;
-import com.liuchink.chinkutils.baidu.bean.placesearch.PlaceSearchRadiusReq;
-import com.liuchink.chinkutils.baidu.bean.placesearch.PlaceSearchRegionReq;
-import com.liuchink.chinkutils.baidu.bean.placesearch.PlaceSearchResp;
+import com.liuchink.chinkutils.baidu.bean.placesearch.*;
 import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
 import com.liuchink.chinkutils.net.ChinkOkHttpUtils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
@@ -29,9 +25,9 @@ import lombok.extern.slf4j.Slf4j;
  * @since 2020/9/21 15:35
  */
 @Slf4j
-public class ChinkBaiDuMapPlaceSearch2 {
+public class ChinkBaiDuMapPlaceSearch2Utils {
 
-	private ChinkBaiDuMapPlaceSearch2() {
+	private ChinkBaiDuMapPlaceSearch2Utils() {
 
 	}
 
@@ -44,7 +40,7 @@ public class ChinkBaiDuMapPlaceSearch2 {
 	 * @author liugang
 	 * @since 2020/9/21 15:48
 	 */
-	public static BaiDuMapResp<PlaceSearchResp> placeSearchRegion(
+	public static PlaceSearchResp<PlaceSearchRespResult> placeSearchRegion(
 			PlaceSearchRegionReq placeSearchRegionReq)
 			throws NoSuchAlgorithmException, IOException,
 			KeyManagementException {
@@ -62,24 +58,25 @@ public class ChinkBaiDuMapPlaceSearch2 {
 		String postUrl = CharSequenceUtil.removeSuffix(url, "&");
 		log.debug("<chink工具包-百度地图-地点检索>：请求报文：【{}】", postUrl);
 		HttpResponse httpResponse = ChinkOkHttpUtils.doHttpGet(postUrl);
-		BaiDuMapResp<PlaceSearchResp> baiDuMapResp = new BaiDuMapResp<>();
+		PlaceSearchResp<PlaceSearchRespResult> placeSearchBaseResp = new PlaceSearchResp<>();
 		log.debug("<chink工具包-百度地图-地点检索>：应答报文：【{}】",
 				httpResponse.getResult().getBody());
 		if (httpResponse.getStatus().getCode() == 200) {
 			if ("json".equals(placeSearchRegionReq.getOutput())) {
-				baiDuMapResp = JSON.parseObject(
+				placeSearchBaseResp = JSON.parseObject(
 						httpResponse.getResult().getBody(),
-						new TypeReference<BaiDuMapResp<PlaceSearchResp>>() {
+						new TypeReference<PlaceSearchResp<PlaceSearchRespResult>>() {
 						});
 			} else {
-				baiDuMapResp.setXmlResult(httpResponse.getResult().getBody());
+				placeSearchBaseResp
+						.setXmlResult(httpResponse.getResult().getBody());
 			}
 
 		} else {
-			baiDuMapResp.setStatus(httpResponse.getStatus().getCode());
-			baiDuMapResp.setMessage("网络请求错误");
+			placeSearchBaseResp.setStatus(httpResponse.getStatus().getCode());
+			placeSearchBaseResp.setMessage("网络请求错误");
 		}
-		return baiDuMapResp;
+		return placeSearchBaseResp;
 	}
 
 	/**
@@ -91,7 +88,7 @@ public class ChinkBaiDuMapPlaceSearch2 {
 	 * @author liugang
 	 * @since 2020/9/21 15:48
 	 */
-	public static BaiDuMapResp<PlaceSearchResp> placeSearchRadius(
+	public static PlaceSearchResp<PlaceSearchRespResult> placeSearchRadius(
 			PlaceSearchRadiusReq placeSearchRadiusReq)
 			throws NoSuchAlgorithmException, IOException,
 			KeyManagementException {
@@ -109,23 +106,24 @@ public class ChinkBaiDuMapPlaceSearch2 {
 		String postUrl = CharSequenceUtil.removeSuffix(url, "&");
 		log.debug("<chink工具包-百度地图-地点检索>：请求报文：【{}】", postUrl);
 		HttpResponse httpResponse = ChinkOkHttpUtils.doHttpGet(postUrl);
-		BaiDuMapResp<PlaceSearchResp> baiDuMapResp = new BaiDuMapResp<>();
+		PlaceSearchResp<PlaceSearchRespResult> placeSearchBaseResp = new PlaceSearchResp<>();
 		log.debug("<chink工具包-百度地图-地点检索>：应答报文：【{}】",
 				httpResponse.getResult().getBody());
 		if (httpResponse.getStatus().getCode() == 200) {
 			if ("json".equals(placeSearchRadiusReq.getOutput())) {
-				baiDuMapResp = JSON.parseObject(
+				placeSearchBaseResp = JSON.parseObject(
 						httpResponse.getResult().getBody(),
-						new TypeReference<BaiDuMapResp<PlaceSearchResp>>() {
+						new TypeReference<PlaceSearchResp<PlaceSearchRespResult>>() {
 						});
 			} else {
-				baiDuMapResp.setXmlResult(httpResponse.getResult().getBody());
+				placeSearchBaseResp
+						.setXmlResult(httpResponse.getResult().getBody());
 			}
 		} else {
-			baiDuMapResp.setStatus(httpResponse.getStatus().getCode());
-			baiDuMapResp.setMessage("网络请求错误");
+			placeSearchBaseResp.setStatus(httpResponse.getStatus().getCode());
+			placeSearchBaseResp.setMessage("网络请求错误");
 		}
-		return baiDuMapResp;
+		return placeSearchBaseResp;
 	}
 
 	/**
@@ -137,7 +135,7 @@ public class ChinkBaiDuMapPlaceSearch2 {
 	 * @author liugang
 	 * @since 2020/9/21 15:48
 	 */
-	public static BaiDuMapResp<PlaceSearchResp> placeSearchDetail(
+	public static PlaceSearchResp<PlaceSearchRespResult> placeSearchDetail(
 			PlaceSearchDetailReq placeSearchDetailReq)
 			throws NoSuchAlgorithmException, IOException,
 			KeyManagementException {
@@ -155,22 +153,23 @@ public class ChinkBaiDuMapPlaceSearch2 {
 		String postUrl = CharSequenceUtil.removeSuffix(url, "&");
 		log.debug("<chink工具包-百度地图-地点详情>：请求报文：【{}】", postUrl);
 		HttpResponse httpResponse = ChinkOkHttpUtils.doHttpGet(postUrl);
-		BaiDuMapResp<PlaceSearchResp> baiDuMapResp = new BaiDuMapResp<>();
+		PlaceSearchResp<PlaceSearchRespResult> placeSearchBaseResp = new PlaceSearchResp<>();
 		log.debug("<chink工具包-百度地图-地点详情>：应答报文：【{}】",
 				httpResponse.getResult().getBody());
 		if (httpResponse.getStatus().getCode() == 200) {
 			if ("json".equals(placeSearchDetailReq.getOutput())) {
-				baiDuMapResp = JSON.parseObject(
+				placeSearchBaseResp = JSON.parseObject(
 						httpResponse.getResult().getBody(),
-						new TypeReference<BaiDuMapResp<PlaceSearchResp>>() {
+						new TypeReference<PlaceSearchResp<PlaceSearchRespResult>>() {
 						});
 			} else {
-				baiDuMapResp.setXmlResult(httpResponse.getResult().getBody());
+				placeSearchBaseResp
+						.setXmlResult(httpResponse.getResult().getBody());
 			}
 		} else {
-			baiDuMapResp.setStatus(httpResponse.getStatus().getCode());
-			baiDuMapResp.setMessage("网络请求错误");
+			placeSearchBaseResp.setStatus(httpResponse.getStatus().getCode());
+			placeSearchBaseResp.setMessage("网络请求错误");
 		}
-		return baiDuMapResp;
+		return placeSearchBaseResp;
 	}
 }

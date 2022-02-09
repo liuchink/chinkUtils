@@ -9,7 +9,7 @@ import lombok.Data;
  * @since 2020/10/27 15:41
  */
 @Data
-public class WeatherResponseAlert implements Serializable {
+public class WeatherRespAlert implements Serializable {
 	private static final long serialVersionUID = 6354914536224940394L;
 	private String type;
 	private String level;
