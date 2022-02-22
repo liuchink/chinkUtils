@@ -25,13 +25,14 @@
         <module>chinkUtils-wechat-mini</module>
         <module>chinkUtils-wechat-pay</module>
         <module>chinkUtils-all</module>
+        <module>chinkUtils-system</module>
     </modules>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <jdk.version>1.8</jdk.version>
         <zxing.version>3.3.1</zxing.version>
-        <hutool.version>5.7.19</hutool.version>
+        <hutool.version>5.7.21</hutool.version>
         <fastjson.version>1.2.79</fastjson.version>
         <poi.version>3.17</poi.version>
         <logback.version>1.2.10</logback.version>
