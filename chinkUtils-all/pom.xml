@@ -72,6 +72,11 @@
             <artifactId>chinkUtils-xml</artifactId>
             <version>${project.parent.version}</version>
         </dependency>
+        <dependency>
+            <groupId>com.github.liuchink.chinkutils</groupId>
+            <artifactId>chinkUtils-system</artifactId>
+            <version>${project.parent.version}</version>
+        </dependency>
     </dependencies>
 
 </project>
