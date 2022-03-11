@@ -484,8 +484,8 @@ public class ChinkOkHttpUtils {
 	public static HttpResponse doHttpPost(String url, String postBody)
 			throws IOException, KeyManagementException,
 			NoSuchAlgorithmException {
-		return doHttpPost(url, postBody, TIMEOUT, ChinkHttpMediaType.TEXT_PLAIN,
-				null);
+		return doHttpPost(url, postBody, TIMEOUT,
+				ChinkHttpMediaType.APPLICATION_JSON, null);
 	}
 
 	/**
@@ -509,7 +509,7 @@ public class ChinkOkHttpUtils {
 			HttpProxy httpProxy) throws IOException, KeyManagementException,
 			NoSuchAlgorithmException {
 		return doHttpPostProxy(url, postBody, TIMEOUT,
-				ChinkHttpMediaType.TEXT_PLAIN, null, httpProxy);
+				ChinkHttpMediaType.APPLICATION_JSON, null, httpProxy);
 	}
 
 	/**
