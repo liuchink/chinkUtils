@@ -28,9 +28,13 @@ public class MyTest {
 	@Test
 	public void test3() {
 		System.out.println(str2HexStr("3040"));
-		;
 	}
-
+	@Test
+	public void test4() {
+		String s = "NP01";
+		System.out.println(s.contains("N"));
+		System.out.println(s.contains("np"));
+	}
 	@Data
 	public class MyClass {
 		private String name;
