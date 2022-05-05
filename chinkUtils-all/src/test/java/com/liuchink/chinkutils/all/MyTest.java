@@ -29,12 +29,26 @@ public class MyTest {
 	public void test3() {
 		System.out.println(str2HexStr("3040"));
 	}
+
 	@Test
 	public void test4() {
 		String s = "NP01";
 		System.out.println(s.contains("N"));
 		System.out.println(s.contains("np"));
 	}
+
+	@Test
+	public void test5() {
+		MyTestFace myTestFace = new MyTestFace() {
+			@Override
+			public void add(int x, int y) {
+				System.out.println(x + y);
+			}
+		};
+		MyTestFace myTestFace1 = (x, y) -> System.out.println(x + y);
+		myTestFace1.add(10, 20);
+	}
+
 	@Data
 	public class MyClass {
 		private String name;
