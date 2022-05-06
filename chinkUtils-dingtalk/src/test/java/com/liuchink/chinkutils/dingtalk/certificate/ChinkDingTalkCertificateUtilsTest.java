@@ -9,13 +9,14 @@ import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 public class ChinkDingTalkCertificateUtilsTest {
-	String token = "942c9d91205f3e50bd48397040d0c183";
+	public static final String token = "6d5f7af119b63010b2397c51f5d66ff0";
 
 	@Test
-	public void testGetAccessToken() {
+	public void accessToken() {
 		DingTalkCommonResult<GetAccessTokenResponse> accessToken = ChinkDingTalkCertificateUtils
-				.accessToken("dingiresxowt3alizhdb",
-						"1xwb41gUSPqX12qtdRPUbVk7BwBDoaAW3N9nKKL9Dp_vVx5sEw1r9rrk5zNCt_MW");
+				.accessToken("ding8rkul5n0bqjigudt",
+						"XS4hvFPD9zL_EnPBAIJlbrTwy-dQoT7IgjObNjskUHrqHfKQE81snYTr5HfaDPC2");
+		log.info("{}", accessToken.getDate().getBody());
 		log.info("{}", accessToken.getDate().getBody().getAccessToken());
 		log.info("{}", accessToken.getDate().getBody().getExpireIn());
 	}

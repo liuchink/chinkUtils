@@ -87,6 +87,8 @@ public class ChinkDingTalkUserInfoUtils {
 			oapiV2UserGetuserinfoRequest.setCode(code);
 			OapiV2UserGetuserinfoResponse oapiV2UserGetuserinfoResponse = client
 					.execute(oapiV2UserGetuserinfoRequest, accessToken);
+			commonResult.setCode(oapiV2UserGetuserinfoResponse.getErrorCode());
+			commonResult.setMessage(oapiV2UserGetuserinfoResponse.getErrmsg());
 			commonResult.setDate(oapiV2UserGetuserinfoResponse);
 		} catch (TeaException teaException) {
 			if (!com.aliyun.teautil.Common.empty(teaException.code)
