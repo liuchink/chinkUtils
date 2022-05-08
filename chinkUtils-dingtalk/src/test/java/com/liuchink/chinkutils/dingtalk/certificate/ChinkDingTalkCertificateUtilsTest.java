@@ -9,7 +9,7 @@ import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 public class ChinkDingTalkCertificateUtilsTest {
-	public static final String token = "6d5f7af119b63010b2397c51f5d66ff0";
+	public static final String token = "ee9cc543b9b4329bb566d71562ed00fb";
 
 	@Test
 	public void accessToken() {

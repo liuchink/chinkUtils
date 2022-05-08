@@ -15,10 +15,17 @@ import com.liuchink.chinkutils.dingtalk.common.DingTalkCreateClient;
 import lombok.extern.slf4j.Slf4j;
 
 /**
+ *
+ * 获取凭证
+ *
  * @author liugang
+ * @since 2022/5/7 15:06
  */
 @Slf4j
 public class ChinkDingTalkCertificateUtils {
+	private ChinkDingTalkCertificateUtils() {
+
+	}
 
 	/**
 	 * 生成jsapi ticket
@@ -145,7 +152,7 @@ public class ChinkDingTalkCertificateUtils {
 	/**
 	 *
 	 * 获取企业内部应用的accessToken
-	 * 
+	 *
 	 * @param appKey
 	 *            appKey
 	 * @param appSecret
