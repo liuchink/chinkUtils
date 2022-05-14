@@ -1,5 +1,8 @@
 package com.liuchink.chinkutils.all;
 
+import cn.hutool.core.collection.CollUtil;
+import com.google.common.collect.Lists;
+import lombok.extern.slf4j.Slf4j;
 import org.junit.Test;
 
 import com.google.common.base.Preconditions;
@@ -7,10 +10,14 @@ import com.google.common.base.Preconditions;
 import cn.hutool.core.text.CharSequenceUtil;
 import lombok.Data;
 
+import java.util.Collection;
+import java.util.List;
+
 /**
  * @author liugang
  * @since 2022/2/15 13:27
  */
+@Slf4j
 public class MyTest {
 	@Test
 	public void test1() {
@@ -47,6 +54,26 @@ public class MyTest {
 		};
 		MyTestFace myTestFace1 = (x, y) -> System.out.println(x + y);
 		myTestFace1.add(10, 20);
+	}
+
+	@Test
+	public void test6() {
+		List<MyClass> list1 = Lists.newArrayList();
+		List<MyClass> list2 = Lists.newArrayList();
+		MyClass myClass1 = new MyClass();
+		myClass1.setName("你");
+		list1.add(myClass1);
+		MyClass myClass2 = new MyClass();
+		myClass1.setName("我");
+		list1.add(myClass2);
+		MyClass myClass3 = new MyClass();
+		myClass1.setName("你");
+		list2.add(myClass3);
+		MyClass myClass4 = new MyClass();
+		myClass1.setName("他");
+		list2.add(myClass4);
+		Collection<MyClass> intersection = CollUtil.intersection(list1, list2);
+		log.info("intersection:{}", intersection);
 	}
 
 	@Data
