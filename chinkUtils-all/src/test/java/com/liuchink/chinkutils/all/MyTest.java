@@ -1,17 +1,18 @@
 package com.liuchink.chinkutils.all;
 
-import cn.hutool.core.collection.CollUtil;
-import com.google.common.collect.Lists;
-import lombok.extern.slf4j.Slf4j;
+import java.util.Collection;
+import java.util.List;
+
 import org.junit.Test;
 
 import com.google.common.base.Preconditions;
+import com.google.common.collect.Lists;
 
+import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.text.CharSequenceUtil;
+import cn.hutool.core.util.DesensitizedUtil;
 import lombok.Data;
-
-import java.util.Collection;
-import java.util.List;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * @author liugang
@@ -76,6 +77,13 @@ public class MyTest {
 		log.info("intersection:{}", intersection);
 	}
 
+	@Test
+	public void test7() {
+		String phone = "18646006388";
+		String card = "";
+		System.out.println(DesensitizedUtil.mobilePhone(phone));
+		System.out.println(DesensitizedUtil.idCardNum(card,6,4));
+	}
 	@Data
 	public class MyClass {
 		private String name;
