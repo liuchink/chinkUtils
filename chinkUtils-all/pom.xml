@@ -14,11 +14,6 @@
     <dependencies>
         <dependency>
             <groupId>com.github.liuchink.chinkutils</groupId>
-            <artifactId>chinkUtils-baidu</artifactId>
-            <version>${project.parent.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>com.github.liuchink.chinkutils</groupId>
             <artifactId>chinkUtils-date</artifactId>
             <version>${project.parent.version}</version>
         </dependency>
@@ -54,22 +49,12 @@
         </dependency>
         <dependency>
             <groupId>com.github.liuchink.chinkutils</groupId>
-            <artifactId>chinkUtils-wechat</artifactId>
-            <version>${project.parent.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>com.github.liuchink.chinkutils</groupId>
-            <artifactId>chinkUtils-wechat-mini</artifactId>
-            <version>${project.parent.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>com.github.liuchink.chinkutils</groupId>
-            <artifactId>chinkUtils-wechat-pay</artifactId>
-            <version>${project.parent.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>com.github.liuchink.chinkutils</groupId>
             <artifactId>chinkUtils-xml</artifactId>
+            <version>${project.parent.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.github.liuchink.chinkutils</groupId>
+            <artifactId>chinkUtils-wechat</artifactId>
             <version>${project.parent.version}</version>
         </dependency>
         <dependency>
@@ -79,7 +64,7 @@
         </dependency>
         <dependency>
             <groupId>com.github.liuchink.chinkutils</groupId>
-            <artifactId>chinkUtils-dingtalk</artifactId>
+            <artifactId>chinkUtils-security</artifactId>
             <version>${project.parent.version}</version>
         </dependency>
     </dependencies>
