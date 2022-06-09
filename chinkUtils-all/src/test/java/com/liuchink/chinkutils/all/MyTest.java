@@ -23,9 +23,6 @@ import cn.hutool.core.codec.Base64;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.text.CharSequenceUtil;
 import cn.hutool.core.util.DesensitizedUtil;
-import cn.hutool.crypto.SecureUtil;
-import cn.hutool.crypto.asymmetric.KeyType;
-import cn.hutool.crypto.asymmetric.RSA;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 
@@ -101,83 +98,92 @@ public class MyTest {
 	}
 
 	@Test
-	public void test8() {
-		RSA rsa = new RSA("PKCS1Padding");
-		String pubKey = rsa.getPublicKeyBase64();
-		String priKey = rsa.getPrivateKeyBase64();
-		log.info("pubKey:{}", pubKey);
-		log.info("priKey:{}", priKey);
-
-	}
-
-	@Test
-	public void test9() {
-		String pubKey = "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDRNC1MHUVktRHiJ/0ZWKrXy9lU\n"
-				+ "jKOKqzSMO3yRzEadHgEmJ1lxYPUl4RCQP4lbuGrUEhsEoNJv/eNmErdkAYOsPI5I\n"
-				+ "St8pLH6em7WpbxCpodzI93KssWH+oc+1c5nibyL5oMVpiIl3RNT1KEps8bWGwZxz\n"
-				+ "8KOcg/JLGMaF/cU/gwIDAQAB";
-		String priKey = "MIICdwIBADANBgkqhkiG9w0BAQEFAASCAmEwggJdAgEAAoGBANE0LUwdRWS1EeIn\n"
-				+ "/RlYqtfL2VSMo4qrNIw7fJHMRp0eASYnWXFg9SXhEJA/iVu4atQSGwSg0m/942YS\n"
-				+ "t2QBg6w8jkhK3yksfp6btalvEKmh3Mj3cqyxYf6hz7VzmeJvIvmgxWmIiXdE1PUo\n"
-				+ "SmzxtYbBnHPwo5yD8ksYxoX9xT+DAgMBAAECgYEAkyONkHEt82zfDR9vBjq0vl5j\n"
-				+ "lvHrvIY5yT+1l54DNFJ8IGegovu8sE2hprLpWxdUG6A4XIL4P0hkfdBAKBhgkKen\n"
-				+ "QHGazZr4/pfgCYZI7CnllvSh1k/fgkkw31TcYZiSWg8HVItIE1XmWOj5RSJLHg5J\n"
-				+ "f9B1tKjJY3QM93JytCECQQDwiWthvPZAuzH4GMTLN90CdSejPk8RLPeSkh4XH+uI\n"
-				+ "SYGNeN7SOjjfFGib4yBVcpyRHckC+wQmewCK5YIuTrz7AkEA3qcaHAtmLFzV8lz7\n"
-				+ "iAImop3GkmoiDn8xa6lguUh88dMANxpFRjfKuL1j0fWLWWy7xgS8zQmugt2PDwmS\n"
-				+ "b95xGQJAEvbSp4cNZzcbDnNteJQz8ZCpCl7MPw9riXvJsYsLt9gLxcqkzrBWcYgb\n"
-				+ "Y0b58qKxo2NUyM5fmmUSOuEzbVE55wJBAKRy/YjbLoLzqp3Q6YMiO5D+QY0g0Liu\n"
-				+ "Xz0qpCMVlBs0gkMwpxve118tmw2Xc24ALoxqMVyrmvZTWHd91WfE/vkCQCWwSF6L\n"
-				+ "0f8nMXtiTVWu8AG2eabKgwoZ0282QXt77b1bHdTTgUZHdhT+tnwTx7AD5++hHQO3\n"
-				+ "RUXnsH0MVryVzJs=";
-		String a = "{\"phone\":\"18646006388\",\"name\":\"刘钢\",\"loginPwd\":\"123\",\"province\":\"黑龙江\",\"city\":\"哈尔滨\",\"area\":\"南岗区\",\"validCode\":\"2864\",\"mechanismsId\":\"110101\",\"type\":2}";
-		String font = SecureUtil.rsa(priKey, pubKey).encryptBase64(a,
-				KeyType.PublicKey);
-		String back = SecureUtil.rsa(priKey, pubKey).decryptStr(font,
-				KeyType.PrivateKey);
-		log.info("font:{}", font);
-		log.info("back:{}", back);
-
-	}
-
-	@Test
 	public void test10() throws NoSuchPaddingException,
 			IllegalBlockSizeException, NoSuchAlgorithmException,
 			InvalidKeySpecException, BadPaddingException, IOException,
 			InvalidKeyException, SignatureException {
-		String pubKey = "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDRNC1MHUVktRHiJ/0ZWKrXy9lU\n"
-				+ "jKOKqzSMO3yRzEadHgEmJ1lxYPUl4RCQP4lbuGrUEhsEoNJv/eNmErdkAYOsPI5I\n"
-				+ "St8pLH6em7WpbxCpodzI93KssWH+oc+1c5nibyL5oMVpiIl3RNT1KEps8bWGwZxz\n"
-				+ "8KOcg/JLGMaF/cU/gwIDAQAB";
-		String priKey = "MIICdwIBADANBgkqhkiG9w0BAQEFAASCAmEwggJdAgEAAoGBANE0LUwdRWS1EeIn\n"
-				+ "/RlYqtfL2VSMo4qrNIw7fJHMRp0eASYnWXFg9SXhEJA/iVu4atQSGwSg0m/942YS\n"
-				+ "t2QBg6w8jkhK3yksfp6btalvEKmh3Mj3cqyxYf6hz7VzmeJvIvmgxWmIiXdE1PUo\n"
-				+ "SmzxtYbBnHPwo5yD8ksYxoX9xT+DAgMBAAECgYEAkyONkHEt82zfDR9vBjq0vl5j\n"
-				+ "lvHrvIY5yT+1l54DNFJ8IGegovu8sE2hprLpWxdUG6A4XIL4P0hkfdBAKBhgkKen\n"
-				+ "QHGazZr4/pfgCYZI7CnllvSh1k/fgkkw31TcYZiSWg8HVItIE1XmWOj5RSJLHg5J\n"
-				+ "f9B1tKjJY3QM93JytCECQQDwiWthvPZAuzH4GMTLN90CdSejPk8RLPeSkh4XH+uI\n"
-				+ "SYGNeN7SOjjfFGib4yBVcpyRHckC+wQmewCK5YIuTrz7AkEA3qcaHAtmLFzV8lz7\n"
-				+ "iAImop3GkmoiDn8xa6lguUh88dMANxpFRjfKuL1j0fWLWWy7xgS8zQmugt2PDwmS\n"
-				+ "b95xGQJAEvbSp4cNZzcbDnNteJQz8ZCpCl7MPw9riXvJsYsLt9gLxcqkzrBWcYgb\n"
-				+ "Y0b58qKxo2NUyM5fmmUSOuEzbVE55wJBAKRy/YjbLoLzqp3Q6YMiO5D+QY0g0Liu\n"
-				+ "Xz0qpCMVlBs0gkMwpxve118tmw2Xc24ALoxqMVyrmvZTWHd91WfE/vkCQCWwSF6L\n"
-				+ "0f8nMXtiTVWu8AG2eabKgwoZ0282QXt77b1bHdTTgUZHdhT+tnwTx7AD5++hHQO3\n"
-				+ "RUXnsH0MVryVzJs=";
-		String a = "{\"phone\":\"18646006388\",\"name\":\"刘钢\",\"loginPwd\":\"123\",\"province\":\"黑龙江\",\"city\":\"哈尔滨\",\"area\":\"南岗区\",\"validCode\":\"2864\",\"mechanismsId\":\"110101\",\"type\":2}";
+		String pubKey = "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDDUukKAgIqNLxJLyPzN1QyDQLI" +
+				"1qSpBohnttb4Uey48IVAic6WNP4WLml0OxzxqgJvFXpS3jzzlRHREguIkK0y89Fy" +
+				"oe2Y0LiHUq1fQgifoDgqGJZy78G3f64DXSDHM6tVcEaqJ1S9NeizI64qrYopmG1N" +
+				"iXNTTAp2/e1hZs/lrwIDAQAB";
+		String priKey = "MIICdwIBADANBgkqhkiG9w0BAQEFAASCAmEwggJdAgEAAoGBAMNS6QoCAio0vEkv" +
+				"I/M3VDINAsjWpKkGiGe21vhR7LjwhUCJzpY0/hYuaXQ7HPGqAm8VelLePPOVEdES" +
+				"C4iQrTLz0XKh7ZjQuIdSrV9CCJ+gOCoYlnLvwbd/rgNdIMczq1VwRqonVL016LMj" +
+				"riqtiimYbU2Jc1NMCnb97WFmz+WvAgMBAAECgYEAiy4KJnp15nM7c36mxEk5sox4" +
+				"3nmsTVD9Y8HyfnGKF+IzYWCRF5FdOJsLw6nXnxBAubz5NBFuJzeiwXJ1S3OkJbrC" +
+				"BrspnUKhysTlUNS/MtYpBdwrbDGAO+ec3dEvDVCn4/1Gw/o46R4At9KcCzFYdX2x" +
+				"s+xC715L5JPdtGvHeTECQQDjn5Q7dssiUtrPwJvkcqLNSoeJv/858gtRO9Ox4te1" +
+				"V14FTSwDq8GH6kFIbJkD+Nog5y+nN4VObn34IWWST9iZAkEA26yEud0ypVRs8eDd" +
+				"CBQsMPMKQLltwduuZZ9ufGTqKUIskzliEQRG75YBFg+2SPCWRqVkpmTPuL/eeDVV" +
+				"ZuU1hwJBANqf0R30EVMcRXG5S4H14QxQgzH5KMidA+W4ErIOcKSKD5ID9zxnYXCL" +
+				"vLw1IhrAj7F+mzR+jRkx4ufKG+aVrjECQFf7GI14Ujh1P80ASoZZzfks3gZePd9O" +
+				"pOJ+oDmiEUbFAiVU7jnyhJagdX7ofBFqikVxKIacCbXs4qUydynm0zECQADgkytz" +
+				"pYtXjFvuKiViR67ek4wWPlbhbdebe22yEZ9Ik48ZUdjf83w1+gs0iBY/jx9LqJnB" +
+				"kB7eeTJlwQVcgkY=";
+		String str = "{\"phone\":\"18646006388\",\"name\":\"刘钢\",\"loginPwd\":\"123\",\"province\":\"黑龙江\",\"city\":\"哈尔滨\",\"area\":\"南岗区\",\"validCode\":\"2864\",\"mechanismsId\":\"110101\",\"type\":2}";
 
-		String font = Base64.encode(ChinkRsaUtils.encryptByPublicKey(
-				a.getBytes(StandardCharsets.UTF_8), pubKey));
-		log.info("font:{}", font);
-		String sign = ChinkRsaUtils.sign(font.getBytes(StandardCharsets.UTF_8),
-				priKey);
+		String enSecurity = Base64.encode(ChinkRsaUtils.encryptByPublicKey(
+				str.getBytes(StandardCharsets.UTF_8), pubKey));
+		log.info("enSecurity:{}", enSecurity);
+		String sign = ChinkRsaUtils
+				.sign(enSecurity.getBytes(StandardCharsets.UTF_8), priKey);
 		log.info("sign:{}", sign);
-		String back = new String(
-				ChinkRsaUtils.decryptByPrivateKey(Base64.decode(font), priKey));
-		log.info("back:{}", back);
-		boolean verify = ChinkRsaUtils
-				.verify(font.getBytes(StandardCharsets.UTF_8), pubKey, sign);
+		String unSecurity = new String(ChinkRsaUtils
+				.decryptByPrivateKey(Base64.decode(enSecurity), priKey));
+		log.info("unSecurity:{}", unSecurity);
+		boolean verify = ChinkRsaUtils.verify(
+				enSecurity.getBytes(StandardCharsets.UTF_8), pubKey, sign);
 		log.info("verify:{}", verify);
 
+	}
+
+	@Test
+	public void test11() throws NoSuchPaddingException,
+			IllegalBlockSizeException, NoSuchAlgorithmException,
+			InvalidKeySpecException, BadPaddingException, IOException,
+			InvalidKeyException, SignatureException {
+		String pubKey = "MIGeMA0GCSqGSIb3DQEBAQUAA4GMADCBiAKBgHCm8gp3cyZrkpUVZwHb7qnCbq/v" +
+				"nFmZbOSMwCwDw8bT2g4c458zU0Yh5rOEkw2L82V3j7C7H78in54ouVHNGAzE6Wh3" +
+				"rVJAAy/ir+nbpHhDSBuJToJ+MuqAadqQ5iv9mq1nOpS8k0XEOvY2iIGjuxI9/Z1y" +
+				"f+GQ3/xYZ12x+k13AgMBAAE=";
+		String str = "{\"phone\":\"18646006388\",\"name\":\"刘钢\",\"loginPwd\":\"123\",\"province\":\"黑龙江\",\"city\":\"哈尔滨\",\"area\":\"南岗区\",\"validCode\":\"2864\",\"mechanismsId\":\"110101\",\"type\":2}";
+
+		String enSecurity = Base64.encode(ChinkRsaUtils.encryptByPublicKey(
+				str.getBytes(StandardCharsets.UTF_8), pubKey));
+		log.info("enSecurity:{}", enSecurity);
+
+	}
+
+	@Test
+	public void test12() throws NoSuchPaddingException,
+			IllegalBlockSizeException, NoSuchAlgorithmException,
+			InvalidKeySpecException, BadPaddingException, IOException,
+			InvalidKeyException, SignatureException {
+		String priKey = "MIICdwIBADANBgkqhkiG9w0BAQEFAASCAmEwggJdAgEAAoGBAMNS6QoCAio0vEkv" +
+				"I/M3VDINAsjWpKkGiGe21vhR7LjwhUCJzpY0/hYuaXQ7HPGqAm8VelLePPOVEdES" +
+				"C4iQrTLz0XKh7ZjQuIdSrV9CCJ+gOCoYlnLvwbd/rgNdIMczq1VwRqonVL016LMj" +
+				"riqtiimYbU2Jc1NMCnb97WFmz+WvAgMBAAECgYEAiy4KJnp15nM7c36mxEk5sox4" +
+				"3nmsTVD9Y8HyfnGKF+IzYWCRF5FdOJsLw6nXnxBAubz5NBFuJzeiwXJ1S3OkJbrC" +
+				"BrspnUKhysTlUNS/MtYpBdwrbDGAO+ec3dEvDVCn4/1Gw/o46R4At9KcCzFYdX2x" +
+				"s+xC715L5JPdtGvHeTECQQDjn5Q7dssiUtrPwJvkcqLNSoeJv/858gtRO9Ox4te1" +
+				"V14FTSwDq8GH6kFIbJkD+Nog5y+nN4VObn34IWWST9iZAkEA26yEud0ypVRs8eDd" +
+				"CBQsMPMKQLltwduuZZ9ufGTqKUIskzliEQRG75YBFg+2SPCWRqVkpmTPuL/eeDVV" +
+				"ZuU1hwJBANqf0R30EVMcRXG5S4H14QxQgzH5KMidA+W4ErIOcKSKD5ID9zxnYXCL" +
+				"vLw1IhrAj7F+mzR+jRkx4ufKG+aVrjECQFf7GI14Ujh1P80ASoZZzfks3gZePd9O" +
+				"pOJ+oDmiEUbFAiVU7jnyhJagdX7ofBFqikVxKIacCbXs4qUydynm0zECQADgkytz" +
+				"pYtXjFvuKiViR67ek4wWPlbhbdebe22yEZ9Ik48ZUdjf83w1+gs0iBY/jx9LqJnB" +
+				"kB7eeTJlwQVcgkY=";
+		String str = "qdXtJXoVvuxrF7abaRAPbALCLqc07kaXce1fs3gFkjip0fZ5LTJ0JdNpkPEPcc4eDIpuPNYefkJWu+ogssm1mDCFGXO1vXATP2c4H0LIaBKO0Wnc9qem5MbOcbW5kgyDwSQQhgUd0dFEh4Q8TLxEaTgDH3+aW7lmyoxC1xcUlhJoi01HdlMRVJ7bFQ8bjR4v4TvUv9FmmdrISIFE08NUuHXi1aQxRYl/Oczz16JiY+R9uOkXGEl9JbzmsVzHPID+gxiLeF8aTMq8D3y7Fdu4j2MMTvKiJvzLFfDE+I/f++oxAOUMOxE69VQic+tqyFwMH73Yx98rGInhM1PR4eZn2g==";
+
+		String unSecurity = new String(
+				ChinkRsaUtils.decryptByPrivateKey(Base64.decode(str), priKey));
+		log.info("unSecurity:{}", unSecurity);
+
+	}
+
+	@Test
+	public void test13() {
+		System.out.println(0.5 * 60 * 60 * 1000L);
 	}
 
 	@Data
