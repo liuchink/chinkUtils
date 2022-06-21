@@ -24,7 +24,7 @@ public class ChinkMobileHomeUtils {
 	 * @since 2020/10/27 16:08 2019/11/1 10:06
 	 */
 	public static boolean isValidNumber(String phone) {
-		String regex = "^((13[0-9])|(14[5,7,9])|(15([0-3]|[5-9]))|(166)|(17[0,1,3,5,6,7,8])|(18[0-9])|(19[8|9]))\\d{8}$";
+		String regex = "^((13[0-9])|(14[0-9])|(15[0-9])|(16[0-9])|(17[0-9])|(18[0-9])|(19[0-9]))\\d{8}$";
 		return Pattern.compile(regex).matcher(phone).matches();
 	}
 }
