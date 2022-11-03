@@ -8,6 +8,7 @@ import java.util.regex.Pattern;
  * @author liugang
  * @since 2020/10/27 16:08 2019/9/2 22:45
  */
+@Deprecated
 public class ChinkMobileHomeUtils {
 
 	private ChinkMobileHomeUtils() {
