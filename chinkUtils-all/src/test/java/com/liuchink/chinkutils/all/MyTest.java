@@ -17,6 +17,7 @@ import org.junit.Test;
 
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Lists;
+import com.liuchink.chinkutils.date.ChinkDateOperationUtils;
 import com.liuchink.chinkutils.security.ChinkRsaUtils;
 
 import cn.hutool.core.codec.Base64;
@@ -194,6 +195,14 @@ public class MyTest {
 		String s = aes.encryptBase64("8f0d31638cea4e2cb45c415c88d0895d24c8fae7acc24fce930ce735302001054n1iwzeqn0");
 		System.out.println(s);
 		 System.out.println(aes.decryptStr("V9m8NrSAvAtJl6LsjT3y3TLsGbOijxzwgUJNjAM1WEfJ0vXaW/04ldDNoBoWgEeTxK3PnUuz4tbRV3cLvUlTmZFCR5G2MaApKWKNRINLJZA=1"));
+	}
+
+	@Test
+	public void test15() {
+		String startTime = "2022-11-04 15:44:34";
+		String endTime = "2022-11-04 15:44:45";
+		int i = ChinkDateOperationUtils.betweenSecond(startTime, endTime);
+		System.out.println(i);
 	}
 
 	@Data
