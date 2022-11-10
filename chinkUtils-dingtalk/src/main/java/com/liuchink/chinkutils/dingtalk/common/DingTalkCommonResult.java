@@ -3,7 +3,7 @@ package com.liuchink.chinkutils.dingtalk.common;
 import lombok.Data;
 
 /**
- * 微信通用返回
+ * 钉钉通用返回
  *
  * @author liugang
  * @since 2019/6/29 23:23
