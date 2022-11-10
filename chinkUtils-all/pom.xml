@@ -67,6 +67,11 @@
             <artifactId>chinkUtils-security</artifactId>
             <version>${project.parent.version}</version>
         </dependency>
+        <dependency>
+            <groupId>com.github.liuchink.chinkutils</groupId>
+            <artifactId>chinkUtils-qr-code</artifactId>
+            <version>${project.parent.version}</version>
+        </dependency>
     </dependencies>
 
 </project>
