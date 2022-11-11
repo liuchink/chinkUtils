@@ -16,4 +16,5 @@ public class ChinkQrCodeUtilsTest {
 		String text = "http://www.baidu.com";
 		ChinkQrCodeUtils.encodeQrCode(filePath, text);
 	}
+
 }
