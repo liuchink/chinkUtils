@@ -17,4 +17,11 @@ public class ChinkQrCodeUtilsTest {
 		ChinkQrCodeUtils.encodeQrCode(filePath, text);
 	}
 
+	@Test
+	public void encodeLogoQrCode() {
+		String filePath = "c:\\xyz.png";
+		String logoPath = "c:\\logo.png";
+		String text = "http://www.baidu.com";
+		ChinkQrCodeUtils.encodeLogoQrCode(filePath, logoPath, text, 400, 400);
+	}
 }

@@ -48,7 +48,6 @@ public class ChinkQrCodeColorUtils {
 			ImageIO.write(genBarcode(content, width, height, filePath),
 					PIC_FORMAT, new File(logoPath));
 		} catch (IOException | WriterException e) {
-			log.error("异常信息：{}", e.getMessage(), e);
 			throw new RuntimeException(e);
 		}
 	}
