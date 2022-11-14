@@ -48,10 +48,82 @@ public class ChinkQrCodeUtils {
 	 *
 	 * 生成二维码
 	 *
-	 * @param filePath
-	 *            filePath
+	 * @param logoPath
+	 *            logoPath
 	 * @param text
 	 *            text
+	 * @param height
+	 *            height
+	 * @param width
+	 *            width
+	 * @author liugang
+	 * @since 2022/11/10 15:36
+	 */
+	public static ByteArrayOutputStream encodeLogoQrCode(String logoPath,
+			String text, int width, int height) {
+		Map<EncodeHintType, Object> hints = Maps.newHashMap();
+		// 内容编码格式
+		hints.put(EncodeHintType.CHARACTER_SET, StandardCharsets.UTF_8);
+		// 指定纠错等级
+		hints.put(EncodeHintType.ERROR_CORRECTION, ErrorCorrectionLevel.H);
+		// 设置二维码边的空度，非负数
+		hints.put(EncodeHintType.MARGIN, 1);
+		try (ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream()) {
+			// 输出原图片
+			BitMatrix bitMatrix = new MultiFormatWriter().encode(text,
+					BarcodeFormat.QR_CODE, width, height, hints);
+			//MatrixToImageWriter.writeToStream(bitMatrix, PIC_FORMAT,
+			//		byteArrayOutputStream);
+			MatrixToImageConfig matrixToImageConfig = new MatrixToImageConfig(
+					0xFF000001, 0xFFFFFFFF);
+			/*
+			 * 问题：生成二维码正常,生成带logo的二维码logo变成黑白
+			 * 原因：MatrixToImageConfig默认黑白，需要设置BLACK、WHITE
+			 * 解决：https://ququjioulai.iteye.com/blog/2254382
+			 */
+			BufferedImage bufferedImage = logoMatrix(MatrixToImageWriter
+					.toBufferedImage(bitMatrix, matrixToImageConfig),
+					new File(logoPath));
+			// 输出带logo图片
+			ImageIO.write(bufferedImage, "gif", byteArrayOutputStream);
+			return byteArrayOutputStream;
+		} catch (Exception exception) {
+			throw new RuntimeException(exception);
+		}
+	}
+
+	/**
+	 *
+	 * 生成二维码
+	 *
+	 * @param filePath
+	 *            filePath
+	 * @param logoPath
+	 *            logoPath
+	 * @param text
+	 *            text
+	 * @author liugang
+	 * @since 2022/11/10 15:36
+	 */
+	public static void encodeLogoQrCode(String filePath, String logoPath,
+			String text) {
+		encodeLogoQrCode(filePath, logoPath, text, WIDTH, HEIGHT);
+	}
+
+	/**
+	 *
+	 * 生成二维码
+	 *
+	 * @param filePath
+	 *            filePath
+	 * @param logoPath
+	 *            logoPath
+	 * @param text
+	 *            text
+	 * @param width
+	 *            width
+	 * @param height
+	 *            height
 	 * @author liugang
 	 * @since 2022/11/10 15:36
 	 */
@@ -99,37 +171,8 @@ public class ChinkQrCodeUtils {
 	 * @author liugang
 	 * @since 2022/11/10 15:36
 	 */
-	public static void encodeLogoQrCode(String filePath, String logoPath,
-			String text) {
-		Map<EncodeHintType, Object> hints = Maps.newHashMap();
-		// 内容编码格式
-		hints.put(EncodeHintType.CHARACTER_SET, StandardCharsets.UTF_8);
-		// 指定纠错等级
-		hints.put(EncodeHintType.ERROR_CORRECTION, ErrorCorrectionLevel.H);
-		// 设置二维码边的空度，非负数
-		hints.put(EncodeHintType.MARGIN, 1);
-		try {
-			// 输出原图片
-			BitMatrix bitMatrix = new MultiFormatWriter().encode(text,
-					BarcodeFormat.QR_CODE, WIDTH, HEIGHT, hints);
-			MatrixToImageWriter.writeToPath(bitMatrix, PIC_FORMAT,
-					new File(filePath).toPath());
-			MatrixToImageConfig matrixToImageConfig = new MatrixToImageConfig(
-					0xFF000001, 0xFFFFFFFF);
-			/*
-			 * 问题：生成二维码正常,生成带logo的二维码logo变成黑白
-			 * 原因：MatrixToImageConfig默认黑白，需要设置BLACK、WHITE
-			 * 解决：https://ququjioulai.iteye.com/blog/2254382
-			 */
-			BufferedImage bufferedImage = logoMatrix(MatrixToImageWriter
-					.toBufferedImage(bitMatrix, matrixToImageConfig),
-					new File(logoPath));
-			// 输出带logo图片
-			ImageIO.write(bufferedImage, "gif", new File(filePath));
-		} catch (Exception exception) {
-			throw new RuntimeException(exception);
-		}
-
+	public static void encodeQrCode(String filePath, String text) {
+		encodeQrCode(filePath, text, WIDTH, HEIGHT);
 	}
 
 	/**
@@ -140,6 +183,10 @@ public class ChinkQrCodeUtils {
 	 *            filePath
 	 * @param text
 	 *            text
+	 * @param width
+	 *            width
+	 * @param height
+	 *            height
 	 * @author liugang
 	 * @since 2022/11/10 15:36
 	 */
@@ -173,15 +220,13 @@ public class ChinkQrCodeUtils {
 	 *
 	 * 生成二维码
 	 *
-	 * @param filePath
-	 *            filePath
 	 * @param text
 	 *            text
 	 * @author liugang
 	 * @since 2022/11/10 15:36
 	 */
-	public static void encodeQrCode(String filePath, String text) {
-		encodeQrCode(filePath, text, WIDTH, HEIGHT);
+	public static ByteArrayOutputStream encodeQrCode(String text) {
+		return encodeQrCode(text, WIDTH, HEIGHT);
 	}
 
 	/**
@@ -190,6 +235,10 @@ public class ChinkQrCodeUtils {
 	 *
 	 * @param text
 	 *            text
+	 * @param width
+	 *            width
+	 * @param height
+	 *            height
 	 * @author liugang
 	 * @since 2022/11/10 15:36
 	 */
@@ -220,32 +269,25 @@ public class ChinkQrCodeUtils {
 
 	/**
 	 *
-	 * 生成二维码
+	 * logo
 	 *
-	 * @param text
-	 *            text
+	 * @param matrixImage
+	 *            matrixImage
+	 * @param logoFile
+	 *            logoFile
+	 *
+	 * @return java.awt.image.BufferedImage
 	 * @author liugang
-	 * @since 2022/11/10 15:36
+	 * @since 2022/11/14 10:58
 	 */
-	public static ByteArrayOutputStream encodeQrCode(String text) {
-		return encodeQrCode(text, WIDTH, HEIGHT);
-	}
-
 	private static BufferedImage logoMatrix(BufferedImage matrixImage,
 			File logoFile) throws IOException {
-		/**
-		 * 读取二维码图片，并构建绘图对象
-		 */
+		// 读取二维码图片，并构建绘图对象
 		Graphics2D g2 = matrixImage.createGraphics();
-
 		int matrixWidth = matrixImage.getWidth();
 		int matrixHeigh = matrixImage.getHeight();
-
-		/**
-		 * 读取Logo图片
-		 */
+		// 读取Logo图片
 		BufferedImage logo = ImageIO.read(logoFile);
-
 		// 开始绘制图片
 		g2.drawImage(logo, matrixWidth / 5 * 2, matrixHeigh / 5 * 2,
 				matrixWidth / 5, matrixHeigh / 5, null);
@@ -260,7 +302,6 @@ public class ChinkQrCodeUtils {
 		g2.setColor(Color.white);
 		// 绘制圆弧矩形
 		g2.draw(round);
-
 		// 设置logo 有一道灰色边框
 		BasicStroke stroke2 = new BasicStroke(1, BasicStroke.CAP_ROUND,
 				BasicStroke.JOIN_ROUND);

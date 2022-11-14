@@ -1,6 +1,9 @@
 package com.liuchink.chinkutils.qr.code;
 
+import cn.hutool.core.codec.Base64;
 import org.junit.Test;
+
+import java.io.ByteArrayOutputStream;
 
 import static org.junit.Assert.*;
 
@@ -23,5 +26,24 @@ public class ChinkQrCodeUtilsTest {
 		String logoPath = "c:\\logo.png";
 		String text = "http://www.baidu.com";
 		ChinkQrCodeUtils.encodeLogoQrCode(filePath, logoPath, text, 400, 400);
+	}
+
+	@Test
+	public void test1() {
+		String text = "http://www.baidu.com";
+		ByteArrayOutputStream byteArrayOutputStream = ChinkQrCodeUtils
+				.encodeQrCode(text);
+		String encode = Base64.encode(byteArrayOutputStream.toByteArray());
+		System.out.println(encode);
+	}
+
+	@Test
+	public void test2() {
+		String logoPath = "c:\\logo.png";
+		String text = "http://www.baidu.com";
+		ByteArrayOutputStream byteArrayOutputStream = ChinkQrCodeUtils
+				.encodeLogoQrCode(logoPath, text, 400, 400);
+		String encode = Base64.encode(byteArrayOutputStream.toByteArray());
+		System.out.println(encode);
 	}
 }
