@@ -264,6 +264,32 @@ public class ChinkOkHttpUtils {
 	 *            params
 	 * @param head
 	 *            head
+	 * @throws NoSuchAlgorithmException
+	 *             NoSuchAlgorithmException
+	 * @throws IOException
+	 *             IOException
+	 * @throws KeyManagementException
+	 *             KeyManagementException
+	 * @return com.liuchink.chinkutils.net.bean.HttpResponse
+	 * @author liugang
+	 * @since 2020/10/27 16:08
+	 */
+	public static HttpResponse doHttpGet(String url, Map<String, String> params,
+			Map<String, String> head) throws IOException,
+			NoSuchAlgorithmException, KeyManagementException {
+		Response response = sendGetRequest(url, params, TIMEOUT, head);
+		return responseResult(response);
+	}
+
+	/**
+	 * 以GET方式请求URL地址
+	 *
+	 * @param url
+	 *            url
+	 * @param params
+	 *            params
+	 * @param head
+	 *            head
 	 * @param timeOut
 	 *            timeOut
 	 * @throws NoSuchAlgorithmException
@@ -281,6 +307,34 @@ public class ChinkOkHttpUtils {
 			HttpProxy httpProxy) throws IOException, NoSuchAlgorithmException,
 			KeyManagementException {
 		Response response = sendGetRequestProxy(url, params, timeOut, head,
+				httpProxy);
+		return responseResult(response);
+	}
+
+	/**
+	 * 以GET方式请求URL地址
+	 *
+	 * @param url
+	 *            url
+	 * @param params
+	 *            params
+	 * @param head
+	 *            head
+	 * @throws NoSuchAlgorithmException
+	 *             NoSuchAlgorithmException
+	 * @throws IOException
+	 *             IOException
+	 * @throws KeyManagementException
+	 *             KeyManagementException
+	 * @return com.liuchink.chinkutils.net.bean.HttpResponse
+	 * @author liugang
+	 * @since 2020/10/27 16:08
+	 */
+	public static HttpResponse doHttpGetProxy(String url,
+			Map<String, String> params, Map<String, String> head,
+			HttpProxy httpProxy) throws IOException, NoSuchAlgorithmException,
+			KeyManagementException {
+		Response response = sendGetRequestProxy(url, params, TIMEOUT, head,
 				httpProxy);
 		return responseResult(response);
 	}
@@ -461,6 +515,60 @@ public class ChinkOkHttpUtils {
 			KeyManagementException {
 		Response response = sendPostRequestProxy(url, postBody, TIMEOUT,
 				mediaType, head, httpProxy);
+		return responseResult(response);
+	}
+
+	/**
+	 * 以POST方式请求URL地址
+	 *
+	 * @param url
+	 *            url
+	 * @param postBody
+	 *            postBody
+	 * @param head
+	 *            heand
+	 * @throws NoSuchAlgorithmException
+	 *             NoSuchAlgorithmException
+	 * @throws IOException
+	 *             IOException
+	 * @throws KeyManagementException
+	 *             KeyManagementException
+	 * @return com.liuchink.chinkutils.net.bean.HttpResponse
+	 * @author liugang
+	 * @since 2020/10/27 16:08
+	 */
+	public static HttpResponse doHttpPost(String url, String postBody,
+			Map<String, String> head) throws IOException,
+			NoSuchAlgorithmException, KeyManagementException {
+		Response response = sendPostRequest(url, postBody, TIMEOUT,
+				ChinkHttpMediaType.APPLICATION_JSON, head);
+		return responseResult(response);
+	}
+
+	/**
+	 * 以POST方式请求URL地址
+	 *
+	 * @param url
+	 *            url
+	 * @param postBody
+	 *            postBody
+	 * @param head
+	 *            heand
+	 * @throws NoSuchAlgorithmException
+	 *             NoSuchAlgorithmException
+	 * @throws IOException
+	 *             IOException
+	 * @throws KeyManagementException
+	 *             KeyManagementException
+	 * @return com.liuchink.chinkutils.net.bean.HttpResponse
+	 * @author liugang
+	 * @since 2020/10/27 16:08
+	 */
+	public static HttpResponse doHttpPostProxy(String url, String postBody,
+			Map<String, String> head, HttpProxy httpProxy) throws IOException,
+			NoSuchAlgorithmException, KeyManagementException {
+		Response response = sendPostRequestProxy(url, postBody, TIMEOUT,
+				ChinkHttpMediaType.APPLICATION_JSON, head, httpProxy);
 		return responseResult(response);
 	}
 
@@ -1179,6 +1287,33 @@ public class ChinkOkHttpUtils {
 	 *
 	 * @param url
 	 *            url
+	 * @param postBody
+	 *            postBody
+	 * @param head
+	 *            head
+	 * @param mediaType
+	 *            mediaType
+	 * @throws NoSuchAlgorithmException
+	 *             NoSuchAlgorithmException
+	 * @throws IOException
+	 *             IOException
+	 * @throws KeyManagementException
+	 *             KeyManagementException
+	 * @return com.liuchink.chinkutils.net.bean.HttpResponse
+	 * @author liugang
+	 * @since 2020/10/27 16:08
+	 */
+	public static HttpResponse doHttpDelete(String url, String postBody,
+			MediaType mediaType, Map<String, String> head) throws IOException,
+			NoSuchAlgorithmException, KeyManagementException {
+		return doHttpDelete(url, postBody, TIMEOUT, mediaType, head);
+	}
+
+	/**
+	 * 以DELETE方式请求URL地址
+	 *
+	 * @param url
+	 *            url
 	 * @param timeOut
 	 *            timeOut
 	 * @param postBody
@@ -1211,6 +1346,33 @@ public class ChinkOkHttpUtils {
 	 *
 	 * @param url
 	 *            url
+	 * @param postBody
+	 *            postBody
+	 * @param head
+	 *            head
+	 * @throws NoSuchAlgorithmException
+	 *             NoSuchAlgorithmException
+	 * @throws IOException
+	 *             IOException
+	 * @throws KeyManagementException
+	 *             KeyManagementException
+	 * @return com.liuchink.chinkutils.net.bean.HttpResponse
+	 * @author liugang
+	 * @since 2020/10/27 16:08
+	 */
+	public static HttpResponse doHttpDelete(String url, String postBody,
+			Map<String, String> head) throws IOException,
+			NoSuchAlgorithmException, KeyManagementException {
+		Response response = sendDeleteRequest(url, postBody, TIMEOUT,
+				ChinkHttpMediaType.APPLICATION_JSON, head);
+		return responseResult(response);
+	}
+
+	/**
+	 * 以DELETE方式请求URL地址
+	 *
+	 * @param url
+	 *            url
 	 * @param timeOut
 	 *            timeOut
 	 * @param postBody
@@ -1235,6 +1397,63 @@ public class ChinkOkHttpUtils {
 			KeyManagementException {
 		Response response = sendDeleteRequestProxy(url, postBody, timeOut,
 				mediaType, head, httpProxy);
+		return responseResult(response);
+	}
+
+	/**
+	 * 以DELETE方式请求URL地址
+	 *
+	 * @param url
+	 *            url
+	 * @param postBody
+	 *            postBody
+	 * @param head
+	 *            head
+	 * @param mediaType
+	 *            mediaType
+	 * @throws NoSuchAlgorithmException
+	 *             NoSuchAlgorithmException
+	 * @throws IOException
+	 *             IOException
+	 * @throws KeyManagementException
+	 *             KeyManagementException
+	 * @return com.liuchink.chinkutils.net.bean.HttpResponse
+	 * @author liugang
+	 * @since 2020/10/27 16:08
+	 */
+	public static HttpResponse doHttpDeleteProxy(String url, String postBody,
+			MediaType mediaType, Map<String, String> head, HttpProxy httpProxy)
+			throws IOException, NoSuchAlgorithmException,
+			KeyManagementException {
+		Response response = sendDeleteRequestProxy(url, postBody, TIMEOUT,
+				mediaType, head, httpProxy);
+		return responseResult(response);
+	}
+
+	/**
+	 * 以DELETE方式请求URL地址
+	 *
+	 * @param url
+	 *            url
+	 * @param postBody
+	 *            postBody
+	 * @param head
+	 *            head
+	 * @throws NoSuchAlgorithmException
+	 *             NoSuchAlgorithmException
+	 * @throws IOException
+	 *             IOException
+	 * @throws KeyManagementException
+	 *             KeyManagementException
+	 * @return com.liuchink.chinkutils.net.bean.HttpResponse
+	 * @author liugang
+	 * @since 2020/10/27 16:08
+	 */
+	public static HttpResponse doHttpDeleteProxy(String url, String postBody,
+			Map<String, String> head, HttpProxy httpProxy) throws IOException,
+			NoSuchAlgorithmException, KeyManagementException {
+		Response response = sendDeleteRequestProxy(url, postBody, TIMEOUT,
+				ChinkHttpMediaType.APPLICATION_JSON, head, httpProxy);
 		return responseResult(response);
 	}
 
