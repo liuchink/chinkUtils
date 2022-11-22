@@ -11,7 +11,7 @@ import lombok.Data;
  * @since 2020/10/27 15:41
  */
 @Data
-public class ReverseGeocodingRespAddressComponent implements Serializable {
+public class ReverseGeocodingRespAddressComponent  {
 	private static final long serialVersionUID = 2489612344289299234L;
 	private String country;
 	@JSONField(name = "country_code")

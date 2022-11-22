@@ -10,7 +10,7 @@ import java.io.Serializable;
  * @since 2022/2/8 13:25
  */
 @Data
-public class PlaceSearchBaseReq implements Serializable {
+public class PlaceSearchBaseReq  {
 	private static final long serialVersionUID = 4421593310747933339L;
 	@JSONField(name = "query")
 	private String query;

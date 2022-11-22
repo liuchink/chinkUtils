@@ -13,7 +13,7 @@ import lombok.Data;
  * @since 2017-10-12
  */
 @Data
-public class WeChatCommonRedPack implements Serializable {
+public class WeChatCommonRedPack  {
 	private static final long serialVersionUID = 6355297544410936863L;
 	@XStreamAlias("nonce_str")
 	private String nonceStr;

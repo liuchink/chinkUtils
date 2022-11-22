@@ -17,7 +17,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class PlaceSearchResp<T> extends BaiDuMapResp implements Serializable {
+public class PlaceSearchResp<T> extends BaiDuMapResp  {
 
 	private static final long serialVersionUID = -7973049239617877364L;
 	@JSONField(name = "result_type")

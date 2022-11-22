@@ -11,7 +11,7 @@ import lombok.Data;
  * @since 2018/7/26 17:21
  */
 @Data
-public class WeChatCloseOrder implements Serializable {
+public class WeChatCloseOrder  {
 	private static final long serialVersionUID = -5408400176012794353L;
 	@XStreamAlias("appid")
 	private String appId;

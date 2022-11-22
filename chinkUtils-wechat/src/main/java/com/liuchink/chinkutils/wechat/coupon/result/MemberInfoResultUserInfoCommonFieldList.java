@@ -13,7 +13,7 @@ import lombok.Data;
  * @since 2018/1/4 13:09
  */
 @Data
-public class MemberInfoResultUserInfoCommonFieldList implements Serializable {
+public class MemberInfoResultUserInfoCommonFieldList  {
 	private static final long serialVersionUID = 5813591552164162829L;
 	@JSONField(name = "name")
 	private String name;

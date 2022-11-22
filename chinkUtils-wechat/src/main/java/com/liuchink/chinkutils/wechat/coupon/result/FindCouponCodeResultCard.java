@@ -15,7 +15,7 @@ import lombok.ToString;
  */
 @Data
 @ToString(callSuper = true)
-public class FindCouponCodeResultCard implements Serializable {
+public class FindCouponCodeResultCard  {
 	private static final long serialVersionUID = -1271713033823107414L;
 	@JSONField(name = "card_id")
 	private String cardId;

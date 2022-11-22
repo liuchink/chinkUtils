@@ -11,7 +11,7 @@ import lombok.Data;
  * @since 2018/1/4 14:22
  */
 @Data
-public class WeChatMaterialArticle implements Serializable {
+public class WeChatMaterialArticle  {
 	private static final long serialVersionUID = 565254330072519420L;
 	@JSONField(name = "thumb_media_id")
 	private String thumbMediaId;

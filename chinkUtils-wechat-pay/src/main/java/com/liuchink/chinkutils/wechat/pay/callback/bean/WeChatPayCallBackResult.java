@@ -13,7 +13,7 @@ import lombok.Data;
  * @since 2018/1/7 21:45
  */
 @Data
-public class WeChatPayCallBackResult implements Serializable {
+public class WeChatPayCallBackResult  {
 	private static final long serialVersionUID = 6246561522069122798L;
 	@XStreamAlias("return_code")
 	private String returnCode;

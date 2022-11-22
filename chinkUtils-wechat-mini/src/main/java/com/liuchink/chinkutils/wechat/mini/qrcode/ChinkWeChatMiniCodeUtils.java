@@ -1,6 +1,5 @@
 package com.liuchink.chinkutils.wechat.mini.qrcode;
 
-
 import java.io.File;
 import java.io.IOException;
 import java.security.KeyManagementException;
@@ -52,12 +51,13 @@ public class ChinkWeChatMiniCodeUtils {
 	 * @since 2020/10/27 16:08
 	 */
 	public static WeChatMiniCodeResult getParamCode(String accessToken,
-													WeChatMiniParamCode weChatMiniParamCode)
+			WeChatMiniParamCode weChatMiniParamCode)
 			throws NoSuchAlgorithmException, IOException,
 			KeyManagementException {
 		String url = "https://api.weixin.qq.com/wxa/getwxacodeunlimit?access_token="
 				+ accessToken;
-		return sendRequest(url, weChatMiniParamCode, null, "<chink工具包-微信小程序-带参码>");
+		return sendRequest(url, weChatMiniParamCode, null,
+				"<chink工具包-微信小程序-带参码>");
 	}
 
 	/**
@@ -85,7 +85,8 @@ public class ChinkWeChatMiniCodeUtils {
 			KeyManagementException {
 		String url = "https://api.weixin.qq.com/wxa/getwxacodeunlimit?access_token="
 				+ accessToken;
-		return sendRequest(url, weChatMiniParamCode, file, "<chink工具包-微信小程序-带参码>");
+		return sendRequest(url, weChatMiniParamCode, file,
+				"<chink工具包-微信小程序-带参码>");
 	}
 
 	/**
@@ -216,14 +217,14 @@ public class ChinkWeChatMiniCodeUtils {
 	 * @since 2020/10/27 16:08
 	 */
 	private static WeChatMiniCodeResult sendRequest(String url,
-													WeChatMiniBaseCode weChatMiniBaseCode, File file, String methodName)
+			WeChatMiniBaseCode weChatMiniBaseCode, File file, String methodName)
 			throws NoSuchAlgorithmException, IOException,
 			KeyManagementException {
 		String postValue = ChinkFastJsonUtils
 				.toJsonStringByNoNull(weChatMiniBaseCode);
 		log.debug(methodName + "：请求内容：【{}】", postValue);
-		HttpResponse httpResponse = ChinkOkHttpUtils.doHttpPostByte(url,
-				postValue);
+		HttpResponse httpResponse = ChinkOkHttpUtils
+				.doHttpPostReturnBodyByte(url, postValue);
 		log.debug(methodName + "：应答结果：【{}】",
 				Arrays.toString(httpResponse.getResult().getBodyByte()));
 		WeChatMiniCodeResult miniCodeResult = new WeChatMiniCodeResult();

@@ -9,7 +9,7 @@ import lombok.Data;
  * @since 2020/10/27 16:08
  */
 @Data
-public class HttpResponse implements Serializable {
+public class HttpResponse  {
 	private static final long serialVersionUID = 1271945648806748570L;
 	private HttpResponseStatus status;
 	private HttpResponseResult result;

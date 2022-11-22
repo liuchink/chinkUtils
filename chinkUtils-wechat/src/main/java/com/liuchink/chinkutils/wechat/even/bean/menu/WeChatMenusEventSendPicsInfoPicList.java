@@ -15,7 +15,7 @@ import lombok.Data;
  * @since 2017/5/28 22:51
  */
 @Data
-public class WeChatMenusEventSendPicsInfoPicList implements Serializable {
+public class WeChatMenusEventSendPicsInfoPicList  {
 
 	private static final long serialVersionUID = -5072604307290096199L;
 

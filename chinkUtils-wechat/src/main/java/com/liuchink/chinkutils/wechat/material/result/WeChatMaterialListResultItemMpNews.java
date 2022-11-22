@@ -13,7 +13,7 @@ import lombok.Data;
  * @since 2019/4/29 16:28
  */
 @Data
-public class WeChatMaterialListResultItemMpNews implements Serializable {
+public class WeChatMaterialListResultItemMpNews  {
 	private static final long serialVersionUID = 6380854595249388427L;
 
 	public WeChatMaterialListResultItemMpNews() {

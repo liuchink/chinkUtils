@@ -20,7 +20,7 @@ import lombok.ToString;
 @Data
 @ToString(callSuper = true)
 public class WeChatMiniParamCode extends WeChatMiniBaseCode
-		implements Serializable {
+		 {
 	private static final long serialVersionUID = 7127786502959074388L;
 
 	public WeChatMiniParamCode() {

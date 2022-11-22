@@ -18,7 +18,7 @@ import lombok.ToString;
 @Data
 @ToString(callSuper = true)
 public class WeChatMiniQrCode extends WeChatMiniBaseCode
-		implements Serializable {
+		 {
 	private static final long serialVersionUID = 1519373271825823748L;
 	@JSONField(name = "path")
 	private String path;

@@ -13,7 +13,7 @@ import lombok.Data;
  * @since 2018/6/2516:01
  */
 @Data
-public class BaseInfoSku implements Serializable {
+public class BaseInfoSku  {
 	public BaseInfoSku(int quantity) {
 		this.quantity = quantity;
 	}

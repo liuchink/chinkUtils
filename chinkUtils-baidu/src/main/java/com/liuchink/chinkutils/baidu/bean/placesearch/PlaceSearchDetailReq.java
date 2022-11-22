@@ -11,7 +11,7 @@ import lombok.Data;
  * @since 2022/2/8 13:25
  */
 @Data
-public class PlaceSearchDetailReq implements Serializable {
+public class PlaceSearchDetailReq  {
 	private static final long serialVersionUID = -4581887014222735210L;
 	@JSONField(name = "uid")
 	private String uid;

@@ -13,7 +13,7 @@ import lombok.Data;
  * @since 2018/9/6 14:53
  */
 @Data
-public class WeChatPassivityImageMsg implements Serializable {
+public class WeChatPassivityImageMsg  {
 
 	private static final long serialVersionUID = 1431198654777091809L;
 	@JSONField(name = "media_id")

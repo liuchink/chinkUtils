@@ -11,7 +11,7 @@ import lombok.Data;
  * @since 2022/2/9 15:47
  */
 @Data
-public class IpRespContent implements Serializable {
+public class IpRespContent  {
     private static final long serialVersionUID = -1719761766991035369L;
     private String address;
     @JSONField(name = "address_detail")

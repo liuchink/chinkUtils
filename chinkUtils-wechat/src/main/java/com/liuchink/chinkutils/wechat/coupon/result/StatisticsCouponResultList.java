@@ -11,7 +11,7 @@ import lombok.Data;
  * @since 2019/7/1 20:42
  */
 @Data
-public class StatisticsCouponResultList implements Serializable {
+public class StatisticsCouponResultList  {
 	private static final long serialVersionUID = -4472238164537392866L;
 	@JSONField(name = "ref_date")
 	private String refDate;

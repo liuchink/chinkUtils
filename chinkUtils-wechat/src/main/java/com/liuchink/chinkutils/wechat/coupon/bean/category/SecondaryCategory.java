@@ -12,7 +12,7 @@ import lombok.Data;
  * @since 2018/7/19 17:14
  */
 @Data
-public class SecondaryCategory implements Serializable {
+public class SecondaryCategory  {
 	private static final long serialVersionUID = -7234923888585163204L;
 	@JSONField(name = "secondary_category_id")
 	private String secondaryCategoryId;

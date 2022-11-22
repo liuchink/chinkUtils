@@ -18,7 +18,7 @@ import lombok.ToString;
 @Data
 @ToString(callSuper = true)
 public class GetPaidUnionIdResult extends WeChatCommonResult
-		implements Serializable {
+		 {
 	private static final long serialVersionUID = -1831069008325231022L;
 	@JSONField(name = "unionid")
 	private String unionid;

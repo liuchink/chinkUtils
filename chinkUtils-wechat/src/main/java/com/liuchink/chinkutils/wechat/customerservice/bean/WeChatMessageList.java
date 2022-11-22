@@ -13,7 +13,7 @@ import lombok.Data;
  * @since 2018/6/2713:27
  */
 @Data
-public class WeChatMessageList implements Serializable {
+public class WeChatMessageList  {
 	private static final long serialVersionUID = 2149101335556953552L;
 	@JSONField(name = "starttime")
 	private Long startTime;

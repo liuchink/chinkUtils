@@ -15,7 +15,7 @@ import lombok.Data;
  * @since 2017/5/28 22:51
  */
 @Data
-public class WeChatMassEventResultList implements Serializable {
+public class WeChatMassEventResultList  {
 	private static final long serialVersionUID = -4821163739407264671L;
 
 	public WeChatMassEventResultList() {

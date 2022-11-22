@@ -12,7 +12,7 @@ import lombok.Data;
  * @since 2018/1/4 14:59
  */
 @Data
-public class TemplateContent implements Serializable {
+public class TemplateContent  {
 	private static final long serialVersionUID = -2009213145236055617L;
 	private First first;
 	private List<KeyWord> listKeyWord;

@@ -11,7 +11,7 @@ import lombok.Data;
  * @since 2018/1/4 14:59
  */
 @Data
-public class Template implements Serializable {
+public class Template  {
 	private static final long serialVersionUID = -1317466423499727052L;
 	private String openId;
 	private String templateId;

@@ -13,7 +13,7 @@ import lombok.Data;
  * @since 2017/5/28 22:51
  */
 @Data
-public class WeChatMenusEventScanCodeInfo implements Serializable {
+public class WeChatMenusEventScanCodeInfo  {
 	@XStreamAlias("ScanType")
 	private String scanType;
 	@XStreamAlias("ScanResult")

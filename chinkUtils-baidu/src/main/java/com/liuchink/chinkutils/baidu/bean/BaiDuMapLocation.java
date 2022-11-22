@@ -11,7 +11,7 @@ import lombok.Data;
  * @since 2020/9/21 16:12
  */
 @Data
-public class BaiDuMapLocation implements Serializable {
+public class BaiDuMapLocation  {
 	private static final long serialVersionUID = 5787729219868356852L;
 	@JSONField(name = "lng")
 	private String lng;

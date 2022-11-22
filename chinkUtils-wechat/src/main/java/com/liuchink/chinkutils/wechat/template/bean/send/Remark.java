@@ -9,7 +9,7 @@ import lombok.Data;
  * @since 2018/1/4 14:59
  */
 @Data
-public class Remark implements Serializable {
+public class Remark  {
 	private static final long serialVersionUID = 4299274768224705920L;
 	private String value;
 	private String color;

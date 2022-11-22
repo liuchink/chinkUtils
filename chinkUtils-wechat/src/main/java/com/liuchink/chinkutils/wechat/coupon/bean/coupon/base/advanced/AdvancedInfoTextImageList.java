@@ -13,7 +13,7 @@ import lombok.Data;
  * @since 2018/7/17 9:28
  */
 @Data
-public class AdvancedInfoTextImageList implements Serializable {
+public class AdvancedInfoTextImageList  {
 	private static final long serialVersionUID = -2047913812652107260L;
 	@JSONField(name = "image_url")
 	private String imageUrl;

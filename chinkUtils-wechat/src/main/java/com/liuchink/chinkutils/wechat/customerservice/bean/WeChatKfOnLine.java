@@ -13,7 +13,7 @@ import lombok.Data;
  * @since 2018/6/29 15:30
  */
 @Data
-public class WeChatKfOnLine implements Serializable {
+public class WeChatKfOnLine  {
 	private static final long serialVersionUID = 7110522846169596044L;
 	@JSONField(name = "kf_account")
 	private String kfAccount;

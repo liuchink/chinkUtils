@@ -11,7 +11,7 @@ import lombok.Data;
  * @since 2020/10/27 15:41
  */
 @Data
-public class WeatherRespForecasts implements Serializable {
+public class WeatherRespForecasts  {
 	private static final long serialVersionUID = -3328807997468770530L;
 	private String date;
 	private String week;

@@ -11,7 +11,7 @@ import lombok.Data;
  * @since 2021/11/29 14:04
  */
 @Data
-public class WeChatMenuResultSubButtonList implements Serializable {
+public class WeChatMenuResultSubButtonList  {
 	private static final long serialVersionUID = 3442444204514441851L;
 	@JSONField(name = "type")
 	private String type;

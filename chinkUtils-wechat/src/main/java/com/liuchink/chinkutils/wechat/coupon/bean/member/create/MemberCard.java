@@ -13,7 +13,7 @@ import lombok.Data;
  * @since 2018/7/17 19:51
  */
 @Data
-public class MemberCard implements Serializable {
+public class MemberCard  {
 	private static final long serialVersionUID = -4270243288272004863L;
 
 	public MemberCard() {

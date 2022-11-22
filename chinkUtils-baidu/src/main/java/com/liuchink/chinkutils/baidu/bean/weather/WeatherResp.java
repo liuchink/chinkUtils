@@ -16,7 +16,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class WeatherResp<T> extends BaiDuMapResp implements Serializable {
+public class WeatherResp<T> extends BaiDuMapResp  {
 
 	private static final long serialVersionUID = -4154200748149828155L;
 	private List<T> result;

@@ -11,7 +11,7 @@ import lombok.Data;
  * @since 2018/7/18 16:49
  */
 @Data
-public class ActivateMemberOpenCardField implements Serializable {
+public class ActivateMemberOpenCardField  {
 	private static final long serialVersionUID = 4606230585566014120L;
 
 	public ActivateMemberOpenCardField() {

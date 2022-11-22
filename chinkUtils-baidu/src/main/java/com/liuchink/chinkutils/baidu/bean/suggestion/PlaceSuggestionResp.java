@@ -17,7 +17,7 @@ import lombok.ToString;
 @Data
 @ToString(callSuper = true)
 public class PlaceSuggestionResp<T> extends BaiDuMapResp
-		implements Serializable {
+		 {
 	private static final long serialVersionUID = 1676552694729262052L;
 	private List<T> result;
 	private String xmlResult;

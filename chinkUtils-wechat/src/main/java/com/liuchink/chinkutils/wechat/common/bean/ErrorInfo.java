@@ -11,7 +11,7 @@ import lombok.Data;
  * @since 2018/1/4 13:09
  */
 @Data
-public class ErrorInfo implements Serializable {
+public class ErrorInfo  {
 	private static final long serialVersionUID = -7113071171044140196L;
 	private String errCode;
 	private String errMsg;

@@ -11,7 +11,7 @@ import lombok.Data;
  * @since 2018/12/4 13:56
  */
 @Data
-public class WeChatMassVoice implements Serializable {
+public class WeChatMassVoice  {
 	private static final long serialVersionUID = 131498661903512826L;
 	@JSONField(name = "media_id")
 	private String mediaId;

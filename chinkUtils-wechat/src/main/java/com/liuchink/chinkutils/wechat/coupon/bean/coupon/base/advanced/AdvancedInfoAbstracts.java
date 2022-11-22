@@ -15,7 +15,7 @@ import lombok.Data;
  * @since 2018/7/17 9:25
  */
 @Data
-public class AdvancedInfoAbstracts implements Serializable {
+public class AdvancedInfoAbstracts  {
 	private static final long serialVersionUID = -3100769596287780880L;
 	@JSONField(name = "abstract")
 	private String abstracts;

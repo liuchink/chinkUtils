@@ -15,7 +15,7 @@ import lombok.Data;
  * @since 2018/9/6 14:57
  */
 @Data
-public class WeChatPassivityNewsMsg implements Serializable {
+public class WeChatPassivityNewsMsg  {
 
 	private static final long serialVersionUID = -4795329705689401045L;
 

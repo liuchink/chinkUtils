@@ -11,7 +11,7 @@ import lombok.Data;
  * @since 2020/10/27 15:41
  */
 @Data
-public class GeocodingRespResult implements Serializable {
+public class GeocodingRespResult  {
 	private static final long serialVersionUID = 8396441469068905650L;
 	private BaiDuMapLocation location;
 	private String precise;

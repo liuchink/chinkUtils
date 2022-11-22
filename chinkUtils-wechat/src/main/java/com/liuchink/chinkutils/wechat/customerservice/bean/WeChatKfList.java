@@ -20,7 +20,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class WeChatKfList extends WeChatCommonResult implements Serializable {
+public class WeChatKfList extends WeChatCommonResult  {
 	private static final long serialVersionUID = -8653085961781238349L;
 
 	public WeChatKfList() {

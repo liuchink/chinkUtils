@@ -13,7 +13,7 @@ import lombok.Data;
  * @since 2018/6/29 10:05
  */
 @Data
-public class QrCode implements Serializable {
+public class QrCode  {
 	private static final long serialVersionUID = 6055253756404319728L;
 	@JSONField(name = "action_name")
 	private String actionName;

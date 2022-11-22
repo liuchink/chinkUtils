@@ -13,7 +13,7 @@ import lombok.Data;
  * @since 2018/7/19 13:28
  */
 @Data
-public class WeChatMiniUserInfoWatermark implements Serializable {
+public class WeChatMiniUserInfoWatermark  {
 	private static final long serialVersionUID = 7687011947397196951L;
 	@JSONField(name = "timestamp")
 	private String timestamp;

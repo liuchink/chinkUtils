@@ -9,7 +9,7 @@ import lombok.Data;
  * @since 2018/1/4 14:59
  */
 @Data
-public class MiniProgram implements Serializable {
+public class MiniProgram  {
 	private static final long serialVersionUID = 5765932125044959927L;
 	private String appId;
 	private String pagePath;

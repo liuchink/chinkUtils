@@ -16,7 +16,7 @@ import lombok.ToString;
 @Data
 @ToString(callSuper = true)
 public class PlaceSearchRegionReq extends PlaceSearchBaseReq
-		implements Serializable {
+		 {
 	private static final long serialVersionUID = -6967390338073707158L;
 	@JSONField(name = "region")
 	private String region;

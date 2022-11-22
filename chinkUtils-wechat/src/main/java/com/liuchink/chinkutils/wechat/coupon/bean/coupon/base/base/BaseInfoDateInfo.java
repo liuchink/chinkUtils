@@ -13,7 +13,7 @@ import lombok.Data;
  * @since 2018/6/2516:03
  */
 @Data
-public class BaseInfoDateInfo implements Serializable {
+public class BaseInfoDateInfo  {
 	private static final long serialVersionUID = 4874455181092546636L;
 
 	@JSONField(name = "type")

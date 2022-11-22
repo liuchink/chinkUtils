@@ -10,7 +10,7 @@ import okhttp3.Headers;
  * @since 2020/10/27 16:08
  */
 @Data
-public class HttpResponseStatus implements Serializable {
+public class HttpResponseStatus  {
 	private static final long serialVersionUID = 2158817454997580618L;
 	/**
 	 * 应答状态码

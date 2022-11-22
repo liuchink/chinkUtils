@@ -17,7 +17,7 @@ import lombok.ToString;
 @Data
 @ToString(callSuper = true)
 public class ReverseGeocodingResp<T> extends BaiDuMapResp
-		implements Serializable {
+		 {
 	private static final long serialVersionUID = 2987219951744018089L;
 	private List<T> result;
 	private String xmlResult;

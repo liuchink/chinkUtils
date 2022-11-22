@@ -11,7 +11,7 @@ import lombok.Data;
  * @since 2019/7/1 20:27
  */
 @Data
-public class GetUserCouponResultCardList implements Serializable {
+public class GetUserCouponResultCardList  {
 	@JSONField(name = "code")
 	private String code;
 	@JSONField(name = "card_id")

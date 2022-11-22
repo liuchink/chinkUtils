@@ -13,7 +13,7 @@ import lombok.Data;
  * @since 2018/5/3 14:14
  */
 @Data
-public class GetUsershareResultList implements Serializable {
+public class GetUsershareResultList  {
 	@JSONField(name = "ref_date")
 	private String refDate;
 	@JSONField(name = "share_scene")

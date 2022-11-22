@@ -16,6 +16,6 @@ import lombok.ToString;
 @Data
 @ToString(callSuper = true)
 public class SendResult extends WeChatCommonResult
-		implements Serializable {
+		 {
 	private static final long serialVersionUID = -638748200479773835L;
 }

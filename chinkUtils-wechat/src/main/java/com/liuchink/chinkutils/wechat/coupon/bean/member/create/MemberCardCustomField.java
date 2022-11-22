@@ -11,7 +11,7 @@ import lombok.Data;
  * @since 2018/7/17 19:55
  */
 @Data
-public class MemberCardCustomField implements Serializable {
+public class MemberCardCustomField  {
 	private static final long serialVersionUID = 3640472690871282218L;
 	@JSONField(name = "name_type")
 	private String nameType;

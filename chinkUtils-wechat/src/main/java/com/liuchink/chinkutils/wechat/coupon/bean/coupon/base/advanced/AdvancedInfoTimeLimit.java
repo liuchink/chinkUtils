@@ -13,7 +13,7 @@ import lombok.Data;
  * @since 2018/7/17 9:30
  */
 @Data
-public class AdvancedInfoTimeLimit implements Serializable {
+public class AdvancedInfoTimeLimit  {
 	private static final long serialVersionUID = -5169952598908967393L;
 	@JSONField(name = "type")
 	private String type;

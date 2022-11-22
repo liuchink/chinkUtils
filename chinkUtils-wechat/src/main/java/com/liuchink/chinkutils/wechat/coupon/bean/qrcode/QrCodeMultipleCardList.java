@@ -13,7 +13,7 @@ import lombok.Data;
  * @since 2019/6/29 13:35
  */
 @Data
-public class QrCodeMultipleCardList implements Serializable {
+public class QrCodeMultipleCardList  {
 	private static final long serialVersionUID = -1081509036044320116L;
 	@JSONField(name = "card_id")
 	private String cardId;

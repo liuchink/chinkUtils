@@ -13,7 +13,7 @@ import lombok.Data;
  * @since 2019/7/2 10:28
  */
 @Data
-public class MemberPayCouponRuleInfoBaseInfo implements Serializable {
+public class MemberPayCouponRuleInfoBaseInfo  {
 	private static final long serialVersionUID = 8519253141137825191L;
 
 	public MemberPayCouponRuleInfoBaseInfo() {

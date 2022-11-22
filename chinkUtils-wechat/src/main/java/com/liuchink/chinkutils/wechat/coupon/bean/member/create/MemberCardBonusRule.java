@@ -11,7 +11,7 @@ import lombok.Data;
  * @since 2018/7/17 20:00
  */
 @Data
-public class MemberCardBonusRule implements Serializable {
+public class MemberCardBonusRule  {
 	private static final long serialVersionUID = -3914707375222268676L;
 	@JSONField(name = "cost_money_unit")
 	private Integer costMoneyUnit;

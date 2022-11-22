@@ -13,7 +13,7 @@ import lombok.Data;
  * @since 2018/6/2516:11
  */
 @Data
-public class WeChatCoupon implements Serializable {
+public class WeChatCoupon  {
 	private static final long serialVersionUID = 7702212481649267661L;
 
 	public WeChatCoupon() {

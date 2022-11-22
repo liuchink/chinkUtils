@@ -12,7 +12,7 @@ import lombok.Data;
  * @since 2018/1/4 13:21
  */
 @Data
-public class WeChatBatchOpenId implements Serializable {
+public class WeChatBatchOpenId  {
 	private static final long serialVersionUID = -5823522954441544757L;
 	@JSONField(name = "openid")
 	private String openId;

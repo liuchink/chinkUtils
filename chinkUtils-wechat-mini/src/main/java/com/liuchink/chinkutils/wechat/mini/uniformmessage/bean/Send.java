@@ -11,7 +11,7 @@ import lombok.Data;
  * @since 2021/12/28 13:17
  */
 @Data
-public class Send implements Serializable {
+public class Send  {
     private static final long serialVersionUID = -5710097426381689025L;
     @JSONField(name = "touser")
     private String touser;

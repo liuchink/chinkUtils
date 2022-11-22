@@ -12,7 +12,7 @@ import lombok.Data;
  * @since 2018/11/28 10:37
  */
 @Data
-public class WeChatMiniCodeResult implements Serializable {
+public class WeChatMiniCodeResult  {
 	private static final long serialVersionUID = 6168931151295090214L;
 	private ErrorInfo errorInfo;
 	private byte[] qrStr;

@@ -13,7 +13,7 @@ import lombok.Data;
  * @since 2019/3/5 10:28
  */
 @Data
-public class TemplateList implements Serializable {
+public class TemplateList  {
 	private static final long serialVersionUID = 5387055849893372379L;
 	@JSONField(name = "template_id")
 	private String templateId;

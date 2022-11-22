@@ -9,7 +9,7 @@ import lombok.Data;
  * @since 2019/4/24 10:37
  */
 @Data
-public class WeChatUnifiedorderPrepayId implements Serializable {
+public class WeChatUnifiedorderPrepayId  {
 	private String timeStamp;
 	private String nonceStr;
 	private String packagePrepayId;

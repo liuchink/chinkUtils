@@ -9,7 +9,7 @@ import lombok.Data;
  * @since 2020/10/27 15:41
  */
 @Data
-public class ReverseGeocodingRespRoads implements Serializable {
+public class ReverseGeocodingRespRoads  {
 	private static final long serialVersionUID = 7348999176354337307L;
 	private String name;
 	private String distance;

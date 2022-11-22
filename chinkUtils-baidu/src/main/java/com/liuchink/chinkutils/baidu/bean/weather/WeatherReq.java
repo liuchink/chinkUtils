@@ -11,7 +11,7 @@ import lombok.Data;
  * @since 2020/10/27 15:41
  */
 @Data
-public class WeatherReq implements Serializable {
+public class WeatherReq  {
 	private static final long serialVersionUID = 7006408338502868716L;
 
 	@JSONField(name = "district_id")

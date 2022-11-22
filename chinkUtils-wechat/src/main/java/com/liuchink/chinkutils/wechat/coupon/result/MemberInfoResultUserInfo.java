@@ -15,7 +15,7 @@ import lombok.Data;
  * @since 2018/1/4 13:09
  */
 @Data
-public class MemberInfoResultUserInfo implements Serializable {
+public class MemberInfoResultUserInfo  {
 	private static final long serialVersionUID = -7156991881842794386L;
 
 	public MemberInfoResultUserInfo() {

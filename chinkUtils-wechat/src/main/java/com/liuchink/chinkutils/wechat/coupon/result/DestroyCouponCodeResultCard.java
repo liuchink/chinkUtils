@@ -15,7 +15,7 @@ import lombok.ToString;
  */
 @Data
 @ToString(callSuper = true)
-public class DestroyCouponCodeResultCard implements Serializable {
+public class DestroyCouponCodeResultCard  {
 	@JSONField(name = "card_id")
 	private String cardId;
 }

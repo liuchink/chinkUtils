@@ -15,7 +15,7 @@ import lombok.Data;
  * @since 2018/6/29 10:08
  */
 @Data
-public class QrCodeMultipleCard implements Serializable {
+public class QrCodeMultipleCard  {
 
 	private static final long serialVersionUID = -6038179054392248452L;
 

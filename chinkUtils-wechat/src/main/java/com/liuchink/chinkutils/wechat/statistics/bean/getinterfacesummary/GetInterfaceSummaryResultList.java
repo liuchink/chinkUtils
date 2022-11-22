@@ -13,7 +13,7 @@ import lombok.Data;
  * @since 2018/5/3 10:01
  */
 @Data
-public class GetInterfaceSummaryResultList implements Serializable {
+public class GetInterfaceSummaryResultList  {
 	private static final long serialVersionUID = 4463986899978643372L;
 	@JSONField(name = "ref_date")
 	private String refDate;

@@ -11,7 +11,7 @@ import lombok.Data;
  * @since 2018/1/4 14:59
  */
 @Data
-public class KeyWord implements Serializable {
+public class KeyWord  {
 	private static final long serialVersionUID = 6843290232622921745L;
 	@JSONField(serialize = false)
 	private String name;

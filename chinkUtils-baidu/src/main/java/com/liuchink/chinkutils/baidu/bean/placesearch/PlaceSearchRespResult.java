@@ -12,7 +12,7 @@ import lombok.Data;
  * @since 2020/9/21 16:13
  */
 @Data
-public class PlaceSearchRespResult implements Serializable {
+public class PlaceSearchRespResult  {
 	private static final long serialVersionUID = 1358852518607665609L;
 
 	public PlaceSearchRespResult() {

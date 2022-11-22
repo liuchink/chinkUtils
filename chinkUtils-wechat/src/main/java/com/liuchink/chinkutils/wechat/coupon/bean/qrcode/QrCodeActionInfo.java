@@ -13,7 +13,7 @@ import lombok.Data;
  * @since 2018/6/29 10:08
  */
 @Data
-public class QrCodeActionInfo implements Serializable {
+public class QrCodeActionInfo  {
 	private static final long serialVersionUID = 8223939715664340169L;
 
 	public QrCodeActionInfo() {

@@ -11,7 +11,7 @@ import lombok.Data;
  * @since 2018/1/7 21:45
  */
 @Data
-public class WeChatTagResultTag implements Serializable {
+public class WeChatTagResultTag  {
 	private static final long serialVersionUID = -1394563310773991831L;
 	@JSONField(name = "id")
 	private Integer id;

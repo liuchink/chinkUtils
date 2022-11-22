@@ -9,7 +9,7 @@ import java.io.Serializable;
  * @since 2022/2/9 15:47
  */
 @Data
-public class IpReq implements Serializable {
+public class IpReq  {
     private static final long serialVersionUID = -1719761766991035369L;
     private String ip;
     private String ak;

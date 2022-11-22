@@ -13,7 +13,7 @@ import lombok.Data;
  * @since 2019/4/25 17:05
  */
 @Data
-public class WeChatMaterialMediaFileItem implements Serializable {
+public class WeChatMaterialMediaFileItem  {
 	private static final long serialVersionUID = 6026610751143197306L;
 	@JSONField(name = "title")
 	private String title;

@@ -11,7 +11,7 @@ import lombok.Data;
  * @since 2017-10-13
  */
 @Data
-public class WeChatFindRedPackResult implements Serializable {
+public class WeChatFindRedPackResult  {
 	private static final long serialVersionUID = -497858926909037687L;
 	@XStreamAlias("return_code")
 	private String returnCode;

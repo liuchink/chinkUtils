@@ -13,7 +13,7 @@ import lombok.Data;
  * @since 2018/7/17 9:21
  */
 @Data
-public class AdvancedInfoUseCondition implements Serializable {
+public class AdvancedInfoUseCondition  {
 	private static final long serialVersionUID = -5340191026400812719L;
 	@JSONField(name = "accept_category")
 	private String acceptCategory;

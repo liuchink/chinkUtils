@@ -19,7 +19,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class WeChatMiniCode extends WeChatMiniBaseCode implements Serializable {
+public class WeChatMiniCode extends WeChatMiniBaseCode  {
 	private static final long serialVersionUID = -561593195002800560L;
 
 	public WeChatMiniCode() {

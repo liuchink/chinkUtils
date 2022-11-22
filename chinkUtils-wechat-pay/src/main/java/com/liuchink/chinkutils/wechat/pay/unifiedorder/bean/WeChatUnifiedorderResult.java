@@ -13,7 +13,7 @@ import lombok.Data;
  * @since 2019/4/16 21:00
  */
 @Data
-public class WeChatUnifiedorderResult implements Serializable {
+public class WeChatUnifiedorderResult  {
 
 	private static final long serialVersionUID = 7713209076543086227L;
 	@XStreamAlias("return_code")

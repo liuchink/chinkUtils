@@ -13,7 +13,7 @@ import lombok.Data;
  * @since 2019/4/26 13:02
  */
 @Data
-public class WeChatUpdateMaterialMpNews implements Serializable {
+public class WeChatUpdateMaterialMpNews  {
 	private static final long serialVersionUID = 6692187474583619094L;
 	@JSONField(name = "media_id")
 	private String mediaId;

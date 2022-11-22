@@ -9,6 +9,6 @@ import lombok.Data;
  * @since  2018/11/30 13:39
  */
 @Data
-public class WeChatMiniBaseCode implements Serializable {
+public class WeChatMiniBaseCode  {
 	private static final long serialVersionUID = 266104344089836522L;
 }

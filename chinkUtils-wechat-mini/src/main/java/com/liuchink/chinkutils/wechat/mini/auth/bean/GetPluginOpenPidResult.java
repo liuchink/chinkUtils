@@ -17,6 +17,6 @@ import lombok.ToString;
 @Data
 @ToString(callSuper = true)
 public class GetPluginOpenPidResult extends WeChatCommonResult
-		implements Serializable {
+		 {
 	private static final long serialVersionUID = 860266253110783996L;
 }

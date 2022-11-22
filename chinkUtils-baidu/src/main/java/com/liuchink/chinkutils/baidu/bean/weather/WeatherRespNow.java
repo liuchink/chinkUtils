@@ -11,7 +11,7 @@ import lombok.Data;
  * @since 2020/10/27 15:41
  */
 @Data
-public class WeatherRespNow implements Serializable {
+public class WeatherRespNow  {
 	private static final long serialVersionUID = -5375468785150558555L;
 	private String temp;
 	@JSONField(name = "feels_like")

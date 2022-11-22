@@ -13,7 +13,7 @@ import lombok.Data;
  * @since 2018/7/31 20:26
  */
 @Data
-public class GetArticleTotalResultList implements Serializable {
+public class GetArticleTotalResultList  {
 	private static final long serialVersionUID = 7894824775146756376L;
 
 	public GetArticleTotalResultList() {

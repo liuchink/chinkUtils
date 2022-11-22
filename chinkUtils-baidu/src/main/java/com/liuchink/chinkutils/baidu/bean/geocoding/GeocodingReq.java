@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.baidu.bean.geocoding;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 
 import lombok.Data;
@@ -11,7 +9,7 @@ import lombok.Data;
  * @since 2020/10/27 15:41
  */
 @Data
-public class GeocodingReq implements Serializable {
+public class GeocodingReq  {
 	private static final long serialVersionUID = 8396441469068905650L;
 	private String address;
 	private String city;

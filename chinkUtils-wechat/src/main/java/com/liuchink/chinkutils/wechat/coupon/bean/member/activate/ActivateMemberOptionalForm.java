@@ -13,7 +13,7 @@ import lombok.Data;
  * @since 2018/7/18 16:44
  */
 @Data
-public class ActivateMemberOptionalForm implements Serializable {
+public class ActivateMemberOptionalForm  {
 	private static final long serialVersionUID = -5924285474192090179L;
 
 	public ActivateMemberOptionalForm() {

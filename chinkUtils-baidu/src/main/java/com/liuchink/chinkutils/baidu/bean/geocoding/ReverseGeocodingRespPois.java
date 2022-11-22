@@ -11,7 +11,7 @@ import lombok.Data;
  * @since 2020/10/27 15:41
  */
 @Data
-public class ReverseGeocodingRespPois implements Serializable {
+public class ReverseGeocodingRespPois  {
 	private static final long serialVersionUID = 3526240964294502922L;
 	private String addr;
 	private String cp;

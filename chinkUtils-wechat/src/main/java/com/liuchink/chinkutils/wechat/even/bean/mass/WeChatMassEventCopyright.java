@@ -13,7 +13,7 @@ import lombok.Data;
  * @since 2017/5/28 22:51
  */
 @Data
-public class WeChatMassEventCopyright implements Serializable {
+public class WeChatMassEventCopyright  {
 	private static final long serialVersionUID = -250740151286176055L;
 
 	public WeChatMassEventCopyright() {

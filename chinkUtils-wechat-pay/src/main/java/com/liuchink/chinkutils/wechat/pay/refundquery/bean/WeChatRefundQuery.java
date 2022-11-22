@@ -12,7 +12,7 @@ import lombok.Data;
  * @author liugang 2017/9/2 15:49
  */
 @Data
-public class WeChatRefundQuery implements Serializable {
+public class WeChatRefundQuery  {
 	private static final long serialVersionUID = -1856737436848818834L;
 	@XStreamAlias("appid")
 	private String appId;

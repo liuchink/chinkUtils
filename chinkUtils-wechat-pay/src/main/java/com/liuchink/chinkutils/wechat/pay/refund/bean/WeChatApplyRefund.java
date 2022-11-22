@@ -11,7 +11,7 @@ import lombok.Data;
  * @since 2018/1/7 21:45
  */
 @Data
-public class WeChatApplyRefund implements Serializable {
+public class WeChatApplyRefund  {
 	private static final long serialVersionUID = 4966084693677129271L;
 	@XStreamAlias("appid")
 	private String appId;

@@ -15,7 +15,7 @@ import lombok.Data;
  * @since 2018/6/2516:18
  */
 @Data
-public class WeChatCouponGroupon implements Serializable {
+public class WeChatCouponGroupon  {
 	private static final long serialVersionUID = 2237110469694776787L;
 
 	public WeChatCouponGroupon() {

@@ -16,7 +16,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class IpResp extends BaiDuMapResp implements Serializable {
+public class IpResp extends BaiDuMapResp  {
 	private static final long serialVersionUID = -1719761766991035369L;
 
 	private String address;

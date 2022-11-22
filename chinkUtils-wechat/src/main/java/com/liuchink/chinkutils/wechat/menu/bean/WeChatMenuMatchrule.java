@@ -13,7 +13,7 @@ import lombok.Data;
  * @since 2018/1/3 10:48
  */
 @Data
-public class WeChatMenuMatchrule implements Serializable {
+public class WeChatMenuMatchrule  {
 	private static final long serialVersionUID = 5612741862988997520L;
 	@JSONField(name = "tag_id")
 	private String tagId;

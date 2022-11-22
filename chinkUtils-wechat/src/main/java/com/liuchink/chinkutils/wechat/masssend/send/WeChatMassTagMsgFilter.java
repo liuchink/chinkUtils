@@ -11,7 +11,7 @@ import lombok.Data;
  * @since 2018/1/4 13:47
  */
 @Data
-public class WeChatMassTagMsgFilter implements Serializable {
+public class WeChatMassTagMsgFilter  {
 	private static final long serialVersionUID = 3251601832198995362L;
 	@JSONField(name = "is_to_all")
 	private Boolean isToAll;

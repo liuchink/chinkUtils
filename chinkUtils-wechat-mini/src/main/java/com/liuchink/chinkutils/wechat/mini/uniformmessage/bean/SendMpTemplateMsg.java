@@ -8,7 +8,7 @@ import com.alibaba.fastjson.annotation.JSONField;
  * @author liugang
  * @since 2021/12/28 13:18
  */
-public class SendMpTemplateMsg implements Serializable {
+public class SendMpTemplateMsg  {
     private static final long serialVersionUID = 4572214254497832520L;
     @JSONField(name = "appid")
     private String appid;

@@ -11,7 +11,7 @@ import lombok.Data;
  * @since 2019/7/1 21:44
  */
 @Data
-public class ActivateMember implements Serializable {
+public class ActivateMember  {
 	private static final long serialVersionUID = -3444940893576908913L;
 	@JSONField(name = "membership_number")
 	private String membershipNumber;
