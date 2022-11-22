@@ -36,7 +36,9 @@ import okhttp3.*;
  */
 @Slf4j
 public class ChinkOkHttpUtils {
-	private static final int TIMEOUT = 30000;
+	private static final int CONN_TIMEOUT = 30000;
+	private static final int READ_TIMEOUT = 60000;
+	private static final int WRITE_TIMEOUT = 60000;
 	private static final OkHttpClient OK_HTTP_CLIENT = new OkHttpClient();
 
 	private ChinkOkHttpUtils() {
@@ -106,7 +108,7 @@ public class ChinkOkHttpUtils {
 	public static HttpResponse doHttpGet(String url, Map<String, String> params)
 			throws NoSuchAlgorithmException, IOException,
 			KeyManagementException {
-		Response response = sendGetRequest(url, params, TIMEOUT, null);
+		Response response = sendGetRequest(url, params, CONN_TIMEOUT, null);
 		return responseResult(response);
 	}
 
@@ -124,7 +126,7 @@ public class ChinkOkHttpUtils {
 	public static HttpResponse doHttpGet(String url)
 			throws NoSuchAlgorithmException, IOException,
 			KeyManagementException {
-		Response response = sendGetRequest(url, null, TIMEOUT, null);
+		Response response = sendGetRequest(url, null, CONN_TIMEOUT, null);
 		return responseResult(response);
 	}
 
@@ -168,7 +170,7 @@ public class ChinkOkHttpUtils {
 	public static HttpResponse doHttpGet(String url, Map<String, String> params,
 			Map<String, String> head) throws NoSuchAlgorithmException,
 			IOException, KeyManagementException {
-		Response response = sendGetRequest(url, params, TIMEOUT, head);
+		Response response = sendGetRequest(url, params, CONN_TIMEOUT, head);
 		return responseResult(response);
 	}
 
@@ -286,7 +288,7 @@ public class ChinkOkHttpUtils {
 			Map<String, String> params, HttpProxy httpProxy)
 			throws NoSuchAlgorithmException, IOException,
 			KeyManagementException {
-		Response response = sendGetRequestProxy(url, params, TIMEOUT, null,
+		Response response = sendGetRequestProxy(url, params, CONN_TIMEOUT, null,
 				httpProxy);
 		return responseResult(response);
 	}
@@ -305,7 +307,7 @@ public class ChinkOkHttpUtils {
 	public static HttpResponse doHttpGetProxy(String url, HttpProxy httpProxy)
 			throws NoSuchAlgorithmException, IOException,
 			KeyManagementException {
-		Response response = sendGetRequestProxy(url, null, TIMEOUT, null,
+		Response response = sendGetRequestProxy(url, null, CONN_TIMEOUT, null,
 				httpProxy);
 		return responseResult(response);
 	}
@@ -353,7 +355,7 @@ public class ChinkOkHttpUtils {
 			Map<String, String> params, Map<String, String> head,
 			HttpProxy httpProxy) throws NoSuchAlgorithmException, IOException,
 			KeyManagementException {
-		Response response = sendGetRequestProxy(url, params, TIMEOUT, head,
+		Response response = sendGetRequestProxy(url, params, CONN_TIMEOUT, head,
 				httpProxy);
 		return responseResult(response);
 	}
@@ -454,7 +456,7 @@ public class ChinkOkHttpUtils {
 	public static HttpResponse doHttpPost(String url,
 			Map<String, String> postBody) throws IOException,
 			KeyManagementException, NoSuchAlgorithmException {
-		Response response = sendPostRequest(url, postBody, TIMEOUT, null);
+		Response response = sendPostRequest(url, postBody, CONN_TIMEOUT, null);
 		return responseResult(response);
 	}
 
@@ -533,7 +535,7 @@ public class ChinkOkHttpUtils {
 			Map<String, String> postBody, Map<String, String> head)
 			throws IOException, KeyManagementException,
 			NoSuchAlgorithmException {
-		Response response = sendPostRequest(url, postBody, TIMEOUT, head);
+		Response response = sendPostRequest(url, postBody, CONN_TIMEOUT, head);
 		return responseResult(response);
 	}
 
@@ -554,7 +556,7 @@ public class ChinkOkHttpUtils {
 	 */
 	public static HttpResponse doHttpPost(String url) throws IOException,
 			KeyManagementException, NoSuchAlgorithmException {
-		Response response = sendPostRequest(url, null, TIMEOUT, null);
+		Response response = sendPostRequest(url, null, CONN_TIMEOUT, null);
 		return responseResult(response);
 	}
 
@@ -654,8 +656,8 @@ public class ChinkOkHttpUtils {
 			Map<String, String> postBody, HttpProxy httpProxy)
 			throws IOException, KeyManagementException,
 			NoSuchAlgorithmException {
-		Response response = sendPostRequestProxy(url, postBody, TIMEOUT, null,
-				httpProxy);
+		Response response = sendPostRequestProxy(url, postBody, CONN_TIMEOUT,
+				null, httpProxy);
 		return responseResult(response);
 	}
 
@@ -737,8 +739,8 @@ public class ChinkOkHttpUtils {
 			Map<String, String> postBody, Map<String, String> head,
 			HttpProxy httpProxy) throws IOException, KeyManagementException,
 			NoSuchAlgorithmException {
-		Response response = sendPostRequestProxy(url, postBody, TIMEOUT, head,
-				httpProxy);
+		Response response = sendPostRequestProxy(url, postBody, CONN_TIMEOUT,
+				head, httpProxy);
 		return responseResult(response);
 	}
 
@@ -760,7 +762,7 @@ public class ChinkOkHttpUtils {
 	public static HttpResponse doHttpPostProxy(String url, HttpProxy httpProxy)
 			throws IOException, KeyManagementException,
 			NoSuchAlgorithmException {
-		Response response = sendPostRequestProxy(url, null, TIMEOUT, null,
+		Response response = sendPostRequestProxy(url, null, CONN_TIMEOUT, null,
 				httpProxy);
 		return responseResult(response);
 	}
@@ -830,8 +832,8 @@ public class ChinkOkHttpUtils {
 	public static HttpResponse doHttpPost(String url, String postBody,
 			MediaType mediaType) throws IOException, KeyManagementException,
 			NoSuchAlgorithmException {
-		Response response = sendPostRequest(url, postBody, TIMEOUT, mediaType,
-				null);
+		Response response = sendPostRequest(url, postBody, CONN_TIMEOUT,
+				mediaType, null);
 		return responseResult(response);
 	}
 
@@ -884,8 +886,8 @@ public class ChinkOkHttpUtils {
 	public static HttpResponse doHttpPost(String url, String postBody,
 			MediaType mediaType, Map<String, String> head) throws IOException,
 			KeyManagementException, NoSuchAlgorithmException {
-		Response response = sendPostRequest(url, postBody, TIMEOUT, mediaType,
-				head);
+		Response response = sendPostRequest(url, postBody, CONN_TIMEOUT,
+				mediaType, head);
 		return responseResult(response);
 	}
 
@@ -968,7 +970,7 @@ public class ChinkOkHttpUtils {
 	public static HttpResponse doHttpPost(String url, String postBody)
 			throws IOException, KeyManagementException,
 			NoSuchAlgorithmException {
-		Response response = sendPostRequest(url, postBody, TIMEOUT,
+		Response response = sendPostRequest(url, postBody, CONN_TIMEOUT,
 				ChinkHttpMediaType.APPLICATION_JSON, null);
 		return responseResult(response);
 	}
@@ -1022,7 +1024,7 @@ public class ChinkOkHttpUtils {
 	public static HttpResponse doHttpPost(String url, String postBody,
 			Map<String, String> head) throws IOException,
 			KeyManagementException, NoSuchAlgorithmException {
-		Response response = sendPostRequest(url, postBody, TIMEOUT,
+		Response response = sendPostRequest(url, postBody, CONN_TIMEOUT,
 				ChinkHttpMediaType.APPLICATION_JSON, head);
 		return responseResult(response);
 	}
@@ -1079,7 +1081,7 @@ public class ChinkOkHttpUtils {
 	public static HttpResponse doHttpPostReturnBodyByte(String url,
 			String postBody) throws IOException, NoSuchAlgorithmException,
 			KeyManagementException {
-		Response response = sendPostRequest(url, postBody, TIMEOUT,
+		Response response = sendPostRequest(url, postBody, CONN_TIMEOUT,
 				ChinkHttpMediaType.APPLICATION_JSON, null);
 		return responseResultByByte(response);
 	}
@@ -1116,7 +1118,7 @@ public class ChinkOkHttpUtils {
 			throws IOException, UnrecoverableKeyException, CertificateException,
 			NoSuchAlgorithmException, KeyStoreException,
 			KeyManagementException {
-		Response response = sendPostRequestWithSsl(url, postBody, TIMEOUT,
+		Response response = sendPostRequestWithSsl(url, postBody, CONN_TIMEOUT,
 				ChinkHttpMediaType.APPLICATION_JSON, null, credentialPath,
 				password);
 		return responseResult(response);
@@ -1227,7 +1229,7 @@ public class ChinkOkHttpUtils {
 	public static HttpResponse doHttpPostProxy(String url, String postBody,
 			MediaType mediaType, HttpProxy httpProxy) throws IOException,
 			KeyManagementException, NoSuchAlgorithmException {
-		Response response = sendPostRequestProxy(url, postBody, TIMEOUT,
+		Response response = sendPostRequestProxy(url, postBody, CONN_TIMEOUT,
 				mediaType, null, httpProxy);
 		return responseResult(response);
 	}
@@ -1283,7 +1285,7 @@ public class ChinkOkHttpUtils {
 			MediaType mediaType, Map<String, String> head, HttpProxy httpProxy)
 			throws IOException, KeyManagementException,
 			NoSuchAlgorithmException {
-		Response response = sendPostRequestProxy(url, postBody, TIMEOUT,
+		Response response = sendPostRequestProxy(url, postBody, CONN_TIMEOUT,
 				mediaType, head, httpProxy);
 		return responseResult(response);
 	}
@@ -1368,7 +1370,7 @@ public class ChinkOkHttpUtils {
 	public static HttpResponse doHttpPostProxy(String url, String postBody,
 			HttpProxy httpProxy) throws IOException, KeyManagementException,
 			NoSuchAlgorithmException {
-		Response response = sendPostRequestProxy(url, postBody, TIMEOUT,
+		Response response = sendPostRequestProxy(url, postBody, CONN_TIMEOUT,
 				ChinkHttpMediaType.APPLICATION_JSON, null, httpProxy);
 		return responseResult(response);
 	}
@@ -1422,7 +1424,7 @@ public class ChinkOkHttpUtils {
 	public static HttpResponse doHttpPostProxy(String url, String postBody,
 			Map<String, String> head, HttpProxy httpProxy) throws IOException,
 			KeyManagementException, NoSuchAlgorithmException {
-		Response response = sendPostRequestProxy(url, postBody, TIMEOUT,
+		Response response = sendPostRequestProxy(url, postBody, CONN_TIMEOUT,
 				ChinkHttpMediaType.APPLICATION_JSON, head, httpProxy);
 		return responseResult(response);
 	}
@@ -1491,9 +1493,9 @@ public class ChinkOkHttpUtils {
 			HttpProxy httpProxy) throws IOException, UnrecoverableKeyException,
 			CertificateException, NoSuchAlgorithmException, KeyStoreException,
 			KeyManagementException {
-		Response response = sendPostRequestWithSslProxy(url, postBody, TIMEOUT,
-				ChinkHttpMediaType.APPLICATION_JSON, null, credentialPath,
-				password, httpProxy);
+		Response response = sendPostRequestWithSslProxy(url, postBody,
+				CONN_TIMEOUT, ChinkHttpMediaType.APPLICATION_JSON, null,
+				credentialPath, password, httpProxy);
 		return responseResult(response);
 	}
 
@@ -1631,7 +1633,8 @@ public class ChinkOkHttpUtils {
 	public static HttpResponse doHttpDelete(String url,
 			Map<String, String> postBody) throws IOException,
 			KeyManagementException, NoSuchAlgorithmException {
-		Response response = sendDeleteRequest(url, postBody, TIMEOUT, null);
+		Response response = sendDeleteRequest(url, postBody, CONN_TIMEOUT,
+				null);
 		return responseResult(response);
 	}
 
@@ -1710,7 +1713,8 @@ public class ChinkOkHttpUtils {
 			Map<String, String> postBody, Map<String, String> head)
 			throws IOException, KeyManagementException,
 			NoSuchAlgorithmException {
-		Response response = sendDeleteRequest(url, postBody, TIMEOUT, head);
+		Response response = sendDeleteRequest(url, postBody, CONN_TIMEOUT,
+				head);
 		return responseResult(response);
 	}
 
@@ -1731,7 +1735,7 @@ public class ChinkOkHttpUtils {
 	 */
 	public static HttpResponse doHttpDelete(String url) throws IOException,
 			KeyManagementException, NoSuchAlgorithmException {
-		Response response = sendDeleteRequest(url, null, TIMEOUT, null);
+		Response response = sendDeleteRequest(url, null, CONN_TIMEOUT, null);
 		return responseResult(response);
 	}
 
@@ -1829,8 +1833,8 @@ public class ChinkOkHttpUtils {
 			Map<String, String> postBody, HttpProxy httpProxy)
 			throws IOException, KeyManagementException,
 			NoSuchAlgorithmException {
-		Response response = sendDeleteRequestProxy(url, postBody, TIMEOUT, null,
-				httpProxy);
+		Response response = sendDeleteRequestProxy(url, postBody, CONN_TIMEOUT,
+				null, httpProxy);
 		return responseResult(response);
 	}
 
@@ -1912,8 +1916,8 @@ public class ChinkOkHttpUtils {
 			Map<String, String> postBody, Map<String, String> head,
 			HttpProxy httpProxy) throws IOException, KeyManagementException,
 			NoSuchAlgorithmException {
-		Response response = sendDeleteRequestProxy(url, postBody, TIMEOUT, head,
-				httpProxy);
+		Response response = sendDeleteRequestProxy(url, postBody, CONN_TIMEOUT,
+				head, httpProxy);
 		return responseResult(response);
 	}
 
@@ -1935,8 +1939,8 @@ public class ChinkOkHttpUtils {
 	public static HttpResponse doHttpDeleteProxy(String url,
 			HttpProxy httpProxy) throws IOException, KeyManagementException,
 			NoSuchAlgorithmException {
-		Response response = sendDeleteRequestProxy(url, null, TIMEOUT, null,
-				httpProxy);
+		Response response = sendDeleteRequestProxy(url, null, CONN_TIMEOUT,
+				null, httpProxy);
 		return responseResult(response);
 	}
 
@@ -2003,8 +2007,8 @@ public class ChinkOkHttpUtils {
 	public static HttpResponse doHttpDelete(String url, String postBody,
 			MediaType mediaType) throws IOException, KeyManagementException,
 			NoSuchAlgorithmException {
-		Response response = sendDeleteRequest(url, postBody, TIMEOUT, mediaType,
-				null);
+		Response response = sendDeleteRequest(url, postBody, CONN_TIMEOUT,
+				mediaType, null);
 		return responseResult(response);
 	}
 
@@ -2057,8 +2061,8 @@ public class ChinkOkHttpUtils {
 	public static HttpResponse doHttpDelete(String url, String postBody,
 			MediaType mediaType, Map<String, String> head) throws IOException,
 			KeyManagementException, NoSuchAlgorithmException {
-		Response response = sendDeleteRequest(url, postBody, TIMEOUT, mediaType,
-				head);
+		Response response = sendDeleteRequest(url, postBody, CONN_TIMEOUT,
+				mediaType, head);
 		return responseResult(response);
 	}
 
@@ -2141,7 +2145,7 @@ public class ChinkOkHttpUtils {
 	public static HttpResponse doHttpDelete(String url, String postBody)
 			throws IOException, KeyManagementException,
 			NoSuchAlgorithmException {
-		Response response = sendDeleteRequest(url, postBody, TIMEOUT,
+		Response response = sendDeleteRequest(url, postBody, CONN_TIMEOUT,
 				ChinkHttpMediaType.APPLICATION_JSON, null);
 		return responseResult(response);
 	}
@@ -2234,7 +2238,7 @@ public class ChinkOkHttpUtils {
 	public static HttpResponse doHttpDeleteProxy(String url, String postBody,
 			MediaType mediaType, HttpProxy httpProxy) throws IOException,
 			KeyManagementException, NoSuchAlgorithmException {
-		Response response = sendDeleteRequestProxy(url, postBody, TIMEOUT,
+		Response response = sendDeleteRequestProxy(url, postBody, CONN_TIMEOUT,
 				mediaType, null, httpProxy);
 		return responseResult(response);
 	}
@@ -2290,7 +2294,7 @@ public class ChinkOkHttpUtils {
 			MediaType mediaType, Map<String, String> head, HttpProxy httpProxy)
 			throws IOException, KeyManagementException,
 			NoSuchAlgorithmException {
-		Response response = sendDeleteRequestProxy(url, postBody, TIMEOUT,
+		Response response = sendDeleteRequestProxy(url, postBody, CONN_TIMEOUT,
 				mediaType, head, httpProxy);
 		return responseResult(response);
 	}
@@ -2375,7 +2379,7 @@ public class ChinkOkHttpUtils {
 	public static HttpResponse doHttpDeleteProxy(String url, String postBody,
 			HttpProxy httpProxy) throws IOException, KeyManagementException,
 			NoSuchAlgorithmException {
-		Response response = sendDeleteRequestProxy(url, postBody, TIMEOUT,
+		Response response = sendDeleteRequestProxy(url, postBody, CONN_TIMEOUT,
 				ChinkHttpMediaType.APPLICATION_JSON, null, httpProxy);
 		return responseResult(response);
 	}
@@ -2429,7 +2433,7 @@ public class ChinkOkHttpUtils {
 	public static HttpResponse doHttpDeleteProxy(String url, String postBody,
 			Map<String, String> head, HttpProxy httpProxy) throws IOException,
 			KeyManagementException, NoSuchAlgorithmException {
-		Response response = sendDeleteRequestProxy(url, postBody, TIMEOUT,
+		Response response = sendDeleteRequestProxy(url, postBody, CONN_TIMEOUT,
 				ChinkHttpMediaType.APPLICATION_JSON, head, httpProxy);
 		return responseResult(response);
 	}
@@ -2524,7 +2528,7 @@ public class ChinkOkHttpUtils {
 	public static HttpResponse doHttpPut(String url,
 			Map<String, String> postBody) throws IOException,
 			KeyManagementException, NoSuchAlgorithmException {
-		Response response = sendPutRequest(url, postBody, TIMEOUT, null);
+		Response response = sendPutRequest(url, postBody, CONN_TIMEOUT, null);
 		return responseResult(response);
 	}
 
@@ -2603,7 +2607,7 @@ public class ChinkOkHttpUtils {
 			Map<String, String> postBody, Map<String, String> head)
 			throws IOException, KeyManagementException,
 			NoSuchAlgorithmException {
-		Response response = sendPutRequest(url, postBody, TIMEOUT, head);
+		Response response = sendPutRequest(url, postBody, CONN_TIMEOUT, head);
 		return responseResult(response);
 	}
 
@@ -2624,7 +2628,7 @@ public class ChinkOkHttpUtils {
 	 */
 	public static HttpResponse doHttpPut(String url) throws IOException,
 			KeyManagementException, NoSuchAlgorithmException {
-		Response response = sendPutRequest(url, null, TIMEOUT, null);
+		Response response = sendPutRequest(url, null, CONN_TIMEOUT, null);
 		return responseResult(response);
 	}
 
@@ -2722,8 +2726,8 @@ public class ChinkOkHttpUtils {
 			Map<String, String> postBody, HttpProxy httpProxy)
 			throws IOException, KeyManagementException,
 			NoSuchAlgorithmException {
-		Response response = sendPutRequestProxy(url, postBody, TIMEOUT, null,
-				httpProxy);
+		Response response = sendPutRequestProxy(url, postBody, CONN_TIMEOUT,
+				null, httpProxy);
 		return responseResult(response);
 	}
 
@@ -2805,8 +2809,8 @@ public class ChinkOkHttpUtils {
 			Map<String, String> postBody, Map<String, String> head,
 			HttpProxy httpProxy) throws IOException, KeyManagementException,
 			NoSuchAlgorithmException {
-		Response response = sendPutRequestProxy(url, postBody, TIMEOUT, head,
-				httpProxy);
+		Response response = sendPutRequestProxy(url, postBody, CONN_TIMEOUT,
+				head, httpProxy);
 		return responseResult(response);
 	}
 
@@ -2828,7 +2832,7 @@ public class ChinkOkHttpUtils {
 	public static HttpResponse doHttpPutProxy(String url, HttpProxy httpProxy)
 			throws IOException, KeyManagementException,
 			NoSuchAlgorithmException {
-		Response response = sendPutRequestProxy(url, null, TIMEOUT, null,
+		Response response = sendPutRequestProxy(url, null, CONN_TIMEOUT, null,
 				httpProxy);
 		return responseResult(response);
 	}
@@ -2896,8 +2900,8 @@ public class ChinkOkHttpUtils {
 	public static HttpResponse doHttpPut(String url, String postBody,
 			MediaType mediaType) throws IOException, KeyManagementException,
 			NoSuchAlgorithmException {
-		Response response = sendPutRequest(url, postBody, TIMEOUT, mediaType,
-				null);
+		Response response = sendPutRequest(url, postBody, CONN_TIMEOUT,
+				mediaType, null);
 		return responseResult(response);
 	}
 
@@ -2950,8 +2954,8 @@ public class ChinkOkHttpUtils {
 	public static HttpResponse doHttpPut(String url, String postBody,
 			MediaType mediaType, Map<String, String> head) throws IOException,
 			KeyManagementException, NoSuchAlgorithmException {
-		Response response = sendPutRequest(url, postBody, TIMEOUT, mediaType,
-				head);
+		Response response = sendPutRequest(url, postBody, CONN_TIMEOUT,
+				mediaType, head);
 		return responseResult(response);
 	}
 
@@ -3034,7 +3038,7 @@ public class ChinkOkHttpUtils {
 	public static HttpResponse doHttpPut(String url, String postBody)
 			throws IOException, KeyManagementException,
 			NoSuchAlgorithmException {
-		Response response = sendPutRequest(url, postBody, TIMEOUT,
+		Response response = sendPutRequest(url, postBody, CONN_TIMEOUT,
 				ChinkHttpMediaType.APPLICATION_JSON, null);
 		return responseResult(response);
 	}
@@ -3127,7 +3131,7 @@ public class ChinkOkHttpUtils {
 	public static HttpResponse doHttpPutProxy(String url, String postBody,
 			MediaType mediaType, HttpProxy httpProxy) throws IOException,
 			KeyManagementException, NoSuchAlgorithmException {
-		Response response = sendPutRequestProxy(url, postBody, TIMEOUT,
+		Response response = sendPutRequestProxy(url, postBody, CONN_TIMEOUT,
 				mediaType, null, httpProxy);
 		return responseResult(response);
 	}
@@ -3183,7 +3187,7 @@ public class ChinkOkHttpUtils {
 			MediaType mediaType, Map<String, String> head, HttpProxy httpProxy)
 			throws IOException, KeyManagementException,
 			NoSuchAlgorithmException {
-		Response response = sendPutRequestProxy(url, postBody, TIMEOUT,
+		Response response = sendPutRequestProxy(url, postBody, CONN_TIMEOUT,
 				mediaType, head, httpProxy);
 		return responseResult(response);
 	}
@@ -3268,7 +3272,7 @@ public class ChinkOkHttpUtils {
 	public static HttpResponse doHttpPutProxy(String url, String postBody,
 			HttpProxy httpProxy) throws IOException, KeyManagementException,
 			NoSuchAlgorithmException {
-		Response response = sendPutRequestProxy(url, postBody, TIMEOUT,
+		Response response = sendPutRequestProxy(url, postBody, CONN_TIMEOUT,
 				ChinkHttpMediaType.APPLICATION_JSON, null, httpProxy);
 		return responseResult(response);
 	}
@@ -3322,7 +3326,7 @@ public class ChinkOkHttpUtils {
 	public static HttpResponse doHttpPutProxy(String url, String postBody,
 			Map<String, String> head, HttpProxy httpProxy) throws IOException,
 			KeyManagementException, NoSuchAlgorithmException {
-		Response response = sendPutRequestProxy(url, postBody, TIMEOUT,
+		Response response = sendPutRequestProxy(url, postBody, CONN_TIMEOUT,
 				ChinkHttpMediaType.APPLICATION_JSON, head, httpProxy);
 		return responseResult(response);
 	}
@@ -3449,8 +3453,8 @@ public class ChinkOkHttpUtils {
 							new InetSocketAddress(inetAddress,
 									httpProxy.getPort())))
 					.connectTimeout(timeOut, TimeUnit.MILLISECONDS)
-					.readTimeout(timeOut, TimeUnit.MILLISECONDS)
-					.writeTimeout(timeOut, TimeUnit.MILLISECONDS)
+					.readTimeout(READ_TIMEOUT, TimeUnit.MILLISECONDS)
+					.writeTimeout(WRITE_TIMEOUT, TimeUnit.MILLISECONDS)
 					.sslSocketFactory(createTrustAllSslFactory(trustAllManager),
 							trustAllManager)
 					.hostnameVerifier(createTrustAllHostnameVerifier())
@@ -3458,8 +3462,8 @@ public class ChinkOkHttpUtils {
 		}
 		return OK_HTTP_CLIENT.newBuilder()
 				.connectTimeout(timeOut, TimeUnit.MILLISECONDS)
-				.readTimeout(timeOut, TimeUnit.MILLISECONDS)
-				.writeTimeout(timeOut, TimeUnit.MILLISECONDS)
+				.readTimeout(READ_TIMEOUT, TimeUnit.MILLISECONDS)
+				.writeTimeout(WRITE_TIMEOUT, TimeUnit.MILLISECONDS)
 				.sslSocketFactory(createTrustAllSslFactory(trustAllManager),
 						trustAllManager)
 				.hostnameVerifier(createTrustAllHostnameVerifier())
@@ -3522,31 +3526,31 @@ public class ChinkOkHttpUtils {
 							new InetSocketAddress(inetAddress,
 									httpProxy.getPort())))
 					.connectTimeout(timeOut, TimeUnit.MILLISECONDS)
-					.readTimeout(timeOut, TimeUnit.MILLISECONDS)
-					.writeTimeout(timeOut, TimeUnit.MILLISECONDS)
+					.readTimeout(READ_TIMEOUT, TimeUnit.MILLISECONDS)
+					.writeTimeout(WRITE_TIMEOUT, TimeUnit.MILLISECONDS)
 					.sslSocketFactory(Objects.requireNonNull(
 							getSocketFactory(credentialPath, password)))
 					.retryOnConnectionFailure(true)
 					// 此处将hostnameVerifier
 					// 验证关闭掉,会使SSL的安全性降低,如果想要使用这个验证,请不要使用私签证书,注释掉下面这段代码,运行体验一下
 					.hostnameVerifier((hostname, session) -> true)
-					.connectTimeout(50, TimeUnit.SECONDS)
-					.writeTimeout(50, TimeUnit.SECONDS)
-					.readTimeout(30, TimeUnit.SECONDS).build();
+					.connectTimeout(timeOut, TimeUnit.MILLISECONDS)
+					.writeTimeout(WRITE_TIMEOUT, TimeUnit.MILLISECONDS)
+					.readTimeout(READ_TIMEOUT, TimeUnit.MILLISECONDS).build();
 		} else {
 			return OK_HTTP_CLIENT.newBuilder()
 					.connectTimeout(timeOut, TimeUnit.MILLISECONDS)
-					.readTimeout(timeOut, TimeUnit.MILLISECONDS)
-					.writeTimeout(timeOut, TimeUnit.MILLISECONDS)
+					.readTimeout(READ_TIMEOUT, TimeUnit.MILLISECONDS)
+					.writeTimeout(WRITE_TIMEOUT, TimeUnit.MILLISECONDS)
 					.sslSocketFactory(Objects.requireNonNull(
 							getSocketFactory(credentialPath, password)))
 					.retryOnConnectionFailure(true)
 					// 此处将hostnameVerifier
 					// 验证关闭掉,会使SSL的安全性降低,如果想要使用这个验证,请不要使用私签证书,注释掉下面这段代码,运行体验一下
 					.hostnameVerifier((hostname, session) -> true)
-					.connectTimeout(50, TimeUnit.SECONDS)
-					.writeTimeout(50, TimeUnit.SECONDS)
-					.readTimeout(30, TimeUnit.SECONDS).build();
+					.connectTimeout(timeOut, TimeUnit.SECONDS)
+					.writeTimeout(WRITE_TIMEOUT, TimeUnit.SECONDS)
+					.readTimeout(READ_TIMEOUT, TimeUnit.SECONDS).build();
 		}
 
 	}
