@@ -15,12 +15,6 @@ import lombok.ToString;
 @Data
 @ToString(callSuper = true)
 public class GetUserPhoneNumberResult extends WeChatCommonResult {
-	@JSONField(name = "phoneNumber")
-	private String phoneNumber;
-	@JSONField(name = "purePhoneNumber")
-	private String purePhoneNumber;
-	@JSONField(name = "countryCode")
-	private String countryCode;
-	@JSONField(name = "getUserPhoneNumberWatermarkResult")
-	private GetUserPhoneNumberWatermarkResult getUserPhoneNumberWatermarkResult;
+	@JSONField(name = "phone_info")
+	private GetUserPhoneNumberPhoneInfoResult getUserPhoneNumberPhoneInfoResult;
 }

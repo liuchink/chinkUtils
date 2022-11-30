@@ -1,14 +1,15 @@
 package com.liuchink.chinkutils.wechat.mini.auth;
 
-import com.liuchink.chinkutils.wechat.mini.auth.bean.GetPluginOpenPidResult;
-import lombok.extern.slf4j.Slf4j;
-import org.junit.Test;
-
 import java.io.IOException;
 import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
 
-import static org.junit.Assert.*;
+import org.junit.Test;
+
+import com.liuchink.chinkutils.wechat.mini.auth.bean.GetPluginOpenPidResult;
+import com.liuchink.chinkutils.wechat.mini.auth.bean.GetUserPhoneNumberResult;
+
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * @author 刘钢
@@ -16,16 +17,24 @@ import static org.junit.Assert.*;
  */
 @Slf4j
 public class ChinkWeChatMiniAuthUtilsTest {
-	private static final String accessToken = "63_xJsS_bvxzE1XWopL9f_bR5Kx-EqZbpa3CFGS9dC85uzAMlyx67Y13iC8jU4ncZB0hxeIQc_0W4zxi6tZh6jp-hRDmHEt7E3LKjufeO7Y5IJVY9b1QZsdAUdfp10ENEaAFAPYP";
-	private static final String code = "091hco0w39DbFZ2Fxa0w3JILT82hco08";
+	private static final String accessToken = "63_GhBek4NQ0OSeFZziZYEYs8RkS423MNkk-AHiOYDr4fCzAnyd0CiSAdZDgPjfeuD7a67G35wYT6kReicsEWAJNb8lmMdZCA8j8LFh5cKxVlgN2GHE25ZZv2xRTgUNCChAAAYNN";
+	private static final String code = "10eeaffb94c2a4490a139a4cc608fb7e6026b8230a76d2075fc05d199f08af24";
 
 	@Test
 	public void getPluginOpenPidResult() throws NoSuchAlgorithmException,
 			IOException, KeyManagementException, IllegalAccessException,
 			InstantiationException {
 		final GetPluginOpenPidResult pluginOpenPidResult = ChinkWeChatMiniAuthUtils
-				.getPluginOpenPidResult(accessToken,
-						"021FvmFa1FugkE0hH4Ga1iEcfE1FvmFD");
+				.getPluginOpenPidResult(accessToken, code);
 		log.info("getPluginOpenPidResult:{}", pluginOpenPidResult);
+	}
+
+	@Test
+	public void getUserPhoneNumber() throws NoSuchAlgorithmException,
+			IOException, KeyManagementException, IllegalAccessException,
+			InstantiationException {
+		final GetUserPhoneNumberResult getUserPhoneNumberResult = ChinkWeChatMiniAuthUtils
+				.getUserPhoneNumber(accessToken, code);
+		log.info("getUserPhoneNumberResult:{}", getUserPhoneNumberResult);
 	}
 }
