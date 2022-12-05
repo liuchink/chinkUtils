@@ -9,7 +9,7 @@ import com.google.common.collect.Maps;
 import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
 import com.liuchink.chinkutils.wechat.common.bean.ErrorInfo;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
 import com.liuchink.chinkutils.wechat.coupon.bean.member.activate.ActivateMember;
 import com.liuchink.chinkutils.wechat.coupon.bean.member.activate.ActivateMemberOpenCardField;
 import com.liuchink.chinkutils.wechat.coupon.bean.member.create.MemberCard;
@@ -75,7 +75,7 @@ public class ChinkWeChatMemberUtils {
 				+ accessToken;
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(activateMember);
 		return ChinkWeChatSendRequestUtils
-				.sendPostRequest(WeChatCommonResult.class, url, postValue,
+				.sendPostRequest(WeChatCommonResp.class, url, postValue,
 						"<chink工具包-会员模块-激活会员卡>")
 				.getErrorInfo();
 	}
@@ -178,7 +178,7 @@ public class ChinkWeChatMemberUtils {
 		String postValue = ChinkFastJsonUtils
 				.toJsonStringByNoNull(memberRecommend);
 		return ChinkWeChatSendRequestUtils
-				.sendPostRequest(WeChatCommonResult.class, url, postValue,
+				.sendPostRequest(WeChatCommonResp.class, url, postValue,
 						"<chink工具包-会员模块-会员卡设置跟随推荐接口>")
 				.getErrorInfo();
 	}

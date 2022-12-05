@@ -3,7 +3,7 @@ package com.liuchink.chinkutils.wechat.statistics.bean.getuserreadhour;
 import java.util.List;
 
 import com.alibaba.fastjson.annotation.JSONField;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -18,7 +18,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class GetUserReadHourResult extends WeChatCommonResult {
+public class GetUserReadHourResult extends WeChatCommonResp {
 	@JSONField(name = "list")
 	private List<GetUserReadHourResultList> listGetUserReadHourResultList;
 

@@ -5,7 +5,7 @@ import java.util.List;
 import com.alibaba.fastjson.annotation.JSONField;
 import com.google.common.collect.Lists;
 import com.liuchink.chinkutils.wechat.common.bean.ErrorInfo;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -18,7 +18,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class GetArticleTotalResult extends WeChatCommonResult {
+public class GetArticleTotalResult extends WeChatCommonResp {
 	private static final long serialVersionUID = 4666608659400179784L;
 
 	public GetArticleTotalResult() {

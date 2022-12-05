@@ -6,8 +6,8 @@ import java.security.NoSuchAlgorithmException;
 
 import org.junit.Test;
 
-import com.liuchink.chinkutils.wechat.mini.auth.bean.GetPluginOpenPidResult;
-import com.liuchink.chinkutils.wechat.mini.auth.bean.GetUserPhoneNumberResult;
+import com.liuchink.chinkutils.wechat.mini.auth.bean.WeChatMiniGetPluginOpenPidResp;
+import com.liuchink.chinkutils.wechat.mini.auth.bean.WeChatMiniGetUserPhoneNumberResp;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -21,20 +21,20 @@ public class ChinkWeChatMiniAuthUtilsTest {
 	private static final String code = "10eeaffb94c2a4490a139a4cc608fb7e6026b8230a76d2075fc05d199f08af24";
 
 	@Test
-	public void getPluginOpenPidResult() throws NoSuchAlgorithmException,
+	public void getPluginOpenPidResp() throws NoSuchAlgorithmException,
 			IOException, KeyManagementException, IllegalAccessException,
 			InstantiationException {
-		final GetPluginOpenPidResult pluginOpenPidResult = ChinkWeChatMiniAuthUtils
-				.getPluginOpenPidResult(accessToken, code);
-		log.info("getPluginOpenPidResult:{}", pluginOpenPidResult);
+		final WeChatMiniGetPluginOpenPidResp pluginOpenPidResp = ChinkWeChatMiniAuthUtils
+				.getPluginOpenPidResp(accessToken, code);
+		log.info("getPluginOpenPidResp:{}", pluginOpenPidResp);
 	}
 
 	@Test
 	public void getUserPhoneNumber() throws NoSuchAlgorithmException,
 			IOException, KeyManagementException, IllegalAccessException,
 			InstantiationException {
-		final GetUserPhoneNumberResult getUserPhoneNumberResult = ChinkWeChatMiniAuthUtils
+		final WeChatMiniGetUserPhoneNumberResp getUserPhoneNumberResp = ChinkWeChatMiniAuthUtils
 				.getUserPhoneNumber(accessToken, code);
-		log.info("getUserPhoneNumberResult:{}", getUserPhoneNumberResult);
+		log.info("getUserPhoneNumberResp:{}", getUserPhoneNumberResp);
 	}
 }

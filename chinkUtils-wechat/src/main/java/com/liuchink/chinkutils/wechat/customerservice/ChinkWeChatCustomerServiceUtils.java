@@ -7,7 +7,7 @@ import java.security.NoSuchAlgorithmException;
 import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
 import com.liuchink.chinkutils.wechat.common.bean.ErrorInfo;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
 import com.liuchink.chinkutils.wechat.customerservice.bean.*;
 
 import lombok.extern.slf4j.Slf4j;
@@ -54,7 +54,7 @@ public final class ChinkWeChatCustomerServiceUtils {
 				+ accessToken;
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(weChatKfAccount);
 		return ChinkWeChatSendRequestUtils
-				.sendPostRequest(WeChatCommonResult.class, url, postValue,
+				.sendPostRequest(WeChatCommonResp.class, url, postValue,
 						"<chink工具包-客服模块-添加客服>")
 				.getErrorInfo();
 	}
@@ -146,7 +146,7 @@ public final class ChinkWeChatCustomerServiceUtils {
 				+ accessToken;
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(weChatKfAccount);
 		return ChinkWeChatSendRequestUtils
-				.sendPostRequest(WeChatCommonResult.class, url, postValue,
+				.sendPostRequest(WeChatCommonResp.class, url, postValue,
 						"<chink工具包-客服模块-设置客服信息>")
 				.getErrorInfo();
 	}
@@ -179,7 +179,7 @@ public final class ChinkWeChatCustomerServiceUtils {
 		String url = "https://api.weixin.qq.com/customservice/WeChatKfAccount/del?access_token="
 				+ accessToken + "&kf_account=" + weChatKfAccount.getKfAccount();
 		return ChinkWeChatSendRequestUtils
-				.sendGetRequest(WeChatCommonResult.class, url, "<chink工具包-客服模块-删除客服>")
+				.sendGetRequest(WeChatCommonResp.class, url, "<chink工具包-客服模块-删除客服>")
 				.getErrorInfo();
 	}
 
@@ -212,7 +212,7 @@ public final class ChinkWeChatCustomerServiceUtils {
 				+ accessToken;
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(weChatKfAccount);
 		return ChinkWeChatSendRequestUtils
-				.sendPostRequest(WeChatCommonResult.class, url, postValue,
+				.sendPostRequest(WeChatCommonResp.class, url, postValue,
 						"<chink工具包-客服模块-邀请绑定客服帐号>")
 				.getErrorInfo();
 	}
@@ -246,7 +246,7 @@ public final class ChinkWeChatCustomerServiceUtils {
 				+ accessToken + "&kf_account=WeChatKfAccount;";
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(weChatKfAccount);
 		return ChinkWeChatSendRequestUtils
-				.sendPostRequest(WeChatCommonResult.class, url, postValue,
+				.sendPostRequest(WeChatCommonResp.class, url, postValue,
 						"<chink工具包-客服模块-上传客服头像>")
 				.getErrorInfo();
 	}
@@ -313,7 +313,7 @@ public final class ChinkWeChatCustomerServiceUtils {
 				+ accessToken;
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(weChatKfAccount);
 		return ChinkWeChatSendRequestUtils
-				.sendPostRequest(WeChatCommonResult.class, url, postValue,
+				.sendPostRequest(WeChatCommonResp.class, url, postValue,
 						"<chink工具包-客服模块-创建会话>")
 				.getErrorInfo();
 	}

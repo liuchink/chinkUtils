@@ -1,0 +1,23 @@
+package com.liuchink.chinkutils.wechat.mini.auth.bean;
+
+
+import com.alibaba.fastjson.annotation.JSONField;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
+
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
+
+/**
+ * @author liugang
+ * @since 2021/12/28 10:59
+ */
+@EqualsAndHashCode(callSuper = true)
+@Data
+@ToString(callSuper = true)
+public class WeChatMiniGetPaidUnionIdResp extends WeChatCommonResp
+		 {
+	private static final long serialVersionUID = -1831069008325231022L;
+	@JSONField(name = "unionid")
+	private String unionid;
+}

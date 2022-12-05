@@ -18,7 +18,7 @@ import com.liuchink.chinkutils.net.ChinkHttpMediaType;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatErrorCodeUtils;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
 import com.liuchink.chinkutils.wechat.common.bean.ErrorInfo;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
 import com.liuchink.chinkutils.wechat.common.bean.WeChatConstant;
 import com.liuchink.chinkutils.wechat.material.bean.WeChatMaterialArticle;
 import com.liuchink.chinkutils.wechat.material.bean.WeChatMaterialList;
@@ -367,7 +367,7 @@ public class ChinkWeChatMaterialUtils {
 		dataMap.put("media_id", mediaId);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(dataMap);
 		return ChinkWeChatSendRequestUtils
-				.sendPostRequest(WeChatCommonResult.class, url, postValue,
+				.sendPostRequest(WeChatCommonResp.class, url, postValue,
 						"<chink工具包-素材模块-删除永久素材>")
 				.getErrorInfo();
 	}
@@ -467,7 +467,7 @@ public class ChinkWeChatMaterialUtils {
 		String postValue = ChinkFastJsonUtils
 				.toJsonStringByNoNull(weChatUpdateMaterialMpNews);
 		return ChinkWeChatSendRequestUtils
-				.sendPostRequest(WeChatCommonResult.class, url, postValue,
+				.sendPostRequest(WeChatCommonResp.class, url, postValue,
 						"<chink工具包-素材模块-修改永久图文素材>")
 				.getErrorInfo();
 	}

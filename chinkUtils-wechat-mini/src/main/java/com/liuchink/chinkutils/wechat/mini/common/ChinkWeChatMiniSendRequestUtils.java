@@ -10,7 +10,7 @@ import com.liuchink.chinkutils.net.ChinkOkHttpUtils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatErrorCodeUtils;
 import com.liuchink.chinkutils.wechat.common.bean.ErrorInfo;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
 import com.liuchink.chinkutils.wechat.common.bean.WeChatConstant;
 
 import cn.hutool.core.text.CharSequenceUtil;
@@ -53,7 +53,7 @@ public class ChinkWeChatMiniSendRequestUtils {
 	 * @author liugang
 	 * @since 2020/10/27 16:08
 	 */
-	public static <T extends WeChatCommonResult> T sendPostRequest(
+	public static <T extends WeChatCommonResp> T sendPostRequest(
 			Class<T> resultClass, String url, String postValue,
 			String methodName) throws NoSuchAlgorithmException, IOException,
 			KeyManagementException, IllegalAccessException,
@@ -90,7 +90,7 @@ public class ChinkWeChatMiniSendRequestUtils {
 	 * @author liugang
 	 * @since 2020/10/27 16:08
 	 */
-	public static <T extends WeChatCommonResult> T sendGetRequest(
+	public static <T extends WeChatCommonResp> T sendGetRequest(
 			Class<T> resultClass, String url, String methodName)
 			throws NoSuchAlgorithmException, IOException,
 			KeyManagementException, IllegalAccessException,
@@ -118,7 +118,7 @@ public class ChinkWeChatMiniSendRequestUtils {
 	 * @author liugang
 	 * @since 2020/10/27 16:08
 	 */
-	public static <T extends WeChatCommonResult> T parseResult(
+	public static <T extends WeChatCommonResp> T parseResult(
 			Class<T> resultClass, String resultStr)
 			throws IllegalAccessException, InstantiationException {
 		T result = resultClass.newInstance();

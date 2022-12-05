@@ -4,7 +4,7 @@ import java.util.List;
 
 import com.alibaba.fastjson.annotation.JSONField;
 import com.google.common.collect.Lists;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
 import com.liuchink.chinkutils.wechat.menu.bean.WeChatMenuButton;
 
 import lombok.Data;
@@ -20,7 +20,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class WeChatTestMenuResult extends WeChatCommonResult {
+public class WeChatTestMenuResult extends WeChatCommonResp {
 	private static final long serialVersionUID = 7006677955391942471L;
 
 	public WeChatTestMenuResult() {

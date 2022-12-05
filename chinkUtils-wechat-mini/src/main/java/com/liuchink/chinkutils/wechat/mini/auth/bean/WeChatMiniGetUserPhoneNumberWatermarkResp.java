@@ -1,0 +1,19 @@
+package com.liuchink.chinkutils.wechat.mini.auth.bean;
+
+import com.alibaba.fastjson.annotation.JSONField;
+
+import lombok.Data;
+import lombok.ToString;
+
+/**
+ * @author liugang
+ * @since 2021/12/28 10:59
+ */
+@Data
+@ToString(callSuper = true)
+public class WeChatMiniGetUserPhoneNumberWatermarkResp {
+	@JSONField(name = "timestamp")
+	private String timestamp;
+	@JSONField(name = "appid")
+	private String appid;
+}

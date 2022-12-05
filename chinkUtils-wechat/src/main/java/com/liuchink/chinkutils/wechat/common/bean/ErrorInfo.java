@@ -1,6 +1,6 @@
 package com.liuchink.chinkutils.wechat.common.bean;
 
-import java.io.Serializable;
+import com.alibaba.fastjson.annotation.JSONField;
 
 import lombok.Data;
 
@@ -11,9 +11,11 @@ import lombok.Data;
  * @since 2018/1/4 13:09
  */
 @Data
-public class ErrorInfo  {
+public class ErrorInfo {
 	private static final long serialVersionUID = -7113071171044140196L;
+	@JSONField(name = "errcode")
 	private String errCode;
+	@JSONField(name = "errmsg")
 	private String errMsg;
 
 	public ErrorInfo() {

@@ -15,7 +15,7 @@ import org.apache.commons.codec.binary.Base64;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
 
 import com.liuchink.chinkutils.wechat.mini.common.ChinkWeChatMiniSendRequestUtils;
-import com.liuchink.chinkutils.wechat.mini.security.bean.WeChatMiniUserInfo;
+import com.liuchink.chinkutils.wechat.mini.security.bean.WeChatMiniUserInfoResp;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -66,8 +66,8 @@ public class ChinkWeChatMiniDecodeUtils {
 	 * @author liugang
 	 * @since 2020/10/27 16:08
 	 */
-	public static WeChatMiniUserInfo decrypt(String data, String key, String iv,
-											 String encodingFormat)
+	public static WeChatMiniUserInfoResp decrypt(String data, String key,
+			String iv, String encodingFormat)
 			throws NoSuchPaddingException, NoSuchAlgorithmException,
 			InvalidParameterSpecException, BadPaddingException,
 			IllegalBlockSizeException, InvalidAlgorithmParameterException,
@@ -89,9 +89,9 @@ public class ChinkWeChatMiniDecodeUtils {
 		if (null != resultByte && resultByte.length > 0) {
 			String result = new String(resultByte, encodingFormat);
 			return ChinkWeChatMiniSendRequestUtils
-					.parseResult(WeChatMiniUserInfo.class, result);
+					.parseResult(WeChatMiniUserInfoResp.class, result);
 		}
-		return new WeChatMiniUserInfo();
+		return new WeChatMiniUserInfoResp();
 	}
 
 }

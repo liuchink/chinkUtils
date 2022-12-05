@@ -1,7 +1,7 @@
 package com.liuchink.chinkutils.wechat.coupon.result;
 
 
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -14,7 +14,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class CouponImageResult extends WeChatCommonResult {
+public class CouponImageResult extends WeChatCommonResp {
 	private static final long serialVersionUID = 7797789984002565261L;
 	private String url;
 }

@@ -1,7 +1,7 @@
 package com.liuchink.chinkutils.wechat.masssend.result;
 
 import com.alibaba.fastjson.annotation.JSONField;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -14,7 +14,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class WeChatMassResult extends WeChatCommonResult {
+public class WeChatMassResult extends WeChatCommonResp {
 	private static final long serialVersionUID = 4630943921201369388L;
 	@JSONField(name = "type")
 	private String type;
