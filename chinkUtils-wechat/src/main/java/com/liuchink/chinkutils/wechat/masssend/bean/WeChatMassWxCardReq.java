@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.wechat.masssend.bean;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 
 import lombok.Data;
@@ -11,7 +9,7 @@ import lombok.Data;
  * @since 2018/12/4 13:56
  */
 @Data
-public class WeChatMassWxCard  {
+public class WeChatMassWxCardReq  {
 	private static final long serialVersionUID = 769321248074233842L;
 	@JSONField(name = "card_id")
 	private String cardId;

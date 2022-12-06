@@ -1,4 +1,4 @@
-package com.liuchink.chinkutils.wechat.qrcode.result;
+package com.liuchink.chinkutils.wechat.qrcode.bean;
 
 import com.alibaba.fastjson.annotation.JSONField;
 import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
@@ -14,7 +14,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class WeChatQrResult extends WeChatCommonResp {
+public class WeChatQrResp extends WeChatCommonResp {
 	private static final long serialVersionUID = 7393477212240864899L;
 	@JSONField(name = "ticket")
 	private String ticket;

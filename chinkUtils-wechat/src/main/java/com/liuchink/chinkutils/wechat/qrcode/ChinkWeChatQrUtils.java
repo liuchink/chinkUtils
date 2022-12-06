@@ -8,8 +8,8 @@ import java.util.Map;
 import com.google.common.collect.Maps;
 import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
-import com.liuchink.chinkutils.wechat.qrcode.result.WeChatQrResult;
-import com.liuchink.chinkutils.wechat.qrcode.result.WeChatShortUrlResult;
+import com.liuchink.chinkutils.wechat.qrcode.bean.WeChatQrResp;
+import com.liuchink.chinkutils.wechat.qrcode.bean.WeChatShortUrlResp;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -47,7 +47,7 @@ public class ChinkWeChatQrUtils {
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
-	public static WeChatQrResult getWeChatQrPerpetual(String accessToken,
+	public static WeChatQrResp getWeChatQrPerpetual(String accessToken,
 			String code) throws IOException, NoSuchAlgorithmException,
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
@@ -59,7 +59,7 @@ public class ChinkWeChatQrUtils {
 		dateMap.put("action_info", sceneMap);
 		dateMap.put("action_name", "QR_LIMIT_STR_SCENE");
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(dateMap);
-		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatQrResult.class,
+		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatQrResp.class,
 				url, postValue, "<chink工具包-二维码模块-获取永久带参二维码>");
 	}
 
@@ -86,10 +86,10 @@ public class ChinkWeChatQrUtils {
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
-	public static WeChatQrResult getWeChatQrTemp(String accessToken,
-			String code, String seconds) throws IOException,
-			NoSuchAlgorithmException, KeyManagementException,
-			InstantiationException, IllegalAccessException {
+	public static WeChatQrResp getWeChatQrTemp(String accessToken, String code,
+			String seconds) throws IOException, NoSuchAlgorithmException,
+			KeyManagementException, InstantiationException,
+			IllegalAccessException {
 		String url = "https://api.weixin.qq.com/cgi-bin/qrcode/create?access_token="
 				+ accessToken;
 		Map<String, Object> dateMap = Maps.newHashMap();
@@ -99,7 +99,7 @@ public class ChinkWeChatQrUtils {
 		dateMap.put("action_name", "QR_STR_SCENE");
 		dateMap.put("expire_seconds", seconds);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(dateMap);
-		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatQrResult.class,
+		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatQrResp.class,
 				url, postValue, "<chink工具包-二维码模块-获取临时带参二维码>");
 	}
 
@@ -124,8 +124,8 @@ public class ChinkWeChatQrUtils {
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
-	public static WeChatQrResult getWeChatQrTemp(String accessToken,
-			String code) throws IOException, KeyManagementException,
+	public static WeChatQrResp getWeChatQrTemp(String accessToken, String code)
+			throws IOException, KeyManagementException,
 			NoSuchAlgorithmException, IllegalAccessException,
 			InstantiationException {
 		return getWeChatQrTemp(accessToken, code, "2592000");
@@ -152,7 +152,7 @@ public class ChinkWeChatQrUtils {
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
-	public static WeChatShortUrlResult getWeChatShortUrl(String accessToken,
+	public static WeChatShortUrlResp getWeChatShortUrl(String accessToken,
 			String url) throws IOException, NoSuchAlgorithmException,
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
@@ -164,7 +164,7 @@ public class ChinkWeChatQrUtils {
 		dateMap.put("long_url", url);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(dateMap);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
-				WeChatShortUrlResult.class, postUrl, postValue,
+				WeChatShortUrlResp.class, postUrl, postValue,
 				"<chink工具包-二维码模块-长连接转短连接>");
 	}
 

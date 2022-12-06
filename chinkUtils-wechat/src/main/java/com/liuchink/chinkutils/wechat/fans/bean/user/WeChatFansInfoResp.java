@@ -1,4 +1,4 @@
-package com.liuchink.chinkutils.wechat.fans.bean;
+package com.liuchink.chinkutils.wechat.fans.bean.user;
 
 import com.alibaba.fastjson.annotation.JSONField;
 import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;

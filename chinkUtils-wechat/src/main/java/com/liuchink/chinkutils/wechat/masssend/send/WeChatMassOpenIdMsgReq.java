@@ -4,7 +4,7 @@ import java.util.List;
 
 import com.alibaba.fastjson.annotation.JSONField;
 import com.google.common.collect.Lists;
-import com.liuchink.chinkutils.wechat.masssend.bean.WeChatMassBase;
+import com.liuchink.chinkutils.wechat.masssend.bean.WeChatMassBaseReq;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -19,10 +19,10 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class WeChatMassOpenIdMsg extends WeChatMassBase {
+public class WeChatMassOpenIdMsgReq extends WeChatMassBaseReq {
 	private static final long serialVersionUID = -3619145390254707320L;
 
-	public WeChatMassOpenIdMsg() {
+	public WeChatMassOpenIdMsgReq() {
 		this.listOpenId = Lists.newArrayList();
 	}
 

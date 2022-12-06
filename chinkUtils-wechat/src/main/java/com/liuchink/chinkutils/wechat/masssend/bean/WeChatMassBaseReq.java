@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.wechat.masssend.bean;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 
 import lombok.Data;
@@ -13,11 +11,11 @@ import lombok.Data;
  * @since 2018/1/4 13:48
  */
 @Data
-public class WeChatMassBase  {
+public class WeChatMassBaseReq  {
 	private static final long serialVersionUID = -2098932295412044036L;
 
-	public WeChatMassBase() {
-		this.weChatMassWxCard = new WeChatMassWxCard();
+	public WeChatMassBaseReq() {
+		this.weChatMassWxCardReq = new WeChatMassWxCardReq();
 	}
 
 	@JSONField(name = "clientmsgid")
@@ -25,15 +23,15 @@ public class WeChatMassBase  {
 	@JSONField(name = "msgtype")
 	private String msgType;
 	@JSONField(name = "mpnews")
-	private WeChatMassMpNews weChatMassMpNews;
+	private WeChatMassMpNewsReq weChatMassMpNewsReq;
 	@JSONField(name = "text")
-	private WeChatMassText weChatMassText;
+	private WeChatMassTextReq weChatMassTextReq;
 	@JSONField(name = "voice")
-	private WeChatMassVoice weChatMassVoice;
+	private WeChatMassVoiceReq weChatMassVoiceReq;
 	@JSONField(name = "image")
-	private WeChatMassImage weChatMassImage;
+	private WeChatMassImageReq weChatMassImageReq;
 	@JSONField(name = "mpvideo")
-	private WeChatMassVideo weChatMassVideo;
+	private WeChatMassVideoReq weChatMassVideoReq;
 	@JSONField(name = "wxcard")
-	private WeChatMassWxCard weChatMassWxCard;
+	private WeChatMassWxCardReq weChatMassWxCardReq;
 }

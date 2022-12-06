@@ -5,8 +5,9 @@ import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
 
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
-import com.liuchink.chinkutils.wechat.fans.bean.WeChatFansInfoResp;
 import com.liuchink.chinkutils.wechat.fans.bean.WeChatOauthCodeInfoResp;
+import com.liuchink.chinkutils.wechat.fans.bean.user.WeChatFansInfoResp;
+import com.liuchink.chinkutils.wechat.fans.bean.user.WeChatFansListResp;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -90,4 +91,36 @@ public final class ChinkWeChatFansInfoUtils {
 				"<chink工具包-粉丝模块-根据OAuth2.0的Code获取OpenId信息>");
 	}
 
+	/**
+	 * 获取用户列表
+	 *
+	 * @param accessToken
+	 *            accessToken
+	 * @param nextOpenid
+	 *            nextOpenid
+	 * @throws IOException
+	 *             IOException
+	 * @throws NoSuchAlgorithmException
+	 *             NoSuchAlgorithmException
+	 * @throws KeyManagementException
+	 *             KeyManagementException
+	 * @throws InstantiationException
+	 *             InstantiationException
+	 * @throws IllegalAccessException
+	 *             IllegalAccessException
+	 * @return com.liuchink.chinkutils.login.bean.OAuthCodeInfo
+	 * @author liugang
+	 * @since 2020/12/28 9:43
+	 */
+
+	public static WeChatFansListResp getFansList(String accessToken,
+			String nextOpenid) throws IOException, NoSuchAlgorithmException,
+			KeyManagementException, InstantiationException,
+			IllegalAccessException {
+		String url = "https://api.weixin.qq.com/cgi-bin/user/get?access_token="
+				+ accessToken + "&next_openid=" + nextOpenid;
+		return ChinkWeChatSendRequestUtils.sendGetRequest(
+				WeChatFansListResp.class, url,
+				"<chink工具包-粉丝模块-获取用户列表>");
+	}
 }
