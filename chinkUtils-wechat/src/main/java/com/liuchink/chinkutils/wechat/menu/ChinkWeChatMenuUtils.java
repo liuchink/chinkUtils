@@ -13,11 +13,7 @@ import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
 import com.liuchink.chinkutils.wechat.common.bean.ErrorInfo;
 import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
-import com.liuchink.chinkutils.wechat.menu.bean.WeChatMenuButton;
-import com.liuchink.chinkutils.wechat.menu.bean.WeChatMenuMatchrule;
-import com.liuchink.chinkutils.wechat.menu.bean.WeChatMenuSubButton;
-import com.liuchink.chinkutils.wechat.menu.result.WeChatMenuResult;
-import com.liuchink.chinkutils.wechat.menu.result.WeChatTestMenuResult;
+import com.liuchink.chinkutils.wechat.menu.bean.*;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -38,38 +34,40 @@ public final class ChinkWeChatMenuUtils {
 	 *
 	 * @param accessToken
 	 *            accessToken
-	 * @param listWeChatMenuButton
+	 * @param listWeChatMenuButtonReq
 	 *            微信菜单集合
 	 * @return java.lang.String
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
 	public static ErrorInfo createMenu(String accessToken,
-			List<WeChatMenuButton> listWeChatMenuButton) throws IOException,
-			NoSuchAlgorithmException, KeyManagementException,
-			InstantiationException, IllegalAccessException {
+			List<WeChatMenuButtonReq> listWeChatMenuButtonReq)
+			throws IOException, NoSuchAlgorithmException,
+			KeyManagementException, InstantiationException,
+			IllegalAccessException {
 		String url = "https://api.weixin.qq.com/cgi-bin/menu/create?access_token="
 				+ accessToken;
 		Map<String, Object> map = Maps.newHashMap();
 		// 消息类型转小写，否则会报编码格式错误
-		for (WeChatMenuButton weChatMenuButton : listWeChatMenuButton) {
-			if (StringUtils.isNotBlank(weChatMenuButton.getType())) {
-				weChatMenuButton
-						.setType(weChatMenuButton.getType().toLowerCase());
+		for (WeChatMenuButtonReq WeChatMenuButtonReq : listWeChatMenuButtonReq) {
+			if (StringUtils.isNotBlank(WeChatMenuButtonReq.getType())) {
+				WeChatMenuButtonReq
+						.setType(WeChatMenuButtonReq.getType().toLowerCase());
 			}
-			if (weChatMenuButton.getListWeChatMenuSubButton() != null) {
-				for (WeChatMenuSubButton weChatMenuSubButton : weChatMenuButton
-						.getListWeChatMenuSubButton()) {
-					if (StringUtils.isNotBlank(weChatMenuSubButton.getType())) {
-						weChatMenuSubButton.setType(
-								weChatMenuSubButton.getType().toLowerCase());
+			if (WeChatMenuButtonReq.getListWeChatMenuSubButtonReq() != null) {
+				for (WeChatMenuSubButtonReq WeChatMenuSubButtonReq : WeChatMenuButtonReq
+						.getListWeChatMenuSubButtonReq()) {
+					if (StringUtils
+							.isNotBlank(WeChatMenuSubButtonReq.getType())) {
+						WeChatMenuSubButtonReq.setType(
+								WeChatMenuSubButtonReq.getType().toLowerCase());
 					}
 				}
 			}
 		}
-		map.put("button", listWeChatMenuButton);
+		map.put("button", listWeChatMenuButtonReq);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
-		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMenuResult.class,
+		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMenuResp.class,
 				url, postValue, "<chink工具包-素材模块-微信自定义菜单创建接口>").getErrorInfo();
 	}
 
@@ -83,13 +81,13 @@ public final class ChinkWeChatMenuUtils {
 	 * @since 2020/12/28 9:43
 	 */
 
-	public static WeChatMenuResult getCurrentSelfMenuInfo(String accessToken)
+	public static WeChatMenuResp getCurrentSelfMenuInfo(String accessToken)
 			throws IOException, NoSuchAlgorithmException,
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
 		String url = "https://api.weixin.qq.com/cgi-bin/get_current_selfmenu_info?access_token="
 				+ accessToken;
-		return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatMenuResult.class,
+		return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatMenuResp.class,
 				url, "<chink工具包-素材模块-微信自定义菜单查询接口>");
 	}
 
@@ -108,8 +106,10 @@ public final class ChinkWeChatMenuUtils {
 			InstantiationException, IllegalAccessException {
 		String url = "https://api.weixin.qq.com/cgi-bin/menu/delete?access_token="
 				+ accessToken;
-		return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatCommonResp.class,
-				url, "<chink工具包-素材模块-微信自定义菜单删除接口>").getErrorInfo();
+		return ChinkWeChatSendRequestUtils
+				.sendGetRequest(WeChatCommonResp.class, url,
+						"<chink工具包-素材模块-微信自定义菜单删除接口>")
+				.getErrorInfo();
 	}
 
 	// -----------------------个性化菜单-----------------------
@@ -118,26 +118,26 @@ public final class ChinkWeChatMenuUtils {
 	 *
 	 * @param accessToken
 	 *            accessToken
-	 * @param listWeChatMenuButton
-	 *            listWeChatMenuButton
-	 * @param weChatMenuMatchrule
+	 * @param listWeChatMenuButtonReq
+	 *            listWeChatMenuButtonReq
+	 * @param weChatMenuMatchruleReq
 	 *            weChatMenuIndividual
 	 * @return com.liuchink.chinkutils.menu.bean.WeChatMenuResult
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
-	public static WeChatMenuResult createIndividualMenu(String accessToken,
-			List<WeChatMenuButton> listWeChatMenuButton,
-			WeChatMenuMatchrule weChatMenuMatchrule) throws IOException,
+	public static WeChatMenuResp createIndividualMenu(String accessToken,
+			List<WeChatMenuButtonReq> listWeChatMenuButtonReq,
+			WeChatMenuMatchruleReq weChatMenuMatchruleReq) throws IOException,
 			NoSuchAlgorithmException, KeyManagementException,
 			InstantiationException, IllegalAccessException {
 		String url = "https://api.weixin.qq.com/cgi-bin/menu/addconditional?access_token="
 				+ accessToken;
 		Map<String, Object> map = Maps.newHashMap();
-		map.put("button", listWeChatMenuButton);
-		map.put("matchrule", weChatMenuMatchrule);
+		map.put("button", listWeChatMenuButtonReq);
+		map.put("matchrule", weChatMenuMatchruleReq);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
-		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMenuResult.class,
+		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMenuResp.class,
 				url, postValue, "<chink工具包-素材模块-微信创建个性化菜单>");
 	}
 
@@ -161,7 +161,7 @@ public final class ChinkWeChatMenuUtils {
 		Map<String, String> map = Maps.newHashMap();
 		map.put("menuid", menuId);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
-		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMenuResult.class,
+		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMenuResp.class,
 				url, postValue, "<chink工具包-素材模块-微信删除个性化菜单>").getErrorInfo();
 	}
 
@@ -176,8 +176,8 @@ public final class ChinkWeChatMenuUtils {
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
-	public static WeChatTestMenuResult testIndividualMenu(String accessToken,
-			String userId) throws IOException, NoSuchAlgorithmException,
+	public static WeChatTestMenuResp testIndividualMenu(String accessToken,
+														String userId) throws IOException, NoSuchAlgorithmException,
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
 		String url = "https://api.weixin.qq.com/cgi-bin/menu/trymatch?access_token="
@@ -186,7 +186,7 @@ public final class ChinkWeChatMenuUtils {
 		map.put("user_id", userId);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
-				WeChatTestMenuResult.class, url, postValue,
+				WeChatTestMenuResp.class, url, postValue,
 				"<chink工具包-素材模块-微信测试个性化菜单匹配结果>");
 	}
 }
