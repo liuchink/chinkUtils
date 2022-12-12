@@ -204,7 +204,16 @@ public class MyTest {
 		int i = ChinkDateOperationUtils.betweenSecond(startTime, endTime);
 		System.out.println(i);
 	}
-
+	@Test
+	public void test16() {
+		String str = "The IMPU or PUSI already associate with the specified shared iFC.";
+		System.out.println(str.contains("The IMPU or PUSI"));
+	}
+	@Test
+	public void test17() {
+		String str = "The IMPU or PUSI does not exist or the user is not associated with the specified shared iFC.";
+		System.out.println(str.contains("The IMPU or PUSI"));
+	}
 	@Data
 	public class MyClass {
 		private String name;
