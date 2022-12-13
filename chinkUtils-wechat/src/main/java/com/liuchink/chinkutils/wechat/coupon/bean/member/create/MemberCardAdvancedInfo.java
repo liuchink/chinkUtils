@@ -17,5 +17,4 @@ import lombok.ToString;
 @Data
 @ToString(callSuper = true)
 public class MemberCardAdvancedInfo extends WeChatCouponAdvancedInfo {
-    private static final long serialVersionUID = -5525070584861731501L;
 }

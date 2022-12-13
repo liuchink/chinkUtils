@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.baidu.bean.geocoding;
 
-import java.io.Serializable;
-
 import lombok.Data;
 
 /**
@@ -10,7 +8,6 @@ import lombok.Data;
  */
 @Data
 public class ReverseGeocodingRespRoads  {
-	private static final long serialVersionUID = 7348999176354337307L;
 	private String name;
 	private String distance;
 }

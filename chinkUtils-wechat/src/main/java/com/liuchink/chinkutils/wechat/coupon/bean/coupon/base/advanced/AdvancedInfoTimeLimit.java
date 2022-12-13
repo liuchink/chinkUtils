@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.wechat.coupon.bean.coupon.base.advanced;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 
 import lombok.Data;
@@ -14,7 +12,6 @@ import lombok.Data;
  */
 @Data
 public class AdvancedInfoTimeLimit  {
-	private static final long serialVersionUID = -5169952598908967393L;
 	@JSONField(name = "type")
 	private String type;
 	@JSONField(name = "begin_hour")

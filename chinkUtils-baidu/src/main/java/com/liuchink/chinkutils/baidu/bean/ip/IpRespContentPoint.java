@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.baidu.bean.ip;
 
-import java.io.Serializable;
-
 import lombok.Data;
 
 /**
@@ -10,7 +8,6 @@ import lombok.Data;
  */
 @Data
 public class IpRespContentPoint  {
-    private static final long serialVersionUID = -1719761766991035369L;
     private String x;
     private String y;
 }

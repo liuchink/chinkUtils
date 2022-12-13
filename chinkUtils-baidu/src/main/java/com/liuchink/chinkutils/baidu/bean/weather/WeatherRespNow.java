@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.baidu.bean.weather;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 
 import lombok.Data;
@@ -12,7 +10,6 @@ import lombok.Data;
  */
 @Data
 public class WeatherRespNow  {
-	private static final long serialVersionUID = -5375468785150558555L;
 	private String temp;
 	@JSONField(name = "feels_like")
 	private String feelsLike;

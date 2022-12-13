@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.wechat.coupon.bean.member.activate;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 
 import lombok.Data;
@@ -11,21 +9,20 @@ import lombok.Data;
  * @since 2018/7/18 16:49
  */
 @Data
-public class ActivateMemberOpenCardField  {
-	private static final long serialVersionUID = 4606230585566014120L;
+public class ActivateMemberOpenCardField {
 
 	public ActivateMemberOpenCardField() {
-		this.activateMemberServiceStatement = new ActivateMemberServiceStatement();
-		this.activateMemberBindOldCard = new ActivateMemberBindOldCard();
-		this.activateMemberRequiredForm = new ActivateMemberRequiredForm();
+		this.serviceStatement = new ActivateMemberServiceStatement();
+		this.bindOldCard = new ActivateMemberBindOldCard();
+		this.requiredForm = new ActivateMemberRequiredForm();
 	}
 
 	@JSONField(name = "card_id")
 	private String cardId;
 	@JSONField(name = "service_statement")
-	private ActivateMemberServiceStatement activateMemberServiceStatement;
+	private ActivateMemberServiceStatement serviceStatement;
 	@JSONField(name = "bind_old_card")
-	private ActivateMemberBindOldCard activateMemberBindOldCard;
+	private ActivateMemberBindOldCard bindOldCard;
 	@JSONField(name = "required_form")
-	private ActivateMemberRequiredForm activateMemberRequiredForm;
+	private ActivateMemberRequiredForm requiredForm;
 }

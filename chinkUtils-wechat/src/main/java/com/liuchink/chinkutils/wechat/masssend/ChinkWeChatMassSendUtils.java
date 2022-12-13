@@ -9,12 +9,12 @@ import com.google.common.collect.Maps;
 import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
 import com.liuchink.chinkutils.wechat.common.bean.ErrorInfo;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
-import com.liuchink.chinkutils.wechat.masssend.bean.WeChatMassResp;
-import com.liuchink.chinkutils.wechat.masssend.bean.WeChatMassSpeedResp;
-import com.liuchink.chinkutils.wechat.masssend.send.WeChatMassOpenIdMsgReq;
-import com.liuchink.chinkutils.wechat.masssend.send.WeChatMassPreviewMsgReq;
-import com.liuchink.chinkutils.wechat.masssend.send.WeChatMassTagMsgReq;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
+import com.liuchink.chinkutils.wechat.masssend.bean.WeChatMassResult;
+import com.liuchink.chinkutils.wechat.masssend.bean.WeChatMassSpeedResult;
+import com.liuchink.chinkutils.wechat.masssend.send.WeChatMassOpenIdMsg;
+import com.liuchink.chinkutils.wechat.masssend.send.WeChatMassPreviewMsg;
+import com.liuchink.chinkutils.wechat.masssend.send.WeChatMassTagMsg;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -53,15 +53,15 @@ public final class ChinkWeChatMassSendUtils {
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
-	public static WeChatMassResp sendMessageByTag(String accessToken,
-			WeChatMassTagMsgReq weChatMassTagMsg) throws IOException,
+	public static WeChatMassResult sendMessageByTag(String accessToken,
+			WeChatMassTagMsg weChatMassTagMsg) throws IOException,
 			NoSuchAlgorithmException, KeyManagementException,
 			InstantiationException, IllegalAccessException {
 		String url = "https://api.weixin.qq.com/cgi-bin/message/mass/sendall?access_token="
 				+ accessToken;
 		String postValue = ChinkFastJsonUtils
 				.toJsonStringByNoNull(weChatMassTagMsg);
-		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMassResp.class,
+		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMassResult.class,
 				url, postValue, "<chink工具包-群发模块-根据标签进行群发>");
 	}
 
@@ -70,7 +70,7 @@ public final class ChinkWeChatMassSendUtils {
 	 *
 	 * @param accessToken
 	 *            accessToken
-	 * @param weChatMassOpenIdMsgReq
+	 * @param weChatMassOpenIdMsg
 	 *            weChatMassOpenIdMsg
 	 * @throws IOException
 	 *             IOException
@@ -88,19 +88,19 @@ public final class ChinkWeChatMassSendUtils {
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
-	public static WeChatMassResp sendMessageByOpenId(String accessToken,
-			WeChatMassOpenIdMsgReq weChatMassOpenIdMsgReq) throws IOException,
+	public static WeChatMassResult sendMessageByOpenId(String accessToken,
+			WeChatMassOpenIdMsg weChatMassOpenIdMsg) throws IOException,
 			NoSuchAlgorithmException, KeyManagementException,
 			InstantiationException, IllegalAccessException {
 		String url = "https://api.weixin.qq.com/cgi-bin/message/mass/send?access_token="
 				+ accessToken;
 		// 解决微信openid群发要求群发数量必须大于1的问题
-		if (weChatMassOpenIdMsgReq.getListOpenId().size() == 1) {
-			weChatMassOpenIdMsgReq.getListOpenId().add("");
+		if (weChatMassOpenIdMsg.getToUser().size() == 1) {
+			weChatMassOpenIdMsg.getToUser().add("");
 		}
 		String postValue = ChinkFastJsonUtils
-				.toJsonStringByNoNull(weChatMassOpenIdMsgReq);
-		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMassResp.class,
+				.toJsonStringByNoNull(weChatMassOpenIdMsg);
+		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMassResult.class,
 				url, postValue, "<chink工具包-群发模块-根据openId列表群发>");
 	}
 
@@ -140,7 +140,7 @@ public final class ChinkWeChatMassSendUtils {
 		map.put("article_idx", articleIdx);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils
-				.sendPostRequest(WeChatCommonResp.class, url, postValue,
+				.sendPostRequest(WeChatCommonResult.class, url, postValue,
 						"<chink工具包-群发模块-删除群发>")
 				.getErrorInfo();
 	}
@@ -150,7 +150,7 @@ public final class ChinkWeChatMassSendUtils {
 	 *
 	 * @param accessToken
 	 *            accessToken
-	 * @param weChatMassPreviewMsgReq
+	 * @param weChatMassPreviewMsg
 	 *            weChatMassPreviewMsg
 	 * @throws IOException
 	 *             IOException
@@ -168,16 +168,16 @@ public final class ChinkWeChatMassSendUtils {
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
-	public static WeChatMassResp previewMessage(String accessToken,
-			WeChatMassPreviewMsgReq weChatMassPreviewMsgReq)
+	public static WeChatMassResult previewMessage(String accessToken,
+			WeChatMassPreviewMsg weChatMassPreviewMsg)
 			throws NoSuchAlgorithmException, IOException,
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
 		String url = "https://api.weixin.qq.com/cgi-bin/message/mass/preview?access_token="
 				+ accessToken;
 		String postValue = ChinkFastJsonUtils
-				.toJsonStringByNoNull(weChatMassPreviewMsgReq);
-		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMassResp.class,
+				.toJsonStringByNoNull(weChatMassPreviewMsg);
+		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMassResult.class,
 				url, postValue, "<chink工具包-群发模块-预览接口>");
 	}
 
@@ -200,11 +200,11 @@ public final class ChinkWeChatMassSendUtils {
 	 *             InstantiationException
 	 * @throws IllegalAccessException
 	 *             IllegalAccessException
-	 * @return com.liuchink.chinkutils.wechat.masssend.Resp.WeChatMassResp
+	 * @return com.liuchink.chinkutils.wechat.masssend.Resp.WeChatMassResult
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
-	public static WeChatMassResp getMessageStatus(String accessToken,
+	public static WeChatMassResult getMessageStatus(String accessToken,
 			String msgId) throws NoSuchAlgorithmException, IOException,
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
@@ -213,7 +213,7 @@ public final class ChinkWeChatMassSendUtils {
 		Map<String, String> map = Maps.newHashMap();
 		map.put("msg_id", msgId);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
-		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMassResp.class,
+		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMassResult.class,
 				url, postValue, "<chink工具包-群发模块-查询群发消息发送状态>");
 	}
 
@@ -234,18 +234,18 @@ public final class ChinkWeChatMassSendUtils {
 	 *             InstantiationException
 	 * @throws IllegalAccessException
 	 *             IllegalAccessException
-	 * @return com.liuchink.chinkutils.wechat.masssend.Resp.WeChatMassSpeedResp
+	 * @return com.liuchink.chinkutils.wechat.masssend.Resp.WeChatMassSpeedResult
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
-	public static WeChatMassSpeedResp getSpeed(String accessToken)
+	public static WeChatMassSpeedResult getSpeed(String accessToken)
 			throws NoSuchAlgorithmException, IOException,
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
 		String url = "https://api.weixin.qq.com/cgi-bin/message/mass/speed/get?access_token="
 				+ accessToken;
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
-				WeChatMassSpeedResp.class, url, null, "<chink工具包-群发模块-获取发送速度>");
+				WeChatMassSpeedResult.class, url, null, "<chink工具包-群发模块-获取发送速度>");
 	}
 
 	/**
@@ -280,7 +280,7 @@ public final class ChinkWeChatMassSendUtils {
 		Map<String, Integer> map = Maps.newHashMap();
 		map.put("speed", speed);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
-		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMassResp.class,
+		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMassResult.class,
 				url, postValue, "<chink工具包-群发模块-设置发送速度>").getErrorInfo();
 	}
 }

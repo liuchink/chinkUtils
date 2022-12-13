@@ -4,7 +4,7 @@ import java.util.List;
 
 import com.alibaba.fastjson.annotation.JSONField;
 import com.google.common.collect.Lists;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -17,15 +17,14 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class GetUserCouponResult extends WeChatCommonResp {
-	private static final long serialVersionUID = -1441479860758927513L;
+public class GetUserCouponResult extends WeChatCommonResult {
 
 	public GetUserCouponResult() {
-		this.listGetUserCouponResultCardList = Lists.newArrayList();
+		this.cardList = Lists.newArrayList();
 	}
 
 	@JSONField(name = "card_list")
-	private List<GetUserCouponResultCardList> listGetUserCouponResultCardList;
+	private List<GetUserCouponResultCardList> cardList;
 	@JSONField(name = "has_share_card")
 	private Boolean hasShareCard;
 }

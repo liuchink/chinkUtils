@@ -12,7 +12,6 @@ import lombok.Data;
  */
 @Data
 public class PlaceSearchRespDetail  {
-	private static final long serialVersionUID = 4086832737419185096L;
 	private String distance;
 	private String type;
 	private String tag;

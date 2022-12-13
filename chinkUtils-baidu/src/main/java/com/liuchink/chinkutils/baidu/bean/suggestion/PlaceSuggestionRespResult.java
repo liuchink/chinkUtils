@@ -1,6 +1,5 @@
 package com.liuchink.chinkutils.baidu.bean.suggestion;
 
-import java.io.Serializable;
 import java.util.List;
 
 import com.alibaba.fastjson.annotation.JSONField;
@@ -15,10 +14,9 @@ import lombok.Data;
  */
 @Data
 public class PlaceSuggestionRespResult  {
-	private static final long serialVersionUID = 1676552694729262052L;
 
 	public PlaceSuggestionRespResult() {
-		this.listPlaceSuggestionRespChildren = Lists.newArrayList();
+		this.children = Lists.newArrayList();
 	}
 
 	private String total;
@@ -34,5 +32,5 @@ public class PlaceSuggestionRespResult  {
 	private String tag;
 	private String address;
 	@JSONField(name = "children")
-	private List<PlaceSuggestionRespChildren> listPlaceSuggestionRespChildren;
+	private List<PlaceSuggestionRespChildren> children;
 }

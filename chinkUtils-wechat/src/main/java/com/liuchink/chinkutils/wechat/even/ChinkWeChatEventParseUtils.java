@@ -1,6 +1,6 @@
 package com.liuchink.chinkutils.wechat.even;
 
-import com.liuchink.chinkutils.wechat.even.bean.base.WeChatBaseEventReq;
+import com.liuchink.chinkutils.wechat.even.bean.base.WeChatBaseEventResult;
 import com.liuchink.chinkutils.xml.ChinkXmlUtils;
 
 import lombok.extern.slf4j.Slf4j;
@@ -25,7 +25,7 @@ public class ChinkWeChatEventParseUtils {
 	 * @author liugang
 	 * @since  2019/4/24 22:10
 	 */
-	public static <T extends WeChatBaseEventReq> T parseEvent(String xml,
+	public static <T extends WeChatBaseEventResult> T parseEvent(String xml,
 			Class<T> tClass) {
 		return ChinkXmlUtils.xmlToBean(xml, tClass);
 	}

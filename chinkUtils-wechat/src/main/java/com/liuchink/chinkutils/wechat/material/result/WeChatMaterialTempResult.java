@@ -1,7 +1,7 @@
 package com.liuchink.chinkutils.wechat.material.result;
 
 import com.alibaba.fastjson.annotation.JSONField;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -16,8 +16,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class WeChatMaterialTempResult extends WeChatCommonResp {
-	private static final long serialVersionUID = -6245724182980911259L;
+public class WeChatMaterialTempResult extends WeChatCommonResult {
 	@JSONField(name = "type")
 	private String type;
 	@JSONField(name = "media_id")

@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.wechat.passivity.bean;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 
 import lombok.Data;
@@ -13,7 +11,6 @@ import lombok.Data;
 @Data
 public class WeChatPassivityNewsMsgArticle  {
 
-	private static final long serialVersionUID = -6469131031701508798L;
 	@JSONField(name = "title")
 	private String title;
 	@JSONField(name = "description")

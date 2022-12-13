@@ -6,8 +6,8 @@ import java.security.NoSuchAlgorithmException;
 
 import org.junit.Test;
 
-import com.liuchink.chinkutils.wechat.mini.qrcode.bean.WeChatMiniGetQrCodeReq;
-import com.liuchink.chinkutils.wechat.mini.qrcode.bean.WeChatMiniGetQrCodeResp;
+import com.liuchink.chinkutils.wechat.mini.qrcode.bean.WeChatMiniGetQrCode;
+import com.liuchink.chinkutils.wechat.mini.qrcode.bean.WeChatMiniGetQrCodeResult;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -22,10 +22,10 @@ public class ChinkWeChatMiniCodeUtilsTest {
 	@Test
 	public void getQrCode() throws NoSuchAlgorithmException, IOException,
 			KeyManagementException {
-		WeChatMiniGetQrCodeReq getQrCodeReq = new WeChatMiniGetQrCodeReq();
+		WeChatMiniGetQrCode getQrCodeReq = new WeChatMiniGetQrCode();
 		getQrCodeReq.setPath("/page/info");
 		getQrCodeReq.setWidth(100);
-		final WeChatMiniGetQrCodeResp getQrCodeResp = ChinkWeChatMiniQrCodeUtils
+		final WeChatMiniGetQrCodeResult getQrCodeResp = ChinkWeChatMiniQrCodeUtils
 				.getQrCode(accessToken, getQrCodeReq);
 		log.info("getQRCode:{}", getQrCodeResp);
 	}

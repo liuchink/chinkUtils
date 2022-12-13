@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.wechat.passivity.bean;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 
 import lombok.Data;
@@ -14,16 +12,15 @@ import lombok.Data;
  */
 @Data
 public class WeChatPassivityBaseMsg  {
-	private static final long serialVersionUID = 6019830774747059059L;
 
 	public WeChatPassivityBaseMsg() {
-		this.weChatPassivityTextMsg = new WeChatPassivityTextMsg();
-		this.weChatPassivityImageMsg = new WeChatPassivityImageMsg();
-		this.weChatPassivityVoiceMsg = new WeChatPassivityVoiceMsg();
-		this.weChatPassivityVideoMsg = new WeChatPassivityVideoMsg();
-		this.weChatPassivityMusicMsg = new WeChatPassivityMusicMsg();
-		this.weChatPassivityNewsMsg = new WeChatPassivityNewsMsg();
-		this.weChatPassivityMpNewsMsg = new WeChatPassivityMpNewsMsg();
+		this.text = new WeChatPassivityTextMsg();
+		this.image = new WeChatPassivityImageMsg();
+		this.voice = new WeChatPassivityVoiceMsg();
+		this.video = new WeChatPassivityVideoMsg();
+		this.music = new WeChatPassivityMusicMsg();
+		this.news = new WeChatPassivityNewsMsg();
+		this.mpnews = new WeChatPassivityMpNewsMsg();
 	}
 
 	@JSONField(name = "touser")
@@ -31,17 +28,17 @@ public class WeChatPassivityBaseMsg  {
 	@JSONField(name = "msgtype")
 	private String msgtype;
 	@JSONField(name = "text")
-	private WeChatPassivityTextMsg weChatPassivityTextMsg;
+	private WeChatPassivityTextMsg text;
 	@JSONField(name = "image")
-	private WeChatPassivityImageMsg weChatPassivityImageMsg;
+	private WeChatPassivityImageMsg image;
 	@JSONField(name = "voice")
-	private WeChatPassivityVoiceMsg weChatPassivityVoiceMsg;
+	private WeChatPassivityVoiceMsg voice;
 	@JSONField(name = "video")
-	private WeChatPassivityVideoMsg weChatPassivityVideoMsg;
+	private WeChatPassivityVideoMsg video;
 	@JSONField(name = "music")
-	private WeChatPassivityMusicMsg weChatPassivityMusicMsg;
+	private WeChatPassivityMusicMsg music;
 	@JSONField(name = "news")
-	private WeChatPassivityNewsMsg weChatPassivityNewsMsg;
+	private WeChatPassivityNewsMsg news;
 	@JSONField(name = "mpnews")
-	private WeChatPassivityMpNewsMsg weChatPassivityMpNewsMsg;
+	private WeChatPassivityMpNewsMsg mpnews;
 }

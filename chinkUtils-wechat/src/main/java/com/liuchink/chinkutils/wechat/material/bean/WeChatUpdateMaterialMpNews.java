@@ -1,6 +1,5 @@
 package com.liuchink.chinkutils.wechat.material.bean;
 
-import java.io.Serializable;
 import java.util.List;
 
 import com.alibaba.fastjson.annotation.JSONField;
@@ -13,16 +12,15 @@ import lombok.Data;
  * @since 2019/4/26 13:02
  */
 @Data
-public class WeChatUpdateMaterialMpNews  {
-	private static final long serialVersionUID = 6692187474583619094L;
+public class WeChatUpdateMaterialMpNews {
 	@JSONField(name = "media_id")
 	private String mediaId;
 	@JSONField(name = "index")
 	private String index;
 	@JSONField(name = "articles")
-	List<WeChatUpdateMaterialMpNewsArticle> listWeChatUpdateMaterialMpNewsArticle;
+	List<WeChatUpdateMaterialMpNewsArticle> articles;
 
 	public WeChatUpdateMaterialMpNews() {
-		this.listWeChatUpdateMaterialMpNewsArticle = Lists.newArrayList();
+		this.articles = Lists.newArrayList();
 	}
 }

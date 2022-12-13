@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.wechat.coupon.result;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 
 import lombok.Data;
@@ -12,7 +10,6 @@ import lombok.Data;
  */
 @Data
 public class MemberPayCouponResultFailMchidList  {
-	private static final long serialVersionUID = -3439203527631665642L;
 	@JSONField(name = "mchid")
 	private String mchId;
 	@JSONField(name = "errcode")

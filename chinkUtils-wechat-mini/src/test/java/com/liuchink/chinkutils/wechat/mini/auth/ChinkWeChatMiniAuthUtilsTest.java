@@ -6,8 +6,8 @@ import java.security.NoSuchAlgorithmException;
 
 import org.junit.Test;
 
-import com.liuchink.chinkutils.wechat.mini.auth.bean.WeChatMiniGetPluginOpenPidResp;
-import com.liuchink.chinkutils.wechat.mini.auth.bean.WeChatMiniGetUserPhoneNumberResp;
+import com.liuchink.chinkutils.wechat.mini.auth.bean.WeChatMiniGetPluginOpenPidResult;
+import com.liuchink.chinkutils.wechat.mini.auth.bean.WeChatMiniGetUserPhoneNumberResult;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -24,7 +24,7 @@ public class ChinkWeChatMiniAuthUtilsTest {
 	public void getPluginOpenPidResp() throws NoSuchAlgorithmException,
 			IOException, KeyManagementException, IllegalAccessException,
 			InstantiationException {
-		final WeChatMiniGetPluginOpenPidResp pluginOpenPidResp = ChinkWeChatMiniAuthUtils
+		final WeChatMiniGetPluginOpenPidResult pluginOpenPidResp = ChinkWeChatMiniAuthUtils
 				.getPluginOpenPidResp(accessToken, code);
 		log.info("getPluginOpenPidResp:{}", pluginOpenPidResp);
 	}
@@ -33,7 +33,7 @@ public class ChinkWeChatMiniAuthUtilsTest {
 	public void getUserPhoneNumber() throws NoSuchAlgorithmException,
 			IOException, KeyManagementException, IllegalAccessException,
 			InstantiationException {
-		final WeChatMiniGetUserPhoneNumberResp getUserPhoneNumberResp = ChinkWeChatMiniAuthUtils
+		final WeChatMiniGetUserPhoneNumberResult getUserPhoneNumberResp = ChinkWeChatMiniAuthUtils
 				.getUserPhoneNumber(accessToken, code);
 		log.info("getUserPhoneNumberResp:{}", getUserPhoneNumberResp);
 	}

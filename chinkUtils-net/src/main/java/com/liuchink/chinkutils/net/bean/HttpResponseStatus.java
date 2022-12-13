@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.net.bean;
 
-import java.io.Serializable;
-
 import lombok.Data;
 import okhttp3.Headers;
 
@@ -11,7 +9,6 @@ import okhttp3.Headers;
  */
 @Data
 public class HttpResponseStatus  {
-	private static final long serialVersionUID = 2158817454997580618L;
 	/**
 	 * 应答状态码
 	 */

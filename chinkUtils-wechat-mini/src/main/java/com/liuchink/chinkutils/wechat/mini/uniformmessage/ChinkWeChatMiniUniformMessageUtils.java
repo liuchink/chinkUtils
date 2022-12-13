@@ -6,10 +6,10 @@ import java.security.NoSuchAlgorithmException;
 
 import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
 import com.liuchink.chinkutils.wechat.mini.common.ChinkWeChatMiniSendRequestUtils;
-import com.liuchink.chinkutils.wechat.mini.uniformmessage.bean.WeChatMiniSendUniformMessageReq;
-import com.liuchink.chinkutils.wechat.mini.uniformmessage.bean.WeChatMiniSendUniformMessageResp;
-import com.liuchink.chinkutils.wechat.mini.uniformmessage.bean.WeChatSendMessageReq;
-import com.liuchink.chinkutils.wechat.mini.uniformmessage.bean.WeChatSendMessageResp;
+import com.liuchink.chinkutils.wechat.mini.uniformmessage.bean.WeChatMiniSendUniformMessage;
+import com.liuchink.chinkutils.wechat.mini.uniformmessage.bean.WeChatMiniSendUniformMessageResult;
+import com.liuchink.chinkutils.wechat.mini.uniformmessage.bean.WeChatSendMessage;
+import com.liuchink.chinkutils.wechat.mini.uniformmessage.bean.WeChatSendMessageResult;
 
 /**
  * 统一消息
@@ -24,24 +24,24 @@ public class ChinkWeChatMiniUniformMessageUtils {
 	 *
 	 * @param accessToken
 	 *            accessToken
-	 * @param weChatMiniSendUniformMessageReq
-	 *            weChatMiniSendUniformMessageReq
+	 * @param weChatMiniSendUniformMessage
+	 *            WeChatMiniSendUniformMessage
 	 *            com.liuchink.hcutils.wechat.mini.uniformmessage.bean.SendResult
 	 * @author liugang
 	 * @since 2021/12/28 13:07
 	 */
-	public WeChatMiniSendUniformMessageResp sendUniformMessage(
+	public WeChatMiniSendUniformMessageResult sendUniformMessage(
 			String accessToken,
-			WeChatMiniSendUniformMessageReq weChatMiniSendUniformMessageReq)
+			WeChatMiniSendUniformMessage weChatMiniSendUniformMessage)
 			throws NoSuchAlgorithmException, IOException,
 			KeyManagementException, IllegalAccessException,
 			InstantiationException {
 		String url = "https://api.weixin.qq.com/cgi-bin/message/wxopen/template/uniform_send?access_token="
 				+ accessToken;
 		return ChinkWeChatMiniSendRequestUtils.sendPostRequest(
-				WeChatMiniSendUniformMessageResp.class, url,
+				WeChatMiniSendUniformMessageResult.class, url,
 				ChinkFastJsonUtils
-						.toJsonString(weChatMiniSendUniformMessageReq),
+						.toJsonString(weChatMiniSendUniformMessage),
 				"<chink工具包-微信小程序-统一消息服务>");
 	}
 
@@ -57,15 +57,15 @@ public class ChinkWeChatMiniUniformMessageUtils {
 	 * @author liugang
 	 * @since 2021/12/28 13:07
 	 */
-	public WeChatSendMessageResp sendMessage(String accessToken,
-			WeChatSendMessageReq weChatMiniSendReq)
+	public WeChatSendMessageResult sendMessage(String accessToken,
+			WeChatSendMessage weChatMiniSendReq)
 			throws NoSuchAlgorithmException, IOException,
 			KeyManagementException, IllegalAccessException,
 			InstantiationException {
 		String url = "https://api.weixin.qq.com/cgi-bin/message/subscribe/send?access_token="
 				+ accessToken;
 		return ChinkWeChatMiniSendRequestUtils.sendPostRequest(
-				WeChatSendMessageResp.class, url,
+				WeChatSendMessageResult.class, url,
 				ChinkFastJsonUtils.toJsonString(weChatMiniSendReq),
 				"<chink工具包-微信小程序-发送订阅消息>");
 	}

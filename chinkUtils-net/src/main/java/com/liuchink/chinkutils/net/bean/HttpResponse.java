@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.net.bean;
 
-import java.io.Serializable;
-
 import lombok.Data;
 
 /**
@@ -10,7 +8,6 @@ import lombok.Data;
  */
 @Data
 public class HttpResponse  {
-	private static final long serialVersionUID = 1271945648806748570L;
 	private HttpResponseStatus status;
 	private HttpResponseResult result;
 

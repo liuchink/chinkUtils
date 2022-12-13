@@ -1,9 +1,7 @@
 package com.liuchink.chinkutils.baidu.bean.ip;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
-import com.liuchink.chinkutils.baidu.bean.BaiDuMapResp;
+import com.liuchink.chinkutils.baidu.bean.BaiDuMapResult;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -16,8 +14,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class IpResp extends BaiDuMapResp  {
-	private static final long serialVersionUID = -1719761766991035369L;
+public class IpResp extends BaiDuMapResult  {
 
 	private String address;
 	@JSONField(name = "content")

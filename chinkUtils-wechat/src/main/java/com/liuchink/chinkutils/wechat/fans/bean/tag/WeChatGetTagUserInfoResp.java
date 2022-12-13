@@ -2,7 +2,7 @@ package com.liuchink.chinkutils.wechat.fans.bean.tag;
 
 import com.alibaba.fastjson.annotation.JSONField;
 
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
@@ -14,7 +14,7 @@ import lombok.ToString;
 @Data
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
-public class WeChatGetTagUserInfoResp extends WeChatCommonResp {
+public class WeChatGetTagUserInfoResp extends WeChatCommonResult {
 	@JSONField(name = "count")
 	private Integer count;
 	@JSONField(name = "data")

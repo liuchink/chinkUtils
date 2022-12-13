@@ -4,7 +4,7 @@ import java.util.List;
 
 import com.alibaba.fastjson.annotation.JSONField;
 import com.google.common.collect.Lists;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -17,18 +17,17 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class MemberPayCouponResult extends WeChatCommonResp {
-	private static final long serialVersionUID = 9175643551068591249L;
+public class MemberPayCouponResult extends WeChatCommonResult {
 
 	public MemberPayCouponResult() {
-		this.listMemberPayCouponResultFailMchidList = Lists.newArrayList();
+		this.failMchidList = Lists.newArrayList();
 		this.listSuccMchid = Lists.newArrayList();
 	}
 
 	@JSONField(name = "rule_id")
 	private String ruleId;
 	@JSONField(name = "fail_mchid_list")
-	private List<MemberPayCouponResultFailMchidList> listMemberPayCouponResultFailMchidList;
+	private List<MemberPayCouponResultFailMchidList> failMchidList;
 	@JSONField(name = "succ_mchid_list")
 	private List<String> listSuccMchid;
 

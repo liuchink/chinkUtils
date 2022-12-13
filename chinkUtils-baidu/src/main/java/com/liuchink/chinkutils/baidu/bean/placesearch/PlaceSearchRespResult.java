@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.baidu.bean.placesearch;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 import com.liuchink.chinkutils.baidu.bean.BaiDuMapLocation;
 
@@ -13,7 +11,6 @@ import lombok.Data;
  */
 @Data
 public class PlaceSearchRespResult  {
-	private static final long serialVersionUID = 1358852518607665609L;
 
 	public PlaceSearchRespResult() {
 		this.baiDuMapLocation = new BaiDuMapLocation();

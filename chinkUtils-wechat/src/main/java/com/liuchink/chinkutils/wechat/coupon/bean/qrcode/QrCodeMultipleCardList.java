@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.wechat.coupon.bean.qrcode;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 
 import lombok.Data;
@@ -14,7 +12,6 @@ import lombok.Data;
  */
 @Data
 public class QrCodeMultipleCardList  {
-	private static final long serialVersionUID = -1081509036044320116L;
 	@JSONField(name = "card_id")
 	private String cardId;
 	@JSONField(name = "code")

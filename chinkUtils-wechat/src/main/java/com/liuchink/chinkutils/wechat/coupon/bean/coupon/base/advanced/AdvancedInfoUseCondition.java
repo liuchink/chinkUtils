@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.wechat.coupon.bean.coupon.base.advanced;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 
 import lombok.Data;
@@ -14,7 +12,6 @@ import lombok.Data;
  */
 @Data
 public class AdvancedInfoUseCondition  {
-	private static final long serialVersionUID = -5340191026400812719L;
 	@JSONField(name = "accept_category")
 	private String acceptCategory;
 	@JSONField(name = "reject_category")

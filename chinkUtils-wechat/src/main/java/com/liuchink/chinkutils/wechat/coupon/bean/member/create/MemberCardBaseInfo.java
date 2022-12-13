@@ -15,7 +15,7 @@ import lombok.EqualsAndHashCode;
 @EqualsAndHashCode(callSuper = true)
 @Data
 public class MemberCardBaseInfo extends WeChatCouponBaseInfo {
-	private static final long serialVersionUID = 3408731307892211588L;
+
 
 	public MemberCardBaseInfo() {
 		this.memberCardBaseInfoPayInfo = new MemberCardBaseInfoPayInfo();

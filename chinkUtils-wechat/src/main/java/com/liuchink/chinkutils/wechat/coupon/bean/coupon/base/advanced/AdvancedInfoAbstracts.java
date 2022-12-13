@@ -1,6 +1,5 @@
 package com.liuchink.chinkutils.wechat.coupon.bean.coupon.base.advanced;
 
-import java.io.Serializable;
 import java.util.List;
 
 import com.alibaba.fastjson.annotation.JSONField;
@@ -16,7 +15,6 @@ import lombok.Data;
  */
 @Data
 public class AdvancedInfoAbstracts  {
-	private static final long serialVersionUID = -3100769596287780880L;
 	@JSONField(name = "abstract")
 	private String abstracts;
 	@JSONField(name = "icon_url_list")

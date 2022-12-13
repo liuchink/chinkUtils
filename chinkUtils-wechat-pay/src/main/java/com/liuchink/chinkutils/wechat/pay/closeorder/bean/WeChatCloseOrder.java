@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.wechat.pay.closeorder.bean;
 
-import java.io.Serializable;
-
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 
 import lombok.Data;
@@ -12,7 +10,6 @@ import lombok.Data;
  */
 @Data
 public class WeChatCloseOrder  {
-	private static final long serialVersionUID = -5408400176012794353L;
 	@XStreamAlias("appid")
 	private String appId;
 	@XStreamAlias("mch_id")

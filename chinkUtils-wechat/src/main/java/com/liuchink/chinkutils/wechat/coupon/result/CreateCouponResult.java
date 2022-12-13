@@ -2,7 +2,7 @@ package com.liuchink.chinkutils.wechat.coupon.result;
 
 
 import com.alibaba.fastjson.annotation.JSONField;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -17,8 +17,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class CreateCouponResult extends WeChatCommonResp {
-	private static final long serialVersionUID = 8183470660556420431L;
+public class CreateCouponResult extends WeChatCommonResult {
 	/**
 	 * 卡券ID
 	 */

@@ -1,0 +1,20 @@
+package com.liuchink.chinkutils.wechat.mini.auth.bean;
+
+import com.alibaba.fastjson.annotation.JSONField;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
+
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
+
+/**
+ * @author 刘钢
+ * @since 2022/12/5 10:12
+ */
+@Data
+@ToString(callSuper = true)
+@EqualsAndHashCode(callSuper = true)
+public class WeChatMiniGetUserEncryptKeyResult extends WeChatCommonResult {
+	@JSONField(name = "key_info_list")
+	private WeChatMiniGetUserEncryptKeyInfoListResult keyInfoList;
+}

@@ -35,7 +35,7 @@ public class ChinkBaiDuMapIpUtils {
 	 *
 	 * @param ipReq
 	 *            ipReq
-	 * @return com.liuchink.chinkutils.baidu.map.bean.BaiDuMapResp
+	 * @return com.liuchink.chinkutils.baidu.map.bean.BaiDuMapResult
 	 * @author liugang
 	 * @since 2020/10/27 15:49
 	 */

@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.wechat.pay.refund.bean;
 
-import java.io.Serializable;
-
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 
 import lombok.Data;
@@ -12,7 +10,6 @@ import lombok.Data;
  */
 @Data
 public class WeChatApplyRefund  {
-	private static final long serialVersionUID = 4966084693677129271L;
 	@XStreamAlias("appid")
 	private String appId;
 	@XStreamAlias("mch_id")

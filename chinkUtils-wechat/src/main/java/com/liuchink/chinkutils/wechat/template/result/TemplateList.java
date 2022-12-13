@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.wechat.template.result;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 
 import lombok.Data;
@@ -14,7 +12,6 @@ import lombok.Data;
  */
 @Data
 public class TemplateList  {
-	private static final long serialVersionUID = 5387055849893372379L;
 	@JSONField(name = "template_id")
 	private String templateId;
 	@JSONField(name = "title")

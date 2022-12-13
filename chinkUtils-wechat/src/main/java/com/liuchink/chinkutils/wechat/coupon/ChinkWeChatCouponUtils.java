@@ -12,8 +12,8 @@ import com.google.common.collect.Maps;
 import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
 import com.liuchink.chinkutils.wechat.common.bean.ErrorInfo;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
-import com.liuchink.chinkutils.wechat.coupon.bean.category.CategoryResp;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
+import com.liuchink.chinkutils.wechat.coupon.bean.category.CategoryResult;
 import com.liuchink.chinkutils.wechat.coupon.bean.coupon.WeChatCoupon;
 import com.liuchink.chinkutils.wechat.coupon.bean.qrcode.QrCode;
 import com.liuchink.chinkutils.wechat.coupon.result.*;
@@ -127,7 +127,7 @@ public class ChinkWeChatCouponUtils {
 		map.put("is_open", isOpen);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils
-				.sendPostRequest(WeChatCommonResp.class, url, postValue,
+				.sendPostRequest(WeChatCommonResult.class, url, postValue,
 						"<chink工具包-卡券模块-设置买单>")
 				.getErrorInfo();
 	}
@@ -173,7 +173,7 @@ public class ChinkWeChatCouponUtils {
 		map.put("need_remark_amount", needRemarkAmount);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils
-				.sendPostRequest(WeChatCommonResp.class, url, postValue,
+				.sendPostRequest(WeChatCommonResult.class, url, postValue,
 						"<chink工具包-卡券模块-设置自助核销>")
 				.getErrorInfo();
 	}
@@ -352,7 +352,7 @@ public class ChinkWeChatCouponUtils {
 		map.put("card_id", cardId);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils
-				.sendPostRequest(WeChatCommonResp.class, url, postValue,
+				.sendPostRequest(WeChatCommonResult.class, url, postValue,
 						"<chink工具包-卡券模块-图文发送卡券>")
 				.getErrorInfo();
 	}
@@ -391,7 +391,7 @@ public class ChinkWeChatCouponUtils {
 		map.put("username", userId);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils
-				.sendPostRequest(WeChatCommonResp.class, url, postValue,
+				.sendPostRequest(WeChatCommonResult.class, url, postValue,
 						"<chink工具包-卡券模块-设置测试白名单>")
 				.getErrorInfo();
 	}
@@ -659,7 +659,7 @@ public class ChinkWeChatCouponUtils {
 		map.put("reduce_stock_value", reduceStockValue);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils
-				.sendPostRequest(WeChatCommonResp.class, url, postValue,
+				.sendPostRequest(WeChatCommonResult.class, url, postValue,
 						"<chink工具包-卡券模块-修改库存接口>")
 				.getErrorInfo();
 	}
@@ -701,7 +701,7 @@ public class ChinkWeChatCouponUtils {
 		map.put("new_code", newCode);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils
-				.sendPostRequest(WeChatCommonResp.class, url, postValue,
+				.sendPostRequest(WeChatCommonResult.class, url, postValue,
 						"<chink工具包-卡券模块-更改Code接口>")
 				.getErrorInfo();
 	}
@@ -737,7 +737,7 @@ public class ChinkWeChatCouponUtils {
 		map.put("card_id", cardId);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils
-				.sendPostRequest(WeChatCommonResp.class, url, postValue,
+				.sendPostRequest(WeChatCommonResult.class, url, postValue,
 						"<chink工具包-卡券模块-删除卡券>")
 				.getErrorInfo();
 	}
@@ -779,7 +779,7 @@ public class ChinkWeChatCouponUtils {
 		map.put("reason", reason);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils
-				.sendPostRequest(WeChatCommonResp.class, url, postValue,
+				.sendPostRequest(WeChatCommonResult.class, url, postValue,
 						"<chink工具包-卡券模块-设置卡券失效接口>")
 				.getErrorInfo();
 	}
@@ -845,13 +845,13 @@ public class ChinkWeChatCouponUtils {
 	 * @author liugang
 	 * @since 2018/7/19 17:21
 	 */
-	public static CategoryResp getApplyProtocol(String accessToken)
+	public static CategoryResult getApplyProtocol(String accessToken)
 			throws IOException, NoSuchAlgorithmException,
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
 		String url = "https://api.weixin.qq.com/card/getapplyprotocol?access_token="
 				+ accessToken;
-		return ChinkWeChatSendRequestUtils.sendGetRequest(CategoryResp.class,
+		return ChinkWeChatSendRequestUtils.sendGetRequest(CategoryResult.class,
 				url, "<chink工具包-卡券模块-卡券开放类目查询>");
 	}
 

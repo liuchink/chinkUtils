@@ -1,6 +1,5 @@
 package com.liuchink.chinkutils.wechat.passivity.bean;
 
-import java.io.Serializable;
 import java.util.List;
 
 import com.alibaba.fastjson.annotation.JSONField;
@@ -17,12 +16,11 @@ import lombok.Data;
 @Data
 public class WeChatPassivityNewsMsg  {
 
-	private static final long serialVersionUID = -4795329705689401045L;
 
 	@JSONField(name = "articles")
-	private List<WeChatPassivityNewsMsgArticle> listWeChatPassivityNewsMsgArticle;
+	private List<WeChatPassivityNewsMsgArticle> articles;
 
 	public WeChatPassivityNewsMsg() {
-		this.listWeChatPassivityNewsMsgArticle = Lists.newArrayList();
+		this.articles = Lists.newArrayList();
 	}
 }

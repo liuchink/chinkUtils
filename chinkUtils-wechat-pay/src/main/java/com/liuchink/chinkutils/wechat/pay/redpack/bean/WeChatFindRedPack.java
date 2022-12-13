@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.wechat.pay.redpack.bean;
 
-import java.io.Serializable;
-
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 
 import lombok.Data;
@@ -12,7 +10,6 @@ import lombok.Data;
  */
 @Data
 public class WeChatFindRedPack  {
-	private static final long serialVersionUID = -8267103147474179013L;
 	@XStreamAlias("nonce_str")
 	private String nonceStr;
 	@XStreamAlias("sign")

@@ -1,9 +1,8 @@
 package com.liuchink.chinkutils.baidu.bean.suggestion;
 
 import com.alibaba.fastjson.annotation.JSONField;
-import lombok.Data;
 
-import java.io.Serializable;
+import lombok.Data;
 
 /**
  * @author liugang
@@ -11,7 +10,6 @@ import java.io.Serializable;
  */
 @Data
 public class PlaceSuggestionReq  {
-	private static final long serialVersionUID = -6988578128510166969L;
 	@JSONField(name = "query")
 	private String query;
 	@JSONField(name = "region")

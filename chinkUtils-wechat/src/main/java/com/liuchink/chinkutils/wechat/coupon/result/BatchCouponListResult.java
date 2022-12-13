@@ -4,7 +4,7 @@ import java.util.List;
 
 import com.alibaba.fastjson.annotation.JSONField;
 import com.google.common.collect.Lists;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -17,8 +17,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class BatchCouponListResult extends WeChatCommonResp {
-	private static final long serialVersionUID = -1146601421516019455L;
+public class BatchCouponListResult extends WeChatCommonResult {
 
 	public BatchCouponListResult() {
 		this.listCardId = Lists.newArrayList();

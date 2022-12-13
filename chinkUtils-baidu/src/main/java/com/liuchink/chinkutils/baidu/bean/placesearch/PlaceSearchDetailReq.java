@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.baidu.bean.placesearch;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 
 import lombok.Data;
@@ -12,7 +10,6 @@ import lombok.Data;
  */
 @Data
 public class PlaceSearchDetailReq  {
-	private static final long serialVersionUID = -4581887014222735210L;
 	@JSONField(name = "uid")
 	private String uid;
 	@JSONField(name = "uids")

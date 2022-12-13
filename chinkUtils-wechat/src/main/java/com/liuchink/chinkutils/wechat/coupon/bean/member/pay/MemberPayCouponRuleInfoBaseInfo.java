@@ -1,6 +1,5 @@
 package com.liuchink.chinkutils.wechat.coupon.bean.member.pay;
 
-import java.io.Serializable;
 import java.util.List;
 
 import com.alibaba.fastjson.annotation.JSONField;
@@ -14,7 +13,7 @@ import lombok.Data;
  */
 @Data
 public class MemberPayCouponRuleInfoBaseInfo  {
-	private static final long serialVersionUID = 8519253141137825191L;
+
 
 	public MemberPayCouponRuleInfoBaseInfo() {
 		this.listmchid = Lists.newArrayList();

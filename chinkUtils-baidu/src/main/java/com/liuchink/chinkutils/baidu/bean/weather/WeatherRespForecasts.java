@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.baidu.bean.weather;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 
 import lombok.Data;
@@ -12,7 +10,6 @@ import lombok.Data;
  */
 @Data
 public class WeatherRespForecasts  {
-	private static final long serialVersionUID = -3328807997468770530L;
 	private String date;
 	private String week;
 	private String high;

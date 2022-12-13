@@ -1,6 +1,5 @@
 package com.liuchink.chinkutils.wechat.pay.callback.bean;
 
-import java.io.Serializable;
 import java.util.List;
 
 import com.google.common.collect.Lists;
@@ -14,7 +13,6 @@ import lombok.Data;
  */
 @Data
 public class WeChatPayCallBackResult  {
-	private static final long serialVersionUID = 6246561522069122798L;
 	@XStreamAlias("return_code")
 	private String returnCode;
 	@XStreamAlias("return_msg")

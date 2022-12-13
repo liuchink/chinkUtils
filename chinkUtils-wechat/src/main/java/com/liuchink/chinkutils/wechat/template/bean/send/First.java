@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.wechat.template.bean.send;
 
-import java.io.Serializable;
-
 import lombok.Data;
 
 /**
@@ -10,7 +8,6 @@ import lombok.Data;
  */
 @Data
 public class First  {
-	private static final long serialVersionUID = 6345116328387295119L;
 	private String value;
 	private String color;
 

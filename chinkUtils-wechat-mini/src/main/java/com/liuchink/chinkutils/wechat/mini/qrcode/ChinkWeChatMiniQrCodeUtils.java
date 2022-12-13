@@ -34,7 +34,7 @@ public class ChinkWeChatMiniQrCodeUtils {
 	 *
 	 * @param accessToken
 	 *            accessToken
-	 * @param weChatMiniGetQrCodeReq
+	 * @param weChatMiniGetQrCode
 	 *            getQrCodeReq
 	 * @return void
 	 * @throws NoSuchAlgorithmException
@@ -46,11 +46,11 @@ public class ChinkWeChatMiniQrCodeUtils {
 	 * @author liugang
 	 * @since 2020/10/27 16:08
 	 */
-	public static WeChatMiniGetQrCodeResp getQrCode(String accessToken,
-			WeChatMiniGetQrCodeReq weChatMiniGetQrCodeReq)
+	public static WeChatMiniGetQrCodeResult getQrCode(String accessToken,
+			WeChatMiniGetQrCode weChatMiniGetQrCode)
 			throws NoSuchAlgorithmException, IOException,
 			KeyManagementException {
-		return getQrCode(accessToken, weChatMiniGetQrCodeReq, null);
+		return getQrCode(accessToken, weChatMiniGetQrCode, null);
 	}
 
 	/**
@@ -58,7 +58,7 @@ public class ChinkWeChatMiniQrCodeUtils {
 	 *
 	 * @param accessToken
 	 *            accessToken
-	 * @param weChatMiniGetQrCodeReq
+	 * @param weChatMiniGetQrCode
 	 *            getQrCodeReq
 	 * @throws NoSuchAlgorithmException
 	 *             NoSuchAlgorithmException
@@ -70,30 +70,30 @@ public class ChinkWeChatMiniQrCodeUtils {
 	 * @author liugang
 	 * @since 2020/10/27 16:08
 	 */
-	public static WeChatMiniGetQrCodeResp getQrCode(String accessToken,
-			WeChatMiniGetQrCodeReq weChatMiniGetQrCodeReq, File file)
+	public static WeChatMiniGetQrCodeResult getQrCode(String accessToken,
+			WeChatMiniGetQrCode weChatMiniGetQrCode, File file)
 			throws NoSuchAlgorithmException, IOException,
 			KeyManagementException {
 		String url = "https://api.weixin.qq.com/wxa/getwxacode?access_token="
 				+ accessToken;
 		String postValue = ChinkFastJsonUtils
-				.toJsonString(weChatMiniGetQrCodeReq);
+				.toJsonString(weChatMiniGetQrCode);
 		log.debug("<chink工具包-微信小程序-小程序二维码>：请求内容：【{}】", postValue);
 		HttpResponse httpResponse = ChinkOkHttpUtils
 				.doHttpPostReturnBodyByte(url, postValue);
 		log.debug("<chink工具包-微信小程序-小程序二维码>：应答结果：【{}】",
 				Arrays.toString(httpResponse.getResult().getBodyByte()));
-		WeChatMiniGetQrCodeResp weChatMiniGetQrCodeResp = new WeChatMiniGetQrCodeResp();
-		weChatMiniGetQrCodeResp
+		WeChatMiniGetQrCodeResult weChatMiniGetQrCodeResult = new WeChatMiniGetQrCodeResult();
+		weChatMiniGetQrCodeResult
 				.setQrStr(httpResponse.getResult().getBodyByte());
-		weChatMiniGetQrCodeResp.setQrStrBase64(
-				new String(Base64.encode(weChatMiniGetQrCodeResp.getQrStr())));
+		weChatMiniGetQrCodeResult.setQrStrBase64(
+				new String(Base64.encode(weChatMiniGetQrCodeResult.getQrStr())));
 		if (file != null) {
-			ImgUtil.write(ImgUtil.toImage(weChatMiniGetQrCodeResp.getQrStr()),
+			ImgUtil.write(ImgUtil.toImage(weChatMiniGetQrCodeResult.getQrStr()),
 					file);
-			weChatMiniGetQrCodeResp.setFile(file);
+			weChatMiniGetQrCodeResult.setFile(file);
 		}
-		return weChatMiniGetQrCodeResp;
+		return weChatMiniGetQrCodeResult;
 	}
 
 	/**
@@ -101,7 +101,7 @@ public class ChinkWeChatMiniQrCodeUtils {
 	 *
 	 * @param accessToken
 	 *            accessToken
-	 * @param weChatMiniGetUnlimitedQrCodeReq
+	 * @param weChatMiniGetUnlimitedQrCode
 	 *            getUnlimitedQrCodeReq
 	 * @return void
 	 * @throws NoSuchAlgorithmException
@@ -113,12 +113,12 @@ public class ChinkWeChatMiniQrCodeUtils {
 	 * @author liugang
 	 * @since 2020/10/27 16:08
 	 */
-	public static WeChatMiniGetUnlimitedQrCodeResp getUnlimitedQrCode(
+	public static WeChatMiniGetUnlimitedQrCodeResult getUnlimitedQrCode(
 			String accessToken,
-			WeChatMiniGetUnlimitedQrCodeReq weChatMiniGetUnlimitedQrCodeReq)
+			WeChatMiniGetUnlimitedQrCode weChatMiniGetUnlimitedQrCode)
 			throws NoSuchAlgorithmException, IOException,
 			KeyManagementException {
-		return getUnlimitedQrCode(accessToken, weChatMiniGetUnlimitedQrCodeReq,
+		return getUnlimitedQrCode(accessToken, weChatMiniGetUnlimitedQrCode,
 				null);
 	}
 
@@ -127,7 +127,7 @@ public class ChinkWeChatMiniQrCodeUtils {
 	 *
 	 * @param accessToken
 	 *            accessToken
-	 * @param weChatMiniGetUnlimitedQrCodeReq
+	 * @param weChatMiniGetUnlimitedQrCode
 	 *            getUnlimitedQrCodeReq
 	 * @throws NoSuchAlgorithmException
 	 *             NoSuchAlgorithmException
@@ -139,31 +139,31 @@ public class ChinkWeChatMiniQrCodeUtils {
 	 * @author liugang
 	 * @since 2020/10/27 16:08
 	 */
-	public static WeChatMiniGetUnlimitedQrCodeResp getUnlimitedQrCode(
+	public static WeChatMiniGetUnlimitedQrCodeResult getUnlimitedQrCode(
 			String accessToken,
-			WeChatMiniGetUnlimitedQrCodeReq weChatMiniGetUnlimitedQrCodeReq,
+			WeChatMiniGetUnlimitedQrCode weChatMiniGetUnlimitedQrCode,
 			File file) throws NoSuchAlgorithmException, IOException,
 			KeyManagementException {
 		String url = "https://api.weixin.qq.com/wxa/getwxacodeunlimit?access_token="
 				+ accessToken;
 		String postValue = ChinkFastJsonUtils
-				.toJsonString(weChatMiniGetUnlimitedQrCodeReq);
+				.toJsonString(weChatMiniGetUnlimitedQrCode);
 		log.debug("<chink工具包-微信小程序-小程序二维码>：请求内容：【{}】", postValue);
 		HttpResponse httpResponse = ChinkOkHttpUtils
 				.doHttpPostReturnBodyByte(url, postValue);
 		log.debug("<chink工具包-微信小程序-小程序二维码>：应答结果：【{}】",
 				Arrays.toString(httpResponse.getResult().getBodyByte()));
-		WeChatMiniGetUnlimitedQrCodeResp weChatMiniGetUnlimitedQrCodeResp = new WeChatMiniGetUnlimitedQrCodeResp();
-		weChatMiniGetUnlimitedQrCodeResp
+		WeChatMiniGetUnlimitedQrCodeResult weChatMiniGetUnlimitedQrCodeResult = new WeChatMiniGetUnlimitedQrCodeResult();
+		weChatMiniGetUnlimitedQrCodeResult
 				.setQrStr(httpResponse.getResult().getBodyByte());
-		weChatMiniGetUnlimitedQrCodeResp.setQrStrBase64(new String(
-				Base64.encode(weChatMiniGetUnlimitedQrCodeResp.getQrStr())));
+		weChatMiniGetUnlimitedQrCodeResult.setQrStrBase64(new String(
+				Base64.encode(weChatMiniGetUnlimitedQrCodeResult.getQrStr())));
 		if (file != null) {
 			ImgUtil.write(ImgUtil.toImage(
-					weChatMiniGetUnlimitedQrCodeResp.getQrStr()), file);
-			weChatMiniGetUnlimitedQrCodeResp.setFile(file);
+					weChatMiniGetUnlimitedQrCodeResult.getQrStr()), file);
+			weChatMiniGetUnlimitedQrCodeResult.setFile(file);
 		}
-		return weChatMiniGetUnlimitedQrCodeResp;
+		return weChatMiniGetUnlimitedQrCodeResult;
 	}
 
 	/**
@@ -171,7 +171,7 @@ public class ChinkWeChatMiniQrCodeUtils {
 	 *
 	 * @param accessToken
 	 *            accessToken
-	 * @param weChatMiniCreateQrCodeReq
+	 * @param weChatMiniCreateQrCode
 	 *            createQrCodeReq
 	 * @return void
 	 * @throws NoSuchAlgorithmException
@@ -183,11 +183,11 @@ public class ChinkWeChatMiniQrCodeUtils {
 	 * @author liugang
 	 * @since 2020/10/27 16:08
 	 */
-	public static WeChatMiniCreateQrCodeResp createQrCode(String accessToken,
-			WeChatMiniCreateQrCodeReq weChatMiniCreateQrCodeReq)
+	public static WeChatMiniCreateQrCodeResult createQrCode(String accessToken,
+			WeChatMiniCreateQrCode weChatMiniCreateQrCode)
 			throws NoSuchAlgorithmException, IOException,
 			KeyManagementException {
-		return createQrCode(accessToken, weChatMiniCreateQrCodeReq, null);
+		return createQrCode(accessToken, weChatMiniCreateQrCode, null);
 	}
 
 	/**
@@ -195,7 +195,7 @@ public class ChinkWeChatMiniQrCodeUtils {
 	 *
 	 * @param accessToken
 	 *            accessToken
-	 * @param weChatMiniCreateQrCodeReq
+	 * @param weChatMiniCreateQrCode
 	 *            getUnlimitedQrCodeReq
 	 * @throws NoSuchAlgorithmException
 	 *             NoSuchAlgorithmException
@@ -207,30 +207,30 @@ public class ChinkWeChatMiniQrCodeUtils {
 	 * @author liugang
 	 * @since 2020/10/27 16:08
 	 */
-	public static WeChatMiniCreateQrCodeResp createQrCode(String accessToken,
-			WeChatMiniCreateQrCodeReq weChatMiniCreateQrCodeReq, File file)
+	public static WeChatMiniCreateQrCodeResult createQrCode(String accessToken,
+			WeChatMiniCreateQrCode weChatMiniCreateQrCode, File file)
 			throws NoSuchAlgorithmException, IOException,
 			KeyManagementException {
 		String url = "https://api.weixin.qq.com/cgi-bin/wxaapp/createwxaqrcode?access_token="
 				+ accessToken;
 		String postValue = ChinkFastJsonUtils
-				.toJsonString(weChatMiniCreateQrCodeReq);
+				.toJsonString(weChatMiniCreateQrCode);
 		log.debug("<chink工具包-微信小程序-小程序二维码>：请求内容：【{}】", postValue);
 		HttpResponse httpResponse = ChinkOkHttpUtils
 				.doHttpPostReturnBodyByte(url, postValue);
 		log.debug("<chink工具包-微信小程序-小程序二维码>：应答结果：【{}】",
 				Arrays.toString(httpResponse.getResult().getBodyByte()));
-		WeChatMiniCreateQrCodeResp weChatMiniCreateQrCodeResp = new WeChatMiniCreateQrCodeResp();
-		weChatMiniCreateQrCodeResp
+		WeChatMiniCreateQrCodeResult WeChatMiniCreateQrCodeResult = new WeChatMiniCreateQrCodeResult();
+		WeChatMiniCreateQrCodeResult
 				.setQrStr(httpResponse.getResult().getBodyByte());
-		weChatMiniCreateQrCodeResp.setQrStrBase64(new String(
-				Base64.encode(weChatMiniCreateQrCodeResp.getQrStr())));
+		WeChatMiniCreateQrCodeResult.setQrStrBase64(new String(
+				Base64.encode(WeChatMiniCreateQrCodeResult.getQrStr())));
 		if (file != null) {
 			ImgUtil.write(
-					ImgUtil.toImage(weChatMiniCreateQrCodeResp.getQrStr()),
+					ImgUtil.toImage(WeChatMiniCreateQrCodeResult.getQrStr()),
 					file);
-			weChatMiniCreateQrCodeResp.setFile(file);
+			WeChatMiniCreateQrCodeResult.setFile(file);
 		}
-		return weChatMiniCreateQrCodeResp;
+		return WeChatMiniCreateQrCodeResult;
 	}
 }

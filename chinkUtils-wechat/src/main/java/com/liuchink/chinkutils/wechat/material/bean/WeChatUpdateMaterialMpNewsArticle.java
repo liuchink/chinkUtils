@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.wechat.material.bean;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 
 import lombok.Data;
@@ -12,7 +10,6 @@ import lombok.Data;
  */
 @Data
 public class WeChatUpdateMaterialMpNewsArticle  {
-	private static final long serialVersionUID = 958165716860219884L;
 	@JSONField(name = "author")
 	private String author;
 	@JSONField(name = "title")

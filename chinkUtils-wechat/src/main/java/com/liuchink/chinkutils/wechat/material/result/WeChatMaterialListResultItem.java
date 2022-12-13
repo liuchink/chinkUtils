@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.wechat.material.result;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 
 import lombok.Data;
@@ -12,10 +10,9 @@ import lombok.Data;
  */
 @Data
 public class WeChatMaterialListResultItem  {
-	private static final long serialVersionUID = -3029267045431725473L;
 
 	public WeChatMaterialListResultItem() {
-		this.weChatMaterialListResultItemMpNews = new WeChatMaterialListResultItemMpNews();
+		this.content = new WeChatMaterialListResultItemMpNews();
 	}
 
 	@JSONField(name = "media_id")
@@ -27,5 +24,5 @@ public class WeChatMaterialListResultItem  {
 	@JSONField(name = "url")
 	private String url;
 	@JSONField(name = "content")
-	private WeChatMaterialListResultItemMpNews weChatMaterialListResultItemMpNews;
+	private WeChatMaterialListResultItemMpNews content;
 }

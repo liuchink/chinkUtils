@@ -7,7 +7,7 @@ import java.security.NoSuchAlgorithmException;
 import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
 import com.liuchink.chinkutils.wechat.common.bean.ErrorInfo;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
 import com.liuchink.chinkutils.wechat.passivity.bean.WeChatPassivityBaseMsg;
 
 import lombok.extern.slf4j.Slf4j;
@@ -56,7 +56,7 @@ public final class ChinkWeChatPassivityUtils {
 		String postValue = ChinkFastJsonUtils
 				.toJsonStringByNoNull(weChatPassivityBaseMsg);
 		return ChinkWeChatSendRequestUtils
-				.sendPostRequest(WeChatCommonResp.class, url, postValue,
+				.sendPostRequest(WeChatCommonResult.class, url, postValue,
 						"<chink工具包-消息模块-被动消息回复>")
 				.getErrorInfo();
 	}

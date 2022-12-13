@@ -10,7 +10,6 @@ import java.io.Serializable;
  */
 @Data
 public class IpReq  {
-    private static final long serialVersionUID = -1719761766991035369L;
     private String ip;
     private String ak;
     private String sn;

@@ -10,7 +10,7 @@ import lombok.Data;
  */
 @Data
 public class MemberCardBaseInfoPayInfo {
-	private static final long serialVersionUID = -2752681936950643225L;
+
 
 	public MemberCardBaseInfoPayInfo() {
 		this.memberCardBaseInfoPayInfoSwipeCard = new MemberCardBaseInfoPayInfoSwipeCard();

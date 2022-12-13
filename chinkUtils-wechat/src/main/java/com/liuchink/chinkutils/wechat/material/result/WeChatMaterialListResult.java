@@ -4,7 +4,7 @@ import java.util.List;
 
 import com.alibaba.fastjson.annotation.JSONField;
 import com.google.common.collect.Lists;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -17,11 +17,10 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class WeChatMaterialListResult extends WeChatCommonResp {
-	private static final long serialVersionUID = -1894642398174974983L;
+public class WeChatMaterialListResult extends WeChatCommonResult {
 
 	public WeChatMaterialListResult() {
-		this.listWeChatMaterialListResultItem = Lists.newArrayList();
+		this.item = Lists.newArrayList();
 	}
 
 	@JSONField(name = "total_count")
@@ -29,5 +28,5 @@ public class WeChatMaterialListResult extends WeChatCommonResp {
 	@JSONField(name = "item_count")
 	private String itemCount;
 	@JSONField(name = "item")
-	private List<WeChatMaterialListResultItem> listWeChatMaterialListResultItem;
+	private List<WeChatMaterialListResultItem> item;
 }

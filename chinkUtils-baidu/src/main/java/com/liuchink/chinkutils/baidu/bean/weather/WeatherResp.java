@@ -1,9 +1,8 @@
 package com.liuchink.chinkutils.baidu.bean.weather;
 
-import java.io.Serializable;
 import java.util.List;
 
-import com.liuchink.chinkutils.baidu.bean.BaiDuMapResp;
+import com.liuchink.chinkutils.baidu.bean.BaiDuMapResult;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -16,9 +15,8 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class WeatherResp<T> extends BaiDuMapResp  {
+public class WeatherResp<T> extends BaiDuMapResult  {
 
-	private static final long serialVersionUID = -4154200748149828155L;
 	private List<T> result;
 	private String xmlResult;
 }

@@ -22,59 +22,59 @@ public class ChinkWeChatTagUtilsTest {
 	public void createTag() throws IOException, NoSuchAlgorithmException,
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
-		WeChatCreateTagReq weChatCreateTagReq = new WeChatCreateTagReq();
-		WeChatCreateTagNameReq weChatCreateTagNameReq = new WeChatCreateTagNameReq();
-		weChatCreateTagNameReq.setName("黑龙江");
-		weChatCreateTagReq.setWeChatCreateTagNameReq(weChatCreateTagNameReq);
-		final WeChatCreateTagResp weChatCreateTagResp = ChinkWeChatTagUtils
-				.createTag(accessToken, weChatCreateTagReq);
-		log.info("weChatCreateTagResp:{}", weChatCreateTagResp);
+		WeChatCreateTag WeChatCreateTag = new WeChatCreateTag();
+		WeChatCreateTagName weChatCreateTagName = new WeChatCreateTagName();
+		weChatCreateTagName.setName("黑龙江");
+		WeChatCreateTag.setTag(weChatCreateTagName);
+		final WeChatCreateTagResult WeChatCreateTagResult = ChinkWeChatTagUtils
+				.createTag(accessToken, WeChatCreateTag);
+		log.info("WeChatCreateTagResult:{}", WeChatCreateTagResult);
 	}
 
 	@Test
 	public void getTag() throws IOException, NoSuchAlgorithmException,
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
-		final WeChatGetTagResp weChatGetTagResp = ChinkWeChatTagUtils
+		final WeChatGetTagResult WeChatGetTagResult = ChinkWeChatTagUtils
 				.getTag(accessToken);
-		log.info("weChatGetTagResp:{}", weChatGetTagResp);
+		log.info("WeChatGetTagResult:{}", WeChatGetTagResult);
 	}
 
 	@Test
 	public void updateTag() throws IOException, NoSuchAlgorithmException,
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
-		WeChatUpdateTagReq weChatUpdateTagReq = new WeChatUpdateTagReq();
-		WeChatUpdateTagIdReq weChatUpdateTagIdReq = new WeChatUpdateTagIdReq();
-		weChatUpdateTagIdReq.setId("100");
-		weChatUpdateTagIdReq.setName("哈尔滨123");
-		weChatUpdateTagReq.setWeChatUpdateTagIdReq(weChatUpdateTagIdReq);
+		WeChatUpdateTag weChatUpdateTag = new WeChatUpdateTag();
+		WeChatUpdateTagId WeChatUpdateTagId = new WeChatUpdateTagId();
+		WeChatUpdateTagId.setId("100");
+		WeChatUpdateTagId.setName("哈尔滨123");
+		weChatUpdateTag.setTag(WeChatUpdateTagId);
 		final WeChatUpdateTagResp weChatUpdateTagResp = ChinkWeChatTagUtils
-				.updateTag(accessToken, weChatUpdateTagReq);
-		log.info("weChatGetTagResp:{}", weChatUpdateTagResp);
+				.updateTag(accessToken, weChatUpdateTag);
+		log.info("WeChatGetTagResult:{}", weChatUpdateTagResp);
 	}
 
 	@Test
 	public void deleteTag() throws IOException, NoSuchAlgorithmException,
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
-		WeChatDeleteTagReq weChatDeleteTagReq = new WeChatDeleteTagReq();
-		WeChatDeleteTagIdResp weChatDeleteTagIdResp = new WeChatDeleteTagIdResp();
-		weChatDeleteTagIdResp.setId("100");
-		weChatDeleteTagReq.setWeChatDeleteTagIdResp(weChatDeleteTagIdResp);
-		final WeChatDeleteTagResp weChatDeleteTagResp = ChinkWeChatTagUtils
-				.deleteTag(accessToken, weChatDeleteTagReq);
-		log.info("weChatGetTagResp:{}", weChatDeleteTagResp);
+		WeChatDeleteTag WeChatDeleteTag = new WeChatDeleteTag();
+		WeChatDeleteTagId weChatDeleteTagId = new WeChatDeleteTagId();
+		weChatDeleteTagId.setId("100");
+		WeChatDeleteTag.setTag(weChatDeleteTagId);
+		final WeChatDeleteTagResult WeChatDeleteTagResult = ChinkWeChatTagUtils
+				.deleteTag(accessToken, WeChatDeleteTag);
+		log.info("WeChatGetTagResult:{}", WeChatDeleteTagResult);
 	}
 
 	@Test
 	public void getTagUserInfo() throws IOException, NoSuchAlgorithmException,
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
-		WeChatGetTagUserInfoReq weChatGetTagUserInfoReq = new WeChatGetTagUserInfoReq();
-		weChatGetTagUserInfoReq.setTagid("101");
+		WeChatGetTagUserInfo WeChatGetTagUserInfo = new WeChatGetTagUserInfo();
+		WeChatGetTagUserInfo.setTagid("101");
 		final WeChatGetTagUserInfoResp weChatGetTagUserInfoResp = ChinkWeChatTagUtils
-				.getTagUserInfo(accessToken, weChatGetTagUserInfoReq);
+				.getTagUserInfo(accessToken, WeChatGetTagUserInfo);
 		log.info("weChatGetTagUserInfoResp:{}", weChatGetTagUserInfoResp);
 	}
 
@@ -82,22 +82,22 @@ public class ChinkWeChatTagUtilsTest {
 	public void batchTagUserInfo() throws IOException, NoSuchAlgorithmException,
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
-		WeChatBatchMakeTagReq weChatBatchMakeTagReq = new WeChatBatchMakeTagReq();
+		WeChatBatchMakeTag weChatBatchMakeTag = new WeChatBatchMakeTag();
 		List<String> list = Lists.newArrayList();
 		list.add("oi2hs5vbsy5xdz-gMQWA9V7DWSI4");
-		weChatBatchMakeTagReq.setOpenidList(list);
-		weChatBatchMakeTagReq.setTagId("101");
-		final WeChatBatchMakeTagResp weChatBatchMakeTagResp = ChinkWeChatTagUtils
-				.batchTagUserInfo(accessToken, weChatBatchMakeTagReq);
-		log.info("weChatBatchMakeTagResp:{}", weChatBatchMakeTagResp);
+		weChatBatchMakeTag.setOpenidList(list);
+		weChatBatchMakeTag.setTagId("101");
+		final WeChatBatchMakeTagResult weChatBatchMakeTagResult = ChinkWeChatTagUtils
+				.batchTagUserInfo(accessToken, weChatBatchMakeTag);
+		log.info("weChatBatchMakeTagResult:{}", weChatBatchMakeTagResult);
 	}
 
 	@Test
 	public void getIdList() throws IOException, NoSuchAlgorithmException,
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
-		final WeChatGetGetIdListResp weChatGetGetIdListResp = ChinkWeChatTagUtils
+		final WeChatGetGetIdListResult WeChatGetGetIdListResult = ChinkWeChatTagUtils
 				.getIdList(accessToken, "oi2hs5vbsy5xdz-gMQWA9V7DWSI4");
-		log.info("weChatGetGetIdListResp:{}", weChatGetGetIdListResp);
+		log.info("WeChatGetGetIdListResult:{}", WeChatGetGetIdListResult);
 	}
 }

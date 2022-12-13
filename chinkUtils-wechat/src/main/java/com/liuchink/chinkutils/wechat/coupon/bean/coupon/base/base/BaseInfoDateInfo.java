@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.wechat.coupon.bean.coupon.base.base;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 
 import lombok.Data;
@@ -14,7 +12,6 @@ import lombok.Data;
  */
 @Data
 public class BaseInfoDateInfo  {
-	private static final long serialVersionUID = 4874455181092546636L;
 
 	@JSONField(name = "type")
 	private String type;

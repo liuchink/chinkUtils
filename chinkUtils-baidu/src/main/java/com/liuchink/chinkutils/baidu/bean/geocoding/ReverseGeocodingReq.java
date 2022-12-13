@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.baidu.bean.geocoding;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 
 import lombok.Data;
@@ -11,8 +9,7 @@ import lombok.Data;
  * @since 2020/10/27 15:41
  */
 @Data
-public class ReverseGeocodingReq  {
-	private static final long serialVersionUID = -1062254437151599403L;
+public class ReverseGeocodingReq {
 
 	private String location;
 	private String coordtype;

@@ -1,6 +1,5 @@
 package com.liuchink.chinkutils.wechat.coupon.bean.member.activate;
 
-import java.io.Serializable;
 import java.util.List;
 
 import com.alibaba.fastjson.annotation.JSONField;
@@ -14,7 +13,7 @@ import lombok.Data;
  */
 @Data
 public class ActivateMemberRequiredFormRichFieldList  {
-	private static final long serialVersionUID = 1322703277526828406L;
+
 
 	public ActivateMemberRequiredFormRichFieldList() {
 		this.listValues = Lists.newArrayList();

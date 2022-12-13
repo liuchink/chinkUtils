@@ -1,9 +1,8 @@
 package com.liuchink.chinkutils.baidu.bean.suggestion;
 
-import java.io.Serializable;
 import java.util.List;
 
-import com.liuchink.chinkutils.baidu.bean.BaiDuMapResp;
+import com.liuchink.chinkutils.baidu.bean.BaiDuMapResult;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -16,9 +15,8 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class PlaceSuggestionResp<T> extends BaiDuMapResp
+public class PlaceSuggestionResp<T> extends BaiDuMapResult
 		 {
-	private static final long serialVersionUID = 1676552694729262052L;
 	private List<T> result;
 	private String xmlResult;
 }

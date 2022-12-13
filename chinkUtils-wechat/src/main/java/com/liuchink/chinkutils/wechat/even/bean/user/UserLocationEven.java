@@ -1,6 +1,6 @@
 package com.liuchink.chinkutils.wechat.even.bean.user;
 
-import com.liuchink.chinkutils.wechat.even.bean.base.WeChatBaseEventReq;
+import com.liuchink.chinkutils.wechat.even.bean.base.WeChatBaseEventResult;
 
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 import lombok.Data;
@@ -14,7 +14,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class UserLocationEven extends WeChatBaseEventReq {
+public class UserLocationEven extends WeChatBaseEventResult {
 	@XStreamAlias("Event")
 	private String event;
 	@XStreamAlias("Latitude")

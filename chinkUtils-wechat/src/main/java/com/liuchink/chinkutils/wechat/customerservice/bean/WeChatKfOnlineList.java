@@ -4,7 +4,7 @@ import java.util.List;
 
 import com.alibaba.fastjson.annotation.JSONField;
 import com.google.common.collect.Lists;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -19,13 +19,12 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class WeChatKfOnlineList extends WeChatCommonResp {
-	private static final long serialVersionUID = -6099191389229522385L;
+public class WeChatKfOnlineList extends WeChatCommonResult {
 
 	public WeChatKfOnlineList() {
-		this.listWeChatKfOnLine = Lists.newArrayList();
+		this.kfOnLineList = Lists.newArrayList();
 	}
 
 	@JSONField(name = "kf_online_list")
-	private List<WeChatKfOnLine> listWeChatKfOnLine;
+	private List<WeChatKfOnLine> kfOnLineList;
 }

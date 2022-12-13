@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.wechat.template.bean.send;
 
-import java.io.Serializable;
-
 import lombok.Data;
 
 /**
@@ -12,7 +10,6 @@ import lombok.Data;
  */
 @Data
 public class Template  {
-	private static final long serialVersionUID = -1317466423499727052L;
 	private String openId;
 	private String templateId;
 	private String url;

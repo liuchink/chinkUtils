@@ -15,9 +15,8 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class WeChatMenuViewEvent extends WeChatMenuBaseEventReq {
+public class WeChatMenuViewEvent extends WeChatMenuBaseEvent {
 
-	private static final long serialVersionUID = 8317316988925271794L;
 	@XStreamAlias("MenuId")
 	private String menuId;
 }

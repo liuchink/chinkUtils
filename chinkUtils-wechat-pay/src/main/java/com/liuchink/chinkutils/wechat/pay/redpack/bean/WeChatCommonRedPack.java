@@ -14,7 +14,6 @@ import lombok.Data;
  */
 @Data
 public class WeChatCommonRedPack  {
-	private static final long serialVersionUID = 6355297544410936863L;
 	@XStreamAlias("nonce_str")
 	private String nonceStr;
 	@XStreamAlias("sign")

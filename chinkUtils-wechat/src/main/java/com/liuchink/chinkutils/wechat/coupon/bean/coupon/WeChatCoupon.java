@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.wechat.coupon.bean.coupon;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 
 import lombok.Data;
@@ -14,7 +12,6 @@ import lombok.Data;
  */
 @Data
 public class WeChatCoupon  {
-	private static final long serialVersionUID = 7702212481649267661L;
 
 	public WeChatCoupon() {
 		this.weChatCouponCard = new WeChatCouponCard();

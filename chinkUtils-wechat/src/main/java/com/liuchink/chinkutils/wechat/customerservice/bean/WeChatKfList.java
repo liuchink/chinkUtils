@@ -1,11 +1,10 @@
 package com.liuchink.chinkutils.wechat.customerservice.bean;
 
-import java.io.Serializable;
 import java.util.List;
 
 import com.alibaba.fastjson.annotation.JSONField;
 import com.google.common.collect.Lists;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -20,13 +19,12 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class WeChatKfList extends WeChatCommonResp  {
-	private static final long serialVersionUID = -8653085961781238349L;
+public class WeChatKfList extends WeChatCommonResult {
 
 	public WeChatKfList() {
-		this.listWeChatKfAccountList = Lists.newArrayList();
+		this.kfList = Lists.newArrayList();
 	}
 
 	@JSONField(name = "kf_list")
-	private List<WeChatKfAccountList> listWeChatKfAccountList;
+	private List<WeChatKfAccountList> kfList;
 }

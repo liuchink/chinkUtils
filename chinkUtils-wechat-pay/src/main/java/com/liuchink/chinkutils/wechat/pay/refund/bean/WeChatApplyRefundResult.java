@@ -1,6 +1,5 @@
 package com.liuchink.chinkutils.wechat.pay.refund.bean;
 
-import java.io.Serializable;
 import java.util.List;
 
 import com.google.common.collect.Lists;
@@ -14,7 +13,6 @@ import lombok.Data;
  */
 @Data
 public class WeChatApplyRefundResult  {
-	private static final long serialVersionUID = -7556126980633813309L;
 	@XStreamAlias("return_code")
 	private String returnCode;
 	@XStreamAlias("return_msg")

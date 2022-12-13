@@ -5,7 +5,7 @@ import java.util.List;
 
 import com.alibaba.fastjson.annotation.JSONField;
 import com.google.common.collect.Lists;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -20,11 +20,10 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class WeChatMaterialMediaFile extends WeChatCommonResp {
-	private static final long serialVersionUID = -7339313734858321289L;
+public class WeChatMaterialMediaFile extends WeChatCommonResult {
 
 	public WeChatMaterialMediaFile() {
-		this.listWeChatMaterialMediaFileItem = Lists.newArrayList();
+		this.newsItem = Lists.newArrayList();
 	}
 
 	private String fileName;
@@ -42,5 +41,5 @@ public class WeChatMaterialMediaFile extends WeChatCommonResp {
 	private String contentType;
 	private InputStream fileStream;
 	@JSONField(name = "news_item")
-	private List<WeChatMaterialMediaFileItem> listWeChatMaterialMediaFileItem;
+	private List<WeChatMaterialMediaFileItem> newsItem;
 }

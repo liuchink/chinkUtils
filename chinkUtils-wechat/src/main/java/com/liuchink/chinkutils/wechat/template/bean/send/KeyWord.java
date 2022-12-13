@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.wechat.template.bean.send;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 
 import lombok.Data;
@@ -12,7 +10,6 @@ import lombok.Data;
  */
 @Data
 public class KeyWord  {
-	private static final long serialVersionUID = 6843290232622921745L;
 	@JSONField(serialize = false)
 	private String name;
 	private String value;

@@ -6,10 +6,10 @@ import lombok.Data;
 
 /**
  * @author liugang
- * @since  2019/7/2 10:16
+ * @since 2019/7/2 10:16
  */
 @Data
-public class MemberRecommendMemberCard  {
+public class MemberRecommendMemberCard {
 	@JSONField(name = "activate_msg_operation")
-	private MemberRecommendMemberCardActivateMsgOperation memberRecommendMemberCardActivateMsgOperation;
+	private MemberRecommendMemberCardActivateMsgOperation activateMsgOperation;
 }

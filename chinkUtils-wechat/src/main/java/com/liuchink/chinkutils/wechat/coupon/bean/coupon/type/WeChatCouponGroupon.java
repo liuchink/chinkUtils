@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.wechat.coupon.bean.coupon.type;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 import com.liuchink.chinkutils.wechat.coupon.bean.coupon.base.WeChatCouponAdvancedInfo;
 import com.liuchink.chinkutils.wechat.coupon.bean.coupon.base.WeChatCouponBaseInfo;
@@ -16,7 +14,6 @@ import lombok.Data;
  */
 @Data
 public class WeChatCouponGroupon  {
-	private static final long serialVersionUID = 2237110469694776787L;
 
 	public WeChatCouponGroupon() {
 		this.weChatCouponBaseInfo = new WeChatCouponBaseInfo();

@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.wechat.customerservice.bean;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 
 import lombok.Data;
@@ -14,7 +12,6 @@ import lombok.Data;
  */
 @Data
 public class WeChatMessageList  {
-	private static final long serialVersionUID = 2149101335556953552L;
 	@JSONField(name = "starttime")
 	private Long startTime;
 	@JSONField(name = "endtime")

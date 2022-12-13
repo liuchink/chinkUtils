@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.wechat.customerservice.bean;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 
 import lombok.Data;
@@ -14,7 +12,6 @@ import lombok.Data;
  */
 @Data
 public class WeChatRecord  {
-	private static final long serialVersionUID = -3394490845810465831L;
 	@JSONField(name = "worker")
 	private String worker;
 	@JSONField(name = "openid")

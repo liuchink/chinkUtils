@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.wechat.customerservice.bean;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 
 import lombok.Data;
@@ -14,7 +12,6 @@ import lombok.Data;
  */
 @Data
 public class WeChatKfAccount  {
-	private static final long serialVersionUID = -5234205740583440523L;
 	@JSONField(name = "kf_account")
 	private String kfAccount;
 	@JSONField(name = "nickname")

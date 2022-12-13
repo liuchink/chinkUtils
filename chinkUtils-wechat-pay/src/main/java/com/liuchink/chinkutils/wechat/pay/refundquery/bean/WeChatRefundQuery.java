@@ -13,7 +13,6 @@ import lombok.Data;
  */
 @Data
 public class WeChatRefundQuery  {
-	private static final long serialVersionUID = -1856737436848818834L;
 	@XStreamAlias("appid")
 	private String appId;
 	@XStreamAlias("mch_id")

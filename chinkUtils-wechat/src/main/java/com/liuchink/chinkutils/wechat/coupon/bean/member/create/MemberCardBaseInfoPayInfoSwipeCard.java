@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.wechat.coupon.bean.member.create;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 
 import lombok.Data;
@@ -12,7 +10,7 @@ import lombok.Data;
  */
 @Data
 public class MemberCardBaseInfoPayInfoSwipeCard  {
-	private static final long serialVersionUID = 5123826940199126151L;
+
 	@JSONField(name = "is_swipe_card")
 	private Boolean isSwipeCard;
 }

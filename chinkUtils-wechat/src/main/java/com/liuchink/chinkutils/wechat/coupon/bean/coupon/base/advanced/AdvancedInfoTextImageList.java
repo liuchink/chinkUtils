@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.wechat.coupon.bean.coupon.base.advanced;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 
 import lombok.Data;
@@ -14,7 +12,6 @@ import lombok.Data;
  */
 @Data
 public class AdvancedInfoTextImageList  {
-	private static final long serialVersionUID = -2047913812652107260L;
 	@JSONField(name = "image_url")
 	private String imageUrl;
 	@JSONField(name = "text")

@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.wechat.coupon.result;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 
 import lombok.Data;
@@ -12,7 +10,6 @@ import lombok.Data;
  */
 @Data
 public class StatisticsCouponResultList  {
-	private static final long serialVersionUID = -4472238164537392866L;
 	@JSONField(name = "ref_date")
 	private String refDate;
 	@JSONField(name = "view_cnt")

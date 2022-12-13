@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.wechat.pay.orderquery.bean;
 
-import java.io.Serializable;
-
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 
 import lombok.Data;
@@ -13,7 +11,6 @@ import lombok.Data;
  */
 @Data
 public class WeChatOrderQuery  {
-	private static final long serialVersionUID = 1524922708564920546L;
 	@XStreamAlias("appid")
 	private String appId;
 	@XStreamAlias("mch_id")

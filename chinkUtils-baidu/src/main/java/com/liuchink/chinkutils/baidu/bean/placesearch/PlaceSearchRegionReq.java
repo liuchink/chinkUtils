@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.baidu.bean.placesearch;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 
 import lombok.Data;
@@ -15,9 +13,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class PlaceSearchRegionReq extends PlaceSearchBaseReq
-		 {
-	private static final long serialVersionUID = -6967390338073707158L;
+public class PlaceSearchRegionReq extends PlaceSearchBaseReq {
 	@JSONField(name = "region")
 	private String region;
 	@JSONField(name = "city_limit")

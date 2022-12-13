@@ -1,9 +1,9 @@
 package com.liuchink.chinkutils.wechat.mini.security;
 
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.Files;
 import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
 import java.util.Map;
@@ -68,7 +68,7 @@ public class ChinkWeChatMiniContentSecurityUtils {
 	 */
 	public static ErrorInfo imgSecCheck(String accessToken, File file)
 			throws IOException {
-		InputStream inputStream = new FileInputStream(file);
+		InputStream inputStream = Files.newInputStream(file.toPath());
 		ErrorInfo errorInfo = imgSecCheck(accessToken, inputStream);
 		inputStream.close();
 		return errorInfo;

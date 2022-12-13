@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.baidu.bean.weather;
 
-import java.io.Serializable;
-
 import lombok.Data;
 
 /**
@@ -10,7 +8,6 @@ import lombok.Data;
  */
 @Data
 public class WeatherRespLocation  {
-	private static final long serialVersionUID = -367119267325528279L;
 	private String country;
 	private String province;
 	private String city;

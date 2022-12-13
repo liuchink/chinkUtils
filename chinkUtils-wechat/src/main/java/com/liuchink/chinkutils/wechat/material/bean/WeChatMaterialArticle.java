@@ -12,7 +12,6 @@ import lombok.Data;
  */
 @Data
 public class WeChatMaterialArticle  {
-	private static final long serialVersionUID = 565254330072519420L;
 	@JSONField(name = "thumb_media_id")
 	private String thumbMediaId;
 	@JSONField(name = "author")

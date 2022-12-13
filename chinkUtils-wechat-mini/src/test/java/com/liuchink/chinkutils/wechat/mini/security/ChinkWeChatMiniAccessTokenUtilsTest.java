@@ -6,7 +6,7 @@ import java.security.NoSuchAlgorithmException;
 
 import org.junit.Test;
 
-import com.liuchink.chinkutils.wechat.security.bean.WeChatAccessTokenResp;
+import com.liuchink.chinkutils.wechat.security.bean.WeChatAccessTokenResult;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -21,7 +21,7 @@ public class ChinkWeChatMiniAccessTokenUtilsTest {
 	public void createAccessToken() throws IOException,
 			NoSuchAlgorithmException, KeyManagementException,
 			InstantiationException, IllegalAccessException {
-		final WeChatAccessTokenResp accessToken = ChinkWeChatMiniAccessTokenUtils
+		final WeChatAccessTokenResult accessToken = ChinkWeChatMiniAccessTokenUtils
 				.createAccessToken("wxf05609b47cecc533",
 						"28cfcd9b32208d662ce2cf29df4db0ae");
 		log.info("accessToken:{}", accessToken);

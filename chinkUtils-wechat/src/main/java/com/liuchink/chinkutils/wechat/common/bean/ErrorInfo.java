@@ -12,7 +12,6 @@ import lombok.Data;
  */
 @Data
 public class ErrorInfo {
-	private static final long serialVersionUID = -7113071171044140196L;
 	@JSONField(name = "errcode")
 	private String errCode;
 	@JSONField(name = "errmsg")

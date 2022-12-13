@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.wechat.coupon.result;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 
 import lombok.Data;
@@ -14,7 +12,6 @@ import lombok.Data;
  */
 @Data
 public class MemberInfoResultUserInfoCommonFieldList  {
-	private static final long serialVersionUID = 5813591552164162829L;
 	@JSONField(name = "name")
 	private String name;
 	@JSONField(name = "value")

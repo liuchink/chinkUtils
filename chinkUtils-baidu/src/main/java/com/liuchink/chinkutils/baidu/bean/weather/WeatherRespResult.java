@@ -1,6 +1,5 @@
 package com.liuchink.chinkutils.baidu.bean.weather;
 
-import java.io.Serializable;
 import java.util.List;
 
 import com.alibaba.fastjson.annotation.JSONField;
@@ -13,25 +12,24 @@ import lombok.Data;
  * @since 2020/10/27 15:41
  */
 @Data
-public class WeatherRespResult  {
-	private static final long serialVersionUID = 7006408338502868716L;
+public class WeatherRespResult {
 
 	public WeatherRespResult() {
-		this.listWeatherRespLocation = Lists.newArrayList();
-		this.listWeatherRespNow = Lists.newArrayList();
-		this.listWeatherRespAlert = Lists.newArrayList();
-		this.listWeatherRespIndexes = Lists.newArrayList();
-		this.listWeatherRespForecasts = Lists.newArrayList();
+		this.location = Lists.newArrayList();
+		this.now = Lists.newArrayList();
+		this.alert = Lists.newArrayList();
+		this.indexes = Lists.newArrayList();
+		this.forecasts = Lists.newArrayList();
 	}
 
 	@JSONField(name = "location")
-	private List<WeatherRespLocation> listWeatherRespLocation;
+	private List<WeatherRespLocation> location;
 	@JSONField(name = "now")
-	private List<WeatherRespNow> listWeatherRespNow;
+	private List<WeatherRespNow> now;
 	@JSONField(name = "alert")
-	private List<WeatherRespAlert> listWeatherRespAlert;
+	private List<WeatherRespAlert> alert;
 	@JSONField(name = "indexes")
-	private List<WeatherRespIndexes> listWeatherRespIndexes;
+	private List<WeatherRespIndexes> indexes;
 	@JSONField(name = "forecasts")
-	private List<WeatherRespForecasts> listWeatherRespForecasts;
+	private List<WeatherRespForecasts> forecasts;
 }

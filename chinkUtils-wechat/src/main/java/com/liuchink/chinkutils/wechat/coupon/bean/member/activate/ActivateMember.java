@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.wechat.coupon.bean.member.activate;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 
 import lombok.Data;
@@ -12,7 +10,6 @@ import lombok.Data;
  */
 @Data
 public class ActivateMember  {
-	private static final long serialVersionUID = -3444940893576908913L;
 	@JSONField(name = "membership_number")
 	private String membershipNumber;
 	@JSONField(name = "code")

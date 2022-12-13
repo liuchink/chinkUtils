@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.wechat.coupon.bean.member.create;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 
 import lombok.Data;
@@ -12,7 +10,7 @@ import lombok.Data;
  */
 @Data
 public class MemberCardBonusRule  {
-	private static final long serialVersionUID = -3914707375222268676L;
+
 	@JSONField(name = "cost_money_unit")
 	private Integer costMoneyUnit;
 	@JSONField(name = "increase_bonus")

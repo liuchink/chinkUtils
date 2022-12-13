@@ -1,6 +1,5 @@
 package com.liuchink.chinkutils.wechat.pay.orderquery.bean;
 
-import java.io.Serializable;
 import java.util.List;
 
 import com.google.common.collect.Lists;
@@ -14,7 +13,6 @@ import lombok.Data;
  */
 @Data
 public class WeChatOrderQueryResult  {
-	private static final long serialVersionUID = 4150358934787913685L;
 	@XStreamAlias("return_code")
 	private String returnCode;
 	@XStreamAlias("return_msg")

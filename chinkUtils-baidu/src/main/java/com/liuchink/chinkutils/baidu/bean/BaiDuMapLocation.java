@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.baidu.bean;
 
-import java.io.Serializable;
-
 import com.alibaba.fastjson.annotation.JSONField;
 
 import lombok.Data;
@@ -12,7 +10,6 @@ import lombok.Data;
  */
 @Data
 public class BaiDuMapLocation  {
-	private static final long serialVersionUID = 5787729219868356852L;
 	@JSONField(name = "lng")
 	private String lng;
 	@JSONField(name = "lat")
