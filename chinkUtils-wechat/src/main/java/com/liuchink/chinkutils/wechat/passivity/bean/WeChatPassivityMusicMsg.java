@@ -1,8 +1,10 @@
 package com.liuchink.chinkutils.wechat.passivity.bean;
 
-import com.alibaba.fastjson.annotation.JSONField;
+import com.thoughtworks.xstream.annotations.XStreamAlias;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
 
 /**
  * 音乐消息
@@ -11,16 +13,10 @@ import lombok.Data;
  * @since 2018/9/6 14:56
  */
 @Data
-public class WeChatPassivityMusicMsg  {
+@ToString(callSuper = true)
+@EqualsAndHashCode(callSuper = true)
+public class WeChatPassivityMusicMsg extends WeChatPassivityBaseMsg {
 
-	@JSONField(name = "title")
-	private String title;
-	@JSONField(name = "description")
-	private String description;
-	@JSONField(name = "musicurl")
-	private String musicurl;
-	@JSONField(name = "hqmusicurl")
-	private String hqmusicurl;
-	@JSONField(name = "thumb_media_id")
-	private String thumbMediaId;
+	@XStreamAlias("Music")
+	private WeChatPassivityMusicMsgMusic music;
 }

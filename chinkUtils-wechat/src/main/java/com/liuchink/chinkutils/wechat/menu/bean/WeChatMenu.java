@@ -21,5 +21,5 @@ public class WeChatMenu extends WeChatCommonResult {
 	@JSONField(name = "is_menu_open")
 	private Integer isMenuOpen;
 	@JSONField(name = "selfmenu_info")
-	private WeChatMenuSelfMenuInfoResult WeChatMenuSelfMenuInfoResult;
+	private WeChatMenuSelfMenuInfoResult weChatMenuSelfMenuInfoResult;
 }

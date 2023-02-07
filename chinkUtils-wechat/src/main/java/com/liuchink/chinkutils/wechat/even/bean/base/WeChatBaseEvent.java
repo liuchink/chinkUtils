@@ -11,7 +11,7 @@ import lombok.Data;
  * @since 2019/4/24 22:42
  */
 @Data
-public class WeChatBaseEventResult  {
+public class WeChatBaseEvent  {
 	@XStreamAlias("ToUserName")
 	private String toUserName;
 	@XStreamAlias("FromUserName")
@@ -20,5 +20,8 @@ public class WeChatBaseEventResult  {
 	private String createTime;
 	@XStreamAlias("MsgType")
 	private String msgType;
-
+	@XStreamAlias("MsgDataId")
+	private String msgDataId;
+	@XStreamAlias("Idx")
+	private String idx;
 }

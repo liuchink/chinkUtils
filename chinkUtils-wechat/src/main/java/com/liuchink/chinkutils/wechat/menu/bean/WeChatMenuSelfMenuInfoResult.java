@@ -14,7 +14,7 @@ import lombok.Data;
 @Data
 public class WeChatMenuSelfMenuInfoResult {
 
-	public void WeChatMenuSelfMenuInfoResult() {
+	public WeChatMenuSelfMenuInfoResult() {
 		this.button = Lists.newArrayList();
 	}
 

@@ -1,6 +1,6 @@
 package com.liuchink.chinkutils.wechat.even.bean.coupon;
 
-import com.liuchink.chinkutils.wechat.even.bean.base.WeChatBaseEventResult;
+import com.liuchink.chinkutils.wechat.even.bean.base.WeChatBaseEvent;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 
 import lombok.Data;
@@ -8,7 +8,7 @@ import lombok.EqualsAndHashCode;
 import lombok.ToString;
 
 /**
- * 会员卡激活
+ * 卡券领取
  *
  * @author liugang
  * @since 2019/4/24 22:33
@@ -16,9 +16,9 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class WeChatCouponMemberCardActivateEventResult extends WeChatBaseEventResult {
+public class WeChatCouponAuditEvent extends WeChatBaseEvent {
 	@XStreamAlias("CardId")
 	private String cardId;
-	@XStreamAlias("UserCardCode")
-	private String userCardCode;
+	@XStreamAlias("RefuseReason")
+	private String refuseReason;
 }

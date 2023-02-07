@@ -4,11 +4,7 @@ import java.io.IOException;
 import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
 
-import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
-import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
-import com.liuchink.chinkutils.wechat.common.bean.ErrorInfo;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
-import com.liuchink.chinkutils.wechat.passivity.bean.WeChatPassivityBaseMsg;
+import com.liuchink.chinkutils.xml.ChinkXmlUtils;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -28,10 +24,8 @@ public final class ChinkWeChatPassivityUtils {
 	/**
 	 * 被动消息回复
 	 *
-	 * @param accessToken
-	 *            accessToken
-	 * @param weChatPassivityBaseMsg
-	 *            weChatPassivityBaseMsg
+	 * @param bean
+	 *            bean
 	 * @throws NoSuchAlgorithmException
 	 *             NoSuchAlgorithmException
 	 * @throws IOException
@@ -46,18 +40,7 @@ public final class ChinkWeChatPassivityUtils {
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
-	public static ErrorInfo syncSendMessage(String accessToken,
-			WeChatPassivityBaseMsg weChatPassivityBaseMsg)
-			throws NoSuchAlgorithmException, IOException,
-			KeyManagementException, InstantiationException,
-			IllegalAccessException {
-		String url = "https://api.weixin.qq.com/cgi-bin/message/custom/send?access_token="
-				+ accessToken;
-		String postValue = ChinkFastJsonUtils
-				.toJsonStringByNoNull(weChatPassivityBaseMsg);
-		return ChinkWeChatSendRequestUtils
-				.sendPostRequest(WeChatCommonResult.class, url, postValue,
-						"<chink工具包-消息模块-被动消息回复>")
-				.getErrorInfo();
+	public static String writerEvent(Object bean) {
+		return ChinkXmlUtils.beanToXml(bean);
 	}
 }

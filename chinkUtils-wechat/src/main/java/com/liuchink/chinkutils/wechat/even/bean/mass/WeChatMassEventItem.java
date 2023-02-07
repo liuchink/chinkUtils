@@ -11,7 +11,7 @@ import lombok.Data;
  * @since 2017/5/28 22:51
  */
 @Data
-public class WeChatMassEventItemResult  {
+public class WeChatMassEventItem  {
 	@XStreamAlias("ArticleIdx")
 	private Integer articleIdx;
 	@XStreamAlias("UserDeclareState")

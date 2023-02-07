@@ -1,6 +1,6 @@
 package com.liuchink.chinkutils.wechat.even.bean.mass;
 
-import com.liuchink.chinkutils.wechat.even.bean.base.WeChatBaseEventResult;
+import com.liuchink.chinkutils.wechat.even.bean.base.WeChatBaseEvent;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 
 import lombok.Data;
@@ -16,10 +16,10 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class WeChatMassEventResult extends WeChatBaseEventResult {
+public class WeChatMassEvent extends WeChatBaseEvent {
 
-	public WeChatMassEventResult() {
-		this.copyrightCheckResult = new WeChatMassEventCopyrightResult();
+	public WeChatMassEvent() {
+		this.copyrightCheckResult = new WeChatMassEventCopyright();
 	}
 
 	@XStreamAlias("Status")
@@ -33,6 +33,6 @@ public class WeChatMassEventResult extends WeChatBaseEventResult {
 	@XStreamAlias("ErrorCount")
 	private Integer errorCount;
 	@XStreamAlias("CopyrightCheckResult")
-	private WeChatMassEventCopyrightResult copyrightCheckResult;
+	private WeChatMassEventCopyright copyrightCheckResult;
 
 }

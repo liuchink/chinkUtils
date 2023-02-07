@@ -34,26 +34,28 @@ public final class ChinkWeChatMenuUtils {
 	 *
 	 * @param accessToken
 	 *            accessToken
-	 * @param listWeChatMenuButtonReq
+	 * @param listWeChatMenuButton
 	 *            微信菜单集合
 	 * @return java.lang.String
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
 	public static ErrorInfo createMenu(String accessToken,
-			List<WeChatMenuButton> listWeChatMenuButtonReq) throws IOException,
+			List<WeChatMenuButton> listWeChatMenuButton) throws IOException,
 			NoSuchAlgorithmException, KeyManagementException,
 			InstantiationException, IllegalAccessException {
 		String url = "https://api.weixin.qq.com/cgi-bin/menu/create?access_token="
 				+ accessToken;
 		Map<String, Object> map = Maps.newHashMap();
 		// 消息类型转小写，否则会报编码格式错误
-		for (WeChatMenuButton weChatMenuButton : listWeChatMenuButtonReq) {
+		for (WeChatMenuButton weChatMenuButton : listWeChatMenuButton) {
 			if (StringUtils.isNotBlank(weChatMenuButton.getType())) {
 				weChatMenuButton
 						.setType(weChatMenuButton.getType().toLowerCase());
 			}
-			if (weChatMenuButton.getSubButton() != null) {
+			if (weChatMenuButton.getSubButton().isEmpty()) {
+				weChatMenuButton.setSubButton(null);
+			} else {
 				for (WeChatMenuSubButton weChatMenuSubButton : weChatMenuButton
 						.getSubButton()) {
 					if (StringUtils.isNotBlank(weChatMenuSubButton.getType())) {
@@ -63,7 +65,7 @@ public final class ChinkWeChatMenuUtils {
 				}
 			}
 		}
-		map.put("button", listWeChatMenuButtonReq);
+		map.put("button", listWeChatMenuButton);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMenu.class,
 				url, postValue, "<chink工具包-素材模块-微信自定义菜单创建接口>").getErrorInfo();
@@ -183,8 +185,7 @@ public final class ChinkWeChatMenuUtils {
 		Map<String, String> map = Maps.newHashMap();
 		map.put("user_id", userId);
 		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
-		return ChinkWeChatSendRequestUtils.sendPostRequest(
-				WeChatTestMenu.class, url, postValue,
-				"<chink工具包-素材模块-微信测试个性化菜单匹配结果>");
+		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatTestMenu.class,
+				url, postValue, "<chink工具包-素材模块-微信测试个性化菜单匹配结果>");
 	}
 }

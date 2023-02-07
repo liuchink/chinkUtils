@@ -1,6 +1,6 @@
 package com.liuchink.chinkutils.wechat.even.bean.menu;
 
-import com.liuchink.chinkutils.wechat.even.bean.base.WeChatBaseEventResult;
+import com.liuchink.chinkutils.wechat.even.bean.base.WeChatBaseEvent;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 
 import lombok.Data;
@@ -16,7 +16,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class WeChatMenuBaseEvent extends WeChatBaseEventResult {
+public class WeChatMenuBaseEvent extends WeChatBaseEvent {
 	@XStreamAlias("Event")
 	private String event;
 	@XStreamAlias("EventKey")

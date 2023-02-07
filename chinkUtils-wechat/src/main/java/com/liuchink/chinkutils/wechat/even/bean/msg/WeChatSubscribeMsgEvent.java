@@ -1,5 +1,7 @@
 package com.liuchink.chinkutils.wechat.even.bean.msg;
 
+import com.liuchink.chinkutils.wechat.even.bean.base.WeChatBaseEvent;
+import com.thoughtworks.xstream.annotations.XStreamAlias;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
@@ -13,5 +15,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class WeChatSubscribeMsgEvent extends WeChatMsgBaseEvent {
+public class WeChatSubscribeMsgEvent extends WeChatBaseEvent {
+	@XStreamAlias("Event")
+	private String event;
 }

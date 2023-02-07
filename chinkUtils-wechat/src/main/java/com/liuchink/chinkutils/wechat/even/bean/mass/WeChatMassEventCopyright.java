@@ -11,16 +11,16 @@ import lombok.Data;
  * @since 2017/5/28 22:51
  */
 @Data
-public class WeChatMassEventCopyrightResult  {
+public class WeChatMassEventCopyright  {
 
-	public WeChatMassEventCopyrightResult() {
-		this.resultList = new WeChatMassEventListResult();
+	public WeChatMassEventCopyright() {
+		this.resultList = new WeChatMassEventList();
 	}
 
 	@XStreamAlias("Count")
 	private Integer count;
 	@XStreamAlias("ResultList")
-	private WeChatMassEventListResult resultList;
+	private WeChatMassEventList resultList;
 	@XStreamAlias("CheckState")
 	private Integer checkState;
 }

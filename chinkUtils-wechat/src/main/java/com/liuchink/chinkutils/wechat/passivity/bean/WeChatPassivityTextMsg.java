@@ -1,8 +1,10 @@
 package com.liuchink.chinkutils.wechat.passivity.bean;
 
-import com.alibaba.fastjson.annotation.JSONField;
+import com.thoughtworks.xstream.annotations.XStreamAlias;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
 
 /**
  * 文本消息
@@ -11,8 +13,13 @@ import lombok.Data;
  * @since 2018/6/2711:47
  */
 @Data
-public class WeChatPassivityTextMsg  {
+@ToString(callSuper = true)
+@EqualsAndHashCode(callSuper = true)
+public class WeChatPassivityTextMsg extends WeChatPassivityBaseMsg {
+	public WeChatPassivityTextMsg() {
+		this.setMsgType("text");
+	}
 
-	@JSONField(name = "content")
+	@XStreamAlias("Content")
 	private String content;
 }
