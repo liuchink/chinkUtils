@@ -4,10 +4,9 @@ import java.io.IOException;
 import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
 
+import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
-import com.liuchink.chinkutils.wechat.fans.bean.user.WeChatFansInfoResult;
-import com.liuchink.chinkutils.wechat.fans.bean.user.WeChatFansListResult;
-import com.liuchink.chinkutils.wechat.fans.bean.user.WeChatOauthCodeInfoResult;
+import com.liuchink.chinkutils.wechat.fans.bean.user.*;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -120,7 +119,39 @@ public final class ChinkWeChatFansInfoUtils {
 		String url = "https://api.weixin.qq.com/cgi-bin/user/get?access_token="
 				+ accessToken + "&next_openid=" + nextOpenid;
 		return ChinkWeChatSendRequestUtils.sendGetRequest(
-				WeChatFansListResult.class, url,
-				"<chink工具包-粉丝模块-获取用户列表>");
+				WeChatFansListResult.class, url, "<chink工具包-粉丝模块-获取用户列表>");
+	}
+
+	/**
+	 * 批量获取用户基本信息
+	 *
+	 * @param accessToken
+	 *            accessToken
+	 * @return com.liuchink.chinkutils.login.bean.OAuthCodeInfo
+	 * @throws IOException
+	 *             IOException
+	 * @throws NoSuchAlgorithmException
+	 *             NoSuchAlgorithmException
+	 * @throws KeyManagementException
+	 *             KeyManagementException
+	 * @throws InstantiationException
+	 *             InstantiationException
+	 * @throws IllegalAccessException
+	 *             IllegalAccessException
+	 * @author liugang
+	 * @since 2020/12/28 9:43
+	 */
+
+	public static WeChatFansBatchGetResult batchGet(String accessToken,
+			WeChatFansBatchGet weChatFansBatchGet) throws IOException,
+			NoSuchAlgorithmException, KeyManagementException,
+			InstantiationException, IllegalAccessException {
+
+		String url = "https://api.weixin.qq.com/cgi-bin/user/info/batchget?access_token="
+				+ accessToken;
+		String postValue = ChinkFastJsonUtils.toJsonString(weChatFansBatchGet);
+		return ChinkWeChatSendRequestUtils.sendPostRequest(
+				WeChatFansBatchGetResult.class, url, postValue,
+				"<chink工具包-粉丝模块-批量获取用户列表>");
 	}
 }

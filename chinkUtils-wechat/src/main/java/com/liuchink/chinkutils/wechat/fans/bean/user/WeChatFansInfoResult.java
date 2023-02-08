@@ -34,7 +34,7 @@ public class WeChatFansInfoResult extends WeChatCommonResult {
 	@JSONField(name = "tagid_list")
 	private List<Integer> tagidList;
 	@JSONField(name = "subscribe_scene")
-	private Long subscribeScene;
+	private String subscribeScene;
 	@JSONField(name = "qr_scene")
 	private String qrScene;
 	@JSONField(name = "qr_scene_str")
