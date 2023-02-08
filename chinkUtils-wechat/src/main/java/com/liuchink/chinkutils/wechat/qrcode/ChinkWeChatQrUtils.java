@@ -9,6 +9,7 @@ import com.google.common.collect.Maps;
 import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
 import com.liuchink.chinkutils.wechat.qrcode.bean.WeChatQr;
+import com.liuchink.chinkutils.wechat.qrcode.bean.WeChatQrResult;
 import com.liuchink.chinkutils.wechat.qrcode.bean.WeChatShortUrlResult;
 
 import lombok.extern.slf4j.Slf4j;
@@ -26,13 +27,14 @@ public class ChinkWeChatQrUtils {
 
 	}
 
+
 	/**
-	 * 微信获取永久带参二维码
+	 * 微信获取带参二维码
 	 *
 	 * @param accessToken
 	 *            accessToken
-	 * @param code
-	 *            code
+	 * @param weChatQr
+	 *            weChatQr
 	 * @throws IOException
 	 *             IOException
 	 * @throws NoSuchAlgorithmException
@@ -47,89 +49,17 @@ public class ChinkWeChatQrUtils {
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
-	public static WeChatQr getWeChatQrPerpetual(String accessToken,
-			String code) throws IOException, NoSuchAlgorithmException,
+	public static WeChatQrResult getWeChatParamQr(String accessToken,
+			WeChatQr weChatQr) throws IOException, NoSuchAlgorithmException,
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
 		String url = "https://api.weixin.qq.com/cgi-bin/qrcode/create?access_token="
 				+ accessToken;
-		Map<String, Object> dateMap = Maps.newHashMap();
-		Map<String, String> sceneMap = Maps.newHashMap();
-		sceneMap.put("scene_str", code);
-		dateMap.put("action_info", sceneMap);
-		dateMap.put("action_name", "QR_LIMIT_STR_SCENE");
-		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(dateMap);
-		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatQr.class,
-				url, postValue, "<chink工具包-二维码模块-获取永久带参二维码>");
+		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(weChatQr);
+		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatQrResult.class,
+				url, postValue, "<chink工具包-二维码模块-获取带参二维码>");
 	}
 
-	/**
-	 * 微信获取临时带参二维码
-	 *
-	 * @param accessToken
-	 *            accessToken
-	 * @param code
-	 *            code
-	 * @param seconds
-	 *            seconds
-	 * @throws IOException
-	 *             IOException
-	 * @throws NoSuchAlgorithmException
-	 *             NoSuchAlgorithmException
-	 * @throws KeyManagementException
-	 *             KeyManagementException
-	 * @throws InstantiationException
-	 *             InstantiationException
-	 * @throws IllegalAccessException
-	 *             IllegalAccessException
-	 * @return com.liuchink.chinkutils.wechat.qrcode.bean.WeChatQrResult
-	 * @author liugang
-	 * @since 2020/12/28 9:43
-	 */
-	public static WeChatQr getWeChatQrTemp(String accessToken, String code,
-			String seconds) throws IOException, NoSuchAlgorithmException,
-			KeyManagementException, InstantiationException,
-			IllegalAccessException {
-		String url = "https://api.weixin.qq.com/cgi-bin/qrcode/create?access_token="
-				+ accessToken;
-		Map<String, Object> dateMap = Maps.newHashMap();
-		Map<String, String> sceneMap = Maps.newHashMap();
-		sceneMap.put("scene_str", code);
-		dateMap.put("action_info", sceneMap);
-		dateMap.put("action_name", "QR_STR_SCENE");
-		dateMap.put("expire_seconds", seconds);
-		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(dateMap);
-		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatQr.class,
-				url, postValue, "<chink工具包-二维码模块-获取临时带参二维码>");
-	}
-
-	/**
-	 * 微信获取临时带参二维码
-	 *
-	 * @param accessToken
-	 *            accessToken
-	 * @param code
-	 *            code
-	 * @throws IOException
-	 *             IOException
-	 * @throws NoSuchAlgorithmException
-	 *             NoSuchAlgorithmException
-	 * @throws KeyManagementException
-	 *             KeyManagementException
-	 * @throws InstantiationException
-	 *             InstantiationException
-	 * @throws IllegalAccessException
-	 *             IllegalAccessException
-	 * @return com.liuchink.chinkutils.wechat.qrcode.bean.WeChatQrResult
-	 * @author liugang
-	 * @since 2020/12/28 9:43
-	 */
-	public static WeChatQr getWeChatQrTemp(String accessToken, String code)
-			throws IOException, KeyManagementException,
-			NoSuchAlgorithmException, IllegalAccessException,
-			InstantiationException {
-		return getWeChatQrTemp(accessToken, code, "2592000");
-	}
 
 	/**
 	 * 微信长连接转短连接

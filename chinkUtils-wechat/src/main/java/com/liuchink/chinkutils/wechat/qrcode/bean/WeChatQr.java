@@ -1,24 +1,24 @@
 package com.liuchink.chinkutils.wechat.qrcode.bean;
 
 import com.alibaba.fastjson.annotation.JSONField;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
 
 import lombok.Data;
-import lombok.EqualsAndHashCode;
-import lombok.ToString;
 
 /**
  * @author liugang
  * @since 2018/1/7 21:45
  */
-@EqualsAndHashCode(callSuper = true)
 @Data
-@ToString(callSuper = true)
-public class WeChatQr extends WeChatCommonResult {
-	@JSONField(name = "ticket")
-	private String ticket;
+public class WeChatQr {
+	public WeChatQr() {
+		this.expireSeconds = 2592000;
+		this.actionInfo = new WeChatQrActionInfo();
+	}
+
 	@JSONField(name = "expire_seconds")
-	private String expireSeconds;
-	@JSONField(name = "url")
-	private String url;
+	private Integer expireSeconds;
+	@JSONField(name = "action_name")
+	private String actionName;
+	@JSONField(name = "action_info")
+	private WeChatQrActionInfo actionInfo;
 }
