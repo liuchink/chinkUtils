@@ -17,6 +17,10 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 public class WeChatPassivityMpNewsMsg extends WeChatPassivityBaseMsg {
 
+	public WeChatPassivityMpNewsMsg() {
+		this.setMsgType("news");
+	}
+
 	@XStreamAlias("ArticleCount")
 	private Integer aarticleCount;
 	@XStreamAlias("Articles")

@@ -17,6 +17,10 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 public class WeChatPassivityVoiceMsg extends WeChatPassivityBaseMsg {
 
+	public WeChatPassivityVoiceMsg() {
+		this.setMsgType("voice");
+	}
+
 	@XStreamAlias("Voice")
 	private WeChatPassivityVoiceMsgVoice voice;
 }

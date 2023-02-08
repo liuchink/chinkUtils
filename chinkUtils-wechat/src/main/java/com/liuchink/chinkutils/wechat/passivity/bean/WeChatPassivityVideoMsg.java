@@ -17,6 +17,9 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 public class WeChatPassivityVideoMsg extends WeChatPassivityBaseMsg {
 
+	public WeChatPassivityVideoMsg() {
+		this.setMsgType("video");
+	}
 	@XStreamAlias("Video")
 	private WeChatPassivityVideoMsgVideo video;
 }

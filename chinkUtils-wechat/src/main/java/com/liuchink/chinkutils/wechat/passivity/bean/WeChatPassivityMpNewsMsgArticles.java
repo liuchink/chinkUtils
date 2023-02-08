@@ -1,10 +1,11 @@
 package com.liuchink.chinkutils.wechat.passivity.bean;
 
-import com.thoughtworks.xstream.annotations.XStreamAlias;
+import java.util.List;
+
+import com.google.common.collect.Lists;
+import com.thoughtworks.xstream.annotations.XStreamImplicit;
 
 import lombok.Data;
-
-import java.util.List;
 
 /**
  * 图文消息（点击跳转到图文消息页面）
@@ -15,6 +16,10 @@ import java.util.List;
 @Data
 public class WeChatPassivityMpNewsMsgArticles {
 
-	@XStreamAlias("item")
+	public WeChatPassivityMpNewsMsgArticles() {
+		this.item = Lists.newArrayList();
+	}
+
+	@XStreamImplicit(itemFieldName = "item")
 	private List<WeChatPassivityMpNewsMsgArticlesItem> item;
 }
