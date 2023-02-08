@@ -1,5 +1,7 @@
 package com.liuchink.chinkutils.wechat.fans;
 
+import com.google.common.collect.Lists;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
 import com.liuchink.chinkutils.wechat.fans.bean.user.*;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.Test;
@@ -7,6 +9,7 @@ import org.junit.Test;
 import java.io.IOException;
 import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
+import java.util.List;
 
 /**
  * @author 刘钢
@@ -14,7 +17,7 @@ import java.security.NoSuchAlgorithmException;
  */
 @Slf4j
 public class ChinkWeChatFansInfoUtilsTest {
-	public final static String accessToken = "65__E0snwE9eArrzCLZa-xqZmtp7UInhMxOXtbbo4xXoIfNotzTs6k4Xzp0htOucoUWYn1KgjhSJENyHaADuGggHjSsDYz5vVZYyg8NIEyhkJd0kehVU9rSvVdOugYNSZjAHACHO";
+	public final static String accessToken = "65_cvUuT4OMQKGSyAA5nk6OrnzjrWN5buHmbH3OWel6FD8-Ezffc0C1Flas0tRFDYUqeKDRWESnZfA7aMAjoxkb_SfV4lGyI-1RvAm7_o83Ewr56Ez2OhX-yMzUdX4CEGgAAAYAC";
 
 	@Test
 	public void getUserInfo() throws IOException, NoSuchAlgorithmException,
@@ -45,5 +48,37 @@ public class ChinkWeChatFansInfoUtilsTest {
 		final WeChatFansBatchGetResult batchget = ChinkWeChatFansInfoUtils
 				.batchGet(accessToken, weChatFansBatchGet);
 		log.info("batchget->【{}】", batchget);
+	}
+
+	@Test
+	public void batchBlackList() throws IOException, NoSuchAlgorithmException,
+			KeyManagementException, InstantiationException,
+			IllegalAccessException {
+		List<String> list = Lists.newArrayList();
+		list.add("oi2hs5vbsy5xdz-gMQWA9V7DWSI4");
+		final WeChatCommonResult weChatCommonResult = ChinkWeChatFansInfoUtils
+				.batchBlackList(accessToken, list);
+		log.info("weChatCommonResult->【{}】", weChatCommonResult);
+	}
+
+	@Test
+	public void batchUnBlackList() throws IOException, NoSuchAlgorithmException,
+			KeyManagementException, InstantiationException,
+			IllegalAccessException {
+		List<String> list = Lists.newArrayList();
+		list.add("oi2hs5vbsy5xdz-gMQWA9V7DWSI4");
+		final WeChatCommonResult weChatCommonResult = ChinkWeChatFansInfoUtils
+				.batchUnBlackList(accessToken, list);
+		log.info("weChatCommonResult->【{}】", weChatCommonResult);
+	}
+
+	@Test
+	public void getBlackList() throws IOException, NoSuchAlgorithmException,
+			KeyManagementException, InstantiationException,
+			IllegalAccessException {
+		String openId = "oi2hs5vbsy5xdz-gMQWA9V7DWSI4";
+		final WeChatGetBlackListResult weChatGetBlackListResult = ChinkWeChatFansInfoUtils
+				.getBlackList(accessToken, openId);
+		log.info("WeChatGetBlackListResult->【{}】", weChatGetBlackListResult);
 	}
 }

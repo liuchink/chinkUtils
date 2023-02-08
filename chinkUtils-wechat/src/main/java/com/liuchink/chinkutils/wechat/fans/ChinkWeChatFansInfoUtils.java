@@ -3,9 +3,13 @@ package com.liuchink.chinkutils.wechat.fans;
 import java.io.IOException;
 import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
+import java.util.List;
+import java.util.Map;
 
+import com.google.common.collect.Maps;
 import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
 import com.liuchink.chinkutils.wechat.fans.bean.user.*;
 
 import lombok.extern.slf4j.Slf4j;
@@ -153,5 +157,107 @@ public final class ChinkWeChatFansInfoUtils {
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				WeChatFansBatchGetResult.class, url, postValue,
 				"<chink工具包-粉丝模块-批量获取用户列表>");
+	}
+
+	/**
+	 * 拉黑用户
+	 *
+	 * @param accessToken
+	 *            accessToken
+	 * @return com.liuchink.chinkutils.login.bean.OAuthCodeInfo
+	 * @throws IOException
+	 *             IOException
+	 * @throws NoSuchAlgorithmException
+	 *             NoSuchAlgorithmException
+	 * @throws KeyManagementException
+	 *             KeyManagementException
+	 * @throws InstantiationException
+	 *             InstantiationException
+	 * @throws IllegalAccessException
+	 *             IllegalAccessException
+	 * @author liugang
+	 * @since 2020/12/28 9:43
+	 */
+
+	public static WeChatCommonResult batchBlackList(String accessToken,
+			List<String> listOpenId) throws IOException,
+			NoSuchAlgorithmException, KeyManagementException,
+			InstantiationException, IllegalAccessException {
+		String url = "https://api.weixin.qq.com/cgi-bin/tags/members/batchblacklist?access_token="
+				+ accessToken;
+		Map<String, List<String>> map = Maps.newHashMap();
+		map.put("openid_list", listOpenId);
+		String postValue = ChinkFastJsonUtils.toJsonString(map);
+		return ChinkWeChatSendRequestUtils.sendPostRequest(
+				WeChatCommonResult.class, url, postValue,
+				"<chink工具包-粉丝模块-拉黑用户>");
+	}
+
+	/**
+	 * 取消拉黑用户
+	 *
+	 * @param accessToken
+	 *            accessToken
+	 * @return com.liuchink.chinkutils.login.bean.OAuthCodeInfo
+	 * @throws IOException
+	 *             IOException
+	 * @throws NoSuchAlgorithmException
+	 *             NoSuchAlgorithmException
+	 * @throws KeyManagementException
+	 *             KeyManagementException
+	 * @throws InstantiationException
+	 *             InstantiationException
+	 * @throws IllegalAccessException
+	 *             IllegalAccessException
+	 * @author liugang
+	 * @since 2020/12/28 9:43
+	 */
+
+	public static WeChatCommonResult batchUnBlackList(String accessToken,
+			List<String> listOpenId) throws IOException,
+			NoSuchAlgorithmException, KeyManagementException,
+			InstantiationException, IllegalAccessException {
+		String url = "https://api.weixin.qq.com/cgi-bin/tags/members/batchunblacklist?access_token="
+				+ accessToken;
+		Map<String, List<String>> map = Maps.newHashMap();
+		map.put("openid_list", listOpenId);
+		String postValue = ChinkFastJsonUtils.toJsonString(map);
+		return ChinkWeChatSendRequestUtils.sendPostRequest(
+				WeChatCommonResult.class, url, postValue,
+				"<chink工具包-粉丝模块-取消拉黑用户>");
+	}
+
+	/**
+	 * 拉黑用户列表
+	 *
+	 * @param accessToken
+	 *            accessToken
+	 * @return com.liuchink.chinkutils.login.bean.OAuthCodeInfo
+	 * @throws IOException
+	 *             IOException
+	 * @throws NoSuchAlgorithmException
+	 *             NoSuchAlgorithmException
+	 * @throws KeyManagementException
+	 *             KeyManagementException
+	 * @throws InstantiationException
+	 *             InstantiationException
+	 * @throws IllegalAccessException
+	 *             IllegalAccessException
+	 * @author liugang
+	 * @since 2020/12/28 9:43
+	 */
+
+	public static WeChatGetBlackListResult getBlackList(String accessToken,
+			String openId) throws IOException, NoSuchAlgorithmException,
+			KeyManagementException, InstantiationException,
+			IllegalAccessException {
+		String url = "https://api.weixin.qq.com/cgi-bin/tags/members/getblacklist?access_token="
+				+ accessToken;
+		Map<String, String> map = Maps.newHashMap();
+		map.put("begin_openid", openId);
+		String postValue = ChinkFastJsonUtils.toJsonString(map);
+		return ChinkWeChatSendRequestUtils.sendPostRequest(
+				WeChatGetBlackListResult.class, url, postValue,
+				"<chink工具包-粉丝模块-拉黑用户列表>");
 	}
 }
