@@ -1,9 +1,5 @@
 package com.liuchink.chinkutils.wechat.passivity;
 
-import java.io.IOException;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
-
 import com.liuchink.chinkutils.xml.ChinkXmlUtils;
 
 import lombok.extern.slf4j.Slf4j;
@@ -26,16 +22,6 @@ public final class ChinkWeChatPassivityUtils {
 	 *
 	 * @param bean
 	 *            bean
-	 * @throws NoSuchAlgorithmException
-	 *             NoSuchAlgorithmException
-	 * @throws IOException
-	 *             IOException
-	 * @throws KeyManagementException
-	 *             KeyManagementException
-	 * @throws IllegalAccessException
-	 *             IllegalAccessException
-	 * @throws InstantiationException
-	 *             InstantiationException
 	 * @return com.liuchink.chinkutils.wechat.error.bean.ErrorInfo
 	 * @author liugang
 	 * @since 2020/12/28 9:43
