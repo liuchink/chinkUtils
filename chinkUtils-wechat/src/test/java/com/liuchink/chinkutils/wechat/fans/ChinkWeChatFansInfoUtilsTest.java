@@ -17,7 +17,7 @@ import java.util.List;
  */
 @Slf4j
 public class ChinkWeChatFansInfoUtilsTest {
-	public final static String accessToken = "65_cvUuT4OMQKGSyAA5nk6OrnzjrWN5buHmbH3OWel6FD8-Ezffc0C1Flas0tRFDYUqeKDRWESnZfA7aMAjoxkb_SfV4lGyI-1RvAm7_o83Ewr56Ez2OhX-yMzUdX4CEGgAAAYAC";
+	public final static String accessToken = "65_ty_jaVSzdn8rVAdOG1vy9Q3TRiffKbedKE3xf_5VQVxwR3SuTWE2Ef-NRZuVTuNfR83hpN-9atbSnhq68adyqtd7u_K-mjr12xioufOskMecVM3AFfAQklKpFXEAREbAFAPGT";
 
 	@Test
 	public void getUserInfo() throws IOException, NoSuchAlgorithmException,
@@ -80,5 +80,15 @@ public class ChinkWeChatFansInfoUtilsTest {
 		final WeChatGetBlackListResult weChatGetBlackListResult = ChinkWeChatFansInfoUtils
 				.getBlackList(accessToken, openId);
 		log.info("WeChatGetBlackListResult->【{}】", weChatGetBlackListResult);
+	}
+
+	@Test
+	public void getUserInfoSns() throws IOException, NoSuchAlgorithmException,
+			KeyManagementException, InstantiationException,
+			IllegalAccessException {
+		String openId = "oi2hs5vbsy5xdz-gMQWA9V7DWSI4";
+		final WeChatFansInfoSnsResult weChatFansInfoSnsResult = ChinkWeChatFansInfoUtils
+				.getUserInfoSns(accessToken, openId);
+		log.info("weChatFansInfoSnsResult->【{}】", weChatFansInfoSnsResult);
 	}
 }

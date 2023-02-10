@@ -59,6 +59,38 @@ public final class ChinkWeChatFansInfoUtils {
 	}
 
 	/**
+	 * 获取微信粉丝信息
+	 *
+	 * @param accessToken
+	 *            accessToken
+	 * @param openId
+	 *            openId
+	 * @throws IOException
+	 *             IOException
+	 * @throws NoSuchAlgorithmException
+	 *             NoSuchAlgorithmException
+	 * @throws KeyManagementException
+	 *             KeyManagementException
+	 * @throws InstantiationException
+	 *             InstantiationException
+	 * @throws IllegalAccessException
+	 *             IllegalAccessException
+	 * @return com.liuchink.chinkutils.fans.info.bean.WeChatFansInfoResult
+	 * @author liugang
+	 * @since 2020/12/28 9:43
+	 */
+
+	public static WeChatFansInfoSnsResult getUserInfoSns(String accessToken,
+			String openId) throws IOException, NoSuchAlgorithmException,
+			KeyManagementException, InstantiationException,
+			IllegalAccessException {
+		String url = "https://api.weixin.qq.com/sns/userinfo?access_token="
+				+ accessToken + "&openid=" + openId + "&lang=zh_CN";
+		return ChinkWeChatSendRequestUtils.sendGetRequest(
+				WeChatFansInfoSnsResult.class, url, "<chink工具包-粉丝模块-获取微信粉丝SNS信息>");
+	}
+
+	/**
 	 * 根据OAuth2.0的Code获取OpenId信息
 	 *
 	 * @param appId
