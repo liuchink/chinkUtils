@@ -22,6 +22,8 @@ import com.liuchink.chinkutils.security.ChinkRsaUtils;
 
 import cn.hutool.core.codec.Base64;
 import cn.hutool.core.collection.CollUtil;
+import cn.hutool.core.date.ChineseDate;
+import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.text.CharSequenceUtil;
 import cn.hutool.core.util.DesensitizedUtil;
 import cn.hutool.crypto.SecureUtil;
@@ -213,6 +215,11 @@ public class MyTest {
 	public void test17() {
 		String str = "The IMPU or PUSI does not exist or the user is not associated with the specified shared iFC.";
 		System.out.println(str.contains("The IMPU or PUSI"));
+	}
+	@Test
+	public void test18() {
+		ChineseDate date = new ChineseDate(DateUtil.parseDate("2023-03-06"));
+		System.out.println(date.getFestivals());;
 	}
 	@Data
 	public class MyClass {
