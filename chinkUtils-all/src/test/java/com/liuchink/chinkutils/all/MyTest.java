@@ -22,8 +22,7 @@ import com.liuchink.chinkutils.security.ChinkRsaUtils;
 
 import cn.hutool.core.codec.Base64;
 import cn.hutool.core.collection.CollUtil;
-import cn.hutool.core.date.ChineseDate;
-import cn.hutool.core.date.DateUtil;
+import cn.hutool.core.date.chinese.SolarTerms;
 import cn.hutool.core.text.CharSequenceUtil;
 import cn.hutool.core.util.DesensitizedUtil;
 import cn.hutool.crypto.SecureUtil;
@@ -218,8 +217,7 @@ public class MyTest {
 	}
 	@Test
 	public void test18() {
-		ChineseDate date = new ChineseDate(DateUtil.parseDate("2023-03-06"));
-		System.out.println(date.getFestivals());;
+		System.out.println(SolarTerms.getTerm(2023,3,6));
 	}
 	@Data
 	public class MyClass {
