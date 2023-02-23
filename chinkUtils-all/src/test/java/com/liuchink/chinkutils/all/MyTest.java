@@ -6,7 +6,9 @@ import java.security.InvalidKeyException;
 import java.security.NoSuchAlgorithmException;
 import java.security.SignatureException;
 import java.security.spec.InvalidKeySpecException;
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Date;
 import java.util.List;
 
 import javax.crypto.BadPaddingException;
@@ -15,9 +17,12 @@ import javax.crypto.NoSuchPaddingException;
 
 import org.junit.Test;
 
+import com.alibaba.fastjson.JSON;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Lists;
+import com.liuchink.chinkutils.date.ChinkDateFormatUtils;
 import com.liuchink.chinkutils.date.ChinkDateOperationUtils;
+import com.liuchink.chinkutils.date.ChinkDateValueUtils;
 import com.liuchink.chinkutils.security.ChinkRsaUtils;
 
 import cn.hutool.core.codec.Base64;
@@ -193,9 +198,11 @@ public class MyTest {
 	@Test
 	public void test14() {
 		AES aes = SecureUtil.aes("1234567812345678".getBytes());
-		String s = aes.encryptBase64("8f0d31638cea4e2cb45c415c88d0895d24c8fae7acc24fce930ce735302001054n1iwzeqn0");
+		String s = aes.encryptBase64(
+				"8f0d31638cea4e2cb45c415c88d0895d24c8fae7acc24fce930ce735302001054n1iwzeqn0");
 		System.out.println(s);
-		 System.out.println(aes.decryptStr("V9m8NrSAvAtJl6LsjT3y3TLsGbOijxzwgUJNjAM1WEfJ0vXaW/04ldDNoBoWgEeTxK3PnUuz4tbRV3cLvUlTmZFCR5G2MaApKWKNRINLJZA=1"));
+		System.out.println(aes.decryptStr(
+				"V9m8NrSAvAtJl6LsjT3y3TLsGbOijxzwgUJNjAM1WEfJ0vXaW/04ldDNoBoWgEeTxK3PnUuz4tbRV3cLvUlTmZFCR5G2MaApKWKNRINLJZA=1"));
 	}
 
 	@Test
@@ -205,20 +212,71 @@ public class MyTest {
 		int i = ChinkDateOperationUtils.betweenSecond(startTime, endTime);
 		System.out.println(i);
 	}
+
 	@Test
 	public void test16() {
 		String str = "The IMPU or PUSI already associate with the specified shared iFC.";
 		System.out.println(str.contains("The IMPU or PUSI"));
 	}
+
 	@Test
 	public void test17() {
 		String str = "The IMPU or PUSI does not exist or the user is not associated with the specified shared iFC.";
 		System.out.println(str.contains("The IMPU or PUSI"));
 	}
+
 	@Test
 	public void test18() {
-		System.out.println(SolarTerms.getTerm(2023,3,6));
+		Date day = ChinkDateFormatUtils.stringToDate("2023-12-31 00:00:00");
+		for (int i = 1; i <= 365; i++) {
+			day = ChinkDateOperationUtils.addDays(day, 1);
+			System.out.println(ChinkDateFormatUtils.formatDate(day,
+					ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD));
+			System.out.println("节气：" + SolarTerms.getTerm(day));
+		}
 	}
+
+	@Test
+	public void test19() {
+		Date startDay = ChinkDateValueUtils
+				.getEndTimeOfDay(ChinkDateValueUtils.getStartDayOfYear());
+		Date endDay = ChinkDateValueUtils.getEndDayOfYear();
+		while (ChinkDateOperationUtils.isBefore(startDay, endDay)) {
+			System.out.println(ChinkDateFormatUtils.formatDate(startDay,
+					ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD));
+			startDay = ChinkDateOperationUtils.addDays(startDay, 1);
+		}
+		System.out.println(ChinkDateFormatUtils.formatDate(startDay,
+				ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD));
+	}
+
+	@Test
+	public void test20() {
+		String startDay = "2023-12-31";
+		String endDay = "2023-12-31";
+		System.out.println(ChinkDateOperationUtils.isBefore(endDay, startDay,
+				ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD));
+	}
+
+	@Test
+	public void test21() {
+		List<Menu> menuList = new ArrayList<Menu>();
+		/* 插入一些数据 */
+		menuList.add(new Menu("GN001D000", "0", "系统管理", "/admin", "Y"));
+		menuList.add(new Menu("GN001D100", "GN001D000", "权限管理", "/admin", "Y"));
+		menuList.add(new Menu("GN001D110", "GN001D100", "密码修改", "/admin", "Y"));
+		menuList.add(new Menu("GN001D120", "GN001D100", "新加用户", "/admin", "Y"));
+		menuList.add(new Menu("GN001D200", "GN001D000", "系统监控", "/admin", "Y"));
+		menuList.add(new Menu("GN001D210", "GN001D200", "在线用户", "/admin", "Y"));
+
+		// 让我们创建树
+		MenuTree menuTree = new MenuTree(menuList);
+		menuList = menuTree.builTree();
+		// 转为json看看效果
+		String jsonOutput = JSON.toJSONString(menuList);
+		System.out.println(jsonOutput);
+	}
+
 	@Data
 	public class MyClass {
 		private String name;
