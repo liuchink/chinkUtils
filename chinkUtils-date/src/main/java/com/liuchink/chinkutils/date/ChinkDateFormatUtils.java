@@ -115,20 +115,38 @@ public class ChinkDateFormatUtils {
 	 *            日期
 	 * @param dateFormat
 	 *            日期格式
-	 * @param format
+	 * @param retFormat
+	 *            格式化后的格式
+	 * @return java.lang.String 格式化后的字符串
+	 * @author liugang
+	 * @since 2020/12/11 9:56
+	 */
+	public static String formatDate(Date date, String dateFormat,
+			String retFormat) {
+		return formatDate(dateToString(date, dateFormat), dateFormat,
+				retFormat);
+	}
+
+	/**
+	 * 将日期格式化为指定的格式
+	 *
+	 * @param date
+	 *            日期
+	 * @param dateFormat
+	 *            日期格式
+	 * @param retFormat
 	 *            格式化后的格式
 	 * @return java.lang.String 格式化后的字符串
 	 * @author liugang
 	 * @since 2020/12/11 9:56
 	 */
 	public static String formatDate(String date, String dateFormat,
-			String format) {
+			String retFormat) {
 		DateTimeFormatter dateTimeFormatter = DateTimeFormat
 				.forPattern(dateFormat);
 		DateTime dateTime = new DateTime(dateTimeFormatter.parseDateTime(date));
-		return dateTime.toString(format);
+		return dateTime.toString(retFormat);
 	}
-
 
 
 	/**

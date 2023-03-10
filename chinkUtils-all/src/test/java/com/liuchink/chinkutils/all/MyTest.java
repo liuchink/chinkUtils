@@ -280,11 +280,6 @@ public class MyTest {
 	@Test
 	public void test22() {
 		// String date = "2023-03-03 00:00:00";
-		Date date = new Date();
-		String dateStr = ChinkDateFormatUtils.formatDateReutrnDate(date,
-				ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS,
-				ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD);
-		log.info("{}", dateStr);
 	}
 
 	@Data
