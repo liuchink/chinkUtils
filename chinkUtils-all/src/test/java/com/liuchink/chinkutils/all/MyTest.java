@@ -6,10 +6,7 @@ import java.security.InvalidKeyException;
 import java.security.NoSuchAlgorithmException;
 import java.security.SignatureException;
 import java.security.spec.InvalidKeySpecException;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Date;
-import java.util.List;
+import java.util.*;
 
 import javax.crypto.BadPaddingException;
 import javax.crypto.IllegalBlockSizeException;
@@ -279,7 +276,19 @@ public class MyTest {
 
 	@Test
 	public void test22() {
-		// String date = "2023-03-03 00:00:00";
+		List<TestClass> list = Lists.newArrayList();
+		TestClass testClass1 = new TestClass();
+		testClass1.setAge(6);
+		TestClass testClass2 = new TestClass();
+		testClass2.setAge(2);
+		TestClass testClass3 = new TestClass();
+		testClass3.setAge(11);
+		list.add(testClass1);
+		list.add(testClass2);
+		list.add(testClass3);
+		// Collections.sort(list);
+		list.sort(Comparator.comparingInt(TestClass::getAge).reversed());
+		log.info("{}", list);
 	}
 
 	@Data
