@@ -27,9 +27,13 @@ import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.date.chinese.SolarTerms;
 import cn.hutool.core.text.CharSequenceUtil;
 import cn.hutool.core.util.DesensitizedUtil;
+import cn.hutool.crypto.Mode;
+import cn.hutool.crypto.Padding;
 import cn.hutool.crypto.SecureUtil;
 import cn.hutool.crypto.symmetric.AES;
-import lombok.Data;
+import cn.hutool.crypto.symmetric.SM4;
+import cn.hutool.crypto.symmetric.SymmetricAlgorithm;
+import cn.hutool.crypto.symmetric.SymmetricCrypto;
 import lombok.extern.slf4j.Slf4j;
 
 /**
@@ -291,9 +295,49 @@ public class MyTest {
 		log.info("{}", list);
 	}
 
-	@Data
-	public class MyClass {
-		private String name;
+	@Test
+	public void test23() {
+
+		TreeMap<String, Integer> treeMap = new TreeMap<>(
+				new Comparator<String>() {
+					@Override
+					public int compare(String o1, String o2) {
+						return o1.compareTo(o2);
+					}
+				});
+		treeMap.put("1", 18);
+		treeMap.put("3", 25);
+		treeMap.put("2", 22);
+		// 这里将map.entrySet()转换成list
+		List<Map.Entry<String, Integer>> list = new ArrayList<Map.Entry<String, Integer>>(
+				treeMap.entrySet());
+		// 然后通过比较器来实现排序
+		Collections.sort(list, new Comparator<Map.Entry<String, Integer>>() {
+			// 升序排序
+			public int compare(Map.Entry<String, Integer> o1,
+					Map.Entry<String, Integer> o2) {
+				return o1.getValue().compareTo(o2.getValue());
+			}
+
+		});
+		System.out.println(JSON.toJSONString(treeMap));
+	}
+
+	@Test
+	public void test24() {
+		byte[] key = "1234123412341234".getBytes();
+		String content = "18646006388";
+		SymmetricCrypto aes = new SymmetricCrypto(SymmetricAlgorithm.AES, key);
+		System.out.println(aes.encryptBase64(content));
+		System.out.println(aes.encryptHex(content));
+	}
+
+	@Test
+	public void test25() {
+		SymmetricCrypto sm4 = new SM4(Mode.ECB, Padding.PKCS5Padding,
+				"12341234123412341234123412341234".getBytes());
+		final String str = sm4.encryptBase64("18646006388");
+		System.out.println(str);
 	}
 
 	public static String str2HexStr(String str) {

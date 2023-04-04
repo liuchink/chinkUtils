@@ -21,7 +21,7 @@ public class ChinkBaiDuMapGeocoding3Test {
 	public void geocoding() throws NoSuchAlgorithmException, IOException,
 			KeyManagementException {
 		GeocodingReq geocodingReq = new GeocodingReq();
-		geocodingReq.setAddress("哈尔滨市南岗区锦绣华城");
+		geocodingReq.setAddress("多福巷社区居委会");
 		geocodingReq.setAk("0XGtTj444pQ1PN5lRqvH77Ui");
 		GeocodingResp<GeocodingRespResult> geocoding = ChinkBaiDuMapGeocoding3Utils
 				.geocoding(geocodingReq);
