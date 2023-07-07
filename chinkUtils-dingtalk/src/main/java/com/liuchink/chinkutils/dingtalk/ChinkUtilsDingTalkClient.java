@@ -1,4 +1,4 @@
-package com.liuchink.chinkutils.dingtalk.common;
+package com.liuchink.chinkutils.dingtalk;
 
 import com.aliyun.teaopenapi.models.Config;
 

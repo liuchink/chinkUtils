@@ -2,9 +2,9 @@ package com.liuchink.chinkutils.dingtalk.certificate;
 
 import org.junit.Test;
 
-import com.alibaba.fastjson.JSON;
-import com.dingtalk.api.response.OapiV2UserGetuserinfoResponse;
-import com.liuchink.chinkutils.dingtalk.common.DingTalkCommonResult;
+import com.liuchink.chinkutils.dingtalk.identity.ChinkDingTalkIdentityUtils;
+import com.liuchink.chinkutils.dingtalk.identity.bean.DingTalkGetUserInfoV2Req;
+import com.taobao.api.ApiException;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -15,11 +15,11 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class ChinkDingTalkIdentityUtilsTest {
 
-	@Test
-	public void getUserInfo() {
-		final DingTalkCommonResult<OapiV2UserGetuserinfoResponse> oapiV2UserGetuserinfoResponseDingTalkCommonResult = ChinkDingTalkIdentityUtils
-				.getUserInfo(ChinkDingTalkCertificateUtilsTest.token, "92fe45d8fa593c3e8d9afe361ae1ddc3");
-		log.info("{}", JSON.toJSONString(
-				oapiV2UserGetuserinfoResponseDingTalkCommonResult));
-	}
+    @Test
+    public void getUserInfo() throws ApiException {
+        DingTalkGetUserInfoV2Req dingTalkGetUserInfoV2Req = new DingTalkGetUserInfoV2Req();
+        dingTalkGetUserInfoV2Req.setAccessToken(ChinkDingTalkCertificateUtilsTest.token);
+        dingTalkGetUserInfoV2Req.setCode("92fe45d8fa593c3e8d9afe361ae1ddc3");
+        ChinkDingTalkIdentityUtils.getUserInfo(dingTalkGetUserInfoV2Req);
+    }
 }

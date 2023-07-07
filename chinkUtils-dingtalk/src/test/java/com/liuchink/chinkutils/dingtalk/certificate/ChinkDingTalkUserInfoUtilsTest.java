@@ -1,12 +1,15 @@
 package com.liuchink.chinkutils.dingtalk.certificate;
 
-import com.alibaba.fastjson.JSON;
-import com.dingtalk.api.response.OapiV2UserGetResponse;
-import com.liuchink.chinkutils.dingtalk.common.DingTalkCommonResult;
-import lombok.extern.slf4j.Slf4j;
+import com.dingtalk.api.response.OapiV2UserGetbymobileResponse;
+import com.liuchink.chinkutils.dingtalk.address.user2.bean.DingTalkGetUserInfoMobileReq;
 import org.junit.Test;
 
-import static org.junit.Assert.*;
+import com.dingtalk.api.response.OapiV2UserGetResponse;
+import com.liuchink.chinkutils.dingtalk.address.user2.ChinkDingTalkUserInfo2Utils;
+import com.liuchink.chinkutils.dingtalk.address.user2.bean.DingTalkGetUserInfoDetailReq;
+import com.taobao.api.ApiException;
+
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * @author 刘钢
@@ -15,14 +18,23 @@ import static org.junit.Assert.*;
 @Slf4j
 public class ChinkDingTalkUserInfoUtilsTest {
 
-	@Test
-	public void getUserInfoDetailV2() {
-		final DingTalkCommonResult<OapiV2UserGetResponse> userInfoDetailV2 = ChinkDingTalkUserInfoUtils
-				.getUserInfoDetailV2(ChinkDingTalkCertificateUtilsTest.token,
-						"05481328807296", "");
-		log.info("{}", JSON.toJSONString(userInfoDetailV2.getDate()));
-		log.info("{}", JSON.toJSONString(
-				userInfoDetailV2.getDate().getResult().getMobile()));
+    @Test
+    public void getUserInfoDetail() throws ApiException {
+        DingTalkGetUserInfoDetailReq dingTalkGetUserInfoDetailReq = new DingTalkGetUserInfoDetailReq();
+        dingTalkGetUserInfoDetailReq.setAccessToken(ChinkDingTalkCertificateUtilsTest.token);
+        dingTalkGetUserInfoDetailReq.setUserId("05481328807296");
+        final OapiV2UserGetResponse oapiV2UserGetResponse =
+            ChinkDingTalkUserInfo2Utils.getUserInfoDetail(dingTalkGetUserInfoDetailReq);
 
-	}
+    }
+
+    @Test
+    public void getByMobile() throws ApiException {
+        DingTalkGetUserInfoMobileReq dingTalkGetUserInfoMobileReq = new DingTalkGetUserInfoMobileReq();
+        dingTalkGetUserInfoMobileReq.setAccessToken(ChinkDingTalkCertificateUtilsTest.token);
+        dingTalkGetUserInfoMobileReq.setMobile("15645101599");
+        final OapiV2UserGetbymobileResponse oapiV2UserGetbymobileResponse =
+            ChinkDingTalkUserInfo2Utils.getByMobile(dingTalkGetUserInfoMobileReq);
+
+    }
 }

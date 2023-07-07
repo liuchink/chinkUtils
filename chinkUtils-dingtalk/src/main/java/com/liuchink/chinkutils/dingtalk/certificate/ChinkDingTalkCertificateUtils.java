@@ -1,18 +1,22 @@
 package com.liuchink.chinkutils.dingtalk.certificate;
 
 import com.aliyun.dingtalkoauth2_1_0.models.*;
-import com.aliyun.tea.TeaException;
 import com.aliyun.teautil.models.RuntimeOptions;
 import com.dingtalk.api.DefaultDingTalkClient;
 import com.dingtalk.api.DingTalkClient;
+import com.dingtalk.api.request.OapiGetJsapiTicketRequest;
+import com.dingtalk.api.request.OapiGettokenRequest;
 import com.dingtalk.api.request.OapiServiceGetCorpTokenRequest;
 import com.dingtalk.api.request.OapiSsoGettokenRequest;
+import com.dingtalk.api.response.OapiGetJsapiTicketResponse;
+import com.dingtalk.api.response.OapiGettokenResponse;
 import com.dingtalk.api.response.OapiServiceGetCorpTokenResponse;
 import com.dingtalk.api.response.OapiSsoGettokenResponse;
-import com.liuchink.chinkutils.dingtalk.common.ChinkUtilsDingTalkClient;
-import com.liuchink.chinkutils.dingtalk.common.DingTalkCommonResult;
-
+import com.liuchink.chinkutils.dingtalk.certificate.bean.*;
+import com.liuchink.chinkutils.dingtalk.ChinkUtilsDingTalkClient;
 import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
+import com.taobao.api.ApiException;
+
 import lombok.extern.slf4j.Slf4j;
 
 /**
@@ -42,8 +46,8 @@ public class ChinkDingTalkCertificateUtils {
         com.aliyun.dingtalkoauth2_1_0.models.CreateJsapiTicketHeaders createJsapiTicketHeaders =
             new com.aliyun.dingtalkoauth2_1_0.models.CreateJsapiTicketHeaders();
         createJsapiTicketHeaders.xAcsDingtalkAccessToken = accessToken;
-        log.debug("钉钉开放平台-获取凭证-生成jsapi ticket-请求报文：{}", ChinkFastJsonUtils.toJsonString(accessToken));
-        CreateJsapiTicketResponse createJsapiTicketResponse = client
+        log.debug("钉钉开放平台-获取凭证-生成jsapi ticket-请求报文：{}", accessToken);
+        final CreateJsapiTicketResponse createJsapiTicketResponse = client
             .createJsapiTicketWithOptions(createJsapiTicketHeaders, new com.aliyun.teautil.models.RuntimeOptions());
         log.debug("钉钉开放平台-获取凭证-生成jsapi ticket-返回报文：{}", ChinkFastJsonUtils.toJsonString(createJsapiTicketResponse));
         return createJsapiTicketResponse;
@@ -52,18 +56,25 @@ public class ChinkDingTalkCertificateUtils {
     /**
      * 生成微应用管理后台accessToken
      *
-     * @param corpid corpid
-     * @param ssoSecret ssoSecret
+     * @param dingTalkCreateSsoAccessTokenReq createSsoAccessTokenReq
      *
      * @return com.liuchink.chinkutils.dingtalk.common.DingTalkCommonResult
      * @author liugang
      * @since 2022/4/18 11:21
      */
-    public static GetSsoAccessTokenResponse createSsoAccessToken(String corpid, String ssoSecret) throws Exception {
+    public static GetSsoAccessTokenResponse
+        createSsoAccessToken(DingTalkCreateSsoAccessTokenReq dingTalkCreateSsoAccessTokenReq) throws Exception {
         com.aliyun.dingtalkoauth2_1_0.Client client = ChinkUtilsDingTalkClient.getClient();
         com.aliyun.dingtalkoauth2_1_0.models.GetSsoAccessTokenRequest getSsoAccessTokenRequest =
-            new com.aliyun.dingtalkoauth2_1_0.models.GetSsoAccessTokenRequest();
-        return client.getSsoAccessToken(getSsoAccessTokenRequest);
+            new com.aliyun.dingtalkoauth2_1_0.models.GetSsoAccessTokenRequest()
+                .setCorpid(dingTalkCreateSsoAccessTokenReq.getCorpid())
+                .setSsoSecret(dingTalkCreateSsoAccessTokenReq.getSsoSecret());
+        log.debug("钉钉开放平台-获取凭证-生成微应用管理后台accessToken-请求报文：{}",
+            ChinkFastJsonUtils.toJsonString(dingTalkCreateSsoAccessTokenReq));
+        final GetSsoAccessTokenResponse getSsoAccessTokenResponse = client.getSsoAccessToken(getSsoAccessTokenRequest);
+        log.debug("钉钉开放平台-获取凭证-生成微应用管理后台accessToken-返回报文：{}",
+            ChinkFastJsonUtils.toJsonString(getSsoAccessTokenResponse));
+        return getSsoAccessTokenResponse;
     }
 
     /**
@@ -75,228 +86,182 @@ public class ChinkDingTalkCertificateUtils {
      * @author liugang
      * @since 2022/4/18 11:21
      */
-    public static DingTalkCommonResult<GetPersonalAuthRuleResponse> authRules(String accessToken) {
-        DingTalkCommonResult<GetPersonalAuthRuleResponse> commonResult = new DingTalkCommonResult<>();
-        try {
-            com.aliyun.dingtalkoauth2_1_0.Client client = ChinkUtilsDingTalkClient.getClient();
-            GetPersonalAuthRuleHeaders getPersonalAuthRuleHeaders = new GetPersonalAuthRuleHeaders();
-            getPersonalAuthRuleHeaders.xAcsDingtalkAccessToken = accessToken;
-            GetPersonalAuthRuleResponse personalAuthRuleWithOptions =
-                client.getPersonalAuthRuleWithOptions(getPersonalAuthRuleHeaders, new RuntimeOptions());
-            commonResult.setDate(personalAuthRuleWithOptions);
-        } catch (TeaException teaException) {
-            if (!com.aliyun.teautil.Common.empty(teaException.code)
-                && !com.aliyun.teautil.Common.empty(teaException.message)) {
-                commonResult.setCode(teaException.code);
-                commonResult.setMessage(teaException.message);
-            }
-        } catch (Exception exception) {
-            TeaException teaException = new TeaException(exception.getMessage(), exception);
-            if (!com.aliyun.teautil.Common.empty(teaException.code)
-                && !com.aliyun.teautil.Common.empty(teaException.message)) {
-                commonResult.setCode(teaException.code);
-                commonResult.setMessage(teaException.message);
-            }
-        }
-        return commonResult;
+    public static GetPersonalAuthRuleResponse queryAuthRules(String accessToken) throws Exception {
+        com.aliyun.dingtalkoauth2_1_0.Client client = ChinkUtilsDingTalkClient.getClient();
+        com.aliyun.dingtalkoauth2_1_0.models.GetPersonalAuthRuleHeaders getPersonalAuthRuleHeaders =
+            new com.aliyun.dingtalkoauth2_1_0.models.GetPersonalAuthRuleHeaders();
+        getPersonalAuthRuleHeaders.xAcsDingtalkAccessToken = "accessToken";
+        log.debug("钉钉开放平台-获取凭证-查询个人授权记录-请求报文：{}", accessToken);
+        final GetPersonalAuthRuleResponse personalAuthRuleWithOptions =
+            client.getPersonalAuthRuleWithOptions(getPersonalAuthRuleHeaders, new RuntimeOptions());
+        log.debug("钉钉开放平台-获取凭证-查询个人授权记录-返回报文：{}", ChinkFastJsonUtils.toJsonString(personalAuthRuleWithOptions));
+        return personalAuthRuleWithOptions;
     }
 
     /**
      *
      * 获取企业内部应用的accessToken
      *
-     * @param appKey appKey
-     * @param appSecret appSecret
+     * @param dingTalkCreateAccessTokenReq createAccessTokenReq
      *
      * @return com.liuchink.chinkutils.dingtalk.common.DingTalkCommonResult
      * @author liugang
      * @since 2022/4/18 11:04
      */
-    public static DingTalkCommonResult<GetAccessTokenResponse> accessToken(String appKey, String appSecret) {
-        DingTalkCommonResult<GetAccessTokenResponse> commonResult = new DingTalkCommonResult<>();
-        try {
-            com.aliyun.dingtalkoauth2_1_0.Client client = ChinkUtilsDingTalkClient.getClient();
-            GetAccessTokenRequest getAccessTokenRequest =
-                new GetAccessTokenRequest().setAppKey(appKey).setAppSecret(appSecret);
-            GetAccessTokenResponse getAccessTokenResponse = client.getAccessToken(getAccessTokenRequest);
-            commonResult.setDate(getAccessTokenResponse);
-        } catch (TeaException teaException) {
-            if (!com.aliyun.teautil.Common.empty(teaException.code)
-                && !com.aliyun.teautil.Common.empty(teaException.message)) {
-                commonResult.setCode(teaException.code);
-                commonResult.setMessage(teaException.message);
-            }
-
-        } catch (Exception exception) {
-            TeaException teaException = new TeaException(exception.getMessage(), exception);
-            if (!com.aliyun.teautil.Common.empty(teaException.code)
-                && !com.aliyun.teautil.Common.empty(teaException.message)) {
-                commonResult.setCode(teaException.code);
-                commonResult.setMessage(teaException.message);
-            }
-        }
-        return commonResult;
+    public static GetAccessTokenResponse createAccessToken(DingTalkCreateAccessTokenReq dingTalkCreateAccessTokenReq)
+        throws Exception {
+        com.aliyun.dingtalkoauth2_1_0.Client client = ChinkUtilsDingTalkClient.getClient();
+        com.aliyun.dingtalkoauth2_1_0.models.GetAccessTokenRequest getAccessTokenRequest =
+            new com.aliyun.dingtalkoauth2_1_0.models.GetAccessTokenRequest()
+                .setAppKey(dingTalkCreateAccessTokenReq.getAppKey())
+                .setAppSecret(dingTalkCreateAccessTokenReq.getAppSecret());
+        log.debug("钉钉开放平台-获取凭证-获取企业内部应用的accessToken-请求报文：{}",
+            ChinkFastJsonUtils.toJsonString(dingTalkCreateAccessTokenReq));
+        final GetAccessTokenResponse getAccessTokenResponse = client.getAccessToken(getAccessTokenRequest);
+        log.debug("钉钉开放平台-获取凭证-获取企业内部应用的accessToken-返回报文：{}", ChinkFastJsonUtils.toJsonString(getAccessTokenResponse));
+        return getAccessTokenResponse;
     }
 
     /**
      *
      * 获取企业accessToken(应用商店应用)
      *
-     * @param suiteKey suiteKey
-     * @param suiteSecret suiteSecret
-     * @param authCorpId authCorpId
-     * @param suiteTicket suiteTicket
+     * @param dingTalkCreateCorpAccessTokenReq createCorpAccessTokenReq
      *
      * @return com.liuchink.chinkutils.dingtalk.common.DingTalkCommonResult
      * @author liugang
      * @since 2022/4/18 11:04
      */
-    public static DingTalkCommonResult<GetCorpAccessTokenResponse> corpAccessToken(String suiteKey, String suiteSecret,
-        String authCorpId, String suiteTicket) {
-        DingTalkCommonResult<GetCorpAccessTokenResponse> commonResult = new DingTalkCommonResult<>();
-        try {
-            com.aliyun.dingtalkoauth2_1_0.Client client = ChinkUtilsDingTalkClient.getClient();
-            GetCorpAccessTokenRequest getCorpAccessTokenRequest = new GetCorpAccessTokenRequest().setSuiteKey(suiteKey)
-                .setSuiteSecret(suiteSecret).setAuthCorpId(authCorpId).setSuiteTicket(suiteTicket);
-            GetCorpAccessTokenResponse corpAccessToken = client.getCorpAccessToken(getCorpAccessTokenRequest);
-            commonResult.setDate(corpAccessToken);
-        } catch (TeaException teaException) {
-            if (!com.aliyun.teautil.Common.empty(teaException.code)
-                && !com.aliyun.teautil.Common.empty(teaException.message)) {
-                commonResult.setCode(teaException.code);
-                commonResult.setMessage(teaException.message);
-            }
-
-        } catch (Exception exception) {
-            TeaException teaException = new TeaException(exception.getMessage(), exception);
-            if (!com.aliyun.teautil.Common.empty(teaException.code)
-                && !com.aliyun.teautil.Common.empty(teaException.message)) {
-                commonResult.setCode(teaException.code);
-                commonResult.setMessage(teaException.message);
-            }
-        }
-        return commonResult;
+    public static GetCorpAccessTokenResponse
+        createCorpAccessToken(DingTalkCreateCorpAccessTokenReq dingTalkCreateCorpAccessTokenReq) throws Exception {
+        com.aliyun.dingtalkoauth2_1_0.Client client = ChinkUtilsDingTalkClient.getClient();
+        com.aliyun.dingtalkoauth2_1_0.models.GetCorpAccessTokenRequest getCorpAccessTokenRequest =
+            new com.aliyun.dingtalkoauth2_1_0.models.GetCorpAccessTokenRequest()
+                .setSuiteKey(dingTalkCreateCorpAccessTokenReq.getSuiteKey())
+                .setSuiteSecret(dingTalkCreateCorpAccessTokenReq.getSuiteSecret())
+                .setAuthCorpId(dingTalkCreateCorpAccessTokenReq.getAuthCorpId())
+                .setSuiteTicket(dingTalkCreateCorpAccessTokenReq.getSuiteTicket());
+        log.debug("钉钉开放平台-获取凭证-获取企业应用商店应用的accessToken-请求报文：{}",
+            ChinkFastJsonUtils.toJsonString(dingTalkCreateCorpAccessTokenReq));
+        final GetCorpAccessTokenResponse getCorpAccessTokenResponse =
+            client.getCorpAccessToken(getCorpAccessTokenRequest);
+        log.debug("钉钉开放平台-获取凭证-获取企业应用商店应用的accessToken-返回报文：{}",
+            ChinkFastJsonUtils.toJsonString(getCorpAccessTokenResponse));
+        return getCorpAccessTokenResponse;
     }
 
     /**
      *
-     * 获取企业accessToken(应用商店应用)
+     * 获取用户token
      *
-     * @param clientSecret clientSecret
-     * @param clientId clientId
-     * @param code code
-     * @param grantType grantType
-     * @param refreshToken refreshToken
+     * @param dingTalkGetUserAccessTokenReq getUserAccessTokenReq
      *
      * @return com.liuchink.chinkutils.dingtalk.common.DingTalkCommonResult
      * @author liugang
      * @since 2022/4/18 11:04
      */
-    public static DingTalkCommonResult<GetUserTokenResponse> userAccessToken(String clientSecret, String clientId,
-        String code, String grantType, String refreshToken) {
-        DingTalkCommonResult<GetUserTokenResponse> commonResult = new DingTalkCommonResult<>();
-        try {
-            com.aliyun.dingtalkoauth2_1_0.Client client = ChinkUtilsDingTalkClient.getClient();
-            GetUserTokenRequest getUserTokenRequest = new GetUserTokenRequest().setClientSecret(clientSecret)
-                .setClientId(clientId).setCode(code).setGrantType(grantType).setRefreshToken(refreshToken);
-            GetUserTokenResponse userToken = client.getUserToken(getUserTokenRequest);
-            commonResult.setDate(userToken);
-        } catch (TeaException teaException) {
-            if (!com.aliyun.teautil.Common.empty(teaException.code)
-                && !com.aliyun.teautil.Common.empty(teaException.message)) {
-                commonResult.setCode(teaException.code);
-                commonResult.setMessage(teaException.message);
-            }
-
-        } catch (Exception exception) {
-            TeaException teaException = new TeaException(exception.getMessage(), exception);
-            if (!com.aliyun.teautil.Common.empty(teaException.code)
-                && !com.aliyun.teautil.Common.empty(teaException.message)) {
-                commonResult.setCode(teaException.code);
-                commonResult.setMessage(teaException.message);
-            }
-        }
-        return commonResult;
+    public static GetUserTokenResponse getUserAccessToken(DingTalkGetUserAccessTokenReq dingTalkGetUserAccessTokenReq)
+        throws Exception {
+        com.aliyun.dingtalkoauth2_1_0.Client client = ChinkUtilsDingTalkClient.getClient();
+        com.aliyun.dingtalkoauth2_1_0.models.GetUserTokenRequest getUserTokenRequest =
+            new com.aliyun.dingtalkoauth2_1_0.models.GetUserTokenRequest()
+                .setClientId(dingTalkGetUserAccessTokenReq.getClientId())
+                .setClientSecret(dingTalkGetUserAccessTokenReq.getClientSecret())
+                .setCode(dingTalkGetUserAccessTokenReq.getCode())
+                .setGrantType(dingTalkGetUserAccessTokenReq.getGrantType())
+                .setRefreshToken(dingTalkGetUserAccessTokenReq.getRefreshToken());
+        log.debug("钉钉开放平台-获取凭证-获取用户token-请求报文：{}", ChinkFastJsonUtils.toJsonString(dingTalkGetUserAccessTokenReq));
+        final GetUserTokenResponse getUserTokenResponse = client.getUserToken(getUserTokenRequest);
+        log.debug("钉钉开放平台-获取凭证-获取用户token-返回报文：{}", ChinkFastJsonUtils.toJsonString(getUserTokenResponse));
+        return getUserTokenResponse;
     }
 
     /**
      *
      * 获取第三方应用授权企业的access_token
      *
-     * @param accessKey accessKey
-     * @param accessSecret accessSecret
-     * @param suiteTicket suiteTicket
-     * @param authCorpid authCorpid
+     * @param dingTalkGetCorpTokenReq dingTalkGetCorpTokenReq
      *
      * @return com.liuchink.chinkutils.dingtalk.common.DingTalkCommonResult
      * @author liugang
      * @since 2022/4/18 11:04
      */
-    public static DingTalkCommonResult<OapiServiceGetCorpTokenResponse> getCorpToken(String accessKey,
-        String accessSecret, String suiteTicket, String authCorpid) {
-        DingTalkCommonResult<OapiServiceGetCorpTokenResponse> commonResult = new DingTalkCommonResult<>();
-        try {
-            DefaultDingTalkClient client =
-                new DefaultDingTalkClient("https://oapi.dingtalk.com/service/get_corp_token");
-            OapiServiceGetCorpTokenRequest oapiServiceGetCorpTokenRequest = new OapiServiceGetCorpTokenRequest();
-            oapiServiceGetCorpTokenRequest.setAuthCorpid(authCorpid);
-            OapiServiceGetCorpTokenResponse oapiServiceGetCorpTokenResponse =
-                client.execute(oapiServiceGetCorpTokenRequest, accessKey, accessSecret, suiteTicket);
-            commonResult.setDate(oapiServiceGetCorpTokenResponse);
-        } catch (TeaException teaException) {
-            if (!com.aliyun.teautil.Common.empty(teaException.code)
-                && !com.aliyun.teautil.Common.empty(teaException.message)) {
-                commonResult.setCode(teaException.code);
-                commonResult.setMessage(teaException.message);
-            }
-
-        } catch (Exception exception) {
-            TeaException teaException = new TeaException(exception.getMessage(), exception);
-            if (!com.aliyun.teautil.Common.empty(teaException.code)
-                && !com.aliyun.teautil.Common.empty(teaException.message)) {
-                commonResult.setCode(teaException.code);
-                commonResult.setMessage(teaException.message);
-            }
-        }
-        return commonResult;
+    public static OapiServiceGetCorpTokenResponse getCorpToken(DingTalkGetCorpTokenReq dingTalkGetCorpTokenReq)
+        throws Exception {
+        DingTalkClient client = new DefaultDingTalkClient("https://oapi.dingtalk.com/service/get_corp_token");
+        OapiServiceGetCorpTokenRequest oapiServiceGetCorpTokenRequest = new OapiServiceGetCorpTokenRequest();
+        oapiServiceGetCorpTokenRequest.setAuthCorpid(dingTalkGetCorpTokenReq.getAuthCorpid());
+        log.debug("钉钉开放平台-获取凭证-获取第三方应用授权企业的access_token-请求报文：{}",
+            ChinkFastJsonUtils.toJsonString(dingTalkGetCorpTokenReq));
+        OapiServiceGetCorpTokenResponse oapiServiceGetCorpTokenResponse =
+            client.execute(oapiServiceGetCorpTokenRequest, dingTalkGetCorpTokenReq.getAccessKey(),
+                dingTalkGetCorpTokenReq.getAccessSecret(), dingTalkGetCorpTokenReq.getSuiteTicket());
+        log.debug("钉钉开放平台-获取凭证-获取第三方应用授权企业的access_token-返回报文：{}",
+            ChinkFastJsonUtils.toJsonString(oapiServiceGetCorpTokenResponse));
+        return oapiServiceGetCorpTokenResponse;
     }
 
     /**
      *
-     * 获取第三方应用授权企业的access_token
+     * 获取应用后台免登凭证
      *
-     * @param corpid corpid
-     * @param corpsecret corpsecret
+     * @param dingTalkGetSsoToken dingTalkGetSsoToken
      *
      * @return com.liuchink.chinkutils.dingtalk.common.DingTalkCommonResult
      * @author liugang
      * @since 2022/4/18 11:04
      */
-    public static DingTalkCommonResult<OapiSsoGettokenResponse> getToken(String corpid, String corpsecret) {
-        DingTalkCommonResult<OapiSsoGettokenResponse> commonResult = new DingTalkCommonResult<>();
-        try {
-            DingTalkClient client = new DefaultDingTalkClient("https://oapi.dingtalk.com/sso/gettoken");
-            OapiSsoGettokenRequest oapiSsoGettokenRequest = new OapiSsoGettokenRequest();
-            oapiSsoGettokenRequest.setHttpMethod("GET");
-            oapiSsoGettokenRequest.setCorpid(corpid);
-            oapiSsoGettokenRequest.setCorpsecret(corpsecret);
-            OapiSsoGettokenResponse oapiServiceGetCorpTokenResponse = client.execute(oapiSsoGettokenRequest);
-            commonResult.setDate(oapiServiceGetCorpTokenResponse);
-        } catch (TeaException teaException) {
-            if (!com.aliyun.teautil.Common.empty(teaException.code)
-                && !com.aliyun.teautil.Common.empty(teaException.message)) {
-                commonResult.setCode(teaException.code);
-                commonResult.setMessage(teaException.message);
-            }
+    public static OapiSsoGettokenResponse getSsoToken(DingTalkGetSsoToken dingTalkGetSsoToken) throws ApiException {
+        DingTalkClient client = new DefaultDingTalkClient("https://oapi.dingtalk.com/sso/gettoken");
+        OapiSsoGettokenRequest oapiSsoGettokenRequest = new OapiSsoGettokenRequest();
+        oapiSsoGettokenRequest.setCorpid(dingTalkGetSsoToken.getCorpId());
+        oapiSsoGettokenRequest.setCorpsecret(dingTalkGetSsoToken.getCorpSecret());
+        oapiSsoGettokenRequest.setHttpMethod("GET");
+        log.debug("钉钉开放平台-获取凭证-获取应用后台免登凭证-请求报文：{}", ChinkFastJsonUtils.toJsonString(dingTalkGetSsoToken));
+        OapiSsoGettokenResponse oapiSsoGettokenResponse = client.execute(oapiSsoGettokenRequest);
+        log.debug("钉钉开放平台-获取凭证-获取应用后台免登凭证-返回报文：{}", ChinkFastJsonUtils.toJsonString(oapiSsoGettokenResponse));
+        return oapiSsoGettokenResponse;
+    }
 
-        } catch (Exception exception) {
-            TeaException teaException = new TeaException(exception.getMessage(), exception);
-            if (!com.aliyun.teautil.Common.empty(teaException.code)
-                && !com.aliyun.teautil.Common.empty(teaException.message)) {
-                commonResult.setCode(teaException.code);
-                commonResult.setMessage(teaException.message);
-            }
-        }
-        return commonResult;
+    /**
+     *
+     * 获取jsapi_ticket
+     *
+     * @param accessToken accessToken
+     *
+     * @return com.liuchink.chinkutils.dingtalk.common.DingTalkCommonResult
+     * @author liugang
+     * @since 2022/4/18 11:04
+     */
+    public static OapiGetJsapiTicketResponse getJsApiTicket(String accessToken) throws ApiException {
+        DingTalkClient client = new DefaultDingTalkClient("https://oapi.dingtalk.com/get_jsapi_ticket");
+        OapiGetJsapiTicketRequest req = new OapiGetJsapiTicketRequest();
+        req.setHttpMethod("GET");
+        log.debug("钉钉开放平台-获取凭证-获取jsapi_ticket-请求报文：{}", accessToken);
+        OapiGetJsapiTicketResponse oapiGetJsapiTicketResponse = client.execute(req, accessToken);
+        log.debug("钉钉开放平台-获取凭证-获取jsapi_ticket-返回报文：{}", ChinkFastJsonUtils.toJsonString(oapiGetJsapiTicketResponse));
+        return oapiGetJsapiTicketResponse;
+    }
+
+    /**
+     *
+     * 获取企业内部应用的accessToken
+     *
+     * @param dingTalkGetToken dingTalkGetToken
+     *
+     * @return com.liuchink.chinkutils.dingtalk.common.DingTalkCommonResult
+     * @author liugang
+     * @since 2022/4/18 11:04
+     */
+    public static OapiGettokenResponse getToken(DingTalkGetToken dingTalkGetToken) throws ApiException {
+        DingTalkClient client = new DefaultDingTalkClient("https://oapi.dingtalk.com/gettoken");
+        OapiGettokenRequest req = new OapiGettokenRequest();
+        req.setAppkey(dingTalkGetToken.getAppkey());
+        req.setAppsecret(dingTalkGetToken.getAppsecret());
+        req.setHttpMethod("GET");
+        log.debug("钉钉开放平台-获取企业内部应用的accessToken-请求报文：{}", ChinkFastJsonUtils.toJsonString(dingTalkGetToken));
+        OapiGettokenResponse oapiGettokenResponse = client.execute(req);
+        log.debug("钉钉开放平台-获取凭证-获取企业内部应用的accessToken-返回报文：{}", ChinkFastJsonUtils.toJsonString(oapiGettokenResponse));
+        return oapiGettokenResponse;
     }
 }
