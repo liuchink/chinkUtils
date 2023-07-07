@@ -7,7 +7,7 @@
     <groupId>com.github.liuchink.chinkutils</groupId>
     <artifactId>chinkUtils</artifactId>
     <packaging>pom</packaging>
-    <version>0.0.10.RELEASE</version>
+    <version>0.0.11-SNAPSHOT</version>
     <name>chinkUtils</name>
     <description>提供简单、常用的Java工具，对于一些常用组件进行的二次封装</description>
     <url>https://gitee.com/liuchink/chink-toolkit.git</url>
@@ -30,6 +30,7 @@
         <module>chinkUtils-alipay</module>
         <module>chinkUtils-security</module>
         <module>chinkUtils-qr-code</module>
+        <module>chinkUtils-aliyun</module>
     </modules>
 
     <properties>
@@ -72,16 +73,11 @@
             <artifactId>commons-lang3</artifactId>
             <version>3.12.0</version>
         </dependency>
-        <dependency>
-            <groupId>com.alibaba</groupId>
-            <artifactId>fastjson</artifactId>
-            <version>1.2.83</version>
-        </dependency>
-<!--        <dependency>-->
-<!--            <groupId>org.bouncycastle</groupId>-->
-<!--            <artifactId>bcprov-ext-jdk16</artifactId>-->
-<!--            <version>1.46</version>-->
-<!--        </dependency>-->
+        <!--        <dependency>-->
+        <!--            <groupId>org.bouncycastle</groupId>-->
+        <!--            <artifactId>bcprov-ext-jdk16</artifactId>-->
+        <!--            <version>1.46</version>-->
+        <!--        </dependency>-->
         <dependency>
             <groupId>org.apache.httpcomponents</groupId>
             <artifactId>httpmime</artifactId>
@@ -97,16 +93,7 @@
             <artifactId>commons-codec</artifactId>
             <version>1.15</version>
         </dependency>
-        <dependency>
-            <groupId>net.coobird</groupId>
-            <artifactId>thumbnailator</artifactId>
-            <version>0.4.17</version>
-        </dependency>
-        <dependency>
-            <groupId>com.squareup.okhttp3</groupId>
-            <artifactId>okhttp</artifactId>
-            <version>4.10.0</version>
-        </dependency>
+
         <dependency>
             <groupId>com.belerweb</groupId>
             <artifactId>pinyin4j</artifactId>
@@ -151,6 +138,11 @@
             <groupId>net.coobird</groupId>
             <artifactId>thumbnailator</artifactId>
             <version>0.4.20</version>
+        </dependency>
+        <dependency>
+            <groupId>com.alibaba</groupId>
+            <artifactId>fastjson</artifactId>
+            <version>1.2.83</version>
         </dependency>
     </dependencies>
     <licenses>
@@ -235,8 +227,8 @@
                 <groupId>org.codehaus.mojo</groupId>
                 <version>2.5</version>
                 <configuration>
-<!--                                        <newVersion>0.0.10-SNAPSHOT</newVersion>-->
-                    <newVersion>0.0.10.RELEASE</newVersion>
+                    <newVersion>0.0.11-SNAPSHOT</newVersion>
+                    <!--                    <newVersion>0.0.10.RELEASE</newVersion>-->
                 </configuration>
             </plugin>
             <plugin>
