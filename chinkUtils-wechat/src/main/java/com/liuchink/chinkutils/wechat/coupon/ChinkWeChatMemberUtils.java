@@ -6,7 +6,7 @@ import java.security.NoSuchAlgorithmException;
 import java.util.Map;
 
 import com.google.common.collect.Maps;
-import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
+import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
 import com.liuchink.chinkutils.wechat.common.bean.ErrorInfo;
 import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
@@ -51,7 +51,7 @@ public class ChinkWeChatMemberUtils {
 			IllegalAccessException {
 		String url = "https://api.weixin.qq.com/card/create?access_token="
 				+ accessToken;
-		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(memberCard);
+		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(memberCard);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(MemberResult.class, url,
 				postValue, "<chink工具包-会员模块-创建会员卡>");
 	}
@@ -73,7 +73,7 @@ public class ChinkWeChatMemberUtils {
 			InstantiationException, IllegalAccessException {
 		String url = "https://api.weixin.qq.com/card/membercard/activate?access_token="
 				+ accessToken;
-		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(activateMember);
+		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(activateMember);
 		return ChinkWeChatSendRequestUtils
 				.sendPostRequest(WeChatCommonResult.class, url, postValue,
 						"<chink工具包-会员模块-激活会员卡>")
@@ -98,7 +98,7 @@ public class ChinkWeChatMemberUtils {
 			IllegalAccessException {
 		String url = "https://api.weixin.qq.com/card/membercard/activateuserform/set?access_token="
 				+ accessToken;
-		String postValue = ChinkFastJsonUtils
+		String postValue = ChinkFastJson2Utils
 				.toJsonStringByNoNull(activateMemberOpenCardField);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(MemberResult.class, url,
 				postValue, "<chink工具包-会员模块-设置开卡字段>").getErrorInfo();
@@ -126,7 +126,7 @@ public class ChinkWeChatMemberUtils {
 		Map<String, String> map = Maps.newHashMap();
 		map.put("card_id", cardId);
 		map.put("code", code);
-		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
+		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(MemberInfoResult.class,
 				url, postValue, "<chink工具包-会员模块-获取会员信息>");
 	}
@@ -153,7 +153,7 @@ public class ChinkWeChatMemberUtils {
 				+ accessToken;
 		map.put("card_id", cardId);
 		map.put("member_card", memberCard);
-		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
+		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(MemberResult.class, url,
 				postValue, "<chink工具包-会员模块-修改会员卡>");
 	}
@@ -175,7 +175,7 @@ public class ChinkWeChatMemberUtils {
 			InstantiationException, IllegalAccessException {
 		String url = "https://api.weixin.qq.com/card/update?access_token="
 				+ accessToken;
-		String postValue = ChinkFastJsonUtils
+		String postValue = ChinkFastJson2Utils
 				.toJsonStringByNoNull(memberRecommend);
 		return ChinkWeChatSendRequestUtils
 				.sendPostRequest(WeChatCommonResult.class, url, postValue,
@@ -200,7 +200,7 @@ public class ChinkWeChatMemberUtils {
 			InstantiationException, IllegalAccessException {
 		String url = "https://api.weixin.qq.com/card/paygiftcard/add?access_token="
 				+ accessToken;
-		String postValue = ChinkFastJsonUtils
+		String postValue = ChinkFastJson2Utils
 				.toJsonStringByNoNull(memberPayCoupon);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				MemberPayCouponResult.class, url, postValue,
@@ -226,7 +226,7 @@ public class ChinkWeChatMemberUtils {
 				+ accessToken;
 		Map<String, String> map = Maps.newHashMap();
 		map.put("rule_id", ruleId);
-		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
+		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils
 				.sendPostRequest(MemberPayCouponResult.class, url, postValue,
 						"<chink工具包-会员模块-删除支付后投放卡券规则接口>")
@@ -252,7 +252,7 @@ public class ChinkWeChatMemberUtils {
 				+ accessToken;
 		Map<String, String> map = Maps.newHashMap();
 		map.put("encrypt_code", decryptStr);
-		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
+		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(MemberResult.class, url,
 				postValue, "<chink工具包-会员模块-会员卡号解密>");
 	}
@@ -279,7 +279,7 @@ public class ChinkWeChatMemberUtils {
 		Map<String, String> map = Maps.newHashMap();
 		map.put("card_id", cardId);
 		map.put("outer_str", outerStr);
-		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
+		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(MemberResult.class, url,
 				postValue, "<chink工具包-会员模块-小程序获取开卡插件参数>");
 	}

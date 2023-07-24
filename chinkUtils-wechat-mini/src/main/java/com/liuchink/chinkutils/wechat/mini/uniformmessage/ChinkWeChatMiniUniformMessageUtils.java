@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
 
-import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
+import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.wechat.mini.common.ChinkWeChatMiniSendRequestUtils;
 import com.liuchink.chinkutils.wechat.mini.uniformmessage.bean.WeChatMiniSendUniformMessage;
 import com.liuchink.chinkutils.wechat.mini.uniformmessage.bean.WeChatMiniSendUniformMessageResult;
@@ -40,7 +40,7 @@ public class ChinkWeChatMiniUniformMessageUtils {
 				+ accessToken;
 		return ChinkWeChatMiniSendRequestUtils.sendPostRequest(
 				WeChatMiniSendUniformMessageResult.class, url,
-				ChinkFastJsonUtils
+				ChinkFastJson2Utils
 						.toJsonString(weChatMiniSendUniformMessage),
 				"<chink工具包-微信小程序-统一消息服务>");
 	}
@@ -66,7 +66,7 @@ public class ChinkWeChatMiniUniformMessageUtils {
 				+ accessToken;
 		return ChinkWeChatMiniSendRequestUtils.sendPostRequest(
 				WeChatSendMessageResult.class, url,
-				ChinkFastJsonUtils.toJsonString(weChatMiniSendReq),
+				ChinkFastJson2Utils.toJsonString(weChatMiniSendReq),
 				"<chink工具包-微信小程序-发送订阅消息>");
 	}
 }

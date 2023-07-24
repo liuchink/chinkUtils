@@ -5,7 +5,7 @@ import com.aliyun.dypnsapi20170525.models.VerifyMobileResponse;
 import com.liuchink.chinkutils.aliyun.AliyunClient;
 import com.liuchink.chinkutils.aliyun.dypns.bean.AliyunDypnsGetMobileReq;
 import com.liuchink.chinkutils.aliyun.dypns.bean.AliyunDypnsVerifyMobileReq;
-import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
+import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -41,10 +41,10 @@ public class ChinkAliyunDypnsUtils {
             new com.aliyun.dypnsapi20170525.models.GetMobileRequest()
                 .setAccessToken(aliyunDypnsGetMobileReq.getAccessToken()).setOutId(aliyunDypnsGetMobileReq.getOutId());
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        log.debug("阿里云-一键登录取号-请求报文：{}", ChinkFastJsonUtils.toJsonString(aliyunDypnsGetMobileReq));
+        log.debug("阿里云-一键登录取号-请求报文：{}", ChinkFastJson2Utils.toJsonString(aliyunDypnsGetMobileReq));
         GetMobileResponse getMobileResponse =
             aliyunClient.getDypnsapi20170525Client().getMobileWithOptions(getMobileRequest, runtime);
-        log.debug("阿里云-一键登录取号-应答报文：{}", ChinkFastJsonUtils.toJsonString(getMobileResponse));
+        log.debug("阿里云-一键登录取号-应答报文：{}", ChinkFastJson2Utils.toJsonString(getMobileResponse));
         return getMobileResponse;
     }
 
@@ -66,10 +66,10 @@ public class ChinkAliyunDypnsUtils {
                 .setPhoneNumber(aliyunDypnsVerifyMobileReq.getPhoneNumber())
                 .setOutId(aliyunDypnsVerifyMobileReq.getOutId());
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        log.debug("阿里云-本机号码校验认证-请求报文：{}", ChinkFastJsonUtils.toJsonString(aliyunDypnsVerifyMobileReq));
+        log.debug("阿里云-本机号码校验认证-请求报文：{}", ChinkFastJson2Utils.toJsonString(aliyunDypnsVerifyMobileReq));
         VerifyMobileResponse verifyMobileResponse =
             aliyunClient.getDypnsapi20170525Client().verifyMobileWithOptions(verifyMobileRequest, runtime);
-        log.debug("阿里云-本机号码校验认证-应答报文：{}", ChinkFastJsonUtils.toJsonString(verifyMobileResponse));
+        log.debug("阿里云-本机号码校验认证-应答报文：{}", ChinkFastJson2Utils.toJsonString(verifyMobileResponse));
         return verifyMobileResponse;
     }
 }

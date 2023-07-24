@@ -15,7 +15,7 @@ import com.liuchink.chinkutils.dingtalk.identity.bean.DingTalkGetAdminUserInfoRe
 import com.liuchink.chinkutils.dingtalk.identity.bean.DingTalkGetUserInfoByCodeReq;
 import com.liuchink.chinkutils.dingtalk.identity.bean.DingTalkGetUserInfoV2Req;
 import com.liuchink.chinkutils.dingtalk.identity.bean.DingTalkSsoUserInfoReq;
-import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
+import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.taobao.api.ApiException;
 
 import lombok.extern.slf4j.Slf4j;
@@ -49,10 +49,10 @@ public class ChinkDingTalkIdentityUtils {
         getSsoUserInfoHeaders.xAcsDingtalkAccessToken = dingTalkSsoUserInfoReq.getAccessToken();
         com.aliyun.dingtalkoauth2_1_0.models.GetSsoUserInfoRequest getSsoUserInfoRequest =
             new com.aliyun.dingtalkoauth2_1_0.models.GetSsoUserInfoRequest().setCode(dingTalkSsoUserInfoReq.getCode());
-        log.debug("钉钉开放平台-身份验证-获取应用管理后台免登的用户信息-请求报文：{}", ChinkFastJsonUtils.toJsonString(dingTalkSsoUserInfoReq));
+        log.debug("钉钉开放平台-身份验证-获取应用管理后台免登的用户信息-请求报文：{}", ChinkFastJson2Utils.toJsonString(dingTalkSsoUserInfoReq));
         final GetSsoUserInfoResponse getSsoUserInfoResponse =
             client.getSsoUserInfoWithOptions(getSsoUserInfoRequest, getSsoUserInfoHeaders, new RuntimeOptions());
-        log.debug("钉钉开放平台-身份验证-获取应用管理后台免登的用户信息-返回报文：{}", ChinkFastJsonUtils.toJsonString(getSsoUserInfoResponse));
+        log.debug("钉钉开放平台-身份验证-获取应用管理后台免登的用户信息-返回报文：{}", ChinkFastJson2Utils.toJsonString(getSsoUserInfoResponse));
         return getSsoUserInfoResponse;
     }
 
@@ -70,11 +70,11 @@ public class ChinkDingTalkIdentityUtils {
         DingTalkClient client = new DefaultDingTalkClient("https://oapi.dingtalk.com/topapi/v2/user/getuserinfo");
         OapiV2UserGetuserinfoRequest oapiV2UserGetuserinfoRequest = new OapiV2UserGetuserinfoRequest();
         oapiV2UserGetuserinfoRequest.setCode(dingTalkGetUserInfoV2Req.getCode());
-        log.debug("钉钉开放平台-身份验证-通过免登码获取用户userid(v2)-请求报文：{}", ChinkFastJsonUtils.toJsonString(dingTalkGetUserInfoV2Req));
+        log.debug("钉钉开放平台-身份验证-通过免登码获取用户userid(v2)-请求报文：{}", ChinkFastJson2Utils.toJsonString(dingTalkGetUserInfoV2Req));
         OapiV2UserGetuserinfoResponse oapiV2UserGetuserinfoResponse =
             client.execute(oapiV2UserGetuserinfoRequest, dingTalkGetUserInfoV2Req.getAccessToken());
         log.debug("钉钉开放平台-身份验证-通过免登码获取用户userid(v2)-返回报文：{}",
-            ChinkFastJsonUtils.toJsonString(oapiV2UserGetuserinfoResponse));
+            ChinkFastJson2Utils.toJsonString(oapiV2UserGetuserinfoResponse));
         return oapiV2UserGetuserinfoResponse;
     }
 
@@ -93,12 +93,12 @@ public class ChinkDingTalkIdentityUtils {
         OapiSnsGetuserinfoBycodeRequest oapiSnsGetuserinfoBycodeRequest = new OapiSnsGetuserinfoBycodeRequest();
         oapiSnsGetuserinfoBycodeRequest.setTmpAuthCode(dingTalkGetUserInfoByCodeReq.getTmpAuthCode());
         log.debug("钉钉开放平台-身份验证-根据sns临时授权码获取用户信息-请求报文：{}",
-            ChinkFastJsonUtils.toJsonString(dingTalkGetUserInfoByCodeReq));
+            ChinkFastJson2Utils.toJsonString(dingTalkGetUserInfoByCodeReq));
         OapiSnsGetuserinfoBycodeResponse oapiSnsGetuserinfoBycodeResponse =
             client.execute(oapiSnsGetuserinfoBycodeRequest, dingTalkGetUserInfoByCodeReq.getAccessKey(),
                 dingTalkGetUserInfoByCodeReq.getAccessSecret(), dingTalkGetUserInfoByCodeReq.getSuiteTicket());
         log.debug("钉钉开放平台-身份验证-根据sns临时授权码获取用户信息-返回报文：{}",
-            ChinkFastJsonUtils.toJsonString(oapiSnsGetuserinfoBycodeResponse));
+            ChinkFastJson2Utils.toJsonString(oapiSnsGetuserinfoBycodeResponse));
         return oapiSnsGetuserinfoBycodeResponse;
     }
 
@@ -118,10 +118,10 @@ public class ChinkDingTalkIdentityUtils {
         oapiSsoGetuserinfoRequest.setCode(dingTalkGetAdminUserInfoReq.getCode());
         oapiSsoGetuserinfoRequest.setAccessToken(dingTalkGetAdminUserInfoReq.getAccessToken());
         oapiSsoGetuserinfoRequest.setHttpMethod("GET");
-        log.debug("钉钉开放平台-身份验证-获取应用管理员的身份信息-请求报文：{}", ChinkFastJsonUtils.toJsonString(dingTalkGetAdminUserInfoReq));
+        log.debug("钉钉开放平台-身份验证-获取应用管理员的身份信息-请求报文：{}", ChinkFastJson2Utils.toJsonString(dingTalkGetAdminUserInfoReq));
         OapiSsoGetuserinfoResponse oapiSsoGetuserinfoResponse =
             client.execute(oapiSsoGetuserinfoRequest, dingTalkGetAdminUserInfoReq.getAccessToken());
-        log.debug("钉钉开放平台-身份验证-获取应用管理员的身份信息-返回报文：{}", ChinkFastJsonUtils.toJsonString(oapiSsoGetuserinfoResponse));
+        log.debug("钉钉开放平台-身份验证-获取应用管理员的身份信息-返回报文：{}", ChinkFastJson2Utils.toJsonString(oapiSsoGetuserinfoResponse));
         return oapiSsoGetuserinfoResponse;
     }
 }

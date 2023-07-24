@@ -11,7 +11,7 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.TypeReference;
 import com.liuchink.chinkutils.baidu.bean.ip.IpReq;
 import com.liuchink.chinkutils.baidu.bean.ip.IpResp;
-import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
+import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.net.ChinkOkHttpUtils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
 
@@ -44,7 +44,7 @@ public class ChinkBaiDuMapIpUtils {
 		StringBuilder url = new StringBuilder(
 				"http://api.map.baidu.com/location/ip?");
 		for (Map.Entry<String, Object> stringEntry : JSON
-				.parseObject(ChinkFastJsonUtils.toJsonString(ipReq))
+				.parseObject(ChinkFastJson2Utils.toJsonString(ipReq))
 				.entrySet()) {
 			if (StringUtils.isNotBlank(Convert.toStr(stringEntry.getValue()))) {
 				url.append(stringEntry.getKey()).append("=")

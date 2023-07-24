@@ -10,7 +10,7 @@ import org.apache.commons.lang3.StringUtils;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.TypeReference;
 import com.liuchink.chinkutils.baidu.bean.placesearch.*;
-import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
+import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.net.ChinkOkHttpUtils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
 
@@ -48,7 +48,7 @@ public class ChinkBaiDuMapPlaceSearch2Utils {
 				"https://api.map.baidu.com/place/v2/search?");
 		for (Map.Entry<String, Object> stringEntry : JSON
 				.parseObject(
-						ChinkFastJsonUtils.toJsonString(placeSearchRegionReq))
+						ChinkFastJson2Utils.toJsonString(placeSearchRegionReq))
 				.entrySet()) {
 			if (StringUtils.isNotBlank(Convert.toStr(stringEntry.getValue()))) {
 				url.append(stringEntry.getKey()).append("=")
@@ -96,7 +96,7 @@ public class ChinkBaiDuMapPlaceSearch2Utils {
 				"https://api.map.baidu.com/place/v2/search?");
 		for (Map.Entry<String, Object> stringEntry : JSON
 				.parseObject(
-						ChinkFastJsonUtils.toJsonString(placeSearchRadiusReq))
+						ChinkFastJson2Utils.toJsonString(placeSearchRadiusReq))
 				.entrySet()) {
 			if (StringUtils.isNotBlank(Convert.toStr(stringEntry.getValue()))) {
 				url.append(stringEntry.getKey()).append("=")
@@ -143,7 +143,7 @@ public class ChinkBaiDuMapPlaceSearch2Utils {
 				"https://api.map.baidu.com/place/v2/detail?");
 		for (Map.Entry<String, Object> stringEntry : JSON
 				.parseObject(
-						ChinkFastJsonUtils.toJsonString(placeSearchDetailReq))
+						ChinkFastJson2Utils.toJsonString(placeSearchDetailReq))
 				.entrySet()) {
 			if (StringUtils.isNotBlank(Convert.toStr(stringEntry.getValue()))) {
 				url.append(stringEntry.getKey()).append("=")

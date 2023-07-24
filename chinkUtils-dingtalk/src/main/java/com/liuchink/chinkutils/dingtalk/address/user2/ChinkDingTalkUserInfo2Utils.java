@@ -8,7 +8,7 @@ import com.dingtalk.api.response.OapiV2UserGetResponse;
 import com.dingtalk.api.response.OapiV2UserGetbymobileResponse;
 import com.liuchink.chinkutils.dingtalk.address.user2.bean.DingTalkGetUserInfoDetailReq;
 import com.liuchink.chinkutils.dingtalk.address.user2.bean.DingTalkGetUserInfoMobileReq;
-import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
+import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.taobao.api.ApiException;
 
 import lombok.extern.slf4j.Slf4j;
@@ -41,10 +41,10 @@ public class ChinkDingTalkUserInfo2Utils {
         OapiV2UserGetRequest oapiV2UserGetRequest = new OapiV2UserGetRequest();
         oapiV2UserGetRequest.setUserid(dingTalkGetUserInfoDetailReq.getUserId());
         oapiV2UserGetRequest.setLanguage(dingTalkGetUserInfoDetailReq.getLanguage());
-        log.debug("钉钉开放平台-用户管理2.0-查询用户详情-请求报文：{}", ChinkFastJsonUtils.toJsonString(dingTalkGetUserInfoDetailReq));
+        log.debug("钉钉开放平台-用户管理2.0-查询用户详情-请求报文：{}", ChinkFastJson2Utils.toJsonString(dingTalkGetUserInfoDetailReq));
         OapiV2UserGetResponse oapiV2UserGetResponse =
             client.execute(oapiV2UserGetRequest, dingTalkGetUserInfoDetailReq.getAccessToken());
-        log.debug("钉钉开放平台-用户管理2.0-查询用户详情-返回报文：{}", ChinkFastJsonUtils.toJsonString(oapiV2UserGetResponse));
+        log.debug("钉钉开放平台-用户管理2.0-查询用户详情-返回报文：{}", ChinkFastJson2Utils.toJsonString(oapiV2UserGetResponse));
         return oapiV2UserGetResponse;
     }
 
@@ -62,10 +62,10 @@ public class ChinkDingTalkUserInfo2Utils {
         DingTalkClient client = new DefaultDingTalkClient("https://oapi.dingtalk.com/topapi/v2/user/getbymobile");
         OapiV2UserGetbymobileRequest oapiV2UserGetbymobileRequest = new OapiV2UserGetbymobileRequest();
         oapiV2UserGetbymobileRequest.setMobile(dingTalkGetUserInfoMobileReq.getMobile());
-        log.debug("钉钉开放平台-用户管理2.0-根据手机号查询用户-请求报文：{}", ChinkFastJsonUtils.toJsonString(dingTalkGetUserInfoMobileReq));
+        log.debug("钉钉开放平台-用户管理2.0-根据手机号查询用户-请求报文：{}", ChinkFastJson2Utils.toJsonString(dingTalkGetUserInfoMobileReq));
         OapiV2UserGetbymobileResponse oapiV2UserGetbymobileResponse =
             client.execute(oapiV2UserGetbymobileRequest, dingTalkGetUserInfoMobileReq.getAccessToken());
-        log.debug("钉钉开放平台-用户管理2.0-根据手机号查询用户-返回报文：{}", ChinkFastJsonUtils.toJsonString(oapiV2UserGetbymobileResponse));
+        log.debug("钉钉开放平台-用户管理2.0-根据手机号查询用户-返回报文：{}", ChinkFastJson2Utils.toJsonString(oapiV2UserGetbymobileResponse));
         return oapiV2UserGetbymobileResponse;
     }
 }

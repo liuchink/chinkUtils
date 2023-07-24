@@ -6,7 +6,7 @@ import java.security.NoSuchAlgorithmException;
 import java.util.Map;
 
 import com.google.common.collect.Maps;
-import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
+import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
 import com.liuchink.chinkutils.wechat.qrcode.bean.WeChatQr;
 import com.liuchink.chinkutils.wechat.qrcode.bean.WeChatQrResult;
@@ -55,7 +55,7 @@ public class ChinkWeChatQrUtils {
 			IllegalAccessException {
 		String url = "https://api.weixin.qq.com/cgi-bin/qrcode/create?access_token="
 				+ accessToken;
-		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(weChatQr);
+		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(weChatQr);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatQrResult.class,
 				url, postValue, "<chink工具包-二维码模块-获取带参二维码>");
 	}
@@ -92,7 +92,7 @@ public class ChinkWeChatQrUtils {
 		dateMap.put("access_token", accessToken);
 		dateMap.put("action", "long2short");
 		dateMap.put("long_url", url);
-		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(dateMap);
+		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(dateMap);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				WeChatShortUrlResult.class, postUrl, postValue,
 				"<chink工具包-二维码模块-长连接转短连接>");

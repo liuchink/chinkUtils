@@ -12,7 +12,7 @@ import java.util.concurrent.TimeUnit;
 
 import com.alibaba.fastjson.JSON;
 import com.google.common.collect.Maps;
-import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
+import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.net.ChinkOkHttpUtils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
 import com.liuchink.chinkutils.wechat.common.bean.ErrorInfo;
@@ -99,7 +99,7 @@ public class ChinkWeChatMiniContentSecurityUtils {
 		Map<String, String> map = Maps.newHashMap();
 		map.put("content", content);
 		HttpResponse httpResponse = ChinkOkHttpUtils.doHttpPost(url,
-				ChinkFastJsonUtils.toJsonStringByNoNull(map));
+				ChinkFastJson2Utils.toJsonStringByNoNull(map));
 		return JSON.parseObject(httpResponse.getResult().getBody(),
 				ErrorInfo.class);
 	}

@@ -11,14 +11,14 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class ChinkFastJsonUtilsTest extends TestCase {
 
-	public void test1() {
-		log.info("abc,{}", ChinkFastJsonUtils.toJsonString(new My()));
-	}
+    public void test1() {
+        log.info("abc,{}", ChinkFastJson2Utils.toJsonString(new My()));
+    }
 
-	@Data
-	class My {
-		private String a;
-		private Integer b;
-	}
+    @Data
+    class My {
+        private String a;
+        private Integer b;
+    }
 
 }

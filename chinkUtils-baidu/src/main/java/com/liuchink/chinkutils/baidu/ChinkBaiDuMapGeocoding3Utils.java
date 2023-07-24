@@ -10,7 +10,7 @@ import org.apache.commons.lang3.StringUtils;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.TypeReference;
 import com.liuchink.chinkutils.baidu.bean.geocoding.*;
-import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
+import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.net.ChinkOkHttpUtils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
 
@@ -46,7 +46,7 @@ public class ChinkBaiDuMapGeocoding3Utils {
 		StringBuilder url = new StringBuilder(
 				"https://api.map.baidu.com/geocoding/v3/?");
 		for (Map.Entry<String, Object> stringEntry : JSON
-				.parseObject(ChinkFastJsonUtils.toJsonString(geocodingReq))
+				.parseObject(ChinkFastJson2Utils.toJsonString(geocodingReq))
 				.entrySet()) {
 			if (StringUtils.isNotBlank(Convert.toStr(stringEntry.getValue()))) {
 				url.append(stringEntry.getKey()).append("=")
@@ -92,7 +92,7 @@ public class ChinkBaiDuMapGeocoding3Utils {
 				"https://api.map.baidu.com/reverse_geocoding/v3/?");
 		for (Map.Entry<String, Object> stringEntry : JSON
 				.parseObject(
-						ChinkFastJsonUtils.toJsonString(reverseGeocodingReq))
+						ChinkFastJson2Utils.toJsonString(reverseGeocodingReq))
 				.entrySet()) {
 			if (StringUtils.isNotBlank(Convert.toStr(stringEntry.getValue()))) {
 				url.append(stringEntry.getKey()).append("=")

@@ -12,7 +12,7 @@ import com.alibaba.fastjson.TypeReference;
 import com.liuchink.chinkutils.baidu.bean.suggestion.PlaceSuggestionReq;
 import com.liuchink.chinkutils.baidu.bean.suggestion.PlaceSuggestionResp;
 import com.liuchink.chinkutils.baidu.bean.suggestion.PlaceSuggestionRespResult;
-import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
+import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.net.ChinkOkHttpUtils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
 
@@ -50,7 +50,7 @@ public class ChinkBaiDuMapPlaceSuggestion2Utils {
 				"https://api.map.baidu.com/place/v2/suggestion?");
 		for (Map.Entry<String, Object> stringEntry : JSON
 				.parseObject(
-						ChinkFastJsonUtils.toJsonString(placeSuggestionReq))
+						ChinkFastJson2Utils.toJsonString(placeSuggestionReq))
 				.entrySet()) {
 			if (StringUtils.isNotBlank(Convert.toStr(stringEntry.getValue()))) {
 				url.append(stringEntry.getKey()).append("=")

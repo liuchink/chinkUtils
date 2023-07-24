@@ -7,7 +7,7 @@ import java.security.NoSuchAlgorithmException;
 import org.junit.Test;
 
 import com.liuchink.chinkutils.baidu.bean.placesearch.*;
-import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
+import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -28,7 +28,7 @@ public class ChinkBaiDuMapPlaceSearch2Test {
 		placeSearchRegionReq.setAk("0XGtTj444pQ1PN5lRqvH77Ui");
 		PlaceSearchResp<PlaceSearchRespResult> placeSearchRespBaiDuMapResp = ChinkBaiDuMapPlaceSearch2Utils
 				.placeSearchRegion(placeSearchRegionReq);
-		log.info("placeSearchRespBaiDuMapResp->{}", ChinkFastJsonUtils
+		log.info("placeSearchRespBaiDuMapResp->{}", ChinkFastJson2Utils
 				.toJsonStringByNoNull(placeSearchRespBaiDuMapResp));
 	}
 
@@ -42,7 +42,7 @@ public class ChinkBaiDuMapPlaceSearch2Test {
 		placeSearchRadiusReq.setAk("0XGtTj444pQ1PN5lRqvH77Ui");
 		PlaceSearchResp<PlaceSearchRespResult> placeSearchRespBaiDuMapResp = ChinkBaiDuMapPlaceSearch2Utils
 				.placeSearchRadius(placeSearchRadiusReq);
-		log.info("placeSearchRespBaiDuMapResp->{}", ChinkFastJsonUtils
+		log.info("placeSearchRespBaiDuMapResp->{}", ChinkFastJson2Utils
 				.toJsonStringByNoNull(placeSearchRespBaiDuMapResp));
 	}
 
@@ -54,7 +54,7 @@ public class ChinkBaiDuMapPlaceSearch2Test {
 		placeSearchDetailReq.setAk("0XGtTj444pQ1PN5lRqvH77Ui");
 		PlaceSearchResp<PlaceSearchRespResult> placeSearchRespBaiDuMapResp = ChinkBaiDuMapPlaceSearch2Utils
 				.placeSearchDetail(placeSearchDetailReq);
-		log.info("placeSearchRespBaiDuMapResp->{}", ChinkFastJsonUtils
+		log.info("placeSearchRespBaiDuMapResp->{}", ChinkFastJson2Utils
 				.toJsonStringByNoNull(placeSearchRespBaiDuMapResp));
 	}
 }

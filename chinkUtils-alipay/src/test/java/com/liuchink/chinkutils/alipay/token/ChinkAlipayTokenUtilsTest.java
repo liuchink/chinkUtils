@@ -2,7 +2,7 @@ package com.liuchink.chinkutils.alipay.token;
 
 import com.alipay.api.AlipayApiException;
 import com.alipay.api.response.AlipaySystemOauthTokenResponse;
-import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
+import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.Test;
 
@@ -23,6 +23,6 @@ public class ChinkAlipayTokenUtilsTest {
 		String code = "12";
 		AlipaySystemOauthTokenResponse oauthToken = ChinkAlipayTokenUtils
 				.getOauthToken(appId, privateKey, publicKey, code);
-		log.info("oauthToken:{}", ChinkFastJsonUtils.toJsonString(oauthToken));
+		log.info("oauthToken:{}", ChinkFastJson2Utils.toJsonString(oauthToken));
 	}
 }

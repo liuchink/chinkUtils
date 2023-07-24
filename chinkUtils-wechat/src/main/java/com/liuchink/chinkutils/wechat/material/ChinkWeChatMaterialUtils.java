@@ -13,7 +13,7 @@ import org.apache.commons.lang3.StringUtils;
 
 import com.alibaba.fastjson.JSON;
 import com.google.common.collect.Maps;
-import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
+import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.net.ChinkHttpMediaType;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatErrorCodeUtils;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
@@ -136,7 +136,7 @@ public class ChinkWeChatMaterialUtils {
 		String url = "https://api.weixin.qq.com/cgi-bin/media/uploadnews?access_token="
 				+ accessToken;
 		articlesMap.put("articles", listArticle);
-		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(articlesMap);
+		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(articlesMap);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				WeChatMaterialTempResult.class, url, postValue,
 				"<chink工具包-素材模块-群发的图文素材>");
@@ -225,7 +225,7 @@ public class ChinkWeChatMaterialUtils {
 			Map<String, String> dataMap = Maps.newHashMap();
 			dataMap.put("title", title);
 			dataMap.put("introduction", introduction);
-			String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(dataMap);
+			String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(dataMap);
 			log.debug("<chink工具包-素材模块-上传永久素材>：请求内容：【{}】", url + "&" + postValue);
 			result = upload(url, file, postValue);
 			log.debug("<chink工具包-素材模块-上传永久素材>：应答内容：【{}】", result);
@@ -290,7 +290,7 @@ public class ChinkWeChatMaterialUtils {
 		String url = "https://api.weixin.qq.com/cgi-bin/material/add_news?access_token="
 				+ accessToken;
 		articlesMap.put("articles", listArticle);
-		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(articlesMap);
+		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(articlesMap);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				WeChatMaterialResult.class, url, postValue,
 				"<chink工具包-素材模块-上传永久素材-图文>");
@@ -318,7 +318,7 @@ public class ChinkWeChatMaterialUtils {
 				+ accessToken;
 		Map<String, String> dataMap = Maps.newHashMap();
 		dataMap.put("media_id", mediaId);
-		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(dataMap);
+		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(dataMap);
 		WeChatMaterialMediaFile weChatMaterialMediaFile = download(url,
 				weChatMaterialType, postValue);
 		if (WeChatConstant.SUCCESS_STRING_0
@@ -365,7 +365,7 @@ public class ChinkWeChatMaterialUtils {
 				+ accessToken;
 		Map<String, String> dataMap = Maps.newHashMap();
 		dataMap.put("media_id", mediaId);
-		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(dataMap);
+		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(dataMap);
 		return ChinkWeChatSendRequestUtils
 				.sendPostRequest(WeChatCommonResult.class, url, postValue,
 						"<chink工具包-素材模块-删除永久素材>")
@@ -429,7 +429,7 @@ public class ChinkWeChatMaterialUtils {
 			IllegalAccessException {
 		String url = "https://api.weixin.qq.com/cgi-bin/material/batchget_material?access_token="
 				+ accessToken;
-		String postValue = ChinkFastJsonUtils
+		String postValue = ChinkFastJson2Utils
 				.toJsonStringByNoNull(weChatMaterialList);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				WeChatMaterialListResult.class, url, postValue,
@@ -464,7 +464,7 @@ public class ChinkWeChatMaterialUtils {
 			IllegalAccessException {
 		String url = "https://api.weixin.qq.com/cgi-bin/material/update_news?access_token="
 				+ accessToken;
-		String postValue = ChinkFastJsonUtils
+		String postValue = ChinkFastJson2Utils
 				.toJsonStringByNoNull(weChatUpdateMaterialMpNews);
 		return ChinkWeChatSendRequestUtils
 				.sendPostRequest(WeChatCommonResult.class, url, postValue,

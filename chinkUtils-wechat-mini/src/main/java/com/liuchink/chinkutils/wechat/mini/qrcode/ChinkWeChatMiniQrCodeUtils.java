@@ -8,7 +8,7 @@ import java.util.Arrays;
 
 import org.bouncycastle.util.encoders.Base64;
 
-import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
+import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.net.ChinkOkHttpUtils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
 import com.liuchink.chinkutils.wechat.mini.qrcode.bean.*;
@@ -76,7 +76,7 @@ public class ChinkWeChatMiniQrCodeUtils {
 			KeyManagementException {
 		String url = "https://api.weixin.qq.com/wxa/getwxacode?access_token="
 				+ accessToken;
-		String postValue = ChinkFastJsonUtils
+		String postValue = ChinkFastJson2Utils
 				.toJsonString(weChatMiniGetQrCode);
 		log.debug("<chink工具包-微信小程序-小程序二维码>：请求内容：【{}】", postValue);
 		HttpResponse httpResponse = ChinkOkHttpUtils
@@ -146,7 +146,7 @@ public class ChinkWeChatMiniQrCodeUtils {
 			KeyManagementException {
 		String url = "https://api.weixin.qq.com/wxa/getwxacodeunlimit?access_token="
 				+ accessToken;
-		String postValue = ChinkFastJsonUtils
+		String postValue = ChinkFastJson2Utils
 				.toJsonString(weChatMiniGetUnlimitedQrCode);
 		log.debug("<chink工具包-微信小程序-小程序二维码>：请求内容：【{}】", postValue);
 		HttpResponse httpResponse = ChinkOkHttpUtils
@@ -213,7 +213,7 @@ public class ChinkWeChatMiniQrCodeUtils {
 			KeyManagementException {
 		String url = "https://api.weixin.qq.com/cgi-bin/wxaapp/createwxaqrcode?access_token="
 				+ accessToken;
-		String postValue = ChinkFastJsonUtils
+		String postValue = ChinkFastJson2Utils
 				.toJsonString(weChatMiniCreateQrCode);
 		log.debug("<chink工具包-微信小程序-小程序二维码>：请求内容：【{}】", postValue);
 		HttpResponse httpResponse = ChinkOkHttpUtils

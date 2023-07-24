@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.google.common.collect.Maps;
-import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
+import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
 import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
 import com.liuchink.chinkutils.wechat.fans.bean.user.*;
@@ -185,7 +185,7 @@ public final class ChinkWeChatFansInfoUtils {
 
 		String url = "https://api.weixin.qq.com/cgi-bin/user/info/batchget?access_token="
 				+ accessToken;
-		String postValue = ChinkFastJsonUtils.toJsonString(weChatFansBatchGet);
+		String postValue = ChinkFastJson2Utils.toJsonString(weChatFansBatchGet);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				WeChatFansBatchGetResult.class, url, postValue,
 				"<chink工具包-粉丝模块-批量获取用户列表>");
@@ -219,7 +219,7 @@ public final class ChinkWeChatFansInfoUtils {
 				+ accessToken;
 		Map<String, List<String>> map = Maps.newHashMap();
 		map.put("openid_list", listOpenId);
-		String postValue = ChinkFastJsonUtils.toJsonString(map);
+		String postValue = ChinkFastJson2Utils.toJsonString(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				WeChatCommonResult.class, url, postValue,
 				"<chink工具包-粉丝模块-拉黑用户>");
@@ -253,7 +253,7 @@ public final class ChinkWeChatFansInfoUtils {
 				+ accessToken;
 		Map<String, List<String>> map = Maps.newHashMap();
 		map.put("openid_list", listOpenId);
-		String postValue = ChinkFastJsonUtils.toJsonString(map);
+		String postValue = ChinkFastJson2Utils.toJsonString(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				WeChatCommonResult.class, url, postValue,
 				"<chink工具包-粉丝模块-取消拉黑用户>");
@@ -287,7 +287,7 @@ public final class ChinkWeChatFansInfoUtils {
 				+ accessToken;
 		Map<String, String> map = Maps.newHashMap();
 		map.put("begin_openid", openId);
-		String postValue = ChinkFastJsonUtils.toJsonString(map);
+		String postValue = ChinkFastJson2Utils.toJsonString(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				WeChatGetBlackListResult.class, url, postValue,
 				"<chink工具包-粉丝模块-拉黑用户列表>");

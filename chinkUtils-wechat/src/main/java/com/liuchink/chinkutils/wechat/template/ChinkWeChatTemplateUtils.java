@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.google.common.collect.Maps;
-import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
+import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
 import com.liuchink.chinkutils.wechat.common.bean.ErrorInfo;
 import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
@@ -52,7 +52,7 @@ public final class ChinkWeChatTemplateUtils {
 		String url = "https://api.weixin.qq.com/cgi-bin/template/api_add_template?access_token="
 				+ accessToken;
 		map.put("template_id_short", templateIdShort);
-		String postValue = ChinkFastJsonUtils.toJsonString(map);
+		String postValue = ChinkFastJson2Utils.toJsonString(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(TemplateIdResult.class,
 				url, postValue, "<chink工具包-模板模块-获得模板ID>");
 	}
@@ -93,7 +93,7 @@ public final class ChinkWeChatTemplateUtils {
 				+ accessToken;
 		Map<String, String> map = Maps.newHashMap();
 		map.put("template_id", templateId);
-		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
+		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils
 				.sendPostRequest(WeChatCommonResult.class, url, postValue,
 						"<chink工具包-模板模块-删除模板>")
@@ -137,7 +137,7 @@ public final class ChinkWeChatTemplateUtils {
 		}
 		mapDate.put("remark", template.getTemplateContent().getRemark());
 		map.put("data", mapDate);
-		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
+		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				SendTemplateResult.class, url, postValue, "<chink工具包-模板模块-发送模板消息>");
 	}

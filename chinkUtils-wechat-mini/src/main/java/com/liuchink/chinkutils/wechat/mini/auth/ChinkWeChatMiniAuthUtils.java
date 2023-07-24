@@ -6,7 +6,7 @@ import java.security.NoSuchAlgorithmException;
 import java.util.Map;
 
 import com.google.common.collect.Maps;
-import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
+import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.wechat.mini.auth.bean.*;
 import com.liuchink.chinkutils.wechat.mini.common.ChinkWeChatMiniSendRequestUtils;
 
@@ -39,7 +39,7 @@ public class ChinkWeChatMiniAuthUtils {
 			InstantiationException {
 		String url = "https://api.weixin.qq.com/wxa/business/getuserencryptkey?access_token="
 				+ weChatMiniGetUserEncryptKey.getAccessToken();
-		String body = ChinkFastJsonUtils
+		String body = ChinkFastJson2Utils
 				.toJsonString(weChatMiniGetUserEncryptKey);
 		return ChinkWeChatMiniSendRequestUtils.sendPostRequest(
 				WeChatMiniGetUserEncryptKeyResult.class, url, body,
@@ -66,7 +66,7 @@ public class ChinkWeChatMiniAuthUtils {
 				+ accessToken;
 		Map<String, String> map = Maps.newHashMap();
 		map.put("code", code);
-		String body = ChinkFastJsonUtils.toJsonString(map);
+		String body = ChinkFastJson2Utils.toJsonString(map);
 		return ChinkWeChatMiniSendRequestUtils.sendPostRequest(
 				WeChatMiniGetUserPhoneNumberResult.class, url, body,
 				"<chink工具包-微信小程序-获取用户手机号>");
@@ -140,7 +140,7 @@ public class ChinkWeChatMiniAuthUtils {
 				+ accessToken;
 		Map<String, String> map = Maps.newHashMap();
 		map.put("code", code);
-		String body = ChinkFastJsonUtils.toJsonString(map);
+		String body = ChinkFastJson2Utils.toJsonString(map);
 		return ChinkWeChatMiniSendRequestUtils.sendPostRequest(
 				WeChatMiniGetPluginOpenPidResult.class, url, body,
 				"<chink工具包-微信小程序-获得插件用户标志凭证>");

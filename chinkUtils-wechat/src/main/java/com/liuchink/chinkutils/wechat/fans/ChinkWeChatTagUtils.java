@@ -6,7 +6,7 @@ import java.security.NoSuchAlgorithmException;
 import java.util.Map;
 
 import com.google.common.collect.Maps;
-import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
+import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
 import com.liuchink.chinkutils.wechat.fans.bean.tag.*;
 
@@ -52,7 +52,7 @@ public final class ChinkWeChatTagUtils {
 			InstantiationException, IllegalAccessException {
 		String url = "https://api.weixin.qq.com/cgi-bin/tags/create?access_token="
 				+ accessToken;
-		String postValue = ChinkFastJsonUtils.toJsonString(weChatCreateTag);
+		String postValue = ChinkFastJson2Utils.toJsonString(weChatCreateTag);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				WeChatCreateTagResult.class, url, postValue,
 				"<chink工具包-标签-创建标签>");
@@ -114,7 +114,7 @@ public final class ChinkWeChatTagUtils {
 			InstantiationException, IllegalAccessException {
 		String url = "https://api.weixin.qq.com/cgi-bin/tags/update?access_token="
 				+ accessToken;
-		String postValue = ChinkFastJsonUtils.toJsonString(weChatUpdateTag);
+		String postValue = ChinkFastJson2Utils.toJsonString(weChatUpdateTag);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				WeChatUpdateTagResp.class, url, postValue,
 				"<chink工具包-标签-编辑标签>");
@@ -146,7 +146,7 @@ public final class ChinkWeChatTagUtils {
 			InstantiationException, IllegalAccessException {
 		String url = "https://api.weixin.qq.com/cgi-bin/tags/delete?access_token="
 				+ accessToken;
-		String postValue = ChinkFastJsonUtils.toJsonString(weChatDeleteTag);
+		String postValue = ChinkFastJson2Utils.toJsonString(weChatDeleteTag);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				WeChatDeleteTagResult.class, url, postValue,
 				"<chink工具包-标签-删除标签>");
@@ -178,7 +178,7 @@ public final class ChinkWeChatTagUtils {
 			InstantiationException, IllegalAccessException {
 		String url = "https://api.weixin.qq.com/cgi-bin/user/tag/get?access_token="
 				+ accessToken;
-		String postValue = ChinkFastJsonUtils
+		String postValue = ChinkFastJson2Utils
 				.toJsonString(weChatGetTagUserInfo);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				WeChatGetTagUserInfoResp.class, url, postValue,
@@ -212,7 +212,7 @@ public final class ChinkWeChatTagUtils {
 			IllegalAccessException {
 		String url = "https://api.weixin.qq.com/cgi-bin/tags/members/batchtagging?access_token="
 				+ accessToken;
-		String postValue = ChinkFastJsonUtils.toJsonString(weChatBatchMakeTag);
+		String postValue = ChinkFastJson2Utils.toJsonString(weChatBatchMakeTag);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				WeChatBatchMakeTagResult.class, url, postValue,
 				"<chink工具包-标签-批量为用户打标签>");
@@ -245,7 +245,7 @@ public final class ChinkWeChatTagUtils {
 			IllegalAccessException {
 		String url = "https://api.weixin.qq.com/cgi-bin/tags/members/batchuntagging?access_token="
 				+ accessToken;
-		String postValue = ChinkFastJsonUtils
+		String postValue = ChinkFastJson2Utils
 				.toJsonString(WeChatBatchUnMakeTag);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				WeChatBatchUnMakeTagResult.class, url, postValue,
@@ -280,7 +280,7 @@ public final class ChinkWeChatTagUtils {
 				+ accessToken;
 		Map<String, String> map = Maps.newHashMap();
 		map.put("openid", openId);
-		String postValue = ChinkFastJsonUtils.toJsonString(map);
+		String postValue = ChinkFastJson2Utils.toJsonString(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
 				WeChatGetGetIdListResult.class, url, postValue,
 				"<chink工具包-标签-获取用户身上的标签列表>");

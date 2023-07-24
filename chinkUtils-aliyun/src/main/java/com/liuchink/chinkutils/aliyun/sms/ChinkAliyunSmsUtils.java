@@ -7,7 +7,7 @@ import com.liuchink.chinkutils.aliyun.AliyunClient;
 import com.liuchink.chinkutils.aliyun.sms.bean.AliyunSmsBatchSendReq;
 import com.liuchink.chinkutils.aliyun.sms.bean.AliyunSmsQuerySendDetailsReq;
 import com.liuchink.chinkutils.aliyun.sms.bean.AliyunSmsSendReq;
-import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
+import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -45,10 +45,10 @@ public class ChinkAliyunSmsUtils {
                 .setTemplateParam(aliyunSmsSendReq.getTemplateParam())
                 .setSmsUpExtendCode(aliyunSmsSendReq.getSmsUpExtendCode()).setOutId(aliyunSmsSendReq.getOutId());
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        log.debug("阿里云-单条短信发送-请求报文：{}", ChinkFastJsonUtils.toJsonString(aliyunSmsSendReq));
+        log.debug("阿里云-单条短信发送-请求报文：{}", ChinkFastJson2Utils.toJsonString(aliyunSmsSendReq));
         SendSmsResponse sendSmsResponse =
             aliyunClient.getDysmsapi20170525Client().sendSmsWithOptions(sendSmsRequest, runtime);
-        log.debug("阿里云-单条短信发送-应答报文：{}", ChinkFastJsonUtils.toJsonString(sendSmsResponse));
+        log.debug("阿里云-单条短信发送-应答报文：{}", ChinkFastJson2Utils.toJsonString(sendSmsResponse));
         return sendSmsResponse;
     }
 
@@ -66,20 +66,20 @@ public class ChinkAliyunSmsUtils {
         AliyunClient aliyunClient = new AliyunClient(accessKeyId, accessKeySecret);
         com.aliyun.dysmsapi20170525.models.SendBatchSmsRequest sendBatchSmsRequest =
             new com.aliyun.dysmsapi20170525.models.SendBatchSmsRequest()
-                .setPhoneNumberJson(ChinkFastJsonUtils.toJsonString(aliyunSmsBatchSendReq.getPhone()))
-                .setSignNameJson(ChinkFastJsonUtils.toJsonString(aliyunSmsBatchSendReq.getSignName()))
+                .setPhoneNumberJson(ChinkFastJson2Utils.toJsonString(aliyunSmsBatchSendReq.getPhone()))
+                .setSignNameJson(ChinkFastJson2Utils.toJsonString(aliyunSmsBatchSendReq.getSignName()))
                 .setTemplateCode(aliyunSmsBatchSendReq.getTemplateCode())
-                .setTemplateParamJson(ChinkFastJsonUtils.toJsonString(aliyunSmsBatchSendReq.getTemplateParam()))
+                .setTemplateParamJson(ChinkFastJson2Utils.toJsonString(aliyunSmsBatchSendReq.getTemplateParam()))
                 .setOutId(aliyunSmsBatchSendReq.getOutId());
         if (!aliyunSmsBatchSendReq.getSmsUpExtendCode().isEmpty()) {
             sendBatchSmsRequest
-                .setSmsUpExtendCodeJson(ChinkFastJsonUtils.toJsonString(aliyunSmsBatchSendReq.getSmsUpExtendCode()));
+                .setSmsUpExtendCodeJson(ChinkFastJson2Utils.toJsonString(aliyunSmsBatchSendReq.getSmsUpExtendCode()));
         }
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        log.debug("阿里云-批量短信发送-请求报文：{}", ChinkFastJsonUtils.toJsonString(aliyunSmsBatchSendReq));
+        log.debug("阿里云-批量短信发送-请求报文：{}", ChinkFastJson2Utils.toJsonString(aliyunSmsBatchSendReq));
         SendBatchSmsResponse sendBatchSmsResponse =
             aliyunClient.getDysmsapi20170525Client().sendBatchSmsWithOptions(sendBatchSmsRequest, runtime);
-        log.debug("阿里云-批量短信发送-应答报文：{}", ChinkFastJsonUtils.toJsonString(sendBatchSmsResponse));
+        log.debug("阿里云-批量短信发送-应答报文：{}", ChinkFastJson2Utils.toJsonString(sendBatchSmsResponse));
         return sendBatchSmsResponse;
     }
 
@@ -104,10 +104,10 @@ public class ChinkAliyunSmsUtils {
                 .setPageSize(aliyunSmsQuerySendDetailsReq.getPageSize())
                 .setCurrentPage(aliyunSmsQuerySendDetailsReq.getCurrentPage());
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        log.debug("阿里云-查询短信发送详情-请求报文：{}", ChinkFastJsonUtils.toJsonString(aliyunSmsQuerySendDetailsReq));
+        log.debug("阿里云-查询短信发送详情-请求报文：{}", ChinkFastJson2Utils.toJsonString(aliyunSmsQuerySendDetailsReq));
         QuerySendDetailsResponse querySendDetailsResponse =
             aliyunClient.getDysmsapi20170525Client().querySendDetailsWithOptions(querySendDetailsRequest, runtime);
-        log.debug("阿里云-查询短信发送详情-应答报文：{}", ChinkFastJsonUtils.toJsonString(querySendDetailsResponse));
+        log.debug("阿里云-查询短信发送详情-应答报文：{}", ChinkFastJson2Utils.toJsonString(querySendDetailsResponse));
         return querySendDetailsResponse;
     }
 }

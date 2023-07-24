@@ -12,7 +12,7 @@ import com.alibaba.fastjson.TypeReference;
 import com.liuchink.chinkutils.baidu.bean.weather.WeatherReq;
 import com.liuchink.chinkutils.baidu.bean.weather.WeatherResp;
 import com.liuchink.chinkutils.baidu.bean.weather.WeatherRespResult;
-import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
+import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.net.ChinkOkHttpUtils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
 
@@ -43,7 +43,7 @@ public class ChinkBaiDuMapWeatherUtils {
 		StringBuilder url = new StringBuilder(
 				"https://api.map.baidu.com/weather/v1/?");
 		for (Map.Entry<String, Object> stringEntry : JSON
-				.parseObject(ChinkFastJsonUtils.toJsonString(weatherReq))
+				.parseObject(ChinkFastJson2Utils.toJsonString(weatherReq))
 				.entrySet()) {
 			if (StringUtils.isNotBlank(Convert.toStr(stringEntry.getValue()))) {
 				url.append(stringEntry.getKey()).append("=")

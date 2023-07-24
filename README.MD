@@ -48,7 +48,8 @@ chinkUtils
 |    ├── chinkDateOperationUtils -- 日期操作（添加、减少等）
 |    ├── chinkDateValueUtils -- 日期值（获取年份、月份等）
 ├── chinkUtils-json -- json模块
-|    ├── chinkFastJsonUtils -- json
+|    ├── ChinkFastJsonUtils -- json
+|    ├── ChinkFastJson2Utils -- json
 ├── chinkUtils-map -- 地图模块
 |    ├── chinkGisUtils -- 经纬度计算距离
 ├── chinkUtils-mobile -- 手机号码模块

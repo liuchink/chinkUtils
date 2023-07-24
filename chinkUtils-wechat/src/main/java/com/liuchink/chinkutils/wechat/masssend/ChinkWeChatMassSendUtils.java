@@ -6,7 +6,7 @@ import java.security.NoSuchAlgorithmException;
 import java.util.Map;
 
 import com.google.common.collect.Maps;
-import com.liuchink.chinkutils.json.ChinkFastJsonUtils;
+import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
 import com.liuchink.chinkutils.wechat.common.bean.ErrorInfo;
 import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
@@ -59,7 +59,7 @@ public final class ChinkWeChatMassSendUtils {
 			InstantiationException, IllegalAccessException {
 		String url = "https://api.weixin.qq.com/cgi-bin/message/mass/sendall?access_token="
 				+ accessToken;
-		String postValue = ChinkFastJsonUtils
+		String postValue = ChinkFastJson2Utils
 				.toJsonStringByNoNull(weChatMassTagMsg);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMassResult.class,
 				url, postValue, "<chink工具包-群发模块-根据标签进行群发>");
@@ -98,7 +98,7 @@ public final class ChinkWeChatMassSendUtils {
 		if (weChatMassOpenIdMsg.getToUser().size() == 1) {
 			weChatMassOpenIdMsg.getToUser().add("");
 		}
-		String postValue = ChinkFastJsonUtils
+		String postValue = ChinkFastJson2Utils
 				.toJsonStringByNoNull(weChatMassOpenIdMsg);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMassResult.class,
 				url, postValue, "<chink工具包-群发模块-根据openId列表群发>");
@@ -138,7 +138,7 @@ public final class ChinkWeChatMassSendUtils {
 		Map<String, Integer> map = Maps.newHashMap();
 		map.put("msg_id", msgId);
 		map.put("article_idx", articleIdx);
-		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
+		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils
 				.sendPostRequest(WeChatCommonResult.class, url, postValue,
 						"<chink工具包-群发模块-删除群发>")
@@ -175,7 +175,7 @@ public final class ChinkWeChatMassSendUtils {
 			IllegalAccessException {
 		String url = "https://api.weixin.qq.com/cgi-bin/message/mass/preview?access_token="
 				+ accessToken;
-		String postValue = ChinkFastJsonUtils
+		String postValue = ChinkFastJson2Utils
 				.toJsonStringByNoNull(weChatMassPreviewMsg);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMassResult.class,
 				url, postValue, "<chink工具包-群发模块-预览接口>");
@@ -212,7 +212,7 @@ public final class ChinkWeChatMassSendUtils {
 				+ accessToken;
 		Map<String, String> map = Maps.newHashMap();
 		map.put("msg_id", msgId);
-		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
+		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMassResult.class,
 				url, postValue, "<chink工具包-群发模块-查询群发消息发送状态>");
 	}
@@ -279,7 +279,7 @@ public final class ChinkWeChatMassSendUtils {
 				+ accessToken;
 		Map<String, Integer> map = Maps.newHashMap();
 		map.put("speed", speed);
-		String postValue = ChinkFastJsonUtils.toJsonStringByNoNull(map);
+		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMassResult.class,
 				url, postValue, "<chink工具包-群发模块-设置发送速度>").getErrorInfo();
 	}
