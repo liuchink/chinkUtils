@@ -1,6 +1,7 @@
 package com.liuchink.chinkutils.wechat.masssend.send;
 
-import com.alibaba.fastjson.annotation.JSONField;
+
+import com.alibaba.fastjson2.annotation.JSONField;
 import com.liuchink.chinkutils.wechat.masssend.bean.WeChatMassBase;
 
 import lombok.Data;

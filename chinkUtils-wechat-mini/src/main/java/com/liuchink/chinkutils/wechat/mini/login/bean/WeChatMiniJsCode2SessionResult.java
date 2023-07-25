@@ -3,7 +3,7 @@ package com.liuchink.chinkutils.wechat.mini.login.bean;
 
 import java.util.Date;
 
-import com.alibaba.fastjson.annotation.JSONField;
+import com.alibaba.fastjson2.annotation.JSONField;
 import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
 
 import lombok.Data;

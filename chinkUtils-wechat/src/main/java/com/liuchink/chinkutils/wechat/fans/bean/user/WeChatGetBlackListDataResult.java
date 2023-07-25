@@ -2,7 +2,7 @@ package com.liuchink.chinkutils.wechat.fans.bean.user;
 
 import java.util.List;
 
-import com.alibaba.fastjson.annotation.JSONField;
+import com.alibaba.fastjson2.annotation.JSONField;
 
 import lombok.Data;
 

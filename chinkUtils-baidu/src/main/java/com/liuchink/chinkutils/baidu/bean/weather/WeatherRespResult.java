@@ -2,7 +2,7 @@ package com.liuchink.chinkutils.baidu.bean.weather;
 
 import java.util.List;
 
-import com.alibaba.fastjson.annotation.JSONField;
+import com.alibaba.fastjson2.annotation.JSONField;
 import com.google.common.collect.Lists;
 
 import lombok.Data;

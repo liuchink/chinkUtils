@@ -1,6 +1,7 @@
 package com.liuchink.chinkutils.wechat.coupon.bean.coupon;
 
-import com.alibaba.fastjson.annotation.JSONField;
+
+import com.alibaba.fastjson2.annotation.JSONField;
 import com.liuchink.chinkutils.wechat.coupon.bean.coupon.type.*;
 import com.liuchink.chinkutils.wechat.coupon.bean.member.create.MemberCard;
 

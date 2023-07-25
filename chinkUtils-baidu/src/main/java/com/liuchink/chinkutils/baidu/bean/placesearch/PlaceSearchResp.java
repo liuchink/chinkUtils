@@ -2,7 +2,7 @@ package com.liuchink.chinkutils.baidu.bean.placesearch;
 
 import java.util.List;
 
-import com.alibaba.fastjson.annotation.JSONField;
+import com.alibaba.fastjson2.annotation.JSONField;
 import com.liuchink.chinkutils.baidu.bean.BaiDuMapResult;
 
 import lombok.Data;

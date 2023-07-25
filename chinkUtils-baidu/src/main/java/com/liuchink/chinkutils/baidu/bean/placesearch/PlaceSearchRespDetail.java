@@ -1,8 +1,6 @@
 package com.liuchink.chinkutils.baidu.bean.placesearch;
 
-import java.io.Serializable;
-
-import com.alibaba.fastjson.annotation.JSONField;
+import com.alibaba.fastjson2.annotation.JSONField;
 
 import lombok.Data;
 

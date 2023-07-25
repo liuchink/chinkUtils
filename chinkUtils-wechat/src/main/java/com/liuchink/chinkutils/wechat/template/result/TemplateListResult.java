@@ -2,7 +2,7 @@ package com.liuchink.chinkutils.wechat.template.result;
 
 import java.util.List;
 
-import com.alibaba.fastjson.annotation.JSONField;
+import com.alibaba.fastjson2.annotation.JSONField;
 import com.google.common.collect.Lists;
 import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
 

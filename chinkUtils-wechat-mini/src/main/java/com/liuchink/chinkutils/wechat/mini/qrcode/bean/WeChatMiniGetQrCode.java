@@ -2,7 +2,7 @@ package com.liuchink.chinkutils.wechat.mini.qrcode.bean;
 
 import java.util.Map;
 
-import com.alibaba.fastjson.annotation.JSONField;
+import com.alibaba.fastjson2.annotation.JSONField;
 import com.google.common.collect.Maps;
 
 import lombok.Data;

@@ -1,7 +1,9 @@
 package com.liuchink.chinkutils.wechat.fans.bean.user;
 
-import com.alibaba.fastjson.annotation.JSONField;
+
+import com.alibaba.fastjson2.annotation.JSONField;
 import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
+
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;

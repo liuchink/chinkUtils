@@ -1,6 +1,7 @@
 package com.liuchink.chinkutils.baidu.bean.ip;
 
-import com.alibaba.fastjson.annotation.JSONField;
+
+import com.alibaba.fastjson2.annotation.JSONField;
 import com.liuchink.chinkutils.baidu.bean.BaiDuMapResult;
 
 import lombok.Data;

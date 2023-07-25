@@ -2,7 +2,7 @@ package com.liuchink.chinkutils.wechat.menu.bean;
 
 import java.util.List;
 
-import com.alibaba.fastjson.annotation.JSONField;
+import com.alibaba.fastjson2.annotation.JSONField;
 import com.google.common.collect.Lists;
 
 import lombok.Data;
@@ -14,10 +14,10 @@ import lombok.Data;
 @Data
 public class WeChatMenuSubButtonResult {
 
-	public void WeChatMenuSubButtonResult() {
-		this.list = Lists.newArrayList();
-	}
+    public WeChatMenuSubButtonResult() {
+        this.list = Lists.newArrayList();
+    }
 
-	@JSONField(name = "list")
-	private List<WeChatMenuSubButtonListResult> list;
+    @JSONField(name = "list")
+    private List<WeChatMenuSubButtonListResult> list;
 }
