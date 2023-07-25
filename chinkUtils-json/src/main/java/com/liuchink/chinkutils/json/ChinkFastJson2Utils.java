@@ -38,9 +38,7 @@ public class ChinkFastJson2Utils {
      * @since 2020/10/27 16:08
      */
     public static String toJsonString(Object obj) {
-        return JSON.toJSONString(obj, JSONWriter.Feature.WriteNullBooleanAsFalse,
-            JSONWriter.Feature.WriteNullStringAsEmpty, JSONWriter.Feature.WriteNullListAsEmpty,
-            JSONWriter.Feature.WriteMapNullValue, JSONWriter.Feature.WriteNullNumberAsZero);
+        return JSON.toJSONString(obj, JSONWriter.Feature.WriteNullListAsEmpty, JSONWriter.Feature.WriteMapNullValue);
     }
 
     /**
