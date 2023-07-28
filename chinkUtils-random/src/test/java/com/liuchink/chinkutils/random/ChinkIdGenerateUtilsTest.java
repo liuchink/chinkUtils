@@ -1,6 +1,7 @@
 package com.liuchink.chinkutils.random;
 
 import cn.hutool.core.convert.Convert;
+import cn.hutool.crypto.SecureUtil;
 import org.junit.Test;
 
 import com.liuchink.chinkutils.date.ChinkDateValueUtils;
@@ -67,5 +68,10 @@ public class ChinkIdGenerateUtilsTest {
 
 	@Test
 	public void testSimpleOrderId() {
+	}
+
+	@Test
+	public void test1() {
+		log.info(SecureUtil.md5().digestHex16("QpgFLGyARpb"));
 	}
 }
