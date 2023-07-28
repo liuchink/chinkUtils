@@ -27,6 +27,7 @@ hs_err_pid*
 .idea/
 *.iml
 rebel.xml
+.fastRequest
 
 # maven version plug
 pom.xml.versionsBackup
