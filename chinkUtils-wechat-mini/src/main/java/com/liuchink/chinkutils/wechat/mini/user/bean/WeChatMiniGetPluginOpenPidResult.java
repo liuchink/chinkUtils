@@ -1,4 +1,4 @@
-package com.liuchink.chinkutils.wechat.mini.auth.bean;
+package com.liuchink.chinkutils.wechat.mini.user.bean;
 
 import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
 

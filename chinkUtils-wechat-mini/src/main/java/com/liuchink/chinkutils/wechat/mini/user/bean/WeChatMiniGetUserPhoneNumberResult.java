@@ -1,4 +1,4 @@
-package com.liuchink.chinkutils.wechat.mini.auth.bean;
+package com.liuchink.chinkutils.wechat.mini.user.bean;
 
 
 import com.alibaba.fastjson2.annotation.JSONField;
@@ -15,8 +15,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class WeChatMiniGetPaidUnionIdResult extends WeChatCommonResult
-		 {
-	@JSONField(name = "unionid")
-	private String unionid;
+public class WeChatMiniGetUserPhoneNumberResult extends WeChatCommonResult {
+	@JSONField(name = "phone_info")
+	private WeChatMiniGetUserPhoneNumberPhoneInfoResult phoneInfo;
 }

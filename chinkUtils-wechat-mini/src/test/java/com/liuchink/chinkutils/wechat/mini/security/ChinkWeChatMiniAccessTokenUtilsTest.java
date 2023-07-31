@@ -16,14 +16,14 @@ import lombok.extern.slf4j.Slf4j;
  */
 @Slf4j
 public class ChinkWeChatMiniAccessTokenUtilsTest {
+    public final static String accessToken = "71_ImV-h229K1XfKQg8gFhHT23EwKKuhTd0U2kFb5H8HZgmqxs9XmxtMUAa9RYxN"
+        + "fTf5eX4BZNXr3YKCHoObMXoV9Un_LIN8h0FZKxRTFuc996ycFbDcAOS_j-OIUcQQKjAFALLF";
 
-	@Test
-	public void createAccessToken() throws IOException,
-			NoSuchAlgorithmException, KeyManagementException,
-			InstantiationException, IllegalAccessException {
-		final WeChatAccessTokenResult accessToken = ChinkWeChatMiniAccessTokenUtils
-				.createAccessToken("wxf05609b47cecc533",
-						"28cfcd9b32208d662ce2cf29df4db0ae");
-		log.info("accessToken:{}", accessToken);
-	}
+    @Test
+    public void createAccessToken() throws IOException, NoSuchAlgorithmException, KeyManagementException,
+        InstantiationException, IllegalAccessException {
+        final WeChatAccessTokenResult accessToken =
+            ChinkWeChatMiniAccessTokenUtils.createAccessToken("wx90ae9e7c475916b9", "de3011b3c1f8669af5a91c6ce95bf616");
+        log.info("accessToken:{}", accessToken);
+    }
 }
