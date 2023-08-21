@@ -15,6 +15,11 @@ import javax.crypto.BadPaddingException;
 import javax.crypto.IllegalBlockSizeException;
 import javax.crypto.NoSuchPaddingException;
 
+import cn.hutool.core.lang.Snowflake;
+import cn.hutool.core.text.StrFormatter;
+import cn.hutool.core.util.RandomUtil;
+import cn.hutool.core.util.StrUtil;
+import com.liuchink.chinkutils.random.ChinkIdGenerateUtils;
 import org.junit.Test;
 
 import com.alibaba.fastjson2.JSON;
@@ -331,6 +336,34 @@ public class MyTest {
         // 将 ys.jpg 图片以 200x300 的尺寸保存到 ys_200x300.jpg缩略图中
         Thumbnails.of(result + "1-150105131H1V1.jpg").scale(0.5f).outputQuality(0.25f).outputFormat("jpg")
             .toOutputStream(outputStream);
+
+    }
+
+    @Test
+    public void test27() throws IOException {
+
+        log.info("[{}-{}]-{}", "businessSys", "layer", StrUtil.format("日志内容:内容1{}，内容2{}，内容N{}", "1", "2", "N"));
+
+    }
+
+    @Test
+    public void test28() throws IOException {
+
+        for (int i = 0; i < 10; i++) {
+            int workerId = RandomUtil.randomInt(1, 31);
+            int dataCenterId = RandomUtil.randomInt(1, 31);
+            Snowflake snowflake = new Snowflake(workerId, dataCenterId);
+            System.out.println(snowflake.nextId());
+        }
+
+    }
+
+    @Test
+    public void test29() throws IOException {
+
+        for (int i = 0; i < 10; i++) {
+            System.out.println(ChinkIdGenerateUtils.genVerifySaleCode());
+        }
 
     }
 

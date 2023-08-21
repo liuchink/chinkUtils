@@ -7,7 +7,7 @@
     <groupId>com.github.liuchink.chinkutils</groupId>
     <artifactId>chinkUtils</artifactId>
     <packaging>pom</packaging>
-    <version>0.0.11.RELEASE</version>
+    <version>0.0.12-SNAPSHOT</version>
     <name>chinkUtils</name>
     <description>提供简单、常用的Java工具，对于一些常用组件进行的二次封装</description>
     <url>https://gitee.com/liuchink/chink-toolkit.git</url>
@@ -144,7 +144,11 @@
             <artifactId>fastjson2</artifactId>
             <version>2.0.37</version>
         </dependency>
-
+        <dependency>
+            <groupId>com.github.rxyor</groupId>
+            <artifactId>carp-common-util</artifactId>
+            <version>1.0.14.17</version>
+        </dependency>
     </dependencies>
     <licenses>
         <license>
@@ -228,8 +232,8 @@
                 <groupId>org.codehaus.mojo</groupId>
                 <version>2.5</version>
                 <configuration>
-                    <!--                    <newVersion>0.0.11-SNAPSHOT</newVersion>-->
-                    <newVersion>0.0.11.RELEASE</newVersion>
+                    <newVersion>0.0.12-SNAPSHOT</newVersion>
+                    <!--                    <newVersion>0.0.11.RELEASE</newVersion>-->
                 </configuration>
             </plugin>
             <plugin>

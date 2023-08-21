@@ -17,16 +17,13 @@ import lombok.extern.slf4j.Slf4j;
  */
 @Slf4j
 public final class ChinkIdGenerateUtils {
-    public static final List<String> ELE = new ImmutableList.Builder<String>()
-            .add("a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l",
-                    "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x",
-                    "y", "z")
-            .build();
+    public static final List<String> ELE = new ImmutableList.Builder<String>().add("a", "b", "c", "d", "e", "f", "g",
+        "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z").build();
 
     /**
      * 根据ID生成指定位数字符串
      *
-     * @param id     id
+     * @param id id
      * @param length length
      * @return java.lang.String
      * @author liugang
@@ -40,7 +37,7 @@ public final class ChinkIdGenerateUtils {
     /**
      * 根据ID生成字符串
      *
-     * @param id     id
+     * @param id id
      * @param random random
      * @return java.lang.String
      * @author liugang
@@ -71,11 +68,9 @@ public final class ChinkIdGenerateUtils {
      * @author liugang
      * @since 2019/4/11 11:14
      */
-    public static synchronized String batchNumber(String prefix)
-            throws InterruptedException {
+    public static synchronized String batchNumber(String prefix) throws InterruptedException {
         Thread.sleep(1);
-        return prefix + ChinkDateValueUtils.getNowDateTime(
-                ChinkDateFormatUtils.DATEFORMAT_YYYYMMDDHHMMSSSSS);
+        return prefix + ChinkDateValueUtils.getNowDateTime(ChinkDateFormatUtils.DATEFORMAT_YYYYMMDDHHMMSSSSS);
     }
 
     /**
@@ -88,12 +83,10 @@ public final class ChinkIdGenerateUtils {
      * @author liugang
      * @since 2019/7/10 21:23
      */
-    public static synchronized String mixtureOrderId(int strCount, int numCount)
-            throws InterruptedException {
+    public static synchronized String mixtureOrderId(int strCount, int numCount) throws InterruptedException {
         Thread.sleep(3);
         StringBuilder orderId = new StringBuilder();
-        orderId.append(ChinkDateValueUtils.getNowDateTime(
-                ChinkDateFormatUtils.DATEFORMAT_YYYYMMDDHHMMSSSSS));
+        orderId.append(ChinkDateValueUtils.getNowDateTime(ChinkDateFormatUtils.DATEFORMAT_YYYYMMDDHHMMSSSSS));
         for (int i = 0; i < strCount; i++) {
             orderId.append(RandomUtil.randomEle(ELE));
         }
@@ -109,8 +102,7 @@ public final class ChinkIdGenerateUtils {
      * @author liugang
      * @since 2019/7/10 21:26
      */
-    public static synchronized String mixtureOrderId()
-            throws InterruptedException {
+    public static synchronized String mixtureOrderId() throws InterruptedException {
         return mixtureOrderId(4, 4);
     }
 
@@ -123,12 +115,10 @@ public final class ChinkIdGenerateUtils {
      * @author liugang
      * @since 2019/7/10 21:27
      */
-    public static synchronized String simpleOrderId(int numCount)
-            throws InterruptedException {
+    public static synchronized String simpleOrderId(int numCount) throws InterruptedException {
         Thread.sleep(3);
-        return ChinkDateValueUtils.getNowDateTime(
-                ChinkDateFormatUtils.DATEFORMAT_YYYYMMDDHHMMSSSSS)
-                + RandomUtil.randomNumbers(numCount);
+        return ChinkDateValueUtils.getNowDateTime(ChinkDateFormatUtils.DATEFORMAT_YYYYMMDDHHMMSSSSS)
+            + RandomUtil.randomNumbers(numCount);
     }
 
     /**
@@ -139,8 +129,7 @@ public final class ChinkIdGenerateUtils {
      * @author liugang
      * @since 2019/7/10 21:28
      */
-    public static synchronized String simpleOrderId()
-            throws InterruptedException {
+    public static synchronized String simpleOrderId() throws InterruptedException {
         return simpleOrderId(6);
     }
 
@@ -154,5 +143,16 @@ public final class ChinkIdGenerateUtils {
      */
     public static synchronized String generateFfCode(long uid) {
         return FfCode.generateCode(uid);
+    }
+
+    /**
+     * 码生成
+     *
+     * @return java.lang.String
+     * @author liugang
+     * @since 2019/7/10 21:28
+     */
+    public static synchronized String genVerifySaleCode() {
+        return VerifySaleCode.genVerifySaleCode();
     }
 }
