@@ -42,8 +42,6 @@ public class VerifySaleCode {
      *</p>
      *
      * @author liuyang
-     * @date 2019-12-10 周二 10:35:16
-     * @return
      */
     public static String genVerifySaleCode() {
         LocalDate localDate = LocalDate.now();

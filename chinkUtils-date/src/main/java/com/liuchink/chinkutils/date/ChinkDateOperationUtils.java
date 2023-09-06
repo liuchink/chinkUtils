@@ -274,9 +274,9 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date addDays(Date date, int count) {
+    public static DateTime addDays(Date date, int count) {
         DateTime dateTime = new DateTime(date);
-        return dateTime.plusDays(count).toDate();
+        return dateTime.plusDays(count);
     }
 
     /**
@@ -289,10 +289,10 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date addDays(String date, String dateFormat, int count) {
+    public static DateTime addDays(String date, String dateFormat, int count) {
         DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
         DateTime dateTime = new DateTime(dateTimeFormatter.parseDateTime(date));
-        return dateTime.plusDays(count).toDate();
+        return dateTime.plusDays(count);
     }
 
     /**
@@ -304,7 +304,7 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date addDays(String date, int count) {
+    public static DateTime addDays(String date, int count) {
         return addDays(date, ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS, count);
     }
 
@@ -317,9 +317,9 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date addHours(Date date, int count) {
+    public static DateTime addHours(Date date, int count) {
         DateTime dateTime = new DateTime(date);
-        return dateTime.plusHours(count).toDate();
+        return dateTime.plusHours(count);
     }
 
     /**
@@ -332,10 +332,10 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date addHours(String date, String dateFormat, int count) {
+    public static DateTime addHours(String date, String dateFormat, int count) {
         DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
         DateTime dateTime = new DateTime(dateTimeFormatter.parseDateTime(date));
-        return dateTime.plusHours(count).toDate();
+        return dateTime.plusHours(count);
     }
 
     /**
@@ -347,7 +347,7 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date addHours(String date, int count) {
+    public static DateTime addHours(String date, int count) {
         return addHours(date, ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS, count);
     }
 
@@ -360,9 +360,9 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date addMilliseconds(Date date, int count) {
+    public static DateTime addMilliseconds(Date date, int count) {
         DateTime dateTime = new DateTime(date);
-        return dateTime.plusMillis(count).toDate();
+        return dateTime.plusMillis(count);
     }
 
     /**
@@ -375,10 +375,10 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date addMilliseconds(String date, String dateFormat, int count) {
+    public static DateTime addMilliseconds(String date, String dateFormat, int count) {
         DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
         DateTime dateTime = new DateTime(dateTimeFormatter.parseDateTime(date));
-        return dateTime.plusMillis(count).toDate();
+        return dateTime.plusMillis(count);
     }
 
     /**
@@ -390,7 +390,7 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date addMilliseconds(String date, int count) {
+    public static DateTime addMilliseconds(String date, int count) {
         return addMilliseconds(date, ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS, count);
     }
 
@@ -403,9 +403,9 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date addMinutes(Date date, int count) {
+    public static DateTime addMinutes(Date date, int count) {
         DateTime dateTime = new DateTime(date);
-        return dateTime.plusMinutes(count).toDate();
+        return dateTime.plusMinutes(count);
 
     }
 
@@ -419,10 +419,10 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date addMinutes(String date, String dateFormat, int count) {
+    public static DateTime addMinutes(String date, String dateFormat, int count) {
         DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
         DateTime dateTime = new DateTime(dateTimeFormatter.parseDateTime(date));
-        return dateTime.plusMinutes(count).toDate();
+        return dateTime.plusMinutes(count);
     }
 
     /**
@@ -434,7 +434,7 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date addMinutes(String date, int count) {
+    public static DateTime addMinutes(String date, int count) {
         return addMinutes(date, ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS, count);
     }
 
@@ -447,9 +447,9 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date addMonths(Date date, int count) {
+    public static DateTime addMonths(Date date, int count) {
         DateTime dateTime = new DateTime(date);
-        return dateTime.plusMonths(count).toDate();
+        return dateTime.plusMonths(count);
     }
 
     /**
@@ -462,10 +462,10 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date addMonths(String date, String dateFormat, int count) {
+    public static DateTime addMonths(String date, String dateFormat, int count) {
         DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
         DateTime dateTime = new DateTime(dateTimeFormatter.parseDateTime(date));
-        return dateTime.plusMonths(count).toDate();
+        return dateTime.plusMonths(count);
     }
 
     /**
@@ -477,7 +477,7 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date addMonths(String date, int count) {
+    public static DateTime addMonths(String date, int count) {
         return addMonths(date, ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS, count);
     }
 
@@ -490,9 +490,9 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date addSeconds(Date date, int count) {
+    public static DateTime addSeconds(Date date, int count) {
         DateTime dateTime = new DateTime(date);
-        return dateTime.plusSeconds(count).toDate();
+        return dateTime.plusSeconds(count);
 
     }
 
@@ -506,10 +506,10 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date addSeconds(String date, String dateFormat, int count) {
+    public static DateTime addSeconds(String date, String dateFormat, int count) {
         DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
         DateTime dateTime = new DateTime(dateTimeFormatter.parseDateTime(date));
-        return dateTime.plusSeconds(count).toDate();
+        return dateTime.plusSeconds(count);
     }
 
     /**
@@ -521,7 +521,7 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date addSeconds(String date, int count) {
+    public static DateTime addSeconds(String date, int count) {
         return addSeconds(date, ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS, count);
     }
 
@@ -534,9 +534,9 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date addWeeks(Date date, int count) {
+    public static DateTime addWeeks(Date date, int count) {
         DateTime dateTime = new DateTime(date);
-        return dateTime.plusWeeks(count).toDate();
+        return dateTime.plusWeeks(count);
     }
 
     /**
@@ -549,10 +549,10 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date addWeeks(String date, String dateFormat, int count) {
+    public static DateTime addWeeks(String date, String dateFormat, int count) {
         DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
         DateTime dateTime = new DateTime(dateTimeFormatter.parseDateTime(date));
-        return dateTime.plusWeeks(count).toDate();
+        return dateTime.plusWeeks(count);
     }
 
     /**
@@ -564,7 +564,7 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date addWeeks(String date, int count) {
+    public static DateTime addWeeks(String date, int count) {
         return addWeeks(date, ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS, count);
     }
 
@@ -577,9 +577,9 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date addYears(Date date, int count) {
+    public static DateTime addYears(Date date, int count) {
         DateTime dateTime = new DateTime(date);
-        return dateTime.plusYears(count).toDate();
+        return dateTime.plusYears(count);
     }
 
     /**
@@ -592,10 +592,10 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date addYears(String date, String dateFormat, int count) {
+    public static DateTime addYears(String date, String dateFormat, int count) {
         DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
         DateTime dateTime = new DateTime(dateTimeFormatter.parseDateTime(date));
-        return dateTime.plusYears(count).toDate();
+        return dateTime.plusYears(count);
     }
 
     /**
@@ -607,7 +607,7 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date addYears(String date, int count) {
+    public static DateTime addYears(String date, int count) {
         return addYears(date, ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS, count);
     }
 
@@ -1032,9 +1032,9 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date subtractionDays(Date date, int count) {
+    public static DateTime subtractionDays(Date date, int count) {
         DateTime dateTime = new DateTime(date);
-        return dateTime.minusDays(count).toDate();
+        return dateTime.minusDays(count);
     }
 
     /**
@@ -1047,10 +1047,10 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date subtractionDays(String date, String dateFormat, int count) {
+    public static DateTime subtractionDays(String date, String dateFormat, int count) {
         DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
         DateTime dateTime = new DateTime(dateTimeFormatter.parseDateTime(date));
-        return dateTime.minusDays(count).toDate();
+        return dateTime.minusDays(count);
     }
 
     /**
@@ -1062,7 +1062,7 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date subtractionDays(String date, int count) {
+    public static DateTime subtractionDays(String date, int count) {
         return subtractionDays(date, ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS, count);
     }
 
@@ -1075,9 +1075,9 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date subtractionHours(Date date, int count) {
+    public static DateTime subtractionHours(Date date, int count) {
         DateTime dateTime = new DateTime(date);
-        return dateTime.minusHours(count).toDate();
+        return dateTime.minusHours(count);
     }
 
     /**
@@ -1090,10 +1090,10 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date subtractionHours(String date, String dateFormat, int count) {
+    public static DateTime subtractionHours(String date, String dateFormat, int count) {
         DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
         DateTime dateTime = new DateTime(dateTimeFormatter.parseDateTime(date));
-        return dateTime.minusHours(count).toDate();
+        return dateTime.minusHours(count);
     }
 
     /**
@@ -1105,7 +1105,7 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date subtractionHours(String date, int count) {
+    public static DateTime subtractionHours(String date, int count) {
         return subtractionHours(date, ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS, count);
     }
 
@@ -1118,9 +1118,9 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date subtractionMilliseconds(Date date, int count) {
+    public static DateTime subtractionMilliseconds(Date date, int count) {
         DateTime dateTime = new DateTime(date);
-        return dateTime.minusMillis(count).toDate();
+        return dateTime.minusMillis(count);
     }
 
     /**
@@ -1133,10 +1133,10 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date subtractionMilliseconds(String date, String dateFormat, int count) {
+    public static DateTime subtractionMilliseconds(String date, String dateFormat, int count) {
         DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
         DateTime dateTime = new DateTime(dateTimeFormatter.parseDateTime(date));
-        return dateTime.minusMillis(count).toDate();
+        return dateTime.minusMillis(count);
     }
 
     /**
@@ -1148,7 +1148,7 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date subtractionMilliseconds(String date, int count) {
+    public static DateTime subtractionMilliseconds(String date, int count) {
         return subtractionMilliseconds(date, ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS, count);
     }
 
@@ -1161,9 +1161,9 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date subtractionMinutes(Date date, int count) {
+    public static DateTime subtractionMinutes(Date date, int count) {
         DateTime dateTime = new DateTime(date);
-        return dateTime.minusMinutes(count).toDate();
+        return dateTime.minusMinutes(count);
     }
 
     /**
@@ -1176,10 +1176,10 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date subtractionMinutes(String date, String dateFormat, int count) {
+    public static DateTime subtractionMinutes(String date, String dateFormat, int count) {
         DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
         DateTime dateTime = new DateTime(dateTimeFormatter.parseDateTime(date));
-        return dateTime.minusMinutes(count).toDate();
+        return dateTime.minusMinutes(count);
     }
 
     /**
@@ -1191,7 +1191,7 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date subtractionMinutes(String date, int count) {
+    public static DateTime subtractionMinutes(String date, int count) {
         return subtractionMinutes(date, ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS, count);
     }
 
@@ -1204,9 +1204,9 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date subtractionMonths(Date date, int count) {
+    public static DateTime subtractionMonths(Date date, int count) {
         DateTime dateTime = new DateTime(date);
-        return dateTime.minusMonths(count).toDate();
+        return dateTime.minusMonths(count);
     }
 
     /**
@@ -1219,10 +1219,10 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date subtractionMonths(String date, String dateFormat, int count) {
+    public static DateTime subtractionMonths(String date, String dateFormat, int count) {
         DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
         DateTime dateTime = new DateTime(dateTimeFormatter.parseDateTime(date));
-        return dateTime.minusMonths(count).toDate();
+        return dateTime.minusMonths(count);
     }
 
     /**
@@ -1234,7 +1234,7 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date subtractionMonths(String date, int count) {
+    public static DateTime subtractionMonths(String date, int count) {
         return subtractionMonths(date, ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS, count);
     }
 
@@ -1247,9 +1247,9 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date subtractionSeconds(Date date, int count) {
+    public static DateTime subtractionSeconds(Date date, int count) {
         DateTime dateTime = new DateTime(date);
-        return dateTime.minusSeconds(count).toDate();
+        return dateTime.minusSeconds(count);
     }
 
     /**
@@ -1262,10 +1262,10 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date subtractionSeconds(String date, String dateFormat, int count) {
+    public static DateTime subtractionSeconds(String date, String dateFormat, int count) {
         DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
         DateTime dateTime = new DateTime(dateTimeFormatter.parseDateTime(date));
-        return dateTime.minusSeconds(count).toDate();
+        return dateTime.minusSeconds(count);
     }
 
     /**
@@ -1277,7 +1277,7 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date subtractionSeconds(String date, int count) {
+    public static DateTime subtractionSeconds(String date, int count) {
         return subtractionSeconds(date, ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS, count);
     }
 
@@ -1290,9 +1290,9 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date subtractionWeeks(Date date, int count) {
+    public static DateTime subtractionWeeks(Date date, int count) {
         DateTime dateTime = new DateTime(date);
-        return dateTime.minusWeeks(count).toDate();
+        return dateTime.minusWeeks(count);
     }
 
     /**
@@ -1305,10 +1305,10 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date subtractionWeeks(String date, String dateFormat, int count) {
+    public static DateTime subtractionWeeks(String date, String dateFormat, int count) {
         DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
         DateTime dateTime = new DateTime(dateTimeFormatter.parseDateTime(date));
-        return dateTime.minusWeeks(count).toDate();
+        return dateTime.minusWeeks(count);
     }
 
     /**
@@ -1320,7 +1320,7 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date subtractionWeeks(String date, int count) {
+    public static DateTime subtractionWeeks(String date, int count) {
         return subtractionWeeks(date, ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS, count);
     }
 
@@ -1333,9 +1333,9 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date subtractionYears(Date date, int count) {
+    public static DateTime subtractionYears(Date date, int count) {
         DateTime dateTime = new DateTime(date);
-        return dateTime.minusYears(count).toDate();
+        return dateTime.minusYears(count);
     }
 
     /**
@@ -1348,10 +1348,10 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date subtractionYears(String date, String dateFormat, int count) {
+    public static DateTime subtractionYears(String date, String dateFormat, int count) {
         DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
         DateTime dateTime = new DateTime(dateTimeFormatter.parseDateTime(date));
-        return dateTime.minusYears(count).toDate();
+        return dateTime.minusYears(count);
     }
 
     /**
@@ -1363,7 +1363,7 @@ public class ChinkDateOperationUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static Date subtractionYears(String date, int count) {
+    public static DateTime subtractionYears(String date, int count) {
         return subtractionYears(date, ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS, count);
     }
 }
