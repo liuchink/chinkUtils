@@ -24,116 +24,83 @@ import lombok.extern.slf4j.Slf4j;
  */
 @Slf4j
 public class ChinkWeChatMiniSendRequestUtils {
-	private ChinkWeChatMiniSendRequestUtils() {
+    private ChinkWeChatMiniSendRequestUtils() {
 
-	}
+    }
 
-	/**
-	 * 发送请求
-	 *
-	 * @param url
-	 *            url
-	 * @param postValue
-	 *            postValue
-	 * @param <T>
-	 *            resultClass
-	 * @param methodName
-	 *            methodName
-	 * @throws NoSuchAlgorithmException
-	 *             NoSuchAlgorithmException
-	 * @throws IOException
-	 *             IOException
-	 * @throws KeyManagementException
-	 *             KeyManagementException
-	 * @throws IllegalAccessException
-	 *             IllegalAccessException
-	 * @throws InstantiationException
-	 *             InstantiationException
-	 * @return T
-	 * @author liugang
-	 * @since 2020/10/27 16:08
-	 */
-	public static <T extends WeChatCommonResult> T sendPostRequest(
-			Class<T> resultClass, String url, String postValue,
-			String methodName) throws NoSuchAlgorithmException, IOException,
-			KeyManagementException, IllegalAccessException,
-			InstantiationException {
-		log.debug("{}->请求内容：{}", methodName, postValue);
-		HttpResponse httpResponse = ChinkOkHttpUtils.doHttpPost(url, postValue,
-				ChinkHttpMediaType.APPLICATION_JSON);
-		log.debug("{}->应答结果：{}，应答状态码：{}", methodName,
-				httpResponse.getResult().getBody(),
-				httpResponse.getStatus().getCode());
-		return parseResult(resultClass, httpResponse.getResult().getBody());
-	}
+    /**
+     * 发送请求
+     *
+     * @param url url
+     * @param postValue postValue
+     * @param <T> resultClass
+     * @param methodName methodName
+     * @throws NoSuchAlgorithmException NoSuchAlgorithmException
+     * @throws IOException IOException
+     * @throws KeyManagementException KeyManagementException
+     * @throws IllegalAccessException IllegalAccessException
+     * @throws InstantiationException InstantiationException
+     * @return T
+     * @author liugang
+     * @since 2020/10/27 16:08
+     */
+    public static <T extends WeChatCommonResult> T sendPostRequest(Class<T> resultClass, String url, String postValue,
+        String methodName) throws NoSuchAlgorithmException, IOException, KeyManagementException, IllegalAccessException,
+        InstantiationException {
+        log.debug("【{}】->请求报文：【{}】,【{}】", methodName, url, postValue);
+        HttpResponse httpResponse = ChinkOkHttpUtils.doHttpPost(url, postValue, ChinkHttpMediaType.APPLICATION_JSON);
+        log.debug("【{}】->应答报文：【{}】，应答状态码：【{}】", methodName, httpResponse.getResult().getBody(),
+            httpResponse.getStatus().getCode());
+        return parseResult(resultClass, httpResponse.getResult().getBody());
+    }
 
-	/**
-	 * 发送请求
-	 *
-	 * @param url
-	 *            url
-	 * @param <T>
-	 *            resultClass
-	 * @param methodName
-	 *            methodName
-	 * @throws NoSuchAlgorithmException
-	 *             NoSuchAlgorithmException
-	 * @throws IOException
-	 *             IOException
-	 * @throws KeyManagementException
-	 *             KeyManagementException
-	 * @throws IllegalAccessException
-	 *             IllegalAccessException
-	 * @throws InstantiationException
-	 *             InstantiationException
-	 * @return T
-	 * @author liugang
-	 * @since 2020/10/27 16:08
-	 */
-	public static <T extends WeChatCommonResult> T sendGetRequest(
-			Class<T> resultClass, String url, String methodName)
-			throws NoSuchAlgorithmException, IOException,
-			KeyManagementException, IllegalAccessException,
-			InstantiationException {
-		log.debug("{}->请求内容：{}", methodName, url);
-		HttpResponse httpResponse = ChinkOkHttpUtils.doHttpGet(url);
-		log.debug("{}->应答结果：{},应答状态码：{}", methodName,
-				httpResponse.getResult().getBody(),
-				httpResponse.getStatus().getCode());
-		return parseResult(resultClass, httpResponse.getResult().getBody());
-	}
+    /**
+     * 发送请求
+     *
+     * @param url url
+     * @param <T> resultClass
+     * @param methodName methodName
+     * @throws NoSuchAlgorithmException NoSuchAlgorithmException
+     * @throws IOException IOException
+     * @throws KeyManagementException KeyManagementException
+     * @throws IllegalAccessException IllegalAccessException
+     * @throws InstantiationException InstantiationException
+     * @return T
+     * @author liugang
+     * @since 2020/10/27 16:08
+     */
+    public static <T extends WeChatCommonResult> T sendGetRequest(Class<T> resultClass, String url, String methodName)
+        throws NoSuchAlgorithmException, IOException, KeyManagementException, IllegalAccessException,
+        InstantiationException {
+        log.debug("【{}】->请求报文：【{}】", methodName, url);
+        HttpResponse httpResponse = ChinkOkHttpUtils.doHttpGet(url);
+        log.debug("【{}】->应答报文：【{}】,应答状态码：【{}】", methodName, httpResponse.getResult().getBody(),
+            httpResponse.getStatus().getCode());
+        return parseResult(resultClass, httpResponse.getResult().getBody());
+    }
 
-	/**
-	 * 结果解析
-	 *
-	 * @param <T>
-	 *            resultClass
-	 * @param resultStr
-	 *            resultStr
-	 * @throws IllegalAccessException
-	 *             IllegalAccessException
-	 * @throws InstantiationException
-	 *             InstantiationException
-	 * @return T
-	 * @author liugang
-	 * @since 2020/10/27 16:08
-	 */
-	public static <T extends WeChatCommonResult> T parseResult(
-			Class<T> resultClass, String resultStr)
-			throws IllegalAccessException, InstantiationException {
-		T result = resultClass.newInstance();
-		ErrorInfo errorInfo = JSON.parseObject(resultStr, ErrorInfo.class);
-		if (WeChatConstant.SUCCESS_STRING_0
-				.equals(errorInfo.getErrCode())) {
-			result = JSON.parseObject(resultStr, resultClass);
-		} else {
-			errorInfo
-					.setErrMsg(CharSequenceUtil.blankToDefault(
-							ChinkWeChatErrorCodeUtils.ERROR_MAP
-									.get(errorInfo.getErrCode()),
-							errorInfo.getErrMsg()));
-		}
-		result.setErrorInfo(errorInfo);
-		return result;
-	}
+    /**
+     * 结果解析
+     *
+     * @param <T> resultClass
+     * @param resultStr resultStr
+     * @throws IllegalAccessException IllegalAccessException
+     * @throws InstantiationException InstantiationException
+     * @return T
+     * @author liugang
+     * @since 2020/10/27 16:08
+     */
+    public static <T extends WeChatCommonResult> T parseResult(Class<T> resultClass, String resultStr)
+        throws IllegalAccessException, InstantiationException {
+        T result = resultClass.newInstance();
+        ErrorInfo errorInfo = JSON.parseObject(resultStr, ErrorInfo.class);
+        if (WeChatConstant.SUCCESS_STRING_0.equals(errorInfo.getErrCode())) {
+            result = JSON.parseObject(resultStr, resultClass);
+        } else {
+            errorInfo.setErrMsg(CharSequenceUtil.blankToDefault(
+                ChinkWeChatErrorCodeUtils.ERROR_MAP.get(errorInfo.getErrCode()), errorInfo.getErrMsg()));
+        }
+        result.setErrorInfo(errorInfo);
+        return result;
+    }
 }
