@@ -1,11 +1,16 @@
 package com.liuchink.chinkutils.all;
 
-import com.alibaba.fastjson2.JSON;
-import lombok.extern.slf4j.Slf4j;
-import org.junit.Test;
-
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+import org.junit.Test;
+
+import com.alibaba.fastjson2.JSON;
+
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * @author liugang
@@ -32,4 +37,31 @@ public class MyTest {
         System.out.println(jsonOutput);
     }
 
+    @Test
+    public void test2() {
+        for (int i = 110100; i < 999999; i = i + 10) {
+            log.info("{}->{}", i, i % 17);
+        }
+    }
+
+    @Test
+    public void test3() {
+        String s = "120115000000";
+        String s1 = s;
+        System.out.println(Math.abs(s.hashCode()));
+        System.out.println(Math.abs(s1.hashCode()));
+    }
+
+    @Test
+    public void test4() throws InterruptedException {
+        ExecutorService executorService = Executors.newCachedThreadPool();
+        CountDownLatch countDownLatch = new CountDownLatch(100);
+        for (int i = 0; i < 100; i++) {
+            Thread.sleep(100);
+            executorService.execute(() -> log.info("{}", "xxxxxxxx"));
+            countDownLatch.countDown();
+        }
+        countDownLatch.await();
+        System.out.println("end");
+    }
 }
