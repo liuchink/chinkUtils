@@ -1,5 +1,6 @@
 package com.liuchink.chinkutils.all;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
@@ -10,6 +11,7 @@ import org.junit.Test;
 
 import com.alibaba.fastjson2.JSON;
 
+import cn.hutool.core.img.ImgUtil;
 import lombok.extern.slf4j.Slf4j;
 
 /**
@@ -63,5 +65,10 @@ public class MyTest {
         }
         countDownLatch.await();
         System.out.println("end");
+    }
+
+    @Test
+    public void test5() {
+        ImgUtil.read(new File("D:\\1735173389858897920.png"));
     }
 }

@@ -8,6 +8,11 @@ import lombok.Data;
  */
 @Data
 public class HttpProxy {
-	private String hostName;
-	private Integer port;
+    private String hostName;
+    private Integer port;
+
+    public HttpProxy() {
+        this.hostName = "127.0.0.1";
+        this.port = 80;
+    }
 }

@@ -34,12 +34,13 @@ import okhttp3.*;
  * @author liugang
  * @since 2020/10/27 16:08 2020/10/27 16:08
  */
+@Deprecated
 @Slf4j
 public class ChinkOkHttpUtils {
-    private static final int CONN_TIMEOUT = 30000;
+    private static final int CONN_TIMEOUT = 10000;
+    private static final int CALL_TIMEOUT = 10000;
     private static final int READ_TIMEOUT = 60000;
     private static final int WRITE_TIMEOUT = 60000;
-    private static OkHttpClient OK_HTTP_CLIENT = null;
 
     private ChinkOkHttpUtils() {
 
@@ -50,7 +51,7 @@ public class ChinkOkHttpUtils {
      * doHttpGet
      *
      * @param url url
-     * @param head head
+     * @param header header
      * @param params params
      * @param timeOut timeOut
      *
@@ -58,9 +59,9 @@ public class ChinkOkHttpUtils {
      * @author liugang
      * @since 2022/11/21 16:50
      */
-    public static HttpResponse doHttpGet(String url, Map<String, String> params, int timeOut, Map<String, String> head)
-        throws NoSuchAlgorithmException, IOException, KeyManagementException {
-        Response response = sendGetRequest(url, params, timeOut, head);
+    public static HttpResponse doHttpGet(String url, Map<String, String> params, int timeOut,
+        Map<String, String> header) throws NoSuchAlgorithmException, IOException, KeyManagementException {
+        Response response = sendGetRequest(url, params, timeOut, header);
         return responseResult(response);
     }
 
@@ -120,16 +121,16 @@ public class ChinkOkHttpUtils {
      * doHttpGet
      *
      * @param url url
-     * @param head head
+     * @param header header
      * @param timeOut timeOut
      *
      * @return com.liuchink.chinkutils.net.bean.HttpResponse
      * @author liugang
      * @since 2022/11/21 16:50
      */
-    public static HttpResponse doHttpGet(String url, int timeOut, Map<String, String> head)
+    public static HttpResponse doHttpGet(String url, int timeOut, Map<String, String> header)
         throws NoSuchAlgorithmException, IOException, KeyManagementException {
-        Response response = sendGetRequest(url, null, timeOut, head);
+        Response response = sendGetRequest(url, null, timeOut, header);
         return responseResult(response);
     }
 
@@ -138,23 +139,23 @@ public class ChinkOkHttpUtils {
      * doHttpGet
      *
      * @param url url
-     * @param head head
+     * @param header header
      * @param params params
      *
      * @return com.liuchink.chinkutils.net.bean.HttpResponse
      * @author liugang
      * @since 2022/11/21 16:50
      */
-    public static HttpResponse doHttpGet(String url, Map<String, String> params, Map<String, String> head)
+    public static HttpResponse doHttpGet(String url, Map<String, String> params, Map<String, String> header)
         throws NoSuchAlgorithmException, IOException, KeyManagementException {
-        Response response = sendGetRequest(url, params, CONN_TIMEOUT, head);
+        Response response = sendGetRequest(url, params, CONN_TIMEOUT, header);
         return responseResult(response);
     }
 
     /**
      * 发送请求
      *
-     * @param head head
+     * @param header header
      * @param params params
      * @param timeOut timeOut
      * @param url url
@@ -166,7 +167,7 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     private static Response sendGetRequest(String url, Map<String, String> params, int timeOut,
-        Map<String, String> head) throws NoSuchAlgorithmException, KeyManagementException, IOException {
+        Map<String, String> header) throws NoSuchAlgorithmException, KeyManagementException, IOException {
         OkHttpClient client = initOkHttpClient(timeOut);
         StringBuilder urlStr = new StringBuilder();
         if (params != null) {
@@ -177,8 +178,8 @@ public class ChinkOkHttpUtils {
             url = StringUtils.substring(urlStr.toString(), 0, urlStr.toString().length() - 1);
         }
         Request.Builder requestBuilder = new Request.Builder();
-        if (head != null) {
-            for (Map.Entry<String, String> stringEntry : head.entrySet()) {
+        if (header != null) {
+            for (Map.Entry<String, String> stringEntry : header.entrySet()) {
                 requestBuilder.addHeader(stringEntry.getKey(), stringEntry.getValue());
             }
         }
@@ -191,7 +192,7 @@ public class ChinkOkHttpUtils {
      * doHttpGet
      *
      * @param url url
-     * @param head head
+     * @param header header
      * @param params params
      * @param timeOut timeOut
      *
@@ -200,9 +201,9 @@ public class ChinkOkHttpUtils {
      * @since 2022/11/21 16:50
      */
     public static HttpResponse doHttpGetProxy(String url, Map<String, String> params, int timeOut,
-        Map<String, String> head, HttpProxy httpProxy)
+        Map<String, String> header, HttpProxy httpProxy)
         throws NoSuchAlgorithmException, IOException, KeyManagementException {
-        Response response = sendGetRequestProxy(url, params, timeOut, head, httpProxy);
+        Response response = sendGetRequestProxy(url, params, timeOut, header, httpProxy);
         return responseResult(response);
     }
 
@@ -262,16 +263,16 @@ public class ChinkOkHttpUtils {
      * doHttpGet
      *
      * @param url url
-     * @param head head
+     * @param header header
      * @param timeOut timeOut
      *
      * @return com.liuchink.chinkutils.net.bean.HttpResponse
      * @author liugang
      * @since 2022/11/21 16:50
      */
-    public static HttpResponse doHttpGetProxy(String url, int timeOut, Map<String, String> head, HttpProxy httpProxy)
+    public static HttpResponse doHttpGetProxy(String url, int timeOut, Map<String, String> header, HttpProxy httpProxy)
         throws NoSuchAlgorithmException, IOException, KeyManagementException {
-        Response response = sendGetRequestProxy(url, null, timeOut, head, httpProxy);
+        Response response = sendGetRequestProxy(url, null, timeOut, header, httpProxy);
         return responseResult(response);
     }
 
@@ -280,23 +281,23 @@ public class ChinkOkHttpUtils {
      * doHttpGet
      *
      * @param url url
-     * @param head head
+     * @param header header
      * @param params params
      *
      * @return com.liuchink.chinkutils.net.bean.HttpResponse
      * @author liugang
      * @since 2022/11/21 16:50
      */
-    public static HttpResponse doHttpGetProxy(String url, Map<String, String> params, Map<String, String> head,
+    public static HttpResponse doHttpGetProxy(String url, Map<String, String> params, Map<String, String> header,
         HttpProxy httpProxy) throws NoSuchAlgorithmException, IOException, KeyManagementException {
-        Response response = sendGetRequestProxy(url, params, CONN_TIMEOUT, head, httpProxy);
+        Response response = sendGetRequestProxy(url, params, CONN_TIMEOUT, header, httpProxy);
         return responseResult(response);
     }
 
     /**
      * 发送请求
      *
-     * @param head head
+     * @param header header
      * @param params params
      * @param timeOut timeOut
      * @param url url
@@ -308,7 +309,7 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     private static Response sendGetRequestProxy(String url, Map<String, String> params, int timeOut,
-        Map<String, String> head, HttpProxy httpProxy)
+        Map<String, String> header, HttpProxy httpProxy)
         throws NoSuchAlgorithmException, KeyManagementException, IOException {
         OkHttpClient client = initOkHttpClientWithHttpProxy(timeOut, httpProxy);
         StringBuilder urlStr = new StringBuilder();
@@ -320,8 +321,8 @@ public class ChinkOkHttpUtils {
             url = StringUtils.substring(urlStr.toString(), 0, urlStr.toString().length() - 1);
         }
         Request.Builder requestBuilder = new Request.Builder();
-        if (head != null) {
-            for (Map.Entry<String, String> stringEntry : head.entrySet()) {
+        if (header != null) {
+            for (Map.Entry<String, String> stringEntry : header.entrySet()) {
                 requestBuilder.addHeader(stringEntry.getKey(), stringEntry.getValue());
             }
         }
@@ -334,7 +335,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @param timeOut timeOut
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
@@ -344,8 +345,8 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     public static HttpResponse doHttpPost(String url, Map<String, String> postBody, int timeOut,
-        Map<String, String> head) throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendPostRequest(url, postBody, timeOut, head);
+        Map<String, String> header) throws IOException, KeyManagementException, NoSuchAlgorithmException {
+        Response response = sendPostRequest(url, postBody, timeOut, header);
         return responseResult(response);
     }
 
@@ -390,7 +391,7 @@ public class ChinkOkHttpUtils {
      * POST
      *
      * @param url url
-     * @param head head
+     * @param header header
      * @param timeOut timeOut
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
@@ -399,9 +400,9 @@ public class ChinkOkHttpUtils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public static HttpResponse doHttpPost(String url, int timeOut, Map<String, String> head)
+    public static HttpResponse doHttpPost(String url, int timeOut, Map<String, String> header)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendPostRequest(url, null, timeOut, head);
+        Response response = sendPostRequest(url, null, timeOut, header);
         return responseResult(response);
     }
 
@@ -410,7 +411,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
      * @throws KeyManagementException KeyManagementException
@@ -418,9 +419,9 @@ public class ChinkOkHttpUtils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public static HttpResponse doHttpPost(String url, Map<String, String> postBody, Map<String, String> head)
+    public static HttpResponse doHttpPost(String url, Map<String, String> postBody, Map<String, String> header)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendPostRequest(url, postBody, CONN_TIMEOUT, head);
+        Response response = sendPostRequest(url, postBody, CONN_TIMEOUT, header);
         return responseResult(response);
     }
 
@@ -447,7 +448,7 @@ public class ChinkOkHttpUtils {
      * @param url url
      * @param postBody postBody
      * @param timeOut timeOut
-     * @param head head
+     * @param header header
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
      * @throws KeyManagementException KeyManagementException
@@ -456,7 +457,7 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     private static Response sendPostRequest(String url, Map<String, String> postBody, int timeOut,
-        Map<String, String> head) throws NoSuchAlgorithmException, KeyManagementException, IOException {
+        Map<String, String> header) throws NoSuchAlgorithmException, KeyManagementException, IOException {
         OkHttpClient client = initOkHttpClient(timeOut);
         FormBody.Builder builder = new FormBody.Builder();
         if (postBody != null) {
@@ -467,8 +468,8 @@ public class ChinkOkHttpUtils {
             }
         }
         Request.Builder requestBuilder = new Request.Builder();
-        if (head != null) {
-            for (Map.Entry<String, String> stringEntry : head.entrySet()) {
+        if (header != null) {
+            for (Map.Entry<String, String> stringEntry : header.entrySet()) {
                 requestBuilder.addHeader(stringEntry.getKey(), stringEntry.getValue());
             }
         }
@@ -481,7 +482,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @param timeOut timeOut
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
@@ -491,9 +492,9 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     public static HttpResponse doHttpPostProxy(String url, Map<String, String> postBody, int timeOut,
-        Map<String, String> head, HttpProxy httpProxy)
+        Map<String, String> header, HttpProxy httpProxy)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendPostRequestProxy(url, postBody, timeOut, head, httpProxy);
+        Response response = sendPostRequestProxy(url, postBody, timeOut, header, httpProxy);
         return responseResult(response);
     }
 
@@ -538,7 +539,7 @@ public class ChinkOkHttpUtils {
      * POST
      *
      * @param url url
-     * @param head head
+     * @param header header
      * @param timeOut timeOut
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
@@ -547,9 +548,9 @@ public class ChinkOkHttpUtils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public static HttpResponse doHttpPostProxy(String url, int timeOut, Map<String, String> head, HttpProxy httpProxy)
+    public static HttpResponse doHttpPostProxy(String url, int timeOut, Map<String, String> header, HttpProxy httpProxy)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendPostRequestProxy(url, null, timeOut, head, httpProxy);
+        Response response = sendPostRequestProxy(url, null, timeOut, header, httpProxy);
         return responseResult(response);
     }
 
@@ -558,7 +559,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
      * @throws KeyManagementException KeyManagementException
@@ -566,9 +567,9 @@ public class ChinkOkHttpUtils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public static HttpResponse doHttpPostProxy(String url, Map<String, String> postBody, Map<String, String> head,
+    public static HttpResponse doHttpPostProxy(String url, Map<String, String> postBody, Map<String, String> header,
         HttpProxy httpProxy) throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendPostRequestProxy(url, postBody, CONN_TIMEOUT, head, httpProxy);
+        Response response = sendPostRequestProxy(url, postBody, CONN_TIMEOUT, header, httpProxy);
         return responseResult(response);
     }
 
@@ -595,7 +596,7 @@ public class ChinkOkHttpUtils {
      * @param url url
      * @param postBody postBody
      * @param timeOut timeOut
-     * @param head head
+     * @param header header
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
      * @throws KeyManagementException KeyManagementException
@@ -604,7 +605,7 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     private static Response sendPostRequestProxy(String url, Map<String, String> postBody, int timeOut,
-        Map<String, String> head, HttpProxy httpProxy)
+        Map<String, String> header, HttpProxy httpProxy)
         throws NoSuchAlgorithmException, KeyManagementException, IOException {
         OkHttpClient client = initOkHttpClientWithHttpProxy(timeOut, httpProxy);
         FormBody.Builder builder = new FormBody.Builder();
@@ -616,8 +617,8 @@ public class ChinkOkHttpUtils {
             }
         }
         Request.Builder requestBuilder = new Request.Builder();
-        if (head != null) {
-            for (Map.Entry<String, String> stringEntry : head.entrySet()) {
+        if (header != null) {
+            for (Map.Entry<String, String> stringEntry : header.entrySet()) {
                 requestBuilder.addHeader(stringEntry.getKey(), stringEntry.getValue());
             }
         }
@@ -667,7 +668,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
      * @throws KeyManagementException KeyManagementException
@@ -675,9 +676,9 @@ public class ChinkOkHttpUtils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public static HttpResponse doHttpPost(String url, String postBody, MediaType mediaType, Map<String, String> head)
+    public static HttpResponse doHttpPost(String url, String postBody, MediaType mediaType, Map<String, String> header)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendPostRequest(url, postBody, CONN_TIMEOUT, mediaType, head);
+        Response response = sendPostRequest(url, postBody, CONN_TIMEOUT, mediaType, header);
         return responseResult(response);
     }
 
@@ -686,7 +687,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @param timeOut timeOut
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
@@ -696,8 +697,8 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     public static HttpResponse doHttpPost(String url, String postBody, int timeOut, MediaType mediaType,
-        Map<String, String> head) throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendPostRequest(url, postBody, timeOut, mediaType, head);
+        Map<String, String> header) throws IOException, KeyManagementException, NoSuchAlgorithmException {
+        Response response = sendPostRequest(url, postBody, timeOut, mediaType, header);
         return responseResult(response);
     }
 
@@ -706,7 +707,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @param timeOut timeOut
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
@@ -715,9 +716,9 @@ public class ChinkOkHttpUtils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public static HttpResponse doHttpPost(String url, String postBody, int timeOut, Map<String, String> head)
+    public static HttpResponse doHttpPost(String url, String postBody, int timeOut, Map<String, String> header)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendPostRequest(url, postBody, timeOut, ChinkHttpMediaType.APPLICATION_JSON, head);
+        Response response = sendPostRequest(url, postBody, timeOut, ChinkHttpMediaType.APPLICATION_JSON, header);
         return responseResult(response);
     }
 
@@ -763,7 +764,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
      * @throws KeyManagementException KeyManagementException
@@ -771,9 +772,9 @@ public class ChinkOkHttpUtils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public static HttpResponse doHttpPost(String url, String postBody, Map<String, String> head)
+    public static HttpResponse doHttpPost(String url, String postBody, Map<String, String> header)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendPostRequest(url, postBody, CONN_TIMEOUT, ChinkHttpMediaType.APPLICATION_JSON, head);
+        Response response = sendPostRequest(url, postBody, CONN_TIMEOUT, ChinkHttpMediaType.APPLICATION_JSON, header);
         return responseResult(response);
     }
 
@@ -783,7 +784,7 @@ public class ChinkOkHttpUtils {
      * @param url url
      * @param timeOut timeOut
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @param mediaType mediaType
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
@@ -793,8 +794,8 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     public static HttpResponse doHttpPostReturnBodyByte(String url, String postBody, int timeOut, MediaType mediaType,
-        Map<String, String> head) throws IOException, NoSuchAlgorithmException, KeyManagementException {
-        Response response = sendPostRequest(url, postBody, timeOut, mediaType, head);
+        Map<String, String> header) throws IOException, NoSuchAlgorithmException, KeyManagementException {
+        Response response = sendPostRequest(url, postBody, timeOut, mediaType, header);
         return responseResultByByte(response);
     }
 
@@ -845,7 +846,7 @@ public class ChinkOkHttpUtils {
      * 发送请求
      *
      * @param url url
-     * @param head head
+     * @param header header
      * @param mediaType mediaType
      * @param postBody postBody
      * @param timeOut timeOut
@@ -857,11 +858,11 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     private static Response sendPostRequest(String url, String postBody, int timeOut, MediaType mediaType,
-        Map<String, String> head) throws NoSuchAlgorithmException, KeyManagementException, IOException {
+        Map<String, String> header) throws NoSuchAlgorithmException, KeyManagementException, IOException {
         OkHttpClient client = initOkHttpClient(timeOut);
         Request.Builder requestBuild = new Request.Builder();
-        if (head != null) {
-            for (Map.Entry<String, String> stringEntry : head.entrySet()) {
+        if (header != null) {
+            for (Map.Entry<String, String> stringEntry : header.entrySet()) {
                 requestBuild.addHeader(stringEntry.getKey(), stringEntry.getValue());
             }
         }
@@ -874,7 +875,7 @@ public class ChinkOkHttpUtils {
      * 发送请求
      *
      * @param url url
-     * @param head head
+     * @param header header
      * @param mediaType mediaType
      * @param postBody postBody
      * @param timeOut timeOut
@@ -886,12 +887,12 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     private static Response sendPostRequestWithSsl(String url, String postBody, int timeOut, MediaType mediaType,
-        Map<String, String> head, String credentialPath, String password) throws NoSuchAlgorithmException,
+        Map<String, String> header, String credentialPath, String password) throws NoSuchAlgorithmException,
         KeyManagementException, IOException, UnrecoverableKeyException, CertificateException, KeyStoreException {
         OkHttpClient client = initOkHttpClientWithSsl(timeOut, credentialPath, password, null);
         Request.Builder requestBuild = new Request.Builder();
-        if (head != null) {
-            for (Map.Entry<String, String> stringEntry : head.entrySet()) {
+        if (header != null) {
+            for (Map.Entry<String, String> stringEntry : header.entrySet()) {
                 requestBuild.addHeader(stringEntry.getKey(), stringEntry.getValue());
             }
         }
@@ -942,7 +943,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
      * @throws KeyManagementException KeyManagementException
@@ -951,9 +952,9 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     public static HttpResponse doHttpPostProxy(String url, String postBody, MediaType mediaType,
-        Map<String, String> head, HttpProxy httpProxy)
+        Map<String, String> header, HttpProxy httpProxy)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendPostRequestProxy(url, postBody, CONN_TIMEOUT, mediaType, head, httpProxy);
+        Response response = sendPostRequestProxy(url, postBody, CONN_TIMEOUT, mediaType, header, httpProxy);
         return responseResult(response);
     }
 
@@ -962,7 +963,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @param timeOut timeOut
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
@@ -972,9 +973,9 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     public static HttpResponse doHttpPostProxy(String url, String postBody, int timeOut, MediaType mediaType,
-        Map<String, String> head, HttpProxy httpProxy)
+        Map<String, String> header, HttpProxy httpProxy)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendPostRequestProxy(url, postBody, timeOut, mediaType, head, httpProxy);
+        Response response = sendPostRequestProxy(url, postBody, timeOut, mediaType, header, httpProxy);
         return responseResult(response);
     }
 
@@ -983,7 +984,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @param timeOut timeOut
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
@@ -992,10 +993,10 @@ public class ChinkOkHttpUtils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public static HttpResponse doHttpPostProxy(String url, String postBody, int timeOut, Map<String, String> head,
+    public static HttpResponse doHttpPostProxy(String url, String postBody, int timeOut, Map<String, String> header,
         HttpProxy httpProxy) throws IOException, KeyManagementException, NoSuchAlgorithmException {
         Response response =
-            sendPostRequestProxy(url, postBody, timeOut, ChinkHttpMediaType.APPLICATION_JSON, head, httpProxy);
+            sendPostRequestProxy(url, postBody, timeOut, ChinkHttpMediaType.APPLICATION_JSON, header, httpProxy);
         return responseResult(response);
     }
 
@@ -1043,7 +1044,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
      * @throws KeyManagementException KeyManagementException
@@ -1051,10 +1052,10 @@ public class ChinkOkHttpUtils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public static HttpResponse doHttpPostProxy(String url, String postBody, Map<String, String> head,
+    public static HttpResponse doHttpPostProxy(String url, String postBody, Map<String, String> header,
         HttpProxy httpProxy) throws IOException, KeyManagementException, NoSuchAlgorithmException {
         Response response =
-            sendPostRequestProxy(url, postBody, CONN_TIMEOUT, ChinkHttpMediaType.APPLICATION_JSON, head, httpProxy);
+            sendPostRequestProxy(url, postBody, CONN_TIMEOUT, ChinkHttpMediaType.APPLICATION_JSON, header, httpProxy);
         return responseResult(response);
     }
 
@@ -1064,7 +1065,7 @@ public class ChinkOkHttpUtils {
      * @param url url
      * @param timeOut timeOut
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @param mediaType mediaType
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
@@ -1074,9 +1075,9 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     public static HttpResponse doHttpPostReturnBodyByteProxy(String url, String postBody, int timeOut,
-        MediaType mediaType, Map<String, String> head, HttpProxy httpProxy)
+        MediaType mediaType, Map<String, String> header, HttpProxy httpProxy)
         throws IOException, NoSuchAlgorithmException, KeyManagementException {
-        Response response = sendPostRequestProxy(url, postBody, timeOut, mediaType, head, httpProxy);
+        Response response = sendPostRequestProxy(url, postBody, timeOut, mediaType, header, httpProxy);
         return responseResultByByte(response);
     }
 
@@ -1109,7 +1110,7 @@ public class ChinkOkHttpUtils {
      * 发送请求
      *
      * @param url url
-     * @param head head
+     * @param header header
      * @param mediaType mediaType
      * @param postBody postBody
      * @param timeOut timeOut
@@ -1121,12 +1122,12 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     private static Response sendPostRequestProxy(String url, String postBody, int timeOut, MediaType mediaType,
-        Map<String, String> head, HttpProxy httpProxy)
+        Map<String, String> header, HttpProxy httpProxy)
         throws NoSuchAlgorithmException, KeyManagementException, IOException {
         OkHttpClient client = initOkHttpClientWithHttpProxy(timeOut, httpProxy);
         Request.Builder requestBuild = new Request.Builder();
-        if (head != null) {
-            for (Map.Entry<String, String> stringEntry : head.entrySet()) {
+        if (header != null) {
+            for (Map.Entry<String, String> stringEntry : header.entrySet()) {
                 requestBuild.addHeader(stringEntry.getKey(), stringEntry.getValue());
             }
         }
@@ -1139,7 +1140,7 @@ public class ChinkOkHttpUtils {
      * 发送请求
      *
      * @param url url
-     * @param head head
+     * @param header header
      * @param mediaType mediaType
      * @param postBody postBody
      * @param timeOut timeOut
@@ -1151,13 +1152,13 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     private static Response sendPostRequestWithSslProxy(String url, String postBody, int timeOut, MediaType mediaType,
-        Map<String, String> head, String credentialPath, String password, HttpProxy httpProxy)
+        Map<String, String> header, String credentialPath, String password, HttpProxy httpProxy)
         throws NoSuchAlgorithmException, KeyManagementException, IOException, UnrecoverableKeyException,
         CertificateException, KeyStoreException {
         OkHttpClient client = initOkHttpClientWithSsl(timeOut, credentialPath, password, httpProxy);
         Request.Builder requestBuild = new Request.Builder();
-        if (head != null) {
-            for (Map.Entry<String, String> stringEntry : head.entrySet()) {
+        if (header != null) {
+            for (Map.Entry<String, String> stringEntry : header.entrySet()) {
                 requestBuild.addHeader(stringEntry.getKey(), stringEntry.getValue());
             }
         }
@@ -1171,7 +1172,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @param timeOut timeOut
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
@@ -1181,8 +1182,8 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     public static HttpResponse doHttpDelete(String url, Map<String, String> postBody, int timeOut,
-        Map<String, String> head) throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendDeleteRequest(url, postBody, timeOut, head);
+        Map<String, String> header) throws IOException, KeyManagementException, NoSuchAlgorithmException {
+        Response response = sendDeleteRequest(url, postBody, timeOut, header);
         return responseResult(response);
     }
 
@@ -1227,7 +1228,7 @@ public class ChinkOkHttpUtils {
      * POST
      *
      * @param url url
-     * @param head head
+     * @param header header
      * @param timeOut timeOut
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
@@ -1236,9 +1237,9 @@ public class ChinkOkHttpUtils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public static HttpResponse doHttpDelete(String url, int timeOut, Map<String, String> head)
+    public static HttpResponse doHttpDelete(String url, int timeOut, Map<String, String> header)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendDeleteRequest(url, null, timeOut, head);
+        Response response = sendDeleteRequest(url, null, timeOut, header);
         return responseResult(response);
     }
 
@@ -1247,7 +1248,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
      * @throws KeyManagementException KeyManagementException
@@ -1255,9 +1256,9 @@ public class ChinkOkHttpUtils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public static HttpResponse doHttpDelete(String url, Map<String, String> postBody, Map<String, String> head)
+    public static HttpResponse doHttpDelete(String url, Map<String, String> postBody, Map<String, String> header)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendDeleteRequest(url, postBody, CONN_TIMEOUT, head);
+        Response response = sendDeleteRequest(url, postBody, CONN_TIMEOUT, header);
         return responseResult(response);
     }
 
@@ -1292,7 +1293,7 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     private static Response sendDeleteRequest(String url, Map<String, String> postBody, int timeOut,
-        Map<String, String> head) throws NoSuchAlgorithmException, KeyManagementException, IOException {
+        Map<String, String> header) throws NoSuchAlgorithmException, KeyManagementException, IOException {
         OkHttpClient client = initOkHttpClient(timeOut);
         FormBody.Builder builder = new FormBody.Builder();
         if (postBody != null) {
@@ -1303,8 +1304,8 @@ public class ChinkOkHttpUtils {
             }
         }
         Request.Builder requestBuild = new Request.Builder();
-        if (head != null) {
-            for (Map.Entry<String, String> stringEntry : head.entrySet()) {
+        if (header != null) {
+            for (Map.Entry<String, String> stringEntry : header.entrySet()) {
                 requestBuild.addHeader(stringEntry.getKey(), stringEntry.getValue());
             }
         }
@@ -1317,7 +1318,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @param timeOut timeOut
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
@@ -1327,9 +1328,9 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     public static HttpResponse doHttpDeleteProxy(String url, Map<String, String> postBody, int timeOut,
-        Map<String, String> head, HttpProxy httpProxy)
+        Map<String, String> header, HttpProxy httpProxy)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendDeleteRequestProxy(url, postBody, timeOut, head, httpProxy);
+        Response response = sendDeleteRequestProxy(url, postBody, timeOut, header, httpProxy);
         return responseResult(response);
     }
 
@@ -1374,7 +1375,7 @@ public class ChinkOkHttpUtils {
      * POST
      *
      * @param url url
-     * @param head head
+     * @param header header
      * @param timeOut timeOut
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
@@ -1383,9 +1384,9 @@ public class ChinkOkHttpUtils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public static HttpResponse doHttpDeleteProxy(String url, int timeOut, Map<String, String> head, HttpProxy httpProxy)
-        throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendDeleteRequestProxy(url, null, timeOut, head, httpProxy);
+    public static HttpResponse doHttpDeleteProxy(String url, int timeOut, Map<String, String> header,
+        HttpProxy httpProxy) throws IOException, KeyManagementException, NoSuchAlgorithmException {
+        Response response = sendDeleteRequestProxy(url, null, timeOut, header, httpProxy);
         return responseResult(response);
     }
 
@@ -1394,7 +1395,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
      * @throws KeyManagementException KeyManagementException
@@ -1402,9 +1403,9 @@ public class ChinkOkHttpUtils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public static HttpResponse doHttpDeleteProxy(String url, Map<String, String> postBody, Map<String, String> head,
+    public static HttpResponse doHttpDeleteProxy(String url, Map<String, String> postBody, Map<String, String> header,
         HttpProxy httpProxy) throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendDeleteRequestProxy(url, postBody, CONN_TIMEOUT, head, httpProxy);
+        Response response = sendDeleteRequestProxy(url, postBody, CONN_TIMEOUT, header, httpProxy);
         return responseResult(response);
     }
 
@@ -1439,7 +1440,7 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     private static Response sendDeleteRequestProxy(String url, Map<String, String> postBody, int timeOut,
-        Map<String, String> head, HttpProxy httpProxy)
+        Map<String, String> header, HttpProxy httpProxy)
         throws NoSuchAlgorithmException, KeyManagementException, IOException {
         OkHttpClient client = initOkHttpClientWithHttpProxy(timeOut, httpProxy);
         FormBody.Builder builder = new FormBody.Builder();
@@ -1451,8 +1452,8 @@ public class ChinkOkHttpUtils {
             }
         }
         Request.Builder requestBuild = new Request.Builder();
-        if (head != null) {
-            for (Map.Entry<String, String> stringEntry : head.entrySet()) {
+        if (header != null) {
+            for (Map.Entry<String, String> stringEntry : header.entrySet()) {
                 requestBuild.addHeader(stringEntry.getKey(), stringEntry.getValue());
             }
         }
@@ -1502,7 +1503,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
      * @throws KeyManagementException KeyManagementException
@@ -1510,9 +1511,9 @@ public class ChinkOkHttpUtils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public static HttpResponse doHttpDelete(String url, String postBody, MediaType mediaType, Map<String, String> head)
-        throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendDeleteRequest(url, postBody, CONN_TIMEOUT, mediaType, head);
+    public static HttpResponse doHttpDelete(String url, String postBody, MediaType mediaType,
+        Map<String, String> header) throws IOException, KeyManagementException, NoSuchAlgorithmException {
+        Response response = sendDeleteRequest(url, postBody, CONN_TIMEOUT, mediaType, header);
         return responseResult(response);
     }
 
@@ -1521,7 +1522,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @param timeOut timeOut
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
@@ -1531,8 +1532,8 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     public static HttpResponse doHttpDelete(String url, String postBody, int timeOut, MediaType mediaType,
-        Map<String, String> head) throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendDeleteRequest(url, postBody, timeOut, mediaType, head);
+        Map<String, String> header) throws IOException, KeyManagementException, NoSuchAlgorithmException {
+        Response response = sendDeleteRequest(url, postBody, timeOut, mediaType, header);
         return responseResult(response);
     }
 
@@ -1541,7 +1542,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @param timeOut timeOut
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
@@ -1550,9 +1551,9 @@ public class ChinkOkHttpUtils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public static HttpResponse doHttpDelete(String url, String postBody, int timeOut, Map<String, String> head)
+    public static HttpResponse doHttpDelete(String url, String postBody, int timeOut, Map<String, String> header)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendDeleteRequest(url, postBody, timeOut, ChinkHttpMediaType.APPLICATION_JSON, head);
+        Response response = sendDeleteRequest(url, postBody, timeOut, ChinkHttpMediaType.APPLICATION_JSON, header);
         return responseResult(response);
     }
 
@@ -1597,7 +1598,7 @@ public class ChinkOkHttpUtils {
      * 发送请求
      *
      * @param url url
-     * @param head head
+     * @param header header
      * @param mediaType mediaType
      * @param postBody postBody
      * @param timeOut timeOut
@@ -1609,11 +1610,11 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     private static Response sendDeleteRequest(String url, String postBody, int timeOut, MediaType mediaType,
-        Map<String, String> head) throws NoSuchAlgorithmException, KeyManagementException, IOException {
+        Map<String, String> header) throws NoSuchAlgorithmException, KeyManagementException, IOException {
         OkHttpClient client = initOkHttpClient(timeOut);
         Request.Builder requestBuild = new Request.Builder();
-        if (head != null) {
-            for (Map.Entry<String, String> stringEntry : head.entrySet()) {
+        if (header != null) {
+            for (Map.Entry<String, String> stringEntry : header.entrySet()) {
                 requestBuild.addHeader(stringEntry.getKey(), stringEntry.getValue());
             }
         }
@@ -1664,7 +1665,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
      * @throws KeyManagementException KeyManagementException
@@ -1673,9 +1674,9 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     public static HttpResponse doHttpDeleteProxy(String url, String postBody, MediaType mediaType,
-        Map<String, String> head, HttpProxy httpProxy)
+        Map<String, String> header, HttpProxy httpProxy)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendDeleteRequestProxy(url, postBody, CONN_TIMEOUT, mediaType, head, httpProxy);
+        Response response = sendDeleteRequestProxy(url, postBody, CONN_TIMEOUT, mediaType, header, httpProxy);
         return responseResult(response);
     }
 
@@ -1684,7 +1685,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @param timeOut timeOut
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
@@ -1694,9 +1695,9 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     public static HttpResponse doHttpDeleteProxy(String url, String postBody, int timeOut, MediaType mediaType,
-        Map<String, String> head, HttpProxy httpProxy)
+        Map<String, String> header, HttpProxy httpProxy)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendDeleteRequestProxy(url, postBody, timeOut, mediaType, head, httpProxy);
+        Response response = sendDeleteRequestProxy(url, postBody, timeOut, mediaType, header, httpProxy);
         return responseResult(response);
     }
 
@@ -1705,7 +1706,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @param timeOut timeOut
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
@@ -1714,10 +1715,10 @@ public class ChinkOkHttpUtils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public static HttpResponse doHttpDeleteProxy(String url, String postBody, int timeOut, Map<String, String> head,
+    public static HttpResponse doHttpDeleteProxy(String url, String postBody, int timeOut, Map<String, String> header,
         HttpProxy httpProxy) throws IOException, KeyManagementException, NoSuchAlgorithmException {
         Response response =
-            sendDeleteRequestProxy(url, postBody, timeOut, ChinkHttpMediaType.APPLICATION_JSON, head, httpProxy);
+            sendDeleteRequestProxy(url, postBody, timeOut, ChinkHttpMediaType.APPLICATION_JSON, header, httpProxy);
         return responseResult(response);
     }
 
@@ -1765,7 +1766,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
      * @throws KeyManagementException KeyManagementException
@@ -1773,10 +1774,10 @@ public class ChinkOkHttpUtils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public static HttpResponse doHttpDeleteProxy(String url, String postBody, Map<String, String> head,
+    public static HttpResponse doHttpDeleteProxy(String url, String postBody, Map<String, String> header,
         HttpProxy httpProxy) throws IOException, KeyManagementException, NoSuchAlgorithmException {
         Response response =
-            sendDeleteRequestProxy(url, postBody, CONN_TIMEOUT, ChinkHttpMediaType.APPLICATION_JSON, head, httpProxy);
+            sendDeleteRequestProxy(url, postBody, CONN_TIMEOUT, ChinkHttpMediaType.APPLICATION_JSON, header, httpProxy);
         return responseResult(response);
     }
 
@@ -1784,7 +1785,7 @@ public class ChinkOkHttpUtils {
      * 发送请求
      *
      * @param url url
-     * @param head head
+     * @param header header
      * @param mediaType mediaType
      * @param postBody postBody
      * @param timeOut timeOut
@@ -1796,12 +1797,12 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     private static Response sendDeleteRequestProxy(String url, String postBody, int timeOut, MediaType mediaType,
-        Map<String, String> head, HttpProxy httpProxy)
+        Map<String, String> header, HttpProxy httpProxy)
         throws NoSuchAlgorithmException, KeyManagementException, IOException {
         OkHttpClient client = initOkHttpClientWithHttpProxy(timeOut, httpProxy);
         Request.Builder requestBuild = new Request.Builder();
-        if (head != null) {
-            for (Map.Entry<String, String> stringEntry : head.entrySet()) {
+        if (header != null) {
+            for (Map.Entry<String, String> stringEntry : header.entrySet()) {
                 requestBuild.addHeader(stringEntry.getKey(), stringEntry.getValue());
             }
         }
@@ -1815,7 +1816,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @param timeOut timeOut
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
@@ -1825,8 +1826,8 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     public static HttpResponse doHttpPut(String url, Map<String, String> postBody, int timeOut,
-        Map<String, String> head) throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendPutRequest(url, postBody, timeOut, head);
+        Map<String, String> header) throws IOException, KeyManagementException, NoSuchAlgorithmException {
+        Response response = sendPutRequest(url, postBody, timeOut, header);
         return responseResult(response);
     }
 
@@ -1871,7 +1872,7 @@ public class ChinkOkHttpUtils {
      * POST
      *
      * @param url url
-     * @param head head
+     * @param header header
      * @param timeOut timeOut
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
@@ -1880,9 +1881,9 @@ public class ChinkOkHttpUtils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public static HttpResponse doHttpPut(String url, int timeOut, Map<String, String> head)
+    public static HttpResponse doHttpPut(String url, int timeOut, Map<String, String> header)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendPutRequest(url, null, timeOut, head);
+        Response response = sendPutRequest(url, null, timeOut, header);
         return responseResult(response);
     }
 
@@ -1891,7 +1892,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
      * @throws KeyManagementException KeyManagementException
@@ -1899,9 +1900,9 @@ public class ChinkOkHttpUtils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public static HttpResponse doHttpPut(String url, Map<String, String> postBody, Map<String, String> head)
+    public static HttpResponse doHttpPut(String url, Map<String, String> postBody, Map<String, String> header)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendPutRequest(url, postBody, CONN_TIMEOUT, head);
+        Response response = sendPutRequest(url, postBody, CONN_TIMEOUT, header);
         return responseResult(response);
     }
 
@@ -1936,7 +1937,7 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     private static Response sendPutRequest(String url, Map<String, String> postBody, int timeOut,
-        Map<String, String> head) throws NoSuchAlgorithmException, KeyManagementException, IOException {
+        Map<String, String> header) throws NoSuchAlgorithmException, KeyManagementException, IOException {
         OkHttpClient client = initOkHttpClient(timeOut);
         FormBody.Builder builder = new FormBody.Builder();
         if (postBody != null) {
@@ -1947,8 +1948,8 @@ public class ChinkOkHttpUtils {
             }
         }
         Request.Builder requestBuild = new Request.Builder();
-        if (head != null) {
-            for (Map.Entry<String, String> stringEntry : head.entrySet()) {
+        if (header != null) {
+            for (Map.Entry<String, String> stringEntry : header.entrySet()) {
                 requestBuild.addHeader(stringEntry.getKey(), stringEntry.getValue());
             }
         }
@@ -1961,7 +1962,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @param timeOut timeOut
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
@@ -1971,9 +1972,9 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     public static HttpResponse doHttpPutProxy(String url, Map<String, String> postBody, int timeOut,
-        Map<String, String> head, HttpProxy httpProxy)
+        Map<String, String> header, HttpProxy httpProxy)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendPutRequestProxy(url, postBody, timeOut, head, httpProxy);
+        Response response = sendPutRequestProxy(url, postBody, timeOut, header, httpProxy);
         return responseResult(response);
     }
 
@@ -2018,7 +2019,7 @@ public class ChinkOkHttpUtils {
      * POST
      *
      * @param url url
-     * @param head head
+     * @param header header
      * @param timeOut timeOut
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
@@ -2027,9 +2028,9 @@ public class ChinkOkHttpUtils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public static HttpResponse doHttpPutProxy(String url, int timeOut, Map<String, String> head, HttpProxy httpProxy)
+    public static HttpResponse doHttpPutProxy(String url, int timeOut, Map<String, String> header, HttpProxy httpProxy)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendPutRequestProxy(url, null, timeOut, head, httpProxy);
+        Response response = sendPutRequestProxy(url, null, timeOut, header, httpProxy);
         return responseResult(response);
     }
 
@@ -2038,7 +2039,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
      * @throws KeyManagementException KeyManagementException
@@ -2046,9 +2047,9 @@ public class ChinkOkHttpUtils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public static HttpResponse doHttpPutProxy(String url, Map<String, String> postBody, Map<String, String> head,
+    public static HttpResponse doHttpPutProxy(String url, Map<String, String> postBody, Map<String, String> header,
         HttpProxy httpProxy) throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendPutRequestProxy(url, postBody, CONN_TIMEOUT, head, httpProxy);
+        Response response = sendPutRequestProxy(url, postBody, CONN_TIMEOUT, header, httpProxy);
         return responseResult(response);
     }
 
@@ -2083,7 +2084,7 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     private static Response sendPutRequestProxy(String url, Map<String, String> postBody, int timeOut,
-        Map<String, String> head, HttpProxy httpProxy)
+        Map<String, String> header, HttpProxy httpProxy)
         throws NoSuchAlgorithmException, KeyManagementException, IOException {
         OkHttpClient client = initOkHttpClientWithHttpProxy(timeOut, httpProxy);
         FormBody.Builder builder = new FormBody.Builder();
@@ -2095,8 +2096,8 @@ public class ChinkOkHttpUtils {
             }
         }
         Request.Builder requestBuild = new Request.Builder();
-        if (head != null) {
-            for (Map.Entry<String, String> stringEntry : head.entrySet()) {
+        if (header != null) {
+            for (Map.Entry<String, String> stringEntry : header.entrySet()) {
                 requestBuild.addHeader(stringEntry.getKey(), stringEntry.getValue());
             }
         }
@@ -2146,7 +2147,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
      * @throws KeyManagementException KeyManagementException
@@ -2154,9 +2155,9 @@ public class ChinkOkHttpUtils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public static HttpResponse doHttpPut(String url, String postBody, MediaType mediaType, Map<String, String> head)
+    public static HttpResponse doHttpPut(String url, String postBody, MediaType mediaType, Map<String, String> header)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendPutRequest(url, postBody, CONN_TIMEOUT, mediaType, head);
+        Response response = sendPutRequest(url, postBody, CONN_TIMEOUT, mediaType, header);
         return responseResult(response);
     }
 
@@ -2165,7 +2166,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @param timeOut timeOut
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
@@ -2175,8 +2176,8 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     public static HttpResponse doHttpPut(String url, String postBody, int timeOut, MediaType mediaType,
-        Map<String, String> head) throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendPutRequest(url, postBody, timeOut, mediaType, head);
+        Map<String, String> header) throws IOException, KeyManagementException, NoSuchAlgorithmException {
+        Response response = sendPutRequest(url, postBody, timeOut, mediaType, header);
         return responseResult(response);
     }
 
@@ -2185,7 +2186,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @param timeOut timeOut
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
@@ -2194,9 +2195,9 @@ public class ChinkOkHttpUtils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public static HttpResponse doHttpPut(String url, String postBody, int timeOut, Map<String, String> head)
+    public static HttpResponse doHttpPut(String url, String postBody, int timeOut, Map<String, String> header)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendPutRequest(url, postBody, timeOut, ChinkHttpMediaType.APPLICATION_JSON, head);
+        Response response = sendPutRequest(url, postBody, timeOut, ChinkHttpMediaType.APPLICATION_JSON, header);
         return responseResult(response);
     }
 
@@ -2241,7 +2242,7 @@ public class ChinkOkHttpUtils {
      * 发送请求
      *
      * @param url url
-     * @param head head
+     * @param header header
      * @param mediaType mediaType
      * @param postBody postBody
      * @param timeOut timeOut
@@ -2253,11 +2254,11 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     private static Response sendPutRequest(String url, String postBody, int timeOut, MediaType mediaType,
-        Map<String, String> head) throws NoSuchAlgorithmException, KeyManagementException, IOException {
+        Map<String, String> header) throws NoSuchAlgorithmException, KeyManagementException, IOException {
         OkHttpClient client = initOkHttpClient(timeOut);
         Request.Builder requestBuild = new Request.Builder();
-        if (head != null) {
-            for (Map.Entry<String, String> stringEntry : head.entrySet()) {
+        if (header != null) {
+            for (Map.Entry<String, String> stringEntry : header.entrySet()) {
                 requestBuild.addHeader(stringEntry.getKey(), stringEntry.getValue());
             }
         }
@@ -2308,7 +2309,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
      * @throws KeyManagementException KeyManagementException
@@ -2317,9 +2318,9 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     public static HttpResponse doHttpPutProxy(String url, String postBody, MediaType mediaType,
-        Map<String, String> head, HttpProxy httpProxy)
+        Map<String, String> header, HttpProxy httpProxy)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendPutRequestProxy(url, postBody, CONN_TIMEOUT, mediaType, head, httpProxy);
+        Response response = sendPutRequestProxy(url, postBody, CONN_TIMEOUT, mediaType, header, httpProxy);
         return responseResult(response);
     }
 
@@ -2328,7 +2329,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @param timeOut timeOut
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
@@ -2338,9 +2339,9 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     public static HttpResponse doHttpPutProxy(String url, String postBody, int timeOut, MediaType mediaType,
-        Map<String, String> head, HttpProxy httpProxy)
+        Map<String, String> header, HttpProxy httpProxy)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
-        Response response = sendPutRequestProxy(url, postBody, timeOut, mediaType, head, httpProxy);
+        Response response = sendPutRequestProxy(url, postBody, timeOut, mediaType, header, httpProxy);
         return responseResult(response);
     }
 
@@ -2349,7 +2350,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @param timeOut timeOut
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
@@ -2358,10 +2359,10 @@ public class ChinkOkHttpUtils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public static HttpResponse doHttpPutProxy(String url, String postBody, int timeOut, Map<String, String> head,
+    public static HttpResponse doHttpPutProxy(String url, String postBody, int timeOut, Map<String, String> header,
         HttpProxy httpProxy) throws IOException, KeyManagementException, NoSuchAlgorithmException {
         Response response =
-            sendPutRequestProxy(url, postBody, timeOut, ChinkHttpMediaType.APPLICATION_JSON, head, httpProxy);
+            sendPutRequestProxy(url, postBody, timeOut, ChinkHttpMediaType.APPLICATION_JSON, header, httpProxy);
         return responseResult(response);
     }
 
@@ -2409,7 +2410,7 @@ public class ChinkOkHttpUtils {
      *
      * @param url url
      * @param postBody postBody
-     * @param head head
+     * @param header header
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws IOException IOException
      * @throws KeyManagementException KeyManagementException
@@ -2417,10 +2418,10 @@ public class ChinkOkHttpUtils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public static HttpResponse doHttpPutProxy(String url, String postBody, Map<String, String> head,
+    public static HttpResponse doHttpPutProxy(String url, String postBody, Map<String, String> header,
         HttpProxy httpProxy) throws IOException, KeyManagementException, NoSuchAlgorithmException {
         Response response =
-            sendPutRequestProxy(url, postBody, CONN_TIMEOUT, ChinkHttpMediaType.APPLICATION_JSON, head, httpProxy);
+            sendPutRequestProxy(url, postBody, CONN_TIMEOUT, ChinkHttpMediaType.APPLICATION_JSON, header, httpProxy);
         return responseResult(response);
     }
 
@@ -2428,7 +2429,7 @@ public class ChinkOkHttpUtils {
      * 发送请求
      *
      * @param url url
-     * @param head head
+     * @param header header
      * @param mediaType mediaType
      * @param postBody postBody
      * @param timeOut timeOut
@@ -2440,12 +2441,12 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08
      */
     private static Response sendPutRequestProxy(String url, String postBody, int timeOut, MediaType mediaType,
-        Map<String, String> head, HttpProxy httpProxy)
+        Map<String, String> header, HttpProxy httpProxy)
         throws NoSuchAlgorithmException, KeyManagementException, IOException {
         OkHttpClient client = initOkHttpClientWithHttpProxy(timeOut, httpProxy);
         Request.Builder requestBuild = new Request.Builder();
-        if (head != null) {
-            for (Map.Entry<String, String> stringEntry : head.entrySet()) {
+        if (header != null) {
+            for (Map.Entry<String, String> stringEntry : header.entrySet()) {
                 requestBuild.addHeader(stringEntry.getKey(), stringEntry.getValue());
             }
         }
@@ -2513,44 +2514,39 @@ public class ChinkOkHttpUtils {
     /**
      * 初始化一个OkHttpClient对象
      *
-     * @param timeOut 超时时间
-     * @throws NoSuchAlgorithmException NoSuchAlgorithmException
-     * @throws KeyManagementException KeyManagementException
+     * @param connTimeout 超时时间
      * @return okhttp3.OkHttpClient
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    private static OkHttpClient initOkHttpClient(int timeOut) throws KeyManagementException, NoSuchAlgorithmException {
-        synchronized (ChinkOkHttpUtils.class) {
-            if (OK_HTTP_CLIENT == null) {
-                TrustAllManager trustAllManager = new TrustAllManager();
-                OK_HTTP_CLIENT = new OkHttpClient().newBuilder().readTimeout(READ_TIMEOUT, TimeUnit.MILLISECONDS)
-                    .writeTimeout(WRITE_TIMEOUT, TimeUnit.MILLISECONDS)
-                    .sslSocketFactory(createTrustAllSslFactory(trustAllManager), trustAllManager)
-                    .hostnameVerifier(createTrustAllHostnameVerifier()).retryOnConnectionFailure(true).build();
-            }
-        }
-        return OK_HTTP_CLIENT;
+    private static OkHttpClient initOkHttpClient(int connTimeout)
+        throws NoSuchAlgorithmException, KeyManagementException {
+        TrustAllManager trustAllManager = new TrustAllManager();
+        return new OkHttpClient().newBuilder().connectTimeout(connTimeout, TimeUnit.MILLISECONDS)
+            .callTimeout(CALL_TIMEOUT, TimeUnit.MILLISECONDS).readTimeout(READ_TIMEOUT, TimeUnit.MILLISECONDS)
+            .writeTimeout(WRITE_TIMEOUT, TimeUnit.MILLISECONDS)
+            .sslSocketFactory(createTrustAllSslFactory(trustAllManager), trustAllManager)
+            .hostnameVerifier(createTrustAllHostnameVerifier()).retryOnConnectionFailure(true).build();
     }
 
     /**
      * 初始化一个OkHttpClient对象
      *
-     * @param timeOut 超时时间
+     * @param connTimeout 超时时间
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws KeyManagementException KeyManagementException
      * @return okhttp3.OkHttpClient
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    private static OkHttpClient initOkHttpClientWithHttpProxy(int timeOut, HttpProxy httpProxy)
+    private static OkHttpClient initOkHttpClientWithHttpProxy(int connTimeout, HttpProxy httpProxy)
         throws KeyManagementException, NoSuchAlgorithmException, UnknownHostException {
         TrustAllManager trustAllManager = new TrustAllManager();
         InetAddress inetAddress = InetAddress.getByName(httpProxy.getHostName());
-        return OK_HTTP_CLIENT.newBuilder()
+        return new OkHttpClient().newBuilder()
             .proxy(new Proxy(Proxy.Type.HTTP, new InetSocketAddress(inetAddress, httpProxy.getPort())))
-            .connectTimeout(timeOut, TimeUnit.MILLISECONDS).readTimeout(READ_TIMEOUT, TimeUnit.MILLISECONDS)
-            .writeTimeout(WRITE_TIMEOUT, TimeUnit.MILLISECONDS)
+            .connectTimeout(connTimeout, TimeUnit.MILLISECONDS).callTimeout(CALL_TIMEOUT, TimeUnit.MILLISECONDS)
+            .readTimeout(READ_TIMEOUT, TimeUnit.MILLISECONDS).writeTimeout(WRITE_TIMEOUT, TimeUnit.MILLISECONDS)
             .sslSocketFactory(createTrustAllSslFactory(trustAllManager), trustAllManager)
             .hostnameVerifier(createTrustAllHostnameVerifier()).retryOnConnectionFailure(true).build();
     }
@@ -2571,7 +2567,7 @@ public class ChinkOkHttpUtils {
     /**
      * 证书专用
      *
-     * @param timeOut timeOut
+     * @param connTimeout connTimeout
      * @param credentialPath credentialPath
      * @param password password
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
@@ -2586,30 +2582,31 @@ public class ChinkOkHttpUtils {
      * @since 2020/10/27 16:08 2019/4/27 14:02
      * @deprecated
      */
-    private static OkHttpClient initOkHttpClientWithSsl(int timeOut, String credentialPath, String password,
+    private static OkHttpClient initOkHttpClientWithSsl(int connTimeout, String credentialPath, String password,
         HttpProxy httpProxy) throws CertificateException, UnrecoverableKeyException, NoSuchAlgorithmException,
         KeyStoreException, KeyManagementException, IOException {
         if (httpProxy != null) {
             InetAddress inetAddress = InetAddress.getByName(httpProxy.getHostName());
-            return OK_HTTP_CLIENT.newBuilder()
+            return new OkHttpClient().newBuilder()
                 .proxy(new Proxy(Proxy.Type.HTTP, new InetSocketAddress(inetAddress, httpProxy.getPort())))
-                .connectTimeout(timeOut, TimeUnit.MILLISECONDS).readTimeout(READ_TIMEOUT, TimeUnit.MILLISECONDS)
-                .writeTimeout(WRITE_TIMEOUT, TimeUnit.MILLISECONDS)
-                .sslSocketFactory(Objects.requireNonNull(getSocketFactory(credentialPath, password)))
-                .retryOnConnectionFailure(true)
-                // 此处将hostnameVerifier
-                // 验证关闭掉,会使SSL的安全性降低,如果想要使用这个验证,请不要使用私签证书,注释掉下面这段代码,运行体验一下
-                .hostnameVerifier((hostname, session) -> true).connectTimeout(timeOut, TimeUnit.MILLISECONDS)
-                .writeTimeout(WRITE_TIMEOUT, TimeUnit.MILLISECONDS).readTimeout(READ_TIMEOUT, TimeUnit.MILLISECONDS)
-                .build();
-        } else {
-            return OK_HTTP_CLIENT.newBuilder().connectTimeout(timeOut, TimeUnit.MILLISECONDS)
+                .connectTimeout(connTimeout, TimeUnit.MILLISECONDS).callTimeout(CALL_TIMEOUT, TimeUnit.MILLISECONDS)
                 .readTimeout(READ_TIMEOUT, TimeUnit.MILLISECONDS).writeTimeout(WRITE_TIMEOUT, TimeUnit.MILLISECONDS)
                 .sslSocketFactory(Objects.requireNonNull(getSocketFactory(credentialPath, password)))
                 .retryOnConnectionFailure(true)
                 // 此处将hostnameVerifier
                 // 验证关闭掉,会使SSL的安全性降低,如果想要使用这个验证,请不要使用私签证书,注释掉下面这段代码,运行体验一下
-                .hostnameVerifier((hostname, session) -> true).connectTimeout(timeOut, TimeUnit.SECONDS)
+                .hostnameVerifier((hostname, session) -> true).connectTimeout(connTimeout, TimeUnit.MILLISECONDS)
+                .writeTimeout(WRITE_TIMEOUT, TimeUnit.MILLISECONDS).readTimeout(READ_TIMEOUT, TimeUnit.MILLISECONDS)
+                .build();
+        } else {
+            return new OkHttpClient().newBuilder().connectTimeout(connTimeout, TimeUnit.MILLISECONDS)
+                .readTimeout(READ_TIMEOUT, TimeUnit.MILLISECONDS).callTimeout(CALL_TIMEOUT, TimeUnit.MILLISECONDS)
+                .writeTimeout(WRITE_TIMEOUT, TimeUnit.MILLISECONDS)
+                .sslSocketFactory(Objects.requireNonNull(getSocketFactory(credentialPath, password)))
+                .retryOnConnectionFailure(true)
+                // 此处将hostnameVerifier
+                // 验证关闭掉,会使SSL的安全性降低,如果想要使用这个验证,请不要使用私签证书,注释掉下面这段代码,运行体验一下
+                .hostnameVerifier((hostname, session) -> true).connectTimeout(connTimeout, TimeUnit.SECONDS)
                 .writeTimeout(WRITE_TIMEOUT, TimeUnit.SECONDS).readTimeout(READ_TIMEOUT, TimeUnit.SECONDS).build();
         }
 
