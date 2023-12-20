@@ -44,6 +44,12 @@ public class ChinkOkHttpV2Utils {
 
     public ChinkOkHttpV2Utils() {}
 
+    public ChinkOkHttpV2Utils(HttpProxy httpProxy) {
+        if (httpProxy != null) {
+            this.httpProxy = httpProxy;
+        }
+    }
+
     public ChinkOkHttpV2Utils(int connTimeout, HttpProxy httpProxy) {
         this.connTimeout = connTimeout;
         if (httpProxy != null) {

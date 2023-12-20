@@ -6,8 +6,6 @@ import java.util.Map;
 
 import org.junit.Test;
 
-import com.alibaba.fastjson2.filter.SimplePropertyPreFilter;
-
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 
@@ -23,30 +21,12 @@ public class ChinkFastJson2UtilsTest {
         My my = new My();
         log.info("{}", ChinkFastJson2Utils.toJsonString(my));
     }
-
     @Test
     public void test2() {
         My my = new My();
+        my.setA("12");
         log.info("{}", ChinkFastJson2Utils.toJsonStringByNoNull(my));
     }
-
-    @Test
-    public void test3() {
-        My my = new My();
-        SimplePropertyPreFilter filter = new SimplePropertyPreFilter();
-        filter.getExcludes().add("a");
-        log.info("{}", ChinkFastJson2Utils.toJsonStringByFilter(my, filter));
-    }
-
-    @Test
-    public void test4() {
-        My my = new My();
-        my.setC(new Date());
-        SimplePropertyPreFilter filter = new SimplePropertyPreFilter();
-        filter.getExcludes().add("a");
-        log.info("{}", ChinkFastJson2Utils.toJsonStringByFilterByNoNull(my, filter));
-    }
-
     @Data
     class My {
         private String a;
@@ -55,5 +35,11 @@ public class ChinkFastJson2UtilsTest {
         private Boolean d;
         private Map<String, String> e;
         private List<String> f;
+        private My1 my1;
+    }
+
+    @Data
+    class My1 {
+        private String a1;
     }
 }
