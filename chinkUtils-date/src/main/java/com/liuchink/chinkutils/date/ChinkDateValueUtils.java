@@ -687,21 +687,8 @@ public class ChinkDateValueUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static String getNowDateTime() {
-        return getNowDateTime(ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS);
-    }
-
-    /**
-     * 返回指定格式的日期时间
-     *
-     * @param dateFormat 日期格式
-     * @return int 日期时间
-     * @author liugang
-     * @since 2020/12/11 9:56
-     */
-    public static String getNowDateTime(String dateFormat) {
-        return LocalDateTime.now().toString(dateFormat);
-
+    public static LocalDateTime getNowDateTime() {
+        return LocalDateTime.now();
     }
 
     /**

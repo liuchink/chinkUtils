@@ -11,7 +11,7 @@ import lombok.Data;
 @Data
 public class AliyunSmsQuerySendDetailsReq {
     public AliyunSmsQuerySendDetailsReq() {
-        this.setSendDate(ChinkDateValueUtils.getNowDateTime(ChinkDateFormatUtils.DATEFORMAT_YYYYMMDD));
+        this.setSendDate(ChinkDateValueUtils.getNowDateTime().toString(ChinkDateFormatUtils.DATEFORMAT_YYYYMMDD));
         this.setCurrentPage(1);
         this.setPageSize(10);
     }
