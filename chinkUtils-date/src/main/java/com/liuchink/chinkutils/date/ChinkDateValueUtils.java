@@ -248,7 +248,8 @@ public class ChinkDateValueUtils {
      */
     public static int getWeekOfMonth(String date, String dateFormat) {
         Calendar calendar = Calendar.getInstance();
-        calendar.setTime(Objects.requireNonNull(ChinkDateFormatUtils.stringToDate(date, dateFormat).toDate()));
+        calendar.setTime(Objects.requireNonNull(
+            ChinkDateFormatUtils.toDateTime(ChinkDateFormatUtils.toDateTime(date).toString(dateFormat)).toDate()));
         return calendar.get(Calendar.WEEK_OF_MONTH);
     }
 
@@ -262,8 +263,7 @@ public class ChinkDateValueUtils {
      */
     public static int getWeekOfMonth(String date) {
         Calendar calendar = Calendar.getInstance();
-        calendar.setTime(Objects.requireNonNull(
-            ChinkDateFormatUtils.stringToDate(date, ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS).toDate()));
+        calendar.setTime(Objects.requireNonNull(ChinkDateFormatUtils.toDateTime(date).toDate()));
         return calendar.get(Calendar.WEEK_OF_MONTH);
     }
 

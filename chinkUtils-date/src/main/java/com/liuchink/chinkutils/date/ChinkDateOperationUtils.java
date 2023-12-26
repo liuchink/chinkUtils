@@ -1003,10 +1003,11 @@ public class ChinkDateOperationUtils {
      * @since 2020/12/11 9:56
      */
     public static boolean isWorkDay(String date, String dateFormat) {
-        Date date1 = ChinkDateFormatUtils.stringToDate(date, dateFormat).toDate();
+        Date toDate =
+            ChinkDateFormatUtils.toDateTime(ChinkDateFormatUtils.toDateTime(date).toString(dateFormat)).toDate();
         Calendar calendar = Calendar.getInstance();
-        assert date1 != null;
-        calendar.setTime(date1);
+        assert toDate != null;
+        calendar.setTime(toDate);
         int week = calendar.get(Calendar.DAY_OF_WEEK);
         return !(week == Calendar.SUNDAY || week == Calendar.SATURDAY);
     }

@@ -5,8 +5,6 @@ import java.util.Date;
 import org.apache.commons.lang3.time.StopWatch;
 import org.joda.time.DateTime;
 import org.joda.time.Seconds;
-import org.joda.time.format.DateTimeFormat;
-import org.joda.time.format.DateTimeFormatter;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -52,23 +50,19 @@ public class ChinkDateFormatUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static String dateToString(Date date) {
-        DateTime dateTime = new DateTime(date);
-        return dateTime.toString(DATEFORMAT_YYYY_MM_DD_HH_MM_SS);
+    public static DateTime toDateTime(Date date) {
+        return new DateTime(date);
     }
-
     /**
      * 将给定的日期类型转换成字符串类型
      *
      * @param date 日期
-     * @param format 格式
      * @return java.lang.String 转换后的日期
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static String dateToString(Date date, String format) {
-        DateTime dateTime = new DateTime(date);
-        return dateTime.toString(format);
+    public static DateTime toDateTime(String date) {
+        return new DateTime(date);
     }
 
     /**
@@ -87,87 +81,7 @@ public class ChinkDateFormatUtils {
         return hours + ":" + minutes + ":" + second;
     }
 
-    /**
-     * 将日期格式化为指定的格式
-     *
-     * @param date 日期
-     * @param retFormat 日期格式
-     * @return java.lang.String 格式化后的字符串
-     * @author liugang
-     * @since 2020/12/11 9:56
-     */
-    public static DateTime formatDate(String date, String retFormat) {
-        DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(DATEFORMAT_YYYY_MM_DD_HH_MM_SS);
-        return new DateTime(dateTimeFormatter.parseDateTime(date).toString(retFormat));
-    }
 
-    /**
-     * 将日期格式化为指定的格式
-     *
-     * @param date 日期
-     * @param retFormat 日期格式
-     * @return java.lang.String 格式化后的字符串
-     * @author liugang
-     * @since 2020/12/11 9:56
-     */
-    public static DateTime formatDate(String date, String dateFormat, String retFormat) {
-        DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
-        return new DateTime(dateTimeFormatter.parseDateTime(date).toString(retFormat));
-    }
-
-    /**
-     * 将日期格式化为指定的格式
-     *
-     * @param date 日期
-     * @param retFormat 日期格式
-     * @return java.lang.String 格式化后的字符串
-     * @author liugang
-     * @since 2020/12/11 9:56
-     */
-    public static DateTime formatDate(Date date, String retFormat) {
-        return new DateTime(new DateTime(date).toString(retFormat));
-    }
-
-    /**
-     * 字符串转日期
-     *
-     * @param date 日期
-     * @return java.lang.String 转换结果
-     * @author liugang
-     * @since 2020/12/11 9:56
-     */
-    public static DateTime stringToDate(String date) {
-        DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(DATEFORMAT_YYYY_MM_DD_HH_MM_SS);
-        return DateTime.parse(date, dateTimeFormatter);
-    }
-
-    /**
-     * 字符串转日期
-     *
-     * @param date 日期
-     * @param format 日期格式
-     * @return java.lang.String 转换结果
-     * @author liugang
-     * @since 2020/12/11 9:56
-     */
-    public static DateTime stringToDate(String date, String format) {
-        DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(format);
-        return DateTime.parse(date, dateTimeFormatter);
-    }
-
-    /**
-     * 字符串转日期
-     *
-     * @param date 日期
-     * @param format 日期格式
-     * @return java.lang.String 转换结果
-     * @author liugang
-     * @since 2020/12/11 9:56
-     */
-    public static DateTime stringToDate(String date, String format, String retFormat) {
-        DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(format);
-        return new DateTime(DateTime.parse(date, dateTimeFormatter).toString(retFormat));
-    }
 
     /**
      * 简单时间计数器，没有具体功能，只是作为样例代码记录
