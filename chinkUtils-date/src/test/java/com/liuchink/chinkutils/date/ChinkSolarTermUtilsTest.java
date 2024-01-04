@@ -2,8 +2,6 @@ package com.liuchink.chinkutils.date;
 
 import org.junit.Test;
 
-import static org.junit.Assert.*;
-
 /**
  * @author liugang
  * @since 2023/2/20 16:41
@@ -11,12 +9,17 @@ import static org.junit.Assert.*;
 public class ChinkSolarTermUtilsTest {
 
     @Test
-    public void getSoralTerm() {
+    public void test1() {
         final String soralTerm = ChinkSolarTermUtils.getSoralTerm(2023, 3, 6);
         System.out.println(soralTerm);
     }
 
     @Test
-    public void testGetSoralTerm() {
+    public void test2() {
+        final String soralTerm = ChinkSolarTermUtils.getSoralTerm("2024-02-20");
+        System.out.println(soralTerm);
     }
+
+    @Test
+    public void testGetSoralTerm1() {}
 }

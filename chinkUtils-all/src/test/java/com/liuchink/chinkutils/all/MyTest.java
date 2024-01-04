@@ -12,6 +12,8 @@ import org.junit.Test;
 import com.alibaba.fastjson2.JSON;
 
 import cn.hutool.core.img.ImgUtil;
+import cn.hutool.core.util.IdUtil;
+import cn.hutool.core.util.RandomUtil;
 import lombok.extern.slf4j.Slf4j;
 
 /**
@@ -70,5 +72,13 @@ public class MyTest {
     @Test
     public void test5() {
         ImgUtil.read(new File("D:\\1735173389858897920.png"));
+    }
+
+    @Test
+    public void test6() throws InterruptedException {
+        for (int i = 0; i < 10; i++) {
+            Thread.sleep(1000);
+            System.out.println(IdUtil.getSnowflake(RandomUtil.randomInt(31, 1024), RandomUtil.randomInt(0, 31)).nextId());
+        }
     }
 }
