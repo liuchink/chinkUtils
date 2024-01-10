@@ -1,8 +1,12 @@
 package com.liuchink.chinkutils.all;
 
 import java.io.File;
+import java.io.IOException;
+import java.security.KeyManagementException;
+import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -10,6 +14,11 @@ import java.util.concurrent.Executors;
 import org.junit.Test;
 
 import com.alibaba.fastjson2.JSON;
+import com.github.houbb.sensitive.word.bs.SensitiveWordBs;
+import com.google.common.collect.Maps;
+import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
+import com.liuchink.chinkutils.net.ChinkOkHttpV2Utils;
+import com.liuchink.chinkutils.net.bean.HttpResponse;
 
 import cn.hutool.core.img.ImgUtil;
 import cn.hutool.core.util.IdUtil;
@@ -78,7 +87,27 @@ public class MyTest {
     public void test6() throws InterruptedException {
         for (int i = 0; i < 10; i++) {
             Thread.sleep(1000);
-            System.out.println(IdUtil.getSnowflake(RandomUtil.randomInt(31, 1024), RandomUtil.randomInt(0, 31)).nextId());
+            System.out
+                .println(IdUtil.getSnowflake(RandomUtil.randomInt(31, 1024), RandomUtil.randomInt(0, 31)).nextId());
         }
+    }
+
+    @Test
+    public void test7() throws InterruptedException {
+        SensitiveWordBs wordBs = SensitiveWordBs.newInstance().wordDeny(new MyWordDeny()).init();
+        String text = "刘钢五星红旗迎风飘扬，画像屹立在天安门前。";
+        List<String> wordList = wordBs.findAll(text);
+        System.out.println("返回所有敏感词====>>>>" + wordList);
+    }
+
+    @Test
+    public void test8() throws InterruptedException, IOException, NoSuchAlgorithmException, KeyManagementException {
+        String url = "http://127.0.0.1:44000/chinkframe-server-aggregation/aggregation/sms/checkSmsValidateCode";
+        Map<String, String> paraMap = Maps.newHashMap();
+        paraMap.put("phone", "18646006388");
+        paraMap.put("code", "1234");
+        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
+        final HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpPost(url, ChinkFastJson2Utils.toJsonString(paraMap));
+        log.info("{}", httpResponse);
     }
 }

@@ -87,6 +87,11 @@
             <artifactId>chinkUtils-aliyun</artifactId>
             <version>${project.parent.version}</version>
         </dependency>
+        <dependency>
+            <groupId>com.github.houbb</groupId>
+            <artifactId>sensitive-word</artifactId>
+            <version>0.12.0</version>
+        </dependency>
     </dependencies>
 
 </project>

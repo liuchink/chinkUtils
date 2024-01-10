@@ -7,6 +7,7 @@ import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.Proxy;
 import java.net.UnknownHostException;
+import java.nio.charset.StandardCharsets;
 import java.security.*;
 import java.security.cert.CertificateException;
 import java.util.Map;
@@ -678,8 +679,9 @@ public class ChinkOkHttpV2Utils {
             httpResponse.getStatus().setHeaders(response.headers());
             ResponseBody responseBody = response.body();
             if (responseBody != null) {
-                httpResponse.getResult().setBody(responseBody.string());
                 httpResponse.getResult().setBodyByte(responseBody.bytes());
+                httpResponse.getResult()
+                    .setBody(new String(httpResponse.getResult().getBodyByte(), StandardCharsets.UTF_8));
             }
             if (response.body() != null) {
                 response.body().close();
