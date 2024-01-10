@@ -5,8 +5,7 @@ import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
 
 import com.alibaba.fastjson2.JSON;
-import com.liuchink.chinkutils.net.ChinkHttpMediaType;
-import com.liuchink.chinkutils.net.ChinkOkHttpUtils;
+import com.liuchink.chinkutils.net.ChinkOkHttpV2Utils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatErrorCodeUtils;
 import com.liuchink.chinkutils.wechat.common.bean.ErrorInfo;
@@ -48,7 +47,8 @@ public class ChinkWeChatMiniSendRequestUtils {
         String methodName) throws NoSuchAlgorithmException, IOException, KeyManagementException, IllegalAccessException,
         InstantiationException {
         log.debug("【{}】->请求报文：【{}】,【{}】", methodName, url, postValue);
-        HttpResponse httpResponse = ChinkOkHttpUtils.doHttpPost(url, postValue, ChinkHttpMediaType.APPLICATION_JSON);
+        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
+        HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpPost(url, postValue);
         log.debug("【{}】->应答报文：【{}】，应答状态码：【{}】", methodName, httpResponse.getResult().getBody(),
             httpResponse.getStatus().getCode());
         return parseResult(resultClass, httpResponse.getResult().getBody());
@@ -73,7 +73,8 @@ public class ChinkWeChatMiniSendRequestUtils {
         throws NoSuchAlgorithmException, IOException, KeyManagementException, IllegalAccessException,
         InstantiationException {
         log.debug("【{}】->请求报文：【{}】", methodName, url);
-        HttpResponse httpResponse = ChinkOkHttpUtils.doHttpGet(url);
+        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
+        HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(url);
         log.debug("【{}】->应答报文：【{}】,应答状态码：【{}】", methodName, httpResponse.getResult().getBody(),
             httpResponse.getStatus().getCode());
         return parseResult(resultClass, httpResponse.getResult().getBody());

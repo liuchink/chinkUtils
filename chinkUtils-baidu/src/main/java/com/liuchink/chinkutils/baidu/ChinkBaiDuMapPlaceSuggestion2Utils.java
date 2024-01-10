@@ -13,7 +13,7 @@ import com.liuchink.chinkutils.baidu.bean.suggestion.PlaceSuggestionReq;
 import com.liuchink.chinkutils.baidu.bean.suggestion.PlaceSuggestionResp;
 import com.liuchink.chinkutils.baidu.bean.suggestion.PlaceSuggestionRespResult;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
-import com.liuchink.chinkutils.net.ChinkOkHttpUtils;
+import com.liuchink.chinkutils.net.ChinkOkHttpV2Utils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
 
 import cn.hutool.core.convert.Convert;
@@ -29,56 +29,45 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class ChinkBaiDuMapPlaceSuggestion2Utils {
 
-	private ChinkBaiDuMapPlaceSuggestion2Utils() {
+    private ChinkBaiDuMapPlaceSuggestion2Utils() {
 
-	}
+    }
 
-	/**
-	 * 地点输入提示
-	 *
-	 * @param placeSuggestionReq
-	 *            placeSuggestionReq
-	 * @return com.liuchink.chinkutils.baidu.map.bean.placesearch.PlaceSearchResponse
-	 * @author liugang
-	 * @since 2020/9/21 15:48
-	 */
-	public static PlaceSuggestionResp<PlaceSuggestionRespResult> suggestion(
-			PlaceSuggestionReq placeSuggestionReq)
-			throws NoSuchAlgorithmException, IOException,
-			KeyManagementException {
-		StringBuilder url = new StringBuilder(
-				"https://api.map.baidu.com/place/v2/suggestion?");
-		for (Map.Entry<String, Object> stringEntry : JSON
-				.parseObject(
-						ChinkFastJson2Utils.toJsonString(placeSuggestionReq))
-				.entrySet()) {
-			if (StringUtils.isNotBlank(Convert.toStr(stringEntry.getValue()))) {
-				url.append(stringEntry.getKey()).append("=")
-						.append(stringEntry.getValue()).append("&");
-			}
-		}
-		String postUrl = CharSequenceUtil.removeSuffix(url, "&");
-		log.debug("<chink工具包-百度地图-地点输入提示>：请求报文：【{}】", postUrl);
-		HttpResponse httpResponse = ChinkOkHttpUtils.doHttpGet(postUrl);
-		PlaceSuggestionResp<PlaceSuggestionRespResult> placeSuggestionBaseResp = new PlaceSuggestionResp<>();
-		log.debug("<chink工具包-百度地图-地点输入提示>：应答报文：【{}】",
-				httpResponse.getResult().getBody());
-		if (httpResponse.getStatus().getCode() == 200) {
-			if ("json".equals(placeSuggestionReq.getOutput())) {
-				placeSuggestionBaseResp = JSON.parseObject(
-						httpResponse.getResult().getBody(),
-						new TypeReference<PlaceSuggestionResp<PlaceSuggestionRespResult>>() {
-						});
-			} else {
-				placeSuggestionBaseResp
-						.setXmlResult(httpResponse.getResult().getBody());
-			}
-		} else {
-			placeSuggestionBaseResp
-					.setStatus(httpResponse.getStatus().getCode());
-			placeSuggestionBaseResp.setMessage("网络请求错误");
-		}
-		return placeSuggestionBaseResp;
-	}
+    /**
+     * 地点输入提示
+     *
+     * @param placeSuggestionReq placeSuggestionReq
+     * @return com.liuchink.chinkutils.baidu.map.bean.placesearch.PlaceSearchResponse
+     * @author liugang
+     * @since 2020/9/21 15:48
+     */
+    public static PlaceSuggestionResp<PlaceSuggestionRespResult> suggestion(PlaceSuggestionReq placeSuggestionReq)
+        throws NoSuchAlgorithmException, IOException, KeyManagementException {
+        StringBuilder url = new StringBuilder("https://api.map.baidu.com/place/v2/suggestion?");
+        for (Map.Entry<String, Object> stringEntry : JSON
+            .parseObject(ChinkFastJson2Utils.toJsonString(placeSuggestionReq)).entrySet()) {
+            if (StringUtils.isNotBlank(Convert.toStr(stringEntry.getValue()))) {
+                url.append(stringEntry.getKey()).append("=").append(stringEntry.getValue()).append("&");
+            }
+        }
+        String postUrl = CharSequenceUtil.removeSuffix(url, "&");
+        log.debug("<chink工具包-百度地图-地点输入提示>：请求报文：【{}】", postUrl);
+        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
+        HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(postUrl);
+        PlaceSuggestionResp<PlaceSuggestionRespResult> placeSuggestionBaseResp = new PlaceSuggestionResp<>();
+        log.debug("<chink工具包-百度地图-地点输入提示>：应答报文：【{}】", httpResponse.getResult().getBody());
+        if (httpResponse.getStatus().getCode() == 200) {
+            if ("json".equals(placeSuggestionReq.getOutput())) {
+                placeSuggestionBaseResp = JSON.parseObject(httpResponse.getResult().getBody(),
+                    new TypeReference<PlaceSuggestionResp<PlaceSuggestionRespResult>>() {});
+            } else {
+                placeSuggestionBaseResp.setXmlResult(httpResponse.getResult().getBody());
+            }
+        } else {
+            placeSuggestionBaseResp.setStatus(httpResponse.getStatus().getCode());
+            placeSuggestionBaseResp.setMessage("网络请求错误");
+        }
+        return placeSuggestionBaseResp;
+    }
 
 }

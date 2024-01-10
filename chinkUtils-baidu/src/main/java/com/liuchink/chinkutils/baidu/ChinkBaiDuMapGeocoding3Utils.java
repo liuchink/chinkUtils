@@ -11,7 +11,7 @@ import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.TypeReference;
 import com.liuchink.chinkutils.baidu.bean.geocoding.*;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
-import com.liuchink.chinkutils.net.ChinkOkHttpUtils;
+import com.liuchink.chinkutils.net.ChinkOkHttpV2Utils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
 
 import cn.hutool.core.convert.Convert;
@@ -27,98 +27,81 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class ChinkBaiDuMapGeocoding3Utils {
 
-	private ChinkBaiDuMapGeocoding3Utils() {
+    private ChinkBaiDuMapGeocoding3Utils() {
 
-	}
+    }
 
-	/**
-	 * 地理编码解析
-	 *
-	 * @param geocodingReq
-	 *            geocodingReq
-	 * @return com.liuchink.chinkutils.baidu.map.bean.BaiDuMapResp
-	 * @author liugang
-	 * @since 2020/10/27 15:49
-	 */
-	public static GeocodingResp<GeocodingRespResult> geocoding(
-			GeocodingReq geocodingReq) throws NoSuchAlgorithmException,
-			IOException, KeyManagementException {
-		StringBuilder url = new StringBuilder(
-				"https://api.map.baidu.com/geocoding/v3/?");
-		for (Map.Entry<String, Object> stringEntry : JSON
-				.parseObject(ChinkFastJson2Utils.toJsonString(geocodingReq))
-				.entrySet()) {
-			if (StringUtils.isNotBlank(Convert.toStr(stringEntry.getValue()))) {
-				url.append(stringEntry.getKey()).append("=")
-						.append(stringEntry.getValue()).append("&");
-			}
-		}
-		String postUrl = CharSequenceUtil.removeSuffix(url, "&");
-		log.debug("<chink工具包-百度地图-地理编码解析>：请求报文：【{}】", postUrl);
-		HttpResponse httpResponse = ChinkOkHttpUtils.doHttpGet(postUrl);
-		GeocodingResp<GeocodingRespResult> geocodingResp = new GeocodingResp<>();
-		log.debug("<chink工具包-百度地图-地理编码解析>：应答报文：【{}】",
-				httpResponse.getResult().getBody());
-		if (httpResponse.getStatus().getCode() == 200) {
-			if ("json".equals(geocodingReq.getOutput())) {
-				geocodingResp = JSON.parseObject(
-						httpResponse.getResult().getBody(),
-						new TypeReference<GeocodingResp<GeocodingRespResult>>() {
-						});
-			} else {
-				geocodingResp.setXmlResult(httpResponse.getResult().getBody());
-			}
-		} else {
-			geocodingResp.setStatus(httpResponse.getStatus().getCode());
-			geocodingResp.setMessage("网络请求错误");
-		}
-		return geocodingResp;
-	}
+    /**
+     * 地理编码解析
+     *
+     * @param geocodingReq geocodingReq
+     * @return com.liuchink.chinkutils.baidu.map.bean.BaiDuMapResp
+     * @author liugang
+     * @since 2020/10/27 15:49
+     */
+    public static GeocodingResp<GeocodingRespResult> geocoding(GeocodingReq geocodingReq)
+        throws NoSuchAlgorithmException, IOException, KeyManagementException {
+        StringBuilder url = new StringBuilder("https://api.map.baidu.com/geocoding/v3/?");
+        for (Map.Entry<String, Object> stringEntry : JSON.parseObject(ChinkFastJson2Utils.toJsonString(geocodingReq))
+            .entrySet()) {
+            if (StringUtils.isNotBlank(Convert.toStr(stringEntry.getValue()))) {
+                url.append(stringEntry.getKey()).append("=").append(stringEntry.getValue()).append("&");
+            }
+        }
+        String postUrl = CharSequenceUtil.removeSuffix(url, "&");
+        log.debug("<chink工具包-百度地图-地理编码解析>：请求报文：【{}】", postUrl);
+        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
+        HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(postUrl);
+        GeocodingResp<GeocodingRespResult> geocodingResp = new GeocodingResp<>();
+        log.debug("<chink工具包-百度地图-地理编码解析>：应答报文：【{}】", httpResponse.getResult().getBody());
+        if (httpResponse.getStatus().getCode() == 200) {
+            if ("json".equals(geocodingReq.getOutput())) {
+                geocodingResp = JSON.parseObject(httpResponse.getResult().getBody(),
+                    new TypeReference<GeocodingResp<GeocodingRespResult>>() {});
+            } else {
+                geocodingResp.setXmlResult(httpResponse.getResult().getBody());
+            }
+        } else {
+            geocodingResp.setStatus(httpResponse.getStatus().getCode());
+            geocodingResp.setMessage("网络请求错误");
+        }
+        return geocodingResp;
+    }
 
-	/**
-	 * 逆地理编码解析
-	 *
-	 * @param reverseGeocodingReq
-	 *            reverseGeocodingReq
-	 * @return com.liuchink.chinkutils.baidu.map.bean.BaiDuMapRespons
-	 * @author liugang
-	 * @since 2020/10/27 16:08
-	 */
-	public static ReverseGeocodingResp<ReverseGeocodingRespResult> reverGeocoding(
-			ReverseGeocodingReq reverseGeocodingReq)
-			throws NoSuchAlgorithmException, IOException,
-			KeyManagementException {
-		StringBuilder url = new StringBuilder(
-				"https://api.map.baidu.com/reverse_geocoding/v3/?");
-		for (Map.Entry<String, Object> stringEntry : JSON
-				.parseObject(
-						ChinkFastJson2Utils.toJsonString(reverseGeocodingReq))
-				.entrySet()) {
-			if (StringUtils.isNotBlank(Convert.toStr(stringEntry.getValue()))) {
-				url.append(stringEntry.getKey()).append("=")
-						.append(stringEntry.getValue()).append("&");
-			}
-		}
-		String postUrl = CharSequenceUtil.removeSuffix(url, "&");
-		log.debug("<chink工具包-百度地图-逆地理编码解析>：请求报文：【{}】", postUrl);
-		HttpResponse httpResponse = ChinkOkHttpUtils.doHttpGet(postUrl);
-		ReverseGeocodingResp<ReverseGeocodingRespResult> reverseGeocodingResp = new ReverseGeocodingResp<>();
-		log.debug("<chink工具包-百度地图-逆地理编码解析>：应答报文：【{}】",
-				httpResponse.getResult().getBody());
-		if (httpResponse.getStatus().getCode() == 200) {
-			if ("json".equals(reverseGeocodingReq.getOutput())) {
-				reverseGeocodingResp = JSON.parseObject(
-						httpResponse.getResult().getBody(),
-						new TypeReference<ReverseGeocodingResp<ReverseGeocodingRespResult>>() {
-						});
-			} else {
-				reverseGeocodingResp
-						.setXmlResult(httpResponse.getResult().getBody());
-			}
-		} else {
-			reverseGeocodingResp.setStatus(httpResponse.getStatus().getCode());
-			reverseGeocodingResp.setMessage("网络请求错误");
-		}
-		return reverseGeocodingResp;
-	}
+    /**
+     * 逆地理编码解析
+     *
+     * @param reverseGeocodingReq reverseGeocodingReq
+     * @return com.liuchink.chinkutils.baidu.map.bean.BaiDuMapRespons
+     * @author liugang
+     * @since 2020/10/27 16:08
+     */
+    public static ReverseGeocodingResp<ReverseGeocodingRespResult> reverGeocoding(
+        ReverseGeocodingReq reverseGeocodingReq) throws NoSuchAlgorithmException, IOException, KeyManagementException {
+        StringBuilder url = new StringBuilder("https://api.map.baidu.com/reverse_geocoding/v3/?");
+        for (Map.Entry<String, Object> stringEntry : JSON
+            .parseObject(ChinkFastJson2Utils.toJsonString(reverseGeocodingReq)).entrySet()) {
+            if (StringUtils.isNotBlank(Convert.toStr(stringEntry.getValue()))) {
+                url.append(stringEntry.getKey()).append("=").append(stringEntry.getValue()).append("&");
+            }
+        }
+        String postUrl = CharSequenceUtil.removeSuffix(url, "&");
+        log.debug("<chink工具包-百度地图-逆地理编码解析>：请求报文：【{}】", postUrl);
+        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
+        HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(postUrl);
+        ReverseGeocodingResp<ReverseGeocodingRespResult> reverseGeocodingResp = new ReverseGeocodingResp<>();
+        log.debug("<chink工具包-百度地图-逆地理编码解析>：应答报文：【{}】", httpResponse.getResult().getBody());
+        if (httpResponse.getStatus().getCode() == 200) {
+            if ("json".equals(reverseGeocodingReq.getOutput())) {
+                reverseGeocodingResp = JSON.parseObject(httpResponse.getResult().getBody(),
+                    new TypeReference<ReverseGeocodingResp<ReverseGeocodingRespResult>>() {});
+            } else {
+                reverseGeocodingResp.setXmlResult(httpResponse.getResult().getBody());
+            }
+        } else {
+            reverseGeocodingResp.setStatus(httpResponse.getStatus().getCode());
+            reverseGeocodingResp.setMessage("网络请求错误");
+        }
+        return reverseGeocodingResp;
+    }
 }

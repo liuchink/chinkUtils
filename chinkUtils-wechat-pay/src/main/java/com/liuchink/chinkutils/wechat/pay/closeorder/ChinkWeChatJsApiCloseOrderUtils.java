@@ -10,7 +10,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.xml.sax.SAXException;
 
 import com.liuchink.chinkutils.date.ChinkDateValueUtils;
-import com.liuchink.chinkutils.net.ChinkOkHttpUtils;
+import com.liuchink.chinkutils.net.ChinkOkHttpV2Utils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
 import com.liuchink.chinkutils.wechat.pay.closeorder.bean.WeChatCloseOrder;
 import com.liuchink.chinkutils.wechat.pay.closeorder.bean.WeChatCloseOrderResult;
@@ -28,52 +28,39 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public final class ChinkWeChatJsApiCloseOrderUtils {
 
-	private ChinkWeChatJsApiCloseOrderUtils() {
-	}
+    private ChinkWeChatJsApiCloseOrderUtils() {}
 
-	/**
-	 * 关闭订单
-	 *
-	 * @param weChatCloseOrder
-	 *            weChatCloseOrder
-	 * @param key
-	 *            key
-	 * @throws IOException
-	 *             IOException
-	 * @throws ParserConfigurationException
-	 *             ParserConfigurationException
-	 * @throws SAXException
-	 *             SAXException
-	 * @throws NoSuchAlgorithmException
-	 *             NoSuchAlgorithmException
-	 * @throws KeyManagementException
-	 *             KeyManagementException
-	 * @return com.liuchink.hcutils.wechat.pay.jsapi.closeorder.bean.WeChatCloseOrderResult
-	 * @author liugang
-	 * @since 2020/12/28 9:43
-	 */
-	public static WeChatCloseOrderResult closeOrder(
-			WeChatCloseOrder weChatCloseOrder, String key)
-			throws IOException, ParserConfigurationException, SAXException,
-			NoSuchAlgorithmException, KeyManagementException {
-		// 如果客户端程序没有传入 随机字符串，由系统自动添加
-		if (StringUtils.isBlank(weChatCloseOrder.getNonceStr())) {
-			weChatCloseOrder.setNonceStr(String
-					.valueOf(ChinkDateValueUtils.getTimeStampByMilliSecond()));
-		}
-		// 如果客户端程序没有进行签名，由系统自动进行签名
-		if (StringUtils.isBlank(weChatCloseOrder.getSign())) {
-			weChatCloseOrder.setSign(
-					ChinkWeChatSingnatureUtils.paySign(weChatCloseOrder, key));
-		}
-		String closeOrderXml = ChinkXmlUtils.beanToXml(weChatCloseOrder);
-		log.debug("<chink工具包-微信支付模块-关闭订单>：请求内容：【{}】", closeOrderXml);
-		// 发起请求
-		HttpResponse httpResponse = ChinkOkHttpUtils.doHttpPost(
-				"https://api.mch.weixin.qq.com/pay/closeorder", closeOrderXml);
-		log.debug("<chink工具包-微信支付模块-关闭订单>：应答内容："
-				+ httpResponse.getResult().getBody());
-		return ChinkXmlUtils.xmlToBean(httpResponse.getResult().getBody(),
-				WeChatCloseOrderResult.class);
-	}
+    /**
+     * 关闭订单
+     *
+     * @param weChatCloseOrder weChatCloseOrder
+     * @param key key
+     * @throws IOException IOException
+     * @throws ParserConfigurationException ParserConfigurationException
+     * @throws SAXException SAXException
+     * @throws NoSuchAlgorithmException NoSuchAlgorithmException
+     * @throws KeyManagementException KeyManagementException
+     * @return com.liuchink.hcutils.wechat.pay.jsapi.closeorder.bean.WeChatCloseOrderResult
+     * @author liugang
+     * @since 2020/12/28 9:43
+     */
+    public static WeChatCloseOrderResult closeOrder(WeChatCloseOrder weChatCloseOrder, String key) throws IOException,
+        ParserConfigurationException, SAXException, NoSuchAlgorithmException, KeyManagementException {
+        // 如果客户端程序没有传入 随机字符串，由系统自动添加
+        if (StringUtils.isBlank(weChatCloseOrder.getNonceStr())) {
+            weChatCloseOrder.setNonceStr(String.valueOf(ChinkDateValueUtils.getTimeStampByMilliSecond()));
+        }
+        // 如果客户端程序没有进行签名，由系统自动进行签名
+        if (StringUtils.isBlank(weChatCloseOrder.getSign())) {
+            weChatCloseOrder.setSign(ChinkWeChatSingnatureUtils.paySign(weChatCloseOrder, key));
+        }
+        String closeOrderXml = ChinkXmlUtils.beanToXml(weChatCloseOrder);
+        log.debug("<chink工具包-微信支付模块-关闭订单>：请求内容：【{}】", closeOrderXml);
+        // 发起请求
+        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
+        HttpResponse httpResponse =
+            chinkOkHttpV2Utils.doHttpPost("https://api.mch.weixin.qq.com/pay/closeorder", closeOrderXml);
+        log.debug("<chink工具包-微信支付模块-关闭订单>：应答内容：" + httpResponse.getResult().getBody());
+        return ChinkXmlUtils.xmlToBean(httpResponse.getResult().getBody(), WeChatCloseOrderResult.class);
+    }
 }
