@@ -704,7 +704,9 @@ public class ChinkOkHttpV2Utils {
             TrustAllManager trustAllManager = new TrustAllManager();
             if (httpProxy == null) {
                 if (okHttpClient == null) {
-                    okHttpClient = new OkHttpClient().newBuilder().connectTimeout(connTimeout, TimeUnit.MILLISECONDS)
+                    okHttpClient = new OkHttpClient().newBuilder()
+                        .connectionPool(new ConnectionPool(20, 5L, TimeUnit.MINUTES))
+                        .connectTimeout(connTimeout, TimeUnit.MILLISECONDS)
                         .callTimeout(callTimeout, TimeUnit.MILLISECONDS).readTimeout(readTimeout, TimeUnit.MILLISECONDS)
                         .writeTimeout(writeTimeout, TimeUnit.MILLISECONDS)
                         .sslSocketFactory(createTrustAllSslFactory(trustAllManager), trustAllManager)
@@ -715,6 +717,7 @@ public class ChinkOkHttpV2Utils {
                 if (okHttpClient == null) {
                     okHttpClient = new OkHttpClient().newBuilder()
                         .proxy(new Proxy(Proxy.Type.HTTP, new InetSocketAddress(inetAddress, httpProxy.getPort())))
+                        .connectionPool(new ConnectionPool(20, 5L, TimeUnit.MINUTES))
                         .connectTimeout(connTimeout, TimeUnit.MILLISECONDS)
                         .callTimeout(callTimeout, TimeUnit.MILLISECONDS).readTimeout(readTimeout, TimeUnit.MILLISECONDS)
                         .writeTimeout(writeTimeout, TimeUnit.MILLISECONDS)

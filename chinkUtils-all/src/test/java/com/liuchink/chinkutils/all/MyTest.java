@@ -19,6 +19,7 @@ import com.google.common.collect.Maps;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.net.ChinkOkHttpV2Utils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
+import com.liuchink.chinkutils.random.ChinkIdGenerateUtils;
 
 import cn.hutool.core.img.ImgUtil;
 import cn.hutool.core.util.IdUtil;
@@ -109,5 +110,11 @@ public class MyTest {
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         final HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpPost(url, ChinkFastJson2Utils.toJsonString(paraMap));
         log.info("{}", httpResponse);
+    }
+
+    @Test
+    public void test9() {
+        final String s = ChinkIdGenerateUtils.generateFfCode(115135068049113088L);
+        System.out.println("----------------" + s);
     }
 }
