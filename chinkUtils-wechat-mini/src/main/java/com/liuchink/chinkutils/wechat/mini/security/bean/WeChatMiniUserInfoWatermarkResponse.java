@@ -12,7 +12,7 @@ import lombok.Data;
  * @since 2018/7/19 13:28
  */
 @Data
-public class WeChatMiniUserInfoWatermarkResult  {
+public class WeChatMiniUserInfoWatermarkResponse  {
 	@JSONField(name = "timestamp")
 	private String timestamp;
 	@JSONField(name = "appid")

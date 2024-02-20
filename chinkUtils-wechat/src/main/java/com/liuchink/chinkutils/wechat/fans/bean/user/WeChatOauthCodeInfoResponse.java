@@ -2,7 +2,7 @@ package com.liuchink.chinkutils.wechat.fans.bean.user;
 
 
 import com.alibaba.fastjson2.annotation.JSONField;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResponse;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -15,7 +15,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class WeChatOauthCodeInfoResult extends WeChatCommonResult {
+public class WeChatOauthCodeInfoResponse extends WeChatCommonResponse {
 	@JSONField(name = "accessToken")
 	private String accessToken;
 	@JSONField(name = "expiresIn")

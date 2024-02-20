@@ -3,7 +3,7 @@ package com.liuchink.chinkutils.wechat.coupon.bean.category;
 import java.util.List;
 
 import com.alibaba.fastjson2.annotation.JSONField;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResponse;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -18,7 +18,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class CategoryResult extends WeChatCommonResult {
+public class CategoryResult extends WeChatCommonResponse {
 	@JSONField(name = "category")
 	private List<PrimaryCategoryResult> listPrimaryCategory;
 }

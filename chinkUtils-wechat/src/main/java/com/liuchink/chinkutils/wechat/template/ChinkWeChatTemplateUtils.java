@@ -11,7 +11,7 @@ import com.google.common.collect.Maps;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
 import com.liuchink.chinkutils.wechat.common.bean.ErrorInfo;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResponse;
 import com.liuchink.chinkutils.wechat.template.bean.send.KeyWord;
 import com.liuchink.chinkutils.wechat.template.bean.send.Template;
 import com.liuchink.chinkutils.wechat.template.result.SendTemplateResult;
@@ -95,7 +95,7 @@ public final class ChinkWeChatTemplateUtils {
 		map.put("template_id", templateId);
 		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils
-				.sendPostRequest(WeChatCommonResult.class, url, postValue,
+				.sendPostRequest(WeChatCommonResponse.class, url, postValue,
 						"<chink工具包-模板模块-删除模板>")
 				.getErrorInfo();
 	}

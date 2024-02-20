@@ -4,15 +4,20 @@ package com.liuchink.chinkutils.wechat.fans.bean.user;
 import java.util.List;
 
 import com.alibaba.fastjson2.annotation.JSONField;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResponse;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
 
 /**
- * @author 刘钢
- * @since 2022/12/6 13:20
+ * @author liugang
+ * @since 2018/1/4 13:23
  */
+@EqualsAndHashCode(callSuper = true)
 @Data
-public class WeChatFansBatchGetUserListResult {
+@ToString(callSuper = true)
+public class WeChatFansInfoResponse extends WeChatCommonResponse {
 	@JSONField(name = "subscribe")
 	private Integer subscribe;
 	@JSONField(name = "openid")

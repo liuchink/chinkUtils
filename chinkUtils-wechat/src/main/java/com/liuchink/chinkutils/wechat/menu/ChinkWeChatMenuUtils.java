@@ -12,7 +12,7 @@ import com.google.common.collect.Maps;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
 import com.liuchink.chinkutils.wechat.common.bean.ErrorInfo;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResponse;
 import com.liuchink.chinkutils.wechat.menu.bean.*;
 
 import lombok.extern.slf4j.Slf4j;
@@ -107,7 +107,7 @@ public final class ChinkWeChatMenuUtils {
 		String url = "https://api.weixin.qq.com/cgi-bin/menu/delete?access_token="
 				+ accessToken;
 		return ChinkWeChatSendRequestUtils
-				.sendGetRequest(WeChatCommonResult.class, url,
+				.sendGetRequest(WeChatCommonResponse.class, url,
 						"<chink工具包-素材模块-微信自定义菜单删除接口>")
 				.getErrorInfo();
 	}

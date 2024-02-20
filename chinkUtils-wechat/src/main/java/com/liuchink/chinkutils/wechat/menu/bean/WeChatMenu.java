@@ -2,7 +2,7 @@ package com.liuchink.chinkutils.wechat.menu.bean;
 
 
 import com.alibaba.fastjson2.annotation.JSONField;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResponse;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -17,7 +17,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class WeChatMenu extends WeChatCommonResult {
+public class WeChatMenu extends WeChatCommonResponse {
 
 	@JSONField(name = "is_menu_open")
 	private Integer isMenuOpen;

@@ -2,7 +2,7 @@ package com.liuchink.chinkutils.wechat.coupon.result;
 
 
 import com.alibaba.fastjson2.annotation.JSONField;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResponse;
 import com.liuchink.chinkutils.wechat.coupon.bean.coupon.WeChatCouponCard;
 
 import lombok.Data;
@@ -16,7 +16,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class CouponDetailResult extends WeChatCommonResult {
+public class CouponDetailResult extends WeChatCommonResponse {
 
 	public CouponDetailResult() {
 		this.card = new WeChatCouponCard();

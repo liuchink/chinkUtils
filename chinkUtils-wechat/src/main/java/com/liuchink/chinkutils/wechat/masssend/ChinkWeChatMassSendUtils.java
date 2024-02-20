@@ -9,7 +9,7 @@ import com.google.common.collect.Maps;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
 import com.liuchink.chinkutils.wechat.common.bean.ErrorInfo;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResponse;
 import com.liuchink.chinkutils.wechat.masssend.bean.WeChatMassResult;
 import com.liuchink.chinkutils.wechat.masssend.bean.WeChatMassSpeedResult;
 import com.liuchink.chinkutils.wechat.masssend.send.WeChatMassOpenIdMsg;
@@ -140,7 +140,7 @@ public final class ChinkWeChatMassSendUtils {
 		map.put("article_idx", articleIdx);
 		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils
-				.sendPostRequest(WeChatCommonResult.class, url, postValue,
+				.sendPostRequest(WeChatCommonResponse.class, url, postValue,
 						"<chink工具包-群发模块-删除群发>")
 				.getErrorInfo();
 	}

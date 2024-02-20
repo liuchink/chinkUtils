@@ -1,6 +1,7 @@
 package com.liuchink.chinkutils.wechat.template.result;
 
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
+
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResponse;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -13,6 +14,6 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class SendTemplateResult extends WeChatCommonResult {
+public class SendTemplateResult extends WeChatCommonResponse {
 	private String msgId;
 }

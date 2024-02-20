@@ -2,7 +2,7 @@ package com.liuchink.chinkutils.wechat.template.result;
 
 
 import com.alibaba.fastjson2.annotation.JSONField;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResponse;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -17,7 +17,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class TemplateIdResult extends WeChatCommonResult {
+public class TemplateIdResult extends WeChatCommonResponse {
 	@JSONField(name = "template_id")
 	private String templateId;
 }

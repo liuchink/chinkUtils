@@ -9,10 +9,10 @@ import lombok.Data;
  * @since 2019/6/29 23:23
  */
 @Data
-public class WeChatCommonResult  {
+public class WeChatCommonResponse  {
 	private ErrorInfo errorInfo;
 
-	public WeChatCommonResult() {
+	public WeChatCommonResponse() {
 		this.errorInfo = new ErrorInfo();
 	}
 }

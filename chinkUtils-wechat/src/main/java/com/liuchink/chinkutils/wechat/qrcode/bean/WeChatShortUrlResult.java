@@ -2,7 +2,7 @@ package com.liuchink.chinkutils.wechat.qrcode.bean;
 
 
 import com.alibaba.fastjson2.annotation.JSONField;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResponse;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -15,7 +15,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class WeChatShortUrlResult extends WeChatCommonResult {
+public class WeChatShortUrlResult extends WeChatCommonResponse {
 	@JSONField(name = "short_url")
 	private String shortUrl;
 }

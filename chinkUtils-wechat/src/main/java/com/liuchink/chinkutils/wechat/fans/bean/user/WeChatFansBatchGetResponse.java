@@ -4,7 +4,7 @@ package com.liuchink.chinkutils.wechat.fans.bean.user;
 import java.util.List;
 
 import com.alibaba.fastjson2.annotation.JSONField;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResponse;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -17,7 +17,7 @@ import lombok.ToString;
 @Data
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
-public class WeChatFansBatchGetResult extends WeChatCommonResult {
+public class WeChatFansBatchGetResponse extends WeChatCommonResponse {
 	@JSONField(name = "user_info_list")
-	private List<WeChatFansBatchGetUserListResult> userInfoList;
+	private List<WeChatFansBatchGetUserListResponse> userInfoList;
 }

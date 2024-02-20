@@ -1,15 +1,17 @@
 package com.liuchink.chinkutils.wechat.fans;
 
-import com.google.common.collect.Lists;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
-import com.liuchink.chinkutils.wechat.fans.bean.user.*;
-import lombok.extern.slf4j.Slf4j;
-import org.junit.Test;
-
 import java.io.IOException;
 import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
 import java.util.List;
+
+import org.junit.Test;
+
+import com.google.common.collect.Lists;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResponse;
+import com.liuchink.chinkutils.wechat.fans.bean.user.*;
+
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * @author 刘钢
@@ -23,7 +25,7 @@ public class ChinkWeChatFansInfoUtilsTest {
 	public void getUserInfo() throws IOException, NoSuchAlgorithmException,
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
-		final WeChatFansInfoResult userInfo = ChinkWeChatFansInfoUtils
+		final WeChatFansInfoResponse userInfo = ChinkWeChatFansInfoUtils
 				.getUserInfo(accessToken, "oi2hs5vbsy5xdz-gMQWA9V7DWSI4");
 		log.info("userInfo->【{}】", userInfo);
 	}
@@ -32,7 +34,7 @@ public class ChinkWeChatFansInfoUtilsTest {
 	public void getFansList() throws IOException, NoSuchAlgorithmException,
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
-		final WeChatFansListResult fansList = ChinkWeChatFansInfoUtils
+		final WeChatFansListResponse fansList = ChinkWeChatFansInfoUtils
 				.getFansList(accessToken, "");
 		log.info("fansList->【{}】", fansList);
 	}
@@ -45,7 +47,7 @@ public class ChinkWeChatFansInfoUtilsTest {
 		WeChatFansBatchGetUserList weChatFansBatchGetUserList = new WeChatFansBatchGetUserList();
 		weChatFansBatchGetUserList.setOpenId("oi2hs5vbsy5xdz-gMQWA9V7DWSI4");
 		weChatFansBatchGet.getUserList().add(weChatFansBatchGetUserList);
-		final WeChatFansBatchGetResult batchget = ChinkWeChatFansInfoUtils
+		final WeChatFansBatchGetResponse batchget = ChinkWeChatFansInfoUtils
 				.batchGet(accessToken, weChatFansBatchGet);
 		log.info("batchget->【{}】", batchget);
 	}
@@ -56,9 +58,9 @@ public class ChinkWeChatFansInfoUtilsTest {
 			IllegalAccessException {
 		List<String> list = Lists.newArrayList();
 		list.add("oi2hs5vbsy5xdz-gMQWA9V7DWSI4");
-		final WeChatCommonResult weChatCommonResult = ChinkWeChatFansInfoUtils
+		final WeChatCommonResponse WeChatCommonResponse = ChinkWeChatFansInfoUtils
 				.batchBlackList(accessToken, list);
-		log.info("weChatCommonResult->【{}】", weChatCommonResult);
+		log.info("WeChatCommonResponse->【{}】", WeChatCommonResponse);
 	}
 
 	@Test
@@ -67,9 +69,9 @@ public class ChinkWeChatFansInfoUtilsTest {
 			IllegalAccessException {
 		List<String> list = Lists.newArrayList();
 		list.add("oi2hs5vbsy5xdz-gMQWA9V7DWSI4");
-		final WeChatCommonResult weChatCommonResult = ChinkWeChatFansInfoUtils
+		final WeChatCommonResponse WeChatCommonResponse = ChinkWeChatFansInfoUtils
 				.batchUnBlackList(accessToken, list);
-		log.info("weChatCommonResult->【{}】", weChatCommonResult);
+		log.info("WeChatCommonResponse->【{}】", WeChatCommonResponse);
 	}
 
 	@Test
@@ -77,9 +79,9 @@ public class ChinkWeChatFansInfoUtilsTest {
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
 		String openId = "oi2hs5vbsy5xdz-gMQWA9V7DWSI4";
-		final WeChatGetBlackListResult weChatGetBlackListResult = ChinkWeChatFansInfoUtils
+		final WeChatGetBlackListResponse WeChatGetBlackListResponse = ChinkWeChatFansInfoUtils
 				.getBlackList(accessToken, openId);
-		log.info("WeChatGetBlackListResult->【{}】", weChatGetBlackListResult);
+		log.info("WeChatGetBlackListResponse->【{}】", WeChatGetBlackListResponse);
 	}
 
 	@Test
@@ -87,8 +89,8 @@ public class ChinkWeChatFansInfoUtilsTest {
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
 		String openId = "oi2hs5vbsy5xdz-gMQWA9V7DWSI4";
-		final WeChatFansInfoSnsResult weChatFansInfoSnsResult = ChinkWeChatFansInfoUtils
+		final WeChatFansInfoSnsResponse WeChatFansInfoSnsResponse = ChinkWeChatFansInfoUtils
 				.getUserInfoSns(accessToken, openId);
-		log.info("weChatFansInfoSnsResult->【{}】", weChatFansInfoSnsResult);
+		log.info("WeChatFansInfoSnsResponse->【{}】", WeChatFansInfoSnsResponse);
 	}
 }

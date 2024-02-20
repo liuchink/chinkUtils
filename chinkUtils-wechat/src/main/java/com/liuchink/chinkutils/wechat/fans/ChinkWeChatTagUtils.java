@@ -41,7 +41,7 @@ public final class ChinkWeChatTagUtils {
 	 *             InstantiationException
 	 * @throws IllegalAccessException
 	 *             IllegalAccessException
-	 * @return com.liuchink.chinkutils.fans.info.bean.WeChatFansInfoResult
+	 * @return com.liuchink.chinkutils.fans.info.bean.WeChatFansInfoResponse
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
@@ -73,7 +73,7 @@ public final class ChinkWeChatTagUtils {
 	 *             InstantiationException
 	 * @throws IllegalAccessException
 	 *             IllegalAccessException
-	 * @return com.liuchink.chinkutils.fans.info.bean.WeChatFansInfoResult
+	 * @return com.liuchink.chinkutils.fans.info.bean.WeChatFansInfoResponse
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
@@ -103,7 +103,7 @@ public final class ChinkWeChatTagUtils {
 	 *             InstantiationException
 	 * @throws IllegalAccessException
 	 *             IllegalAccessException
-	 * @return com.liuchink.chinkutils.fans.info.bean.WeChatFansInfoResult
+	 * @return com.liuchink.chinkutils.fans.info.bean.WeChatFansInfoResponse
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
@@ -135,7 +135,7 @@ public final class ChinkWeChatTagUtils {
 	 *             InstantiationException
 	 * @throws IllegalAccessException
 	 *             IllegalAccessException
-	 * @return com.liuchink.chinkutils.fans.info.bean.WeChatFansInfoResult
+	 * @return com.liuchink.chinkutils.fans.info.bean.WeChatFansInfoResponse
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
@@ -167,7 +167,7 @@ public final class ChinkWeChatTagUtils {
 	 *             InstantiationException
 	 * @throws IllegalAccessException
 	 *             IllegalAccessException
-	 * @return com.liuchink.chinkutils.fans.info.bean.WeChatFansInfoResult
+	 * @return com.liuchink.chinkutils.fans.info.bean.WeChatFansInfoResponse
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
@@ -200,7 +200,7 @@ public final class ChinkWeChatTagUtils {
 	 *             InstantiationException
 	 * @throws IllegalAccessException
 	 *             IllegalAccessException
-	 * @return com.liuchink.chinkutils.fans.info.bean.WeChatFansInfoResult
+	 * @return com.liuchink.chinkutils.fans.info.bean.WeChatFansInfoResponse
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
@@ -233,7 +233,7 @@ public final class ChinkWeChatTagUtils {
 	 *             InstantiationException
 	 * @throws IllegalAccessException
 	 *             IllegalAccessException
-	 * @return com.liuchink.chinkutils.fans.info.bean.WeChatFansInfoResult
+	 * @return com.liuchink.chinkutils.fans.info.bean.WeChatFansInfoResponse
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
@@ -267,7 +267,7 @@ public final class ChinkWeChatTagUtils {
 	 *             InstantiationException
 	 * @throws IllegalAccessException
 	 *             IllegalAccessException
-	 * @return com.liuchink.chinkutils.fans.info.bean.WeChatFansInfoResult
+	 * @return com.liuchink.chinkutils.fans.info.bean.WeChatFansInfoResponse
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */

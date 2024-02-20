@@ -4,7 +4,7 @@ package com.liuchink.chinkutils.wechat.mini.login.bean;
 import java.util.Date;
 
 import com.alibaba.fastjson2.annotation.JSONField;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResult;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResponse;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -19,7 +19,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class WeChatMiniJsCode2SessionResult extends WeChatCommonResult {
+public class WeChatMiniJsCode2SessionResult extends WeChatCommonResponse {
 	@JSONField(name = "openid")
 	private String openId;
 	@JSONField(name = "session_key")

@@ -9,7 +9,7 @@ import java.util.Map;
 import com.google.common.collect.Maps;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
-import com.liuchink.chinkutils.wechat.security.bean.WeChatAccessTokenResult;
+import com.liuchink.chinkutils.wechat.security.bean.WeChatAccessTokenResponse;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -39,14 +39,14 @@ public class ChinkWeChatMiniAccessTokenUtils {
      * @since 2020/11/16 15:45
      */
 
-    public static WeChatAccessTokenResult createAccessToken(String appId, String appSecret) throws IOException,
+    public static WeChatAccessTokenResponse createAccessToken(String appId, String appSecret) throws IOException,
         NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
         String url = "https://api.weixin.qq.com/cgi-bin/token?grant_type=client_credential&appid=" + appId + "&secret="
             + appSecret;
-        WeChatAccessTokenResult weChatAccessTokenResult = ChinkWeChatSendRequestUtils
-            .sendGetRequest(WeChatAccessTokenResult.class, url, "<chink工具包-安全模块-微信AccessToken>");
-        weChatAccessTokenResult.setAddTime(new Date());
-        return weChatAccessTokenResult;
+        WeChatAccessTokenResponse weChatAccessTokenResponse = ChinkWeChatSendRequestUtils
+            .sendGetRequest(WeChatAccessTokenResponse.class, url, "<chink工具包-安全模块-微信AccessToken>");
+        weChatAccessTokenResponse.setAddTime(new Date());
+        return weChatAccessTokenResponse;
     }
 
     /**
@@ -63,20 +63,20 @@ public class ChinkWeChatMiniAccessTokenUtils {
      * @author liugang
      * @since 2020/11/16 15:45
      */
-    public static WeChatAccessTokenResult createStableAccessToken(String appId, String appSecret, boolean forceRefresh)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+    public static WeChatAccessTokenResponse createStableAccessToken(String appId, String appSecret,
+        boolean forceRefresh) throws IOException, NoSuchAlgorithmException, KeyManagementException,
+        InstantiationException, IllegalAccessException {
         String url = "https://api.weixin.qq.com/cgi-bin/stable_token";
         Map<String, Object> map = Maps.newHashMap();
         map.put("grant_type", "client_credential");
         map.put("appid", appId);
         map.put("secret", appSecret);
         map.put("force_refresh", forceRefresh);
-        WeChatAccessTokenResult weChatAccessTokenResult =
-            ChinkWeChatSendRequestUtils.sendPostRequest(WeChatAccessTokenResult.class, url,
+        WeChatAccessTokenResponse weChatAccessTokenResponse =
+            ChinkWeChatSendRequestUtils.sendPostRequest(WeChatAccessTokenResponse.class, url,
                 ChinkFastJson2Utils.toJsonString(map), "<chink工具包-安全模块-微信StableAccessToken>");
-        weChatAccessTokenResult.setAddTime(new Date());
-        return weChatAccessTokenResult;
+        weChatAccessTokenResponse.setAddTime(new Date());
+        return weChatAccessTokenResponse;
     }
 
     /**
@@ -93,17 +93,17 @@ public class ChinkWeChatMiniAccessTokenUtils {
      * @author liugang
      * @since 2020/11/16 15:45
      */
-    public static WeChatAccessTokenResult createStableAccessToken(String appId, String appSecret) throws IOException,
+    public static WeChatAccessTokenResponse createStableAccessToken(String appId, String appSecret) throws IOException,
         NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
         String url = "https://api.weixin.qq.com/cgi-bin/stable_token";
         Map<String, Object> map = Maps.newHashMap();
         map.put("grant_type", "client_credential");
         map.put("appid", appId);
         map.put("secret", appSecret);
-        WeChatAccessTokenResult weChatAccessTokenResult =
-            ChinkWeChatSendRequestUtils.sendPostRequest(WeChatAccessTokenResult.class, url,
+        WeChatAccessTokenResponse weChatAccessTokenResponse =
+            ChinkWeChatSendRequestUtils.sendPostRequest(WeChatAccessTokenResponse.class, url,
                 ChinkFastJson2Utils.toJsonString(map), "<chink工具包-安全模块-微信StableAccessToken>");
-        weChatAccessTokenResult.setAddTime(new Date());
-        return weChatAccessTokenResult;
+        weChatAccessTokenResponse.setAddTime(new Date());
+        return weChatAccessTokenResponse;
     }
 }
