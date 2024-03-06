@@ -1,15 +1,13 @@
 package com.liuchink.chinkutils.wechat.template;
 
 import com.liuchink.chinkutils.wechat.template.bean.send.*;
-import com.liuchink.chinkutils.wechat.template.result.SendTemplateResult;
+import com.liuchink.chinkutils.wechat.template.result.SendTemplateResp;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.Test;
 
 import java.io.IOException;
 import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
-
-import static org.junit.Assert.*;
 
 /**
  * @author liugang
@@ -51,8 +49,8 @@ public class ChinkWeChatTemplateUtilsTest {
 		remark.setValue("预计将于 xxxx 到达您的银行卡");
 		templateContent.setRemark(remark);
 		template.setTemplateContent(templateContent);
-		final SendTemplateResult sendTemplateResult = ChinkWeChatTemplateUtils
+		final SendTemplateResp sendTemplateResp = ChinkWeChatTemplateUtils
 				.sendTemplate(accessToken, template);
-		log.info("sendTemplateResult->【{}】", sendTemplateResult);
+		log.info("sendTemplateResult->【{}】", sendTemplateResp);
 	}
 }

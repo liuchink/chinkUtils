@@ -18,7 +18,7 @@ import com.liuchink.chinkutils.net.ChinkHttpMediaType;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatErrorCodeUtils;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
 import com.liuchink.chinkutils.wechat.common.bean.ErrorInfo;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResponse;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
 import com.liuchink.chinkutils.wechat.common.bean.WeChatConstant;
 import com.liuchink.chinkutils.wechat.material.bean.WeChatMaterialArticle;
 import com.liuchink.chinkutils.wechat.material.bean.WeChatMaterialList;
@@ -64,18 +64,18 @@ public class ChinkWeChatMaterialUtils {
 	 * @since 2020/12/28 9:43
 	 */
 
-	public static WeChatMaterialTempResult uploadMaterialTemp(
+	public static WeChatMaterialTempResp uploadMaterialTemp(
 			String accessToken, WeChatMaterialType weChatMaterialType,
 			File file)
 			throws InstantiationException, IllegalAccessException, IOException {
-		WeChatMaterialResult weiXinMaterialResult = new WeChatMaterialResult();
+		WeChatMaterialResp weiXinMaterialResult = new WeChatMaterialResp();
 		String url = "https://api.weixin.qq.com/cgi-bin/media/upload?access_token="
 				+ accessToken + "&type=" + weChatMaterialType;
 		log.debug("<chink工具包-素材模块-上传临时素材文件>：请求内容：【{}】", url);
 		String result = upload(url, file, null);
 		log.debug("<chink工具包-素材模块-上传临时素材文件>：应答内容：【{}】", result);
 		return ChinkWeChatSendRequestUtils
-				.parseResult(WeChatMaterialTempResult.class, result);
+				.parseResult(WeChatMaterialTempResp.class, result);
 	}
 
 	/**
@@ -93,14 +93,14 @@ public class ChinkWeChatMaterialUtils {
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
-	public static WeChatMaterialUrlResult uploadImageForUrl(String accessToken,
-															File file)
+	public static WeChatMaterialUrlResp uploadImageForUrl(String accessToken,
+														  File file)
 			throws InstantiationException, IllegalAccessException, IOException {
 		String url = "https://api.weixin.qq.com/cgi-bin/media/uploadimg?access_token="
 				+ accessToken;
 		String result = upload(url, file, null);
 		return ChinkWeChatSendRequestUtils
-				.parseResult(WeChatMaterialUrlResult.class, result);
+				.parseResult(WeChatMaterialUrlResp.class, result);
 	}
 
 	/**
@@ -126,7 +126,7 @@ public class ChinkWeChatMaterialUtils {
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
-	public static WeChatMaterialTempResult uploadMaterialMpNewsForSendMsg(
+	public static WeChatMaterialTempResp uploadMaterialMpNewsForSendMsg(
 			String accessToken, List<WeChatMaterialArticle> listArticle)
 			throws IOException, NoSuchAlgorithmException,
 			KeyManagementException, InstantiationException,
@@ -138,7 +138,7 @@ public class ChinkWeChatMaterialUtils {
 		articlesMap.put("articles", listArticle);
 		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(articlesMap);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
-				WeChatMaterialTempResult.class, url, postValue,
+				WeChatMaterialTempResp.class, url, postValue,
 				"<chink工具包-素材模块-群发的图文素材>");
 	}
 
@@ -209,9 +209,9 @@ public class ChinkWeChatMaterialUtils {
 	 * @since 2020/12/28 9:43
 	 */
 
-	public static WeChatMaterialResult uploadMaterialOther(String accessToken,
-			WeChatMaterialType weChatMaterialType, File file, String title,
-			String introduction)
+	public static WeChatMaterialResp uploadMaterialOther(String accessToken,
+														 WeChatMaterialType weChatMaterialType, File file, String title,
+														 String introduction)
 			throws InstantiationException, IllegalAccessException, IOException {
 		String url = "https://api.weixin.qq.com/cgi-bin/material/add_material?access_token="
 				+ accessToken + "&type=" + weChatMaterialType;
@@ -231,7 +231,7 @@ public class ChinkWeChatMaterialUtils {
 			log.debug("<chink工具包-素材模块-上传永久素材>：应答内容：【{}】", result);
 
 		}
-		return ChinkWeChatSendRequestUtils.parseResult(WeChatMaterialResult.class,
+		return ChinkWeChatSendRequestUtils.parseResult(WeChatMaterialResp.class,
 				result);
 	}
 
@@ -253,8 +253,8 @@ public class ChinkWeChatMaterialUtils {
 	 * @since 2020/12/28 9:43
 	 */
 
-	public static WeChatMaterialResult uploadMaterialOther(String accessToken,
-			WeChatMaterialType weChatMaterialType, File file)
+	public static WeChatMaterialResp uploadMaterialOther(String accessToken,
+														 WeChatMaterialType weChatMaterialType, File file)
 			throws IllegalAccessException, InstantiationException, IOException {
 		return uploadMaterialOther(accessToken, weChatMaterialType, file, null,
 				null);
@@ -281,8 +281,8 @@ public class ChinkWeChatMaterialUtils {
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
-	public static WeChatMaterialResult uploadMaterialMpNews(String accessToken,
-			List<WeChatMaterialArticle> listArticle) throws IOException,
+	public static WeChatMaterialResp uploadMaterialMpNews(String accessToken,
+														  List<WeChatMaterialArticle> listArticle) throws IOException,
 			NoSuchAlgorithmException, KeyManagementException,
 			InstantiationException, IllegalAccessException {
 		Map<String, List<WeChatMaterialArticle>> articlesMap = Maps
@@ -292,7 +292,7 @@ public class ChinkWeChatMaterialUtils {
 		articlesMap.put("articles", listArticle);
 		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(articlesMap);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
-				WeChatMaterialResult.class, url, postValue,
+				WeChatMaterialResp.class, url, postValue,
 				"<chink工具包-素材模块-上传永久素材-图文>");
 	}
 
@@ -367,7 +367,7 @@ public class ChinkWeChatMaterialUtils {
 		dataMap.put("media_id", mediaId);
 		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(dataMap);
 		return ChinkWeChatSendRequestUtils
-				.sendPostRequest(WeChatCommonResponse.class, url, postValue,
+				.sendPostRequest(WeChatCommonResp.class, url, postValue,
 						"<chink工具包-素材模块-删除永久素材>")
 				.getErrorInfo();
 	}
@@ -391,14 +391,14 @@ public class ChinkWeChatMaterialUtils {
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
-	public static WeChatMaterialCountResult getMaterialCount(String accessToken)
+	public static WeChatMaterialCountResp getMaterialCount(String accessToken)
 			throws IOException, NoSuchAlgorithmException,
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
 		String url = "https://api.weixin.qq.com/cgi-bin/material/get_materialcount?access_token="
 				+ accessToken;
 		return ChinkWeChatSendRequestUtils.sendGetRequest(
-				WeChatMaterialCountResult.class, url, "<chink工具包-素材模块-获取素材总数>");
+				WeChatMaterialCountResp.class, url, "<chink工具包-素材模块-获取素材总数>");
 	}
 
 	/**
@@ -422,8 +422,8 @@ public class ChinkWeChatMaterialUtils {
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
-	public static WeChatMaterialListResult getMaterialList(String accessToken,
-			WeChatMaterialList weChatMaterialList)
+	public static WeChatMaterialListResp getMaterialList(String accessToken,
+														 WeChatMaterialList weChatMaterialList)
 			throws NoSuchAlgorithmException, IOException,
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
@@ -432,7 +432,7 @@ public class ChinkWeChatMaterialUtils {
 		String postValue = ChinkFastJson2Utils
 				.toJsonStringByNoNull(weChatMaterialList);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
-				WeChatMaterialListResult.class, url, postValue,
+				WeChatMaterialListResp.class, url, postValue,
 				"<chink工具包-素材模块-获取素材列表>");
 	}
 
@@ -467,7 +467,7 @@ public class ChinkWeChatMaterialUtils {
 		String postValue = ChinkFastJson2Utils
 				.toJsonStringByNoNull(weChatUpdateMaterialMpNews);
 		return ChinkWeChatSendRequestUtils
-				.sendPostRequest(WeChatCommonResponse.class, url, postValue,
+				.sendPostRequest(WeChatCommonResp.class, url, postValue,
 						"<chink工具包-素材模块-修改永久图文素材>")
 				.getErrorInfo();
 	}

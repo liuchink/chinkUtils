@@ -1,7 +1,7 @@
 package com.liuchink.chinkutils.wechat.mini.user;
 
 import com.liuchink.chinkutils.wechat.mini.security.ChinkWeChatMiniAccessTokenUtilsTest;
-import com.liuchink.chinkutils.wechat.mini.user.bean.WeChatMiniGetPluginOpenPidResult;
+import com.liuchink.chinkutils.wechat.mini.user.bean.WeChatMiniGetPluginOpenPidResp;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.Test;
 
@@ -20,8 +20,8 @@ public class ChinkWeChatMiniUserUtilsTest {
     public void getPluginOpenPid() throws IOException, NoSuchAlgorithmException, KeyManagementException,
         InstantiationException, IllegalAccessException {
         String accessToken = ChinkWeChatMiniAccessTokenUtilsTest.accessToken;
-        final WeChatMiniGetPluginOpenPidResult weChatMiniGetPluginOpenPidResult =
+        final WeChatMiniGetPluginOpenPidResp weChatMiniGetPluginOpenPidResp =
             ChinkWeChatMiniUserUtils.getPluginOpenPid(accessToken, "123");
-        log.info("{}", weChatMiniGetPluginOpenPidResult);
+        log.info("{}", weChatMiniGetPluginOpenPidResp);
     }
 }

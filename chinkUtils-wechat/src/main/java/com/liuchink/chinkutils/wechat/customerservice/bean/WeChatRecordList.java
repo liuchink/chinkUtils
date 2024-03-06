@@ -4,7 +4,7 @@ import java.util.List;
 
 import com.alibaba.fastjson2.annotation.JSONField;
 import com.google.common.collect.Lists;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResponse;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -19,7 +19,7 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class WeChatRecordList extends WeChatCommonResponse {
+public class WeChatRecordList extends WeChatCommonResp {
 
 	public WeChatRecordList() {
 		this.recordList = Lists.newArrayList();

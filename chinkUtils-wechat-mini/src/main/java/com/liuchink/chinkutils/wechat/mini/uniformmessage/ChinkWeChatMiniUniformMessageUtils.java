@@ -7,9 +7,9 @@ import java.security.NoSuchAlgorithmException;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.wechat.mini.common.ChinkWeChatMiniSendRequestUtils;
 import com.liuchink.chinkutils.wechat.mini.uniformmessage.bean.WeChatMiniSendUniformMessage;
-import com.liuchink.chinkutils.wechat.mini.uniformmessage.bean.WeChatMiniSendUniformMessageResult;
+import com.liuchink.chinkutils.wechat.mini.uniformmessage.bean.WeChatMiniSendUniformMessageResp;
 import com.liuchink.chinkutils.wechat.mini.uniformmessage.bean.WeChatSendMessage;
-import com.liuchink.chinkutils.wechat.mini.uniformmessage.bean.WeChatSendMessageResult;
+import com.liuchink.chinkutils.wechat.mini.uniformmessage.bean.WeChatSendMessageResp;
 
 /**
  * 统一消息
@@ -30,7 +30,7 @@ public class ChinkWeChatMiniUniformMessageUtils {
 	 * @author liugang
 	 * @since 2021/12/28 13:07
 	 */
-	public WeChatMiniSendUniformMessageResult sendUniformMessage(
+	public WeChatMiniSendUniformMessageResp sendUniformMessage(
 			String accessToken,
 			WeChatMiniSendUniformMessage weChatMiniSendUniformMessage)
 			throws NoSuchAlgorithmException, IOException,
@@ -39,7 +39,7 @@ public class ChinkWeChatMiniUniformMessageUtils {
 		String url = "https://api.weixin.qq.com/cgi-bin/message/wxopen/template/uniform_send?access_token="
 				+ accessToken;
 		return ChinkWeChatMiniSendRequestUtils.sendPostRequest(
-				WeChatMiniSendUniformMessageResult.class, url,
+				WeChatMiniSendUniformMessageResp.class, url,
 				ChinkFastJson2Utils
 						.toJsonString(weChatMiniSendUniformMessage),
 				"<chink工具包-微信小程序-统一消息服务>");
@@ -57,15 +57,15 @@ public class ChinkWeChatMiniUniformMessageUtils {
 	 * @author liugang
 	 * @since 2021/12/28 13:07
 	 */
-	public WeChatSendMessageResult sendMessage(String accessToken,
-			WeChatSendMessage weChatMiniSendReq)
+	public WeChatSendMessageResp sendMessage(String accessToken,
+											 WeChatSendMessage weChatMiniSendReq)
 			throws NoSuchAlgorithmException, IOException,
 			KeyManagementException, IllegalAccessException,
 			InstantiationException {
 		String url = "https://api.weixin.qq.com/cgi-bin/message/subscribe/send?access_token="
 				+ accessToken;
 		return ChinkWeChatMiniSendRequestUtils.sendPostRequest(
-				WeChatSendMessageResult.class, url,
+				WeChatSendMessageResp.class, url,
 				ChinkFastJson2Utils.toJsonString(weChatMiniSendReq),
 				"<chink工具包-微信小程序-发送订阅消息>");
 	}

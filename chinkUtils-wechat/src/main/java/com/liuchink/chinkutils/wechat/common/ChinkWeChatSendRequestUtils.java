@@ -8,7 +8,7 @@ import com.alibaba.fastjson2.JSON;
 import com.liuchink.chinkutils.net.ChinkOkHttpV2Utils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
 import com.liuchink.chinkutils.wechat.common.bean.ErrorInfo;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResponse;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
 import com.liuchink.chinkutils.wechat.common.bean.WeChatConstant;
 
 import cn.hutool.core.text.CharSequenceUtil;
@@ -43,7 +43,7 @@ public class ChinkWeChatSendRequestUtils {
      * @author liugang
      * @since 2019/3/8 9:02
      */
-    public static <T extends WeChatCommonResponse> T sendPostRequest(Class<T> resultClass, String url, String postValue,
+    public static <T extends WeChatCommonResp> T sendPostRequest(Class<T> resultClass, String url, String postValue,
                                                                      String methodName) throws NoSuchAlgorithmException, IOException, KeyManagementException, IllegalAccessException,
         InstantiationException {
         log.debug("{}：请求报文：【{}】,【{}】", methodName, url, postValue);
@@ -69,7 +69,7 @@ public class ChinkWeChatSendRequestUtils {
      * @author liugang
      * @since 2019/3/8 9:02
      */
-    public static <T extends WeChatCommonResponse> T sendGetRequest(Class<T> resultClass, String url, String methodName)
+    public static <T extends WeChatCommonResp> T sendGetRequest(Class<T> resultClass, String url, String methodName)
         throws NoSuchAlgorithmException, IOException, KeyManagementException, IllegalAccessException,
         InstantiationException {
         log.debug("{}：请求报文：【{}】", methodName, url);
@@ -91,7 +91,7 @@ public class ChinkWeChatSendRequestUtils {
      * @author liugang
      * @since 2019/7/1 15:51
      */
-    public static <T extends WeChatCommonResponse> T parseResult(Class<T> resultClass, String resultStr)
+    public static <T extends WeChatCommonResp> T parseResult(Class<T> resultClass, String resultStr)
         throws IllegalAccessException, InstantiationException {
         T result = resultClass.newInstance();
         ErrorInfo errorInfo = JSON.parseObject(resultStr, ErrorInfo.class);

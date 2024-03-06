@@ -14,7 +14,7 @@ public class WeChatMiniSendUniformMessage {
 	@JSONField(name = "touser")
 	private String touser;
 	@JSONField(name = "weapp_template_msg")
-	private WeChatMiniSendUniformMessageWeAppTemplateMsgResult weAppTemplateMsg;
+	private WeChatMiniSendUniformMessageWeAppTemplateMsgResp weAppTemplateMsg;
 	@JSONField(name = "mp_template_msg")
-	private WeChatMiniSendUniformMessageMpTemplateMsgResult mpTemplateMsg;
+	private WeChatMiniSendUniformMessageMpTemplateMsgResp mpTemplateMsg;
 }

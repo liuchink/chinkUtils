@@ -9,8 +9,8 @@ import com.google.common.collect.Maps;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
 import com.liuchink.chinkutils.wechat.qrcode.bean.WeChatQr;
-import com.liuchink.chinkutils.wechat.qrcode.bean.WeChatQrResult;
-import com.liuchink.chinkutils.wechat.qrcode.bean.WeChatShortUrlResult;
+import com.liuchink.chinkutils.wechat.qrcode.bean.WeChatQrResp;
+import com.liuchink.chinkutils.wechat.qrcode.bean.WeChatShortUrlResp;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -49,14 +49,14 @@ public class ChinkWeChatQrUtils {
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
-	public static WeChatQrResult getWeChatParamQr(String accessToken,
-			WeChatQr weChatQr) throws IOException, NoSuchAlgorithmException,
+	public static WeChatQrResp getWeChatParamQr(String accessToken,
+                                                WeChatQr weChatQr) throws IOException, NoSuchAlgorithmException,
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
 		String url = "https://api.weixin.qq.com/cgi-bin/qrcode/create?access_token="
 				+ accessToken;
 		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(weChatQr);
-		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatQrResult.class,
+		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatQrResp.class,
 				url, postValue, "<chink工具包-二维码模块-获取带参二维码>");
 	}
 
@@ -82,8 +82,8 @@ public class ChinkWeChatQrUtils {
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
-	public static WeChatShortUrlResult getWeChatShortUrl(String accessToken,
-			String url) throws IOException, NoSuchAlgorithmException,
+	public static WeChatShortUrlResp getWeChatShortUrl(String accessToken,
+													   String url) throws IOException, NoSuchAlgorithmException,
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
 		String postUrl = "https://api.weixin.qq.com/cgi-bin/shorturl?access_token="
@@ -94,7 +94,7 @@ public class ChinkWeChatQrUtils {
 		dateMap.put("long_url", url);
 		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(dateMap);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
-				WeChatShortUrlResult.class, postUrl, postValue,
+				WeChatShortUrlResp.class, postUrl, postValue,
 				"<chink工具包-二维码模块-长连接转短连接>");
 	}
 

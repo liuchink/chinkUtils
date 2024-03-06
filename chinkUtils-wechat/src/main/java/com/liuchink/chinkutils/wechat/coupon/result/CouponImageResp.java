@@ -1,0 +1,19 @@
+package com.liuchink.chinkutils.wechat.coupon.result;
+
+
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
+
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
+
+/**
+ * @author liugang
+ * @since 2019/6/26 13:28
+ */
+@EqualsAndHashCode(callSuper = true)
+@Data
+@ToString(callSuper = true)
+public class CouponImageResp extends WeChatCommonResp {
+	private String url;
+}

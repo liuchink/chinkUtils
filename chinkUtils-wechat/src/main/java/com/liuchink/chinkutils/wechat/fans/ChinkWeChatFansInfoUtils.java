@@ -9,7 +9,7 @@ import java.util.Map;
 import com.google.common.collect.Maps;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResponse;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
 import com.liuchink.chinkutils.wechat.fans.bean.user.*;
 
 import lombok.extern.slf4j.Slf4j;
@@ -40,11 +40,11 @@ public final class ChinkWeChatFansInfoUtils {
      * @since 2020/12/28 9:43
      */
 
-    public static WeChatFansInfoResponse getUserInfo(String accessToken, String openId) throws IOException,
+    public static WeChatFansInfoResp getUserInfo(String accessToken, String openId) throws IOException,
         NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
         String url = "https://api.weixin.qq.com/cgi-bin/user/info?access_token=" + accessToken + "&openid=" + openId
             + "&lang=zh_CN";
-        return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatFansInfoResponse.class, url,
+        return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatFansInfoResp.class, url,
             "<chink工具包-粉丝模块-获取微信粉丝信息>");
     }
 
@@ -63,11 +63,11 @@ public final class ChinkWeChatFansInfoUtils {
      * @since 2020/12/28 9:43
      */
 
-    public static WeChatFansInfoSnsResponse getUserInfoSns(String accessToken, String openId) throws IOException,
+    public static WeChatFansInfoSnsResp getUserInfoSns(String accessToken, String openId) throws IOException,
         NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
         String url =
             "https://api.weixin.qq.com/sns/userinfo?access_token=" + accessToken + "&openid=" + openId + "&lang=zh_CN";
-        return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatFansInfoSnsResponse.class, url,
+        return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatFansInfoSnsResp.class, url,
             "<chink工具包-粉丝模块-获取微信粉丝SNS信息>");
     }
 
@@ -87,12 +87,12 @@ public final class ChinkWeChatFansInfoUtils {
      * @since 2020/12/28 9:43
      */
 
-    public static WeChatOauthCodeInfoResponse getOpenIdByCode(String appId, String appSecret, String code)
+    public static WeChatOauthCodeInfoResp getOpenIdByCode(String appId, String appSecret, String code)
         throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
         IllegalAccessException {
         String url = "https://api.weixin.qq.com/sns/oauth2/access_token?appid=" + appId + "&secret=" + appSecret
             + "&code=" + code + "&grant_type=authorization_code";
-        return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatOauthCodeInfoResponse.class, url,
+        return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatOauthCodeInfoResp.class, url,
             "<chink工具包-粉丝模块-根据OAuth2.0的Code获取OpenId信息>");
     }
 
@@ -111,11 +111,11 @@ public final class ChinkWeChatFansInfoUtils {
      * @since 2020/12/28 9:43
      */
 
-    public static WeChatFansListResponse getFansList(String accessToken, String nextOpenid) throws IOException,
+    public static WeChatFansListResp getFansList(String accessToken, String nextOpenid) throws IOException,
         NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
         String url =
             "https://api.weixin.qq.com/cgi-bin/user/get?access_token=" + accessToken + "&next_openid=" + nextOpenid;
-        return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatFansListResponse.class, url, "<chink工具包-粉丝模块-获取用户列表>");
+        return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatFansListResp.class, url, "<chink工具包-粉丝模块-获取用户列表>");
     }
 
     /**
@@ -132,13 +132,13 @@ public final class ChinkWeChatFansInfoUtils {
      * @since 2020/12/28 9:43
      */
 
-    public static WeChatFansBatchGetResponse batchGet(String accessToken, WeChatFansBatchGet weChatFansBatchGet)
+    public static WeChatFansBatchGetResp batchGet(String accessToken, WeChatFansBatchGet weChatFansBatchGet)
         throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
         IllegalAccessException {
 
         String url = "https://api.weixin.qq.com/cgi-bin/user/info/batchget?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatFansBatchGet);
-        return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatFansBatchGetResponse.class, url, postValue,
+        return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatFansBatchGetResp.class, url, postValue,
             "<chink工具包-粉丝模块-批量获取用户列表>");
     }
 
@@ -156,13 +156,13 @@ public final class ChinkWeChatFansInfoUtils {
      * @since 2020/12/28 9:43
      */
 
-    public static WeChatCommonResponse batchBlackList(String accessToken, List<String> listOpenId) throws IOException,
+    public static WeChatCommonResp batchBlackList(String accessToken, List<String> listOpenId) throws IOException,
         NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
         String url = "https://api.weixin.qq.com/cgi-bin/tags/members/batchblacklist?access_token=" + accessToken;
         Map<String, List<String>> map = Maps.newHashMap();
         map.put("openid_list", listOpenId);
         String postValue = ChinkFastJson2Utils.toJsonString(map);
-        return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCommonResponse.class, url, postValue,
+        return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCommonResp.class, url, postValue,
             "<chink工具包-粉丝模块-拉黑用户>");
     }
 
@@ -180,13 +180,13 @@ public final class ChinkWeChatFansInfoUtils {
      * @since 2020/12/28 9:43
      */
 
-    public static WeChatCommonResponse batchUnBlackList(String accessToken, List<String> listOpenId) throws IOException,
+    public static WeChatCommonResp batchUnBlackList(String accessToken, List<String> listOpenId) throws IOException,
         NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
         String url = "https://api.weixin.qq.com/cgi-bin/tags/members/batchunblacklist?access_token=" + accessToken;
         Map<String, List<String>> map = Maps.newHashMap();
         map.put("openid_list", listOpenId);
         String postValue = ChinkFastJson2Utils.toJsonString(map);
-        return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCommonResponse.class, url, postValue,
+        return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCommonResp.class, url, postValue,
             "<chink工具包-粉丝模块-取消拉黑用户>");
     }
 
@@ -204,13 +204,13 @@ public final class ChinkWeChatFansInfoUtils {
      * @since 2020/12/28 9:43
      */
 
-    public static WeChatGetBlackListResponse getBlackList(String accessToken, String openId) throws IOException,
+    public static WeChatGetBlackListResp getBlackList(String accessToken, String openId) throws IOException,
         NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
         String url = "https://api.weixin.qq.com/cgi-bin/tags/members/getblacklist?access_token=" + accessToken;
         Map<String, String> map = Maps.newHashMap();
         map.put("begin_openid", openId);
         String postValue = ChinkFastJson2Utils.toJsonString(map);
-        return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGetBlackListResponse.class, url, postValue,
+        return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGetBlackListResp.class, url, postValue,
             "<chink工具包-粉丝模块-拉黑用户列表>");
     }
 }

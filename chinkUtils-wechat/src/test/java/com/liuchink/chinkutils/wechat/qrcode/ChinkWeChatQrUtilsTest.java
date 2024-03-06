@@ -1,15 +1,13 @@
 package com.liuchink.chinkutils.wechat.qrcode;
 
 import com.liuchink.chinkutils.wechat.qrcode.bean.WeChatQr;
-import com.liuchink.chinkutils.wechat.qrcode.bean.WeChatQrResult;
+import com.liuchink.chinkutils.wechat.qrcode.bean.WeChatQrResp;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.Test;
 
 import java.io.IOException;
 import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
-
-import static org.junit.Assert.*;
 
 /**
  * @author liugang
@@ -28,9 +26,9 @@ public class ChinkWeChatQrUtilsTest {
 		weChatQr.setActionName("QR_LIMIT_SCENE");
 		weChatQr.getActionInfo().getScene().setSceneId("123");
 		weChatQr.getActionInfo().getScene().setSceneStr("123");
-		final WeChatQrResult weChatQrResult = ChinkWeChatQrUtils
+		final WeChatQrResp weChatQrResp = ChinkWeChatQrUtils
 				.getWeChatParamQr(accessToken, weChatQr);
-		log.info("weChatQrResult->【{}】", weChatQrResult);
+		log.info("weChatQrResult->【{}】", weChatQrResp);
 	}
 
 	@Test

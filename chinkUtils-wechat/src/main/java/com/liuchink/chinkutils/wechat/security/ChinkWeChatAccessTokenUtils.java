@@ -6,9 +6,9 @@ import java.security.NoSuchAlgorithmException;
 import java.util.Date;
 
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
-import com.liuchink.chinkutils.wechat.security.bean.WeChatAccessTokenResponse;
-import com.liuchink.chinkutils.wechat.security.bean.WeChatApiTicketResponse;
-import com.liuchink.chinkutils.wechat.security.bean.WeChatJsApiTicketResponse;
+import com.liuchink.chinkutils.wechat.security.bean.WeChatAccessTokenResp;
+import com.liuchink.chinkutils.wechat.security.bean.WeChatApiTicketResp;
+import com.liuchink.chinkutils.wechat.security.bean.WeChatJsApiTicketResp;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -38,14 +38,14 @@ public class ChinkWeChatAccessTokenUtils {
      * @since 2020/11/16 15:45
      */
 
-    public static WeChatAccessTokenResponse createAccessToken(String appId, String appSecret) throws IOException,
+    public static WeChatAccessTokenResp createAccessToken(String appId, String appSecret) throws IOException,
         NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
         String url = "https://api.weixin.qq.com/cgi-bin/token?grant_type=client_credential&appid=" + appId + "&secret="
             + appSecret;
-        WeChatAccessTokenResponse weChatAccessTokenResponse = ChinkWeChatSendRequestUtils
-            .sendGetRequest(WeChatAccessTokenResponse.class, url, "<chink工具包-安全模块-微信AccessToken>");
-        weChatAccessTokenResponse.setAddTime(new Date());
-        return weChatAccessTokenResponse;
+        WeChatAccessTokenResp weChatAccessTokenResp = ChinkWeChatSendRequestUtils
+            .sendGetRequest(WeChatAccessTokenResp.class, url, "<chink工具包-安全模块-微信AccessToken>");
+        weChatAccessTokenResp.setAddTime(new Date());
+        return weChatAccessTokenResp;
     }
 
     /**
@@ -61,11 +61,11 @@ public class ChinkWeChatAccessTokenUtils {
      * @author liugang
      * @since 2020/11/16 15:45
      */
-    public static WeChatApiTicketResponse createApiTicket(String accessToken) throws IOException,
+    public static WeChatApiTicketResp createApiTicket(String accessToken) throws IOException,
         NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
         String url = "https://api.weixin.qq.com/cgi-bin/ticket/getticket?access_token=" + accessToken + "&type=wx_card";
-        WeChatApiTicketResponse weChatApiTicketResponse = ChinkWeChatSendRequestUtils
-            .sendGetRequest(WeChatApiTicketResponse.class, url, "<chink工具包-安全模块-微信ApiTicket>");
+        WeChatApiTicketResp weChatApiTicketResponse = ChinkWeChatSendRequestUtils
+            .sendGetRequest(WeChatApiTicketResp.class, url, "<chink工具包-安全模块-微信ApiTicket>");
         weChatApiTicketResponse.setAddTime(new Date());
         return weChatApiTicketResponse;
     }
@@ -84,14 +84,14 @@ public class ChinkWeChatAccessTokenUtils {
      * @since 2020/11/16 15:45
      */
 
-    public static WeChatJsApiTicketResponse createJsApiTicket(String accessToken) throws IOException,
+    public static WeChatJsApiTicketResp createJsApiTicket(String accessToken) throws IOException,
         NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
         // 获取jsapi_ticket
         String url = "https://api.weixin.qq.com/cgi-bin/ticket/getticket?access_token=" + accessToken + "&type=jsapi";
-        WeChatJsApiTicketResponse weChatJsApiTicketResponse = ChinkWeChatSendRequestUtils
-            .sendGetRequest(WeChatJsApiTicketResponse.class, url, "<chink工具包-安全模块-微信JsApiTicket>");
-        weChatJsApiTicketResponse.setAddTime(new Date());
-        return weChatJsApiTicketResponse;
+        WeChatJsApiTicketResp weChatJsApiTicketResp = ChinkWeChatSendRequestUtils
+            .sendGetRequest(WeChatJsApiTicketResp.class, url, "<chink工具包-安全模块-微信JsApiTicket>");
+        weChatJsApiTicketResp.setAddTime(new Date());
+        return weChatJsApiTicketResp;
     }
 
 }

@@ -8,7 +8,7 @@ import java.util.List;
 import org.junit.Test;
 
 import com.google.common.collect.Lists;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResponse;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
 import com.liuchink.chinkutils.wechat.fans.bean.user.*;
 
 import lombok.extern.slf4j.Slf4j;
@@ -25,7 +25,7 @@ public class ChinkWeChatFansInfoUtilsTest {
 	public void getUserInfo() throws IOException, NoSuchAlgorithmException,
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
-		final WeChatFansInfoResponse userInfo = ChinkWeChatFansInfoUtils
+		final WeChatFansInfoResp userInfo = ChinkWeChatFansInfoUtils
 				.getUserInfo(accessToken, "oi2hs5vbsy5xdz-gMQWA9V7DWSI4");
 		log.info("userInfo->【{}】", userInfo);
 	}
@@ -34,7 +34,7 @@ public class ChinkWeChatFansInfoUtilsTest {
 	public void getFansList() throws IOException, NoSuchAlgorithmException,
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
-		final WeChatFansListResponse fansList = ChinkWeChatFansInfoUtils
+		final WeChatFansListResp fansList = ChinkWeChatFansInfoUtils
 				.getFansList(accessToken, "");
 		log.info("fansList->【{}】", fansList);
 	}
@@ -47,7 +47,7 @@ public class ChinkWeChatFansInfoUtilsTest {
 		WeChatFansBatchGetUserList weChatFansBatchGetUserList = new WeChatFansBatchGetUserList();
 		weChatFansBatchGetUserList.setOpenId("oi2hs5vbsy5xdz-gMQWA9V7DWSI4");
 		weChatFansBatchGet.getUserList().add(weChatFansBatchGetUserList);
-		final WeChatFansBatchGetResponse batchget = ChinkWeChatFansInfoUtils
+		final WeChatFansBatchGetResp batchget = ChinkWeChatFansInfoUtils
 				.batchGet(accessToken, weChatFansBatchGet);
 		log.info("batchget->【{}】", batchget);
 	}
@@ -58,9 +58,9 @@ public class ChinkWeChatFansInfoUtilsTest {
 			IllegalAccessException {
 		List<String> list = Lists.newArrayList();
 		list.add("oi2hs5vbsy5xdz-gMQWA9V7DWSI4");
-		final WeChatCommonResponse WeChatCommonResponse = ChinkWeChatFansInfoUtils
+		final WeChatCommonResp WeChatCommonResp = ChinkWeChatFansInfoUtils
 				.batchBlackList(accessToken, list);
-		log.info("WeChatCommonResponse->【{}】", WeChatCommonResponse);
+		log.info("WeChatCommonResp->【{}】", WeChatCommonResp);
 	}
 
 	@Test
@@ -69,9 +69,9 @@ public class ChinkWeChatFansInfoUtilsTest {
 			IllegalAccessException {
 		List<String> list = Lists.newArrayList();
 		list.add("oi2hs5vbsy5xdz-gMQWA9V7DWSI4");
-		final WeChatCommonResponse WeChatCommonResponse = ChinkWeChatFansInfoUtils
+		final WeChatCommonResp WeChatCommonResp = ChinkWeChatFansInfoUtils
 				.batchUnBlackList(accessToken, list);
-		log.info("WeChatCommonResponse->【{}】", WeChatCommonResponse);
+		log.info("WeChatCommonResp->【{}】", WeChatCommonResp);
 	}
 
 	@Test
@@ -79,9 +79,9 @@ public class ChinkWeChatFansInfoUtilsTest {
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
 		String openId = "oi2hs5vbsy5xdz-gMQWA9V7DWSI4";
-		final WeChatGetBlackListResponse WeChatGetBlackListResponse = ChinkWeChatFansInfoUtils
+		final WeChatGetBlackListResp WeChatGetBlackListResp = ChinkWeChatFansInfoUtils
 				.getBlackList(accessToken, openId);
-		log.info("WeChatGetBlackListResponse->【{}】", WeChatGetBlackListResponse);
+		log.info("WeChatGetBlackListResponse->【{}】", WeChatGetBlackListResp);
 	}
 
 	@Test
@@ -89,8 +89,8 @@ public class ChinkWeChatFansInfoUtilsTest {
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
 		String openId = "oi2hs5vbsy5xdz-gMQWA9V7DWSI4";
-		final WeChatFansInfoSnsResponse WeChatFansInfoSnsResponse = ChinkWeChatFansInfoUtils
+		final WeChatFansInfoSnsResp WeChatFansInfoSnsResp = ChinkWeChatFansInfoUtils
 				.getUserInfoSns(accessToken, openId);
-		log.info("WeChatFansInfoSnsResponse->【{}】", WeChatFansInfoSnsResponse);
+		log.info("WeChatFansInfoSnsResponse->【{}】", WeChatFansInfoSnsResp);
 	}
 }

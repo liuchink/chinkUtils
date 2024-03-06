@@ -11,12 +11,12 @@ import com.google.common.collect.Maps;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
 import com.liuchink.chinkutils.wechat.common.bean.ErrorInfo;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResponse;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
 import com.liuchink.chinkutils.wechat.template.bean.send.KeyWord;
 import com.liuchink.chinkutils.wechat.template.bean.send.Template;
-import com.liuchink.chinkutils.wechat.template.result.SendTemplateResult;
-import com.liuchink.chinkutils.wechat.template.result.TemplateIdResult;
-import com.liuchink.chinkutils.wechat.template.result.TemplateListResult;
+import com.liuchink.chinkutils.wechat.template.result.SendTemplateResp;
+import com.liuchink.chinkutils.wechat.template.result.TemplateIdResp;
+import com.liuchink.chinkutils.wechat.template.result.TemplateListResp;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -44,8 +44,8 @@ public final class ChinkWeChatTemplateUtils {
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
-	public static TemplateIdResult getTemplateId(String accessToken,
-			String templateIdShort) throws NoSuchAlgorithmException,
+	public static TemplateIdResp getTemplateId(String accessToken,
+											   String templateIdShort) throws NoSuchAlgorithmException,
 			IOException, KeyManagementException, InstantiationException,
 			IllegalAccessException {
 		Map<String, Object> map = Maps.newHashMap();
@@ -53,7 +53,7 @@ public final class ChinkWeChatTemplateUtils {
 				+ accessToken;
 		map.put("template_id_short", templateIdShort);
 		String postValue = ChinkFastJson2Utils.toJsonString(map);
-		return ChinkWeChatSendRequestUtils.sendPostRequest(TemplateIdResult.class,
+		return ChinkWeChatSendRequestUtils.sendPostRequest(TemplateIdResp.class,
 				url, postValue, "<chink工具包-模板模块-获得模板ID>");
 	}
 
@@ -66,13 +66,13 @@ public final class ChinkWeChatTemplateUtils {
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
-	public static TemplateListResult getTemplateList(String accessToken)
+	public static TemplateListResp getTemplateList(String accessToken)
 			throws NoSuchAlgorithmException, IOException,
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
 		String url = "https://api.weixin.qq.com/cgi-bin/template/get_all_private_template?access_token="
 				+ accessToken;
-		return ChinkWeChatSendRequestUtils.sendGetRequest(TemplateListResult.class,
+		return ChinkWeChatSendRequestUtils.sendGetRequest(TemplateListResp.class,
 				url, "<chink工具包-模板模块-获取模板列表>");
 	}
 
@@ -95,7 +95,7 @@ public final class ChinkWeChatTemplateUtils {
 		map.put("template_id", templateId);
 		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils
-				.sendPostRequest(WeChatCommonResponse.class, url, postValue,
+				.sendPostRequest(WeChatCommonResp.class, url, postValue,
 						"<chink工具包-模板模块-删除模板>")
 				.getErrorInfo();
 	}
@@ -111,8 +111,8 @@ public final class ChinkWeChatTemplateUtils {
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
-	public static SendTemplateResult sendTemplate(String accessToken,
-			Template template) throws IOException, NoSuchAlgorithmException,
+	public static SendTemplateResp sendTemplate(String accessToken,
+                                                Template template) throws IOException, NoSuchAlgorithmException,
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
 		Map<String, Object> map = Maps.newHashMap();
@@ -139,7 +139,7 @@ public final class ChinkWeChatTemplateUtils {
 		map.put("data", mapDate);
 		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
-				SendTemplateResult.class, url, postValue, "<chink工具包-模板模块-发送模板消息>");
+				SendTemplateResp.class, url, postValue, "<chink工具包-模板模块-发送模板消息>");
 	}
 
 }

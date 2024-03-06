@@ -1,7 +1,7 @@
 package com.liuchink.chinkutils.wechat.fans.bean.tag;
 
 
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResponse;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
 
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -14,5 +14,5 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class WeChatUpdateTagResp extends WeChatCommonResponse {
+public class WeChatUpdateTagResp extends WeChatCommonResp {
 }

@@ -9,15 +9,15 @@ import com.google.common.collect.Maps;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
 import com.liuchink.chinkutils.wechat.common.bean.ErrorInfo;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResponse;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
 import com.liuchink.chinkutils.wechat.coupon.bean.member.activate.ActivateMember;
 import com.liuchink.chinkutils.wechat.coupon.bean.member.activate.ActivateMemberOpenCardField;
 import com.liuchink.chinkutils.wechat.coupon.bean.member.create.MemberCard;
 import com.liuchink.chinkutils.wechat.coupon.bean.member.pay.MemberPayCoupon;
 import com.liuchink.chinkutils.wechat.coupon.bean.member.recommend.MemberRecommend;
-import com.liuchink.chinkutils.wechat.coupon.result.MemberInfoResult;
-import com.liuchink.chinkutils.wechat.coupon.result.MemberPayCouponResult;
-import com.liuchink.chinkutils.wechat.coupon.result.MemberResult;
+import com.liuchink.chinkutils.wechat.coupon.result.MemberInfoResp;
+import com.liuchink.chinkutils.wechat.coupon.result.MemberPayCouponResp;
+import com.liuchink.chinkutils.wechat.coupon.result.MemberResp;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -45,14 +45,14 @@ public class ChinkWeChatMemberUtils {
 	 * @author liugang
 	 * @since 2018/7/17 20:23
 	 */
-	public static MemberResult createMember(String accessToken,
-			MemberCard memberCard) throws IOException, NoSuchAlgorithmException,
+	public static MemberResp createMember(String accessToken,
+										  MemberCard memberCard) throws IOException, NoSuchAlgorithmException,
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
 		String url = "https://api.weixin.qq.com/card/create?access_token="
 				+ accessToken;
 		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(memberCard);
-		return ChinkWeChatSendRequestUtils.sendPostRequest(MemberResult.class, url,
+		return ChinkWeChatSendRequestUtils.sendPostRequest(MemberResp.class, url,
 				postValue, "<chink工具包-会员模块-创建会员卡>");
 	}
 
@@ -75,7 +75,7 @@ public class ChinkWeChatMemberUtils {
 				+ accessToken;
 		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(activateMember);
 		return ChinkWeChatSendRequestUtils
-				.sendPostRequest(WeChatCommonResponse.class, url, postValue,
+				.sendPostRequest(WeChatCommonResp.class, url, postValue,
 						"<chink工具包-会员模块-激活会员卡>")
 				.getErrorInfo();
 	}
@@ -100,7 +100,7 @@ public class ChinkWeChatMemberUtils {
 				+ accessToken;
 		String postValue = ChinkFastJson2Utils
 				.toJsonStringByNoNull(activateMemberOpenCardField);
-		return ChinkWeChatSendRequestUtils.sendPostRequest(MemberResult.class, url,
+		return ChinkWeChatSendRequestUtils.sendPostRequest(MemberResp.class, url,
 				postValue, "<chink工具包-会员模块-设置开卡字段>").getErrorInfo();
 	}
 
@@ -117,8 +117,8 @@ public class ChinkWeChatMemberUtils {
 	 * @author liugang
 	 * @since 2019/7/2 9:58
 	 */
-	public static MemberInfoResult getMemberInfo(String accessToken,
-			String cardId, String code) throws IOException,
+	public static MemberInfoResp getMemberInfo(String accessToken,
+											   String cardId, String code) throws IOException,
 			NoSuchAlgorithmException, KeyManagementException,
 			InstantiationException, IllegalAccessException {
 		String url = "https://api.weixin.qq.com/card/membercard/userinfo/get?access_token="
@@ -127,7 +127,7 @@ public class ChinkWeChatMemberUtils {
 		map.put("card_id", cardId);
 		map.put("code", code);
 		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
-		return ChinkWeChatSendRequestUtils.sendPostRequest(MemberInfoResult.class,
+		return ChinkWeChatSendRequestUtils.sendPostRequest(MemberInfoResp.class,
 				url, postValue, "<chink工具包-会员模块-获取会员信息>");
 	}
 
@@ -144,8 +144,8 @@ public class ChinkWeChatMemberUtils {
 	 * @author liugang
 	 * @since 2018/8/13 9:54
 	 */
-	public static MemberResult updateMemer(String accessToken, String cardId,
-			MemberCard memberCard) throws IOException, NoSuchAlgorithmException,
+	public static MemberResp updateMemer(String accessToken, String cardId,
+										 MemberCard memberCard) throws IOException, NoSuchAlgorithmException,
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
 		Map<String, Object> map = Maps.newHashMap();
@@ -154,7 +154,7 @@ public class ChinkWeChatMemberUtils {
 		map.put("card_id", cardId);
 		map.put("member_card", memberCard);
 		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
-		return ChinkWeChatSendRequestUtils.sendPostRequest(MemberResult.class, url,
+		return ChinkWeChatSendRequestUtils.sendPostRequest(MemberResp.class, url,
 				postValue, "<chink工具包-会员模块-修改会员卡>");
 	}
 
@@ -178,7 +178,7 @@ public class ChinkWeChatMemberUtils {
 		String postValue = ChinkFastJson2Utils
 				.toJsonStringByNoNull(memberRecommend);
 		return ChinkWeChatSendRequestUtils
-				.sendPostRequest(WeChatCommonResponse.class, url, postValue,
+				.sendPostRequest(WeChatCommonResp.class, url, postValue,
 						"<chink工具包-会员模块-会员卡设置跟随推荐接口>")
 				.getErrorInfo();
 	}
@@ -194,8 +194,8 @@ public class ChinkWeChatMemberUtils {
 	 * @author liugang
 	 * @since 2019/7/2 10:38
 	 */
-	public static MemberPayCouponResult setPayCoupon(String accessToken,
-			MemberPayCoupon memberPayCoupon) throws IOException,
+	public static MemberPayCouponResp setPayCoupon(String accessToken,
+												   MemberPayCoupon memberPayCoupon) throws IOException,
 			NoSuchAlgorithmException, KeyManagementException,
 			InstantiationException, IllegalAccessException {
 		String url = "https://api.weixin.qq.com/card/paygiftcard/add?access_token="
@@ -203,7 +203,7 @@ public class ChinkWeChatMemberUtils {
 		String postValue = ChinkFastJson2Utils
 				.toJsonStringByNoNull(memberPayCoupon);
 		return ChinkWeChatSendRequestUtils.sendPostRequest(
-				MemberPayCouponResult.class, url, postValue,
+				MemberPayCouponResp.class, url, postValue,
 				"<chink工具包-会员模块-设置支付后投放卡券接口>");
 	}
 
@@ -228,7 +228,7 @@ public class ChinkWeChatMemberUtils {
 		map.put("rule_id", ruleId);
 		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
 		return ChinkWeChatSendRequestUtils
-				.sendPostRequest(MemberPayCouponResult.class, url, postValue,
+				.sendPostRequest(MemberPayCouponResp.class, url, postValue,
 						"<chink工具包-会员模块-删除支付后投放卡券规则接口>")
 				.getErrorInfo();
 	}
@@ -244,7 +244,7 @@ public class ChinkWeChatMemberUtils {
 	 * @author liugang
 	 * @since 2018/8/1 13:46
 	 */
-	public static MemberResult decrypt(String accessToken, String decryptStr)
+	public static MemberResp decrypt(String accessToken, String decryptStr)
 			throws IOException, NoSuchAlgorithmException,
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
@@ -253,7 +253,7 @@ public class ChinkWeChatMemberUtils {
 		Map<String, String> map = Maps.newHashMap();
 		map.put("encrypt_code", decryptStr);
 		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
-		return ChinkWeChatSendRequestUtils.sendPostRequest(MemberResult.class, url,
+		return ChinkWeChatSendRequestUtils.sendPostRequest(MemberResp.class, url,
 				postValue, "<chink工具包-会员模块-会员卡号解密>");
 	}
 
@@ -270,8 +270,8 @@ public class ChinkWeChatMemberUtils {
 	 * @author liugang
 	 * @since 2018/7/18 14:58
 	 */
-	public static MemberResult getAppletCreateParams(String accessToken,
-			String cardId, String outerStr) throws IOException,
+	public static MemberResp getAppletCreateParams(String accessToken,
+												   String cardId, String outerStr) throws IOException,
 			NoSuchAlgorithmException, KeyManagementException,
 			InstantiationException, IllegalAccessException {
 		String url = "https://api.weixin.qq.com/card/membercard/activate/geturl?access_token="
@@ -280,7 +280,7 @@ public class ChinkWeChatMemberUtils {
 		map.put("card_id", cardId);
 		map.put("outer_str", outerStr);
 		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
-		return ChinkWeChatSendRequestUtils.sendPostRequest(MemberResult.class, url,
+		return ChinkWeChatSendRequestUtils.sendPostRequest(MemberResp.class, url,
 				postValue, "<chink工具包-会员模块-小程序获取开卡插件参数>");
 	}
 

@@ -7,7 +7,7 @@ import java.util.Map;
 
 import com.google.common.collect.Maps;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
-import com.liuchink.chinkutils.wechat.mini.user.bean.WeChatMiniGetUserPhoneNumberResult;
+import com.liuchink.chinkutils.wechat.mini.user.bean.WeChatMiniGetUserPhoneNumberResp;
 import com.liuchink.chinkutils.wechat.mini.common.ChinkWeChatMiniSendRequestUtils;
 
 import com.liuchink.chinkutils.wechat.mini.user.bean.*;
@@ -35,14 +35,14 @@ public class ChinkWeChatMiniUserUtils {
      * @author liugang
      * @since 2021/12/28 13:07
      */
-    public static WeChatMiniGetPluginOpenPidResult getPluginOpenPid(String accessToken, String code)
+    public static WeChatMiniGetPluginOpenPidResp getPluginOpenPid(String accessToken, String code)
         throws NoSuchAlgorithmException, IOException, KeyManagementException, IllegalAccessException,
         InstantiationException {
         String url = "https://api.weixin.qq.com/wxa/getpluginopenpid?access_token=" + accessToken;
         Map<String, String> map = Maps.newHashMap();
         map.put("code", code);
         String body = ChinkFastJson2Utils.toJsonString(map);
-        return ChinkWeChatMiniSendRequestUtils.sendPostRequest(WeChatMiniGetPluginOpenPidResult.class, url, body,
+        return ChinkWeChatMiniSendRequestUtils.sendPostRequest(WeChatMiniGetPluginOpenPidResp.class, url, body,
             "<chink工具包-微信小程序-获得插件用户标志凭证>");
     }
 
@@ -56,11 +56,11 @@ public class ChinkWeChatMiniUserUtils {
      * @author liugang
      * @since 2021/12/28 11:08
      */
-    public static WeChatMiniCheckEncryptedDataResult checkEncryptedData(String accessToken, String encryptedMsgHash)
+    public static WeChatMiniCheckEncryptedDataResp checkEncryptedData(String accessToken, String encryptedMsgHash)
         throws NoSuchAlgorithmException, IOException, KeyManagementException, IllegalAccessException,
         InstantiationException {
         String url = "https://api.weixin.qq.com/wxa/business/checkencryptedmsg?access_token=" + accessToken;
-        return ChinkWeChatMiniSendRequestUtils.sendPostRequest(WeChatMiniCheckEncryptedDataResult.class, url,
+        return ChinkWeChatMiniSendRequestUtils.sendPostRequest(WeChatMiniCheckEncryptedDataResp.class, url,
             encryptedMsgHash, "<chink工具包-微信小程序-检查加密信息>");
     }
 
@@ -75,11 +75,11 @@ public class ChinkWeChatMiniUserUtils {
      * @author liugang
      * @since 2021/12/28 11:12
      */
-    public static WeChatMiniGetPaidUnionIdResult getPaidUnionId(String accessToken, String openid)
+    public static WeChatMiniGetPaidUnionIdResp getPaidUnionId(String accessToken, String openid)
         throws NoSuchAlgorithmException, IOException, KeyManagementException, IllegalAccessException,
         InstantiationException {
         String url = "https://api.weixin.qq.com/wxa/getpaidunionid?access_token=" + accessToken + "&openid=" + openid;
-        return ChinkWeChatMiniSendRequestUtils.sendGetRequest(WeChatMiniGetPaidUnionIdResult.class, url,
+        return ChinkWeChatMiniSendRequestUtils.sendGetRequest(WeChatMiniGetPaidUnionIdResp.class, url,
             "<chink工具包-微信小程序-获取该用户的UnionId>");
     }
 
@@ -93,13 +93,13 @@ public class ChinkWeChatMiniUserUtils {
      * @author liugang
      * @since 2022/12/5 10:21
      */
-    public static WeChatMiniGetUserEncryptKeyResult getUserEncryptKey(
+    public static WeChatMiniGetUserEncryptKeyResp getUserEncryptKey(
         WeChatMiniGetUserEncryptKey weChatMiniGetUserEncryptKey) throws NoSuchAlgorithmException, IOException,
         KeyManagementException, IllegalAccessException, InstantiationException {
         String url = "https://api.weixin.qq.com/wxa/business/getuserencryptkey?access_token="
             + weChatMiniGetUserEncryptKey.getAccessToken();
         String body = ChinkFastJson2Utils.toJsonString(weChatMiniGetUserEncryptKey);
-        return ChinkWeChatMiniSendRequestUtils.sendPostRequest(WeChatMiniGetUserEncryptKeyResult.class, url, body,
+        return ChinkWeChatMiniSendRequestUtils.sendPostRequest(WeChatMiniGetUserEncryptKeyResp.class, url, body,
             "<chink工具包-微信小程序-获取用户encryptKey>");
     }
 
@@ -113,14 +113,14 @@ public class ChinkWeChatMiniUserUtils {
      * @author liugang
      * @since 2021/12/28 11:08
      */
-    public static WeChatMiniGetUserPhoneNumberResult getUserPhoneNumber(String accessToken, String code)
+    public static WeChatMiniGetUserPhoneNumberResp getUserPhoneNumber(String accessToken, String code)
         throws NoSuchAlgorithmException, IOException, KeyManagementException, IllegalAccessException,
         InstantiationException {
         String url = "https://api.weixin.qq.com/wxa/business/getuserphonenumber?access_token=" + accessToken;
         Map<String, String> map = Maps.newHashMap();
         map.put("code", code);
         String body = ChinkFastJson2Utils.toJsonString(map);
-        return ChinkWeChatMiniSendRequestUtils.sendPostRequest(WeChatMiniGetUserPhoneNumberResult.class, url, body,
+        return ChinkWeChatMiniSendRequestUtils.sendPostRequest(WeChatMiniGetUserPhoneNumberResp.class, url, body,
             "<chink工具包-微信小程序-获取用户手机号>");
     }
 }
