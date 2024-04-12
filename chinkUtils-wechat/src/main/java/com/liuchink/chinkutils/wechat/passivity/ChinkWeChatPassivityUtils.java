@@ -13,20 +13,19 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public final class ChinkWeChatPassivityUtils {
 
-	private ChinkWeChatPassivityUtils() {
+    private ChinkWeChatPassivityUtils() {
 
-	}
+    }
 
-	/**
-	 * 被动消息回复
-	 *
-	 * @param bean
-	 *            bean
-	 * @return com.liuchink.chinkutils.wechat.error.bean.ErrorInfo
-	 * @author liugang
-	 * @since 2020/12/28 9:43
-	 */
-	public static String writerEvent(Object bean) {
-		return ChinkXmlUtils.beanToXml(bean);
-	}
+    /**
+     * 被动消息回复
+     *
+     * @param bean bean
+     * @return com.liuchink.chinkutils.wechat.error.bean.ErrorInfo
+     * @author liugang
+     * @since 2020/12/28 9:43
+     */
+    public static String writerEvent(Object bean) {
+        return ChinkXmlUtils.beanToXml(bean);
+    }
 }

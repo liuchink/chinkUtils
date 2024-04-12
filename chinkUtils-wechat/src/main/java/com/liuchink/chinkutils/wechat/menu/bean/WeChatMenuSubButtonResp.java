@@ -12,12 +12,12 @@ import lombok.Data;
  * @since 2021/11/29 14:04
  */
 @Data
-public class WeChatMenuSubButtonResult {
+public class WeChatMenuSubButtonResp {
 
-    public WeChatMenuSubButtonResult() {
-        this.list = Lists.newArrayList();
+    public WeChatMenuSubButtonResp() {
+        this.listWeChatMenuSubButtonListResp = Lists.newArrayList();
     }
 
     @JSONField(name = "list")
-    private List<WeChatMenuSubButtonListResult> list;
+    private List<WeChatMenuSubButtonListResp> listWeChatMenuSubButtonListResp;
 }

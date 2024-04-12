@@ -26,8 +26,9 @@ public class ChinkWeChatAccessTokenUtilsTest {
     }
 
     @Test
-    public void createApiTicket() {}
-
-    @Test
-    public void createJsApiTicket() {}
+    public void createStableAccessToken() throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+        final WeChatAccessTokenResp weChatAccessTokenResp = ChinkWeChatAccessTokenUtils
+            .createStableAccessToken("wx2454c944585dbbda", "7e9a9ca69c28b8e9f139aaf6b0b15f6b", false);
+        log.info("weChatAccessTokenResp={}", weChatAccessTokenResp);
+    }
 }

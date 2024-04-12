@@ -4,7 +4,10 @@ import java.io.IOException;
 import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
 import java.util.Date;
+import java.util.Map;
 
+import com.google.common.collect.Maps;
+import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
 import com.liuchink.chinkutils.wechat.security.bean.WeChatAccessTokenResp;
 import com.liuchink.chinkutils.wechat.security.bean.WeChatApiTicketResp;
@@ -48,6 +51,22 @@ public class ChinkWeChatAccessTokenUtils {
         return weChatAccessTokenResp;
     }
 
+    public static WeChatAccessTokenResp createStableAccessToken(String appId, String appSecret, boolean forceRefresh)
+        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
+        IllegalAccessException {
+        String url = "https://api.weixin.qq.com/cgi-bin/stable_token";
+        Map<String, Object> map = Maps.newHashMap();
+        map.put("appid", appId);
+        map.put("secret", appSecret);
+        map.put("grant_type", "client_credential");
+        map.put("force_refresh", forceRefresh);
+        WeChatAccessTokenResp weChatAccessTokenResp =
+            ChinkWeChatSendRequestUtils.sendPostRequest(WeChatAccessTokenResp.class, url,
+                ChinkFastJson2Utils.toJsonString(map), "<chink工具包-安全模块-微信getStableAccessToken>");
+        weChatAccessTokenResp.setAddTime(new Date());
+        return weChatAccessTokenResp;
+    }
+
     /**
      * ApiTicket(卡券)
      *
@@ -61,11 +80,11 @@ public class ChinkWeChatAccessTokenUtils {
      * @author liugang
      * @since 2020/11/16 15:45
      */
-    public static WeChatApiTicketResp createApiTicket(String accessToken) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatApiTicketResp createApiTicket(String accessToken) throws IOException, NoSuchAlgorithmException,
+        KeyManagementException, InstantiationException, IllegalAccessException {
         String url = "https://api.weixin.qq.com/cgi-bin/ticket/getticket?access_token=" + accessToken + "&type=wx_card";
-        WeChatApiTicketResp weChatApiTicketResponse = ChinkWeChatSendRequestUtils
-            .sendGetRequest(WeChatApiTicketResp.class, url, "<chink工具包-安全模块-微信ApiTicket>");
+        WeChatApiTicketResp weChatApiTicketResponse =
+            ChinkWeChatSendRequestUtils.sendGetRequest(WeChatApiTicketResp.class, url, "<chink工具包-安全模块-微信ApiTicket>");
         weChatApiTicketResponse.setAddTime(new Date());
         return weChatApiTicketResponse;
     }

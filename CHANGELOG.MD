@@ -2,6 +2,7 @@
 
 * 【bug】修复okhttpv2解析结果重复使用问题
 * 【优化】优化微信返回类名
+* 【新增】新增微信getStableAccessToken
 
 ## v0.0.13（2023-12-13）
 

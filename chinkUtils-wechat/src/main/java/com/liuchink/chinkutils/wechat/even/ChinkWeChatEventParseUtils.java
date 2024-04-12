@@ -9,25 +9,22 @@ import lombok.extern.slf4j.Slf4j;
  * 微信事件解析
  *
  * @author liugang
- * @since  2017/12/26 22:20
+ * @since 2017/12/26 22:20
  */
 @Slf4j
 public class ChinkWeChatEventParseUtils {
-	private ChinkWeChatEventParseUtils() {
-	}
+    private ChinkWeChatEventParseUtils() {}
 
-	/**
-	 * 微信事件解析
-	 *
-	 * @param xml
-	 *            xml
-	 * @return com.liuchink.chinkutils.wechat.even.bean.TextEvent
-	 * @author liugang
-	 * @since  2019/4/24 22:10
-	 */
-	public static <T extends WeChatBaseEvent> T parseEvent(String xml,
-														   Class<T> tClass) {
-		return ChinkXmlUtils.xmlToBean(xml, tClass);
-	}
+    /**
+     * 微信事件解析
+     *
+     * @param xml xml
+     * @return com.liuchink.chinkutils.wechat.even.bean.TextEvent
+     * @author liugang
+     * @since 2019/4/24 22:10
+     */
+    public static <T extends WeChatBaseEvent> T parseEvent(String xml, Class<T> tClass) {
+        return ChinkXmlUtils.xmlToBean(xml, tClass);
+    }
 
 }

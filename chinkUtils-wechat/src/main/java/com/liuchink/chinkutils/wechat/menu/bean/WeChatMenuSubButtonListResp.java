@@ -10,7 +10,7 @@ import lombok.Data;
  * @since 2021/11/29 14:04
  */
 @Data
-public class WeChatMenuSubButtonListResult  {
+public class WeChatMenuSubButtonListResp  {
 	@JSONField(name = "type")
 	private String type;
 	@JSONField(name = "name")

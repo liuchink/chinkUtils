@@ -44,7 +44,7 @@ public class ChinkWeChatSendRequestUtils {
      * @since 2019/3/8 9:02
      */
     public static <T extends WeChatCommonResp> T sendPostRequest(Class<T> resultClass, String url, String postValue,
-                                                                     String methodName) throws NoSuchAlgorithmException, IOException, KeyManagementException, IllegalAccessException,
+        String methodName) throws NoSuchAlgorithmException, IOException, KeyManagementException, IllegalAccessException,
         InstantiationException {
         log.debug("{}：请求报文：【{}】,【{}】", methodName, url, postValue);
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();

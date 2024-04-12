@@ -1,6 +1,5 @@
 package com.liuchink.chinkutils.wechat.masssend.bean;
 
-
 import com.alibaba.fastjson2.annotation.JSONField;
 
 import lombok.Data;
@@ -12,26 +11,26 @@ import lombok.Data;
  * @since 2018/1/4 13:48
  */
 @Data
-public class WeChatMassBase  {
+public class WeChatMassBase {
 
-	public WeChatMassBase() {
-		this.WeChatMassWxCard = new WeChatMassWxCard();
-	}
+    public WeChatMassBase() {
+        this.weChatMassWxCard = new WeChatMassWxCard();
+    }
 
-	@JSONField(name = "clientmsgid")
-	private String clientMsgId;
-	@JSONField(name = "msgtype")
-	private String msgType;
-	@JSONField(name = "mpnews")
-	private WeChatMassMpNews WeChatMassMpNews;
-	@JSONField(name = "text")
-	private WeChatMassText WeChatMassText;
-	@JSONField(name = "voice")
-	private WeChatMassVoice WeChatMassVoice;
-	@JSONField(name = "image")
-	private WeChatMassImage WeChatMassImage;
-	@JSONField(name = "mpvideo")
-	private WeChatMassVideo WeChatMassVideo;
-	@JSONField(name = "wxcard")
-	private WeChatMassWxCard WeChatMassWxCard;
+    @JSONField(name = "clientmsgid")
+    private String clientMsgId;
+    @JSONField(name = "msgtype")
+    private String msgType;
+    @JSONField(name = "mpnews")
+    private WeChatMassMpNews weChatMassMpNews;
+    @JSONField(name = "text")
+    private WeChatMassText weChatMassText;
+    @JSONField(name = "voice")
+    private WeChatMassVoice weChatMassVoice;
+    @JSONField(name = "image")
+    private WeChatMassImage weChatMassImage;
+    @JSONField(name = "mpvideo")
+    private WeChatMassVideo weChatMassVideo;
+    @JSONField(name = "wxcard")
+    private WeChatMassWxCard weChatMassWxCard;
 }

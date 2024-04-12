@@ -15,14 +15,16 @@ import lombok.Data;
  */
 @Data
 public class WeChatMenuButton {
+	@JSONField(name = "sub_button")
+	private List<WeChatMenuSubButton> subButton;
 	@JSONField(name = "type")
 	private String type;
 	@JSONField(name = "name")
 	private String name;
-	@JSONField(name = "url")
-	private String url;
 	@JSONField(name = "key")
 	private String key;
+	@JSONField(name = "url")
+	private String url;
 	@JSONField(name = "media_id")
 	private String mediaId;
 	@JSONField(name = "appid")
@@ -31,8 +33,7 @@ public class WeChatMenuButton {
 	private String pagePath;
 	@JSONField(name = "article_id")
 	private String articleId;
-	@JSONField(name = "sub_button")
-	private List<WeChatMenuSubButton> subButton;
+
 
 	public WeChatMenuButton() {
 		this.subButton = Lists.newArrayList();
