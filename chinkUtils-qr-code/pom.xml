@@ -11,12 +11,4 @@
 
     <artifactId>chinkUtils-qr-code</artifactId>
 
-    <dependencies>
-        <dependency>
-            <groupId>com.google.zxing</groupId>
-            <artifactId>javase</artifactId>
-            <version>${zxing.version}</version>
-        </dependency>
-    </dependencies>
-
 </project>

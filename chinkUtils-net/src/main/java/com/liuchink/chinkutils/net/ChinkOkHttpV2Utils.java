@@ -8,7 +8,12 @@ import java.net.InetSocketAddress;
 import java.net.Proxy;
 import java.net.UnknownHostException;
 import java.nio.charset.StandardCharsets;
-import java.security.*;
+import java.security.KeyManagementException;
+import java.security.KeyStore;
+import java.security.KeyStoreException;
+import java.security.NoSuchAlgorithmException;
+import java.security.SecureRandom;
+import java.security.UnrecoverableKeyException;
 import java.security.cert.CertificateException;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
@@ -26,7 +31,14 @@ import com.liuchink.chinkutils.net.bean.HttpResponse;
 import com.liuchink.chinkutils.net.bean.TrustAllManager;
 
 import lombok.extern.slf4j.Slf4j;
-import okhttp3.*;
+import okhttp3.ConnectionPool;
+import okhttp3.FormBody;
+import okhttp3.MediaType;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.RequestBody;
+import okhttp3.Response;
+import okhttp3.ResponseBody;
 
 /**
  * http请求工具类
@@ -40,7 +52,7 @@ public class ChinkOkHttpV2Utils {
     private int callTimeout = 120000;
     private int readTimeout = 60000;
     private int writeTimeout = 60000;
-    private OkHttpClient okHttpClient = null;
+    private static volatile OkHttpClient okHttpClient;
     private HttpProxy httpProxy;
 
     public ChinkOkHttpV2Utils() {}
@@ -700,29 +712,38 @@ public class ChinkOkHttpV2Utils {
      */
     public OkHttpClient getOkHttpClient()
         throws NoSuchAlgorithmException, KeyManagementException, UnknownHostException {
-        synchronized (ChinkOkHttpV2Utils.class) {
-            TrustAllManager trustAllManager = new TrustAllManager();
-            if (httpProxy == null) {
-                if (okHttpClient == null) {
-                    okHttpClient = new OkHttpClient().newBuilder()
-                        .connectionPool(new ConnectionPool(20, 5L, TimeUnit.MINUTES))
-                        .connectTimeout(connTimeout, TimeUnit.MILLISECONDS)
-                        .callTimeout(callTimeout, TimeUnit.MILLISECONDS).readTimeout(readTimeout, TimeUnit.MILLISECONDS)
-                        .writeTimeout(writeTimeout, TimeUnit.MILLISECONDS)
-                        .sslSocketFactory(createTrustAllSslFactory(trustAllManager), trustAllManager)
-                        .hostnameVerifier(createTrustAllHostnameVerifier()).retryOnConnectionFailure(true).build();
+        if (httpProxy == null) {
+            if (okHttpClient == null) {
+                synchronized (ChinkOkHttpV2Utils.class) {
+                    if (okHttpClient == null) {
+                        TrustAllManager trustAllManager = new TrustAllManager();
+                        okHttpClient = new OkHttpClient().newBuilder()
+                            .connectionPool(new ConnectionPool(20, 5L, TimeUnit.MINUTES))
+                            .connectTimeout(connTimeout, TimeUnit.MILLISECONDS)
+                            .callTimeout(callTimeout, TimeUnit.MILLISECONDS)
+                            .readTimeout(readTimeout, TimeUnit.MILLISECONDS)
+                            .writeTimeout(writeTimeout, TimeUnit.MILLISECONDS)
+                            .sslSocketFactory(createTrustAllSslFactory(trustAllManager), trustAllManager)
+                            .hostnameVerifier(createTrustAllHostnameVerifier()).retryOnConnectionFailure(true).build();
+                    }
                 }
-            } else {
-                InetAddress inetAddress = InetAddress.getByName(httpProxy.getHostName());
-                if (okHttpClient == null) {
-                    okHttpClient = new OkHttpClient().newBuilder()
-                        .proxy(new Proxy(Proxy.Type.HTTP, new InetSocketAddress(inetAddress, httpProxy.getPort())))
-                        .connectionPool(new ConnectionPool(20, 5L, TimeUnit.MINUTES))
-                        .connectTimeout(connTimeout, TimeUnit.MILLISECONDS)
-                        .callTimeout(callTimeout, TimeUnit.MILLISECONDS).readTimeout(readTimeout, TimeUnit.MILLISECONDS)
-                        .writeTimeout(writeTimeout, TimeUnit.MILLISECONDS)
-                        .sslSocketFactory(createTrustAllSslFactory(trustAllManager), trustAllManager)
-                        .hostnameVerifier(createTrustAllHostnameVerifier()).retryOnConnectionFailure(true).build();
+            }
+        } else {
+            InetAddress inetAddress = InetAddress.getByName(httpProxy.getHostName());
+            if (okHttpClient == null) {
+                synchronized (ChinkOkHttpV2Utils.class) {
+                    if (okHttpClient == null) {
+                        TrustAllManager trustAllManager = new TrustAllManager();
+                        okHttpClient = new OkHttpClient().newBuilder()
+                            .proxy(new Proxy(Proxy.Type.HTTP, new InetSocketAddress(inetAddress, httpProxy.getPort())))
+                            .connectionPool(new ConnectionPool(20, 5L, TimeUnit.MINUTES))
+                            .connectTimeout(connTimeout, TimeUnit.MILLISECONDS)
+                            .callTimeout(callTimeout, TimeUnit.MILLISECONDS)
+                            .readTimeout(readTimeout, TimeUnit.MILLISECONDS)
+                            .writeTimeout(writeTimeout, TimeUnit.MILLISECONDS)
+                            .sslSocketFactory(createTrustAllSslFactory(trustAllManager), trustAllManager)
+                            .hostnameVerifier(createTrustAllHostnameVerifier()).retryOnConnectionFailure(true).build();
+                    }
                 }
             }
         }
