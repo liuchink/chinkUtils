@@ -409,7 +409,7 @@ public class ChinkOkHttpV2Utils {
      */
     public Response sendDeleteRequest(String url, Map<String, String> postBody, Map<String, String> header)
         throws NoSuchAlgorithmException, KeyManagementException, IOException {
-        OkHttpClient client = getOkHttpClient();
+        final OkHttpClient client = getOkHttpClient();
         FormBody.Builder builder = new FormBody.Builder();
         if (postBody != null) {
             for (Map.Entry<String, String> entry : postBody.entrySet()) {
@@ -418,13 +418,13 @@ public class ChinkOkHttpV2Utils {
                 }
             }
         }
-        Request.Builder requestBuild = new Request.Builder();
+        Request.Builder requestBuilder = new Request.Builder();
         if (header != null) {
             for (Map.Entry<String, String> stringEntry : header.entrySet()) {
-                requestBuild.addHeader(stringEntry.getKey(), stringEntry.getValue());
+                requestBuilder.addHeader(stringEntry.getKey(), stringEntry.getValue());
             }
         }
-        Request request = requestBuild.url(url).delete(builder.build()).build();
+        Request request = requestBuilder.url(url).delete(builder.build()).build();
         return client.newCall(request).execute();
     }
 
@@ -495,7 +495,7 @@ public class ChinkOkHttpV2Utils {
      */
     public Response sendDeleteRequest(String url, String postBody, Map<String, String> header, MediaType mediaType)
         throws NoSuchAlgorithmException, KeyManagementException, IOException {
-        OkHttpClient client = getOkHttpClient();
+        final OkHttpClient client = getOkHttpClient();
         Request.Builder requestBuild = new Request.Builder();
         if (header != null) {
             for (Map.Entry<String, String> stringEntry : header.entrySet()) {
@@ -572,7 +572,7 @@ public class ChinkOkHttpV2Utils {
      */
     public Response sendPutRequest(String url, Map<String, String> postBody, Map<String, String> header)
         throws NoSuchAlgorithmException, KeyManagementException, IOException {
-        OkHttpClient client = getOkHttpClient();
+        final OkHttpClient client = getOkHttpClient();
         FormBody.Builder builder = new FormBody.Builder();
         if (postBody != null) {
             for (Map.Entry<String, String> entry : postBody.entrySet()) {
@@ -581,13 +581,13 @@ public class ChinkOkHttpV2Utils {
                 }
             }
         }
-        Request.Builder requestBuild = new Request.Builder();
+        Request.Builder requestBuilder = new Request.Builder();
         if (header != null) {
             for (Map.Entry<String, String> stringEntry : header.entrySet()) {
-                requestBuild.addHeader(stringEntry.getKey(), stringEntry.getValue());
+                requestBuilder.addHeader(stringEntry.getKey(), stringEntry.getValue());
             }
         }
-        Request request = requestBuild.url(url).put(builder.build()).build();
+        Request request = requestBuilder.url(url).put(builder.build()).build();
         return client.newCall(request).execute();
     }
 
