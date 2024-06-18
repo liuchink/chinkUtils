@@ -69,7 +69,7 @@ public final class ChinkIdGenerateUtils {
      * @since 2019/4/11 11:14
      */
     public static synchronized String batchNumber(String prefix) throws InterruptedException {
-        Thread.sleep(1);
+        Thread.sleep(6);
         return prefix
             + ChinkDateValueUtils.getNowDateTime().toString(ChinkDateFormatUtils.DATEFORMAT_YYYYMMDDHHMMSSSSS);
     }
@@ -85,7 +85,7 @@ public final class ChinkIdGenerateUtils {
      * @since 2019/7/10 21:23
      */
     public static synchronized String mixtureOrderId(int strCount, int numCount) throws InterruptedException {
-        Thread.sleep(3);
+        Thread.sleep(6);
         StringBuilder orderId = new StringBuilder();
         orderId
             .append(ChinkDateValueUtils.getNowDateTime().toString(ChinkDateFormatUtils.DATEFORMAT_YYYYMMDDHHMMSSSSS));
@@ -118,7 +118,7 @@ public final class ChinkIdGenerateUtils {
      * @since 2019/7/10 21:27
      */
     public static synchronized String simpleOrderId(int numCount) throws InterruptedException {
-        Thread.sleep(3);
+        Thread.sleep(6);
         return ChinkDateValueUtils.getNowDateTime().toString(ChinkDateFormatUtils.DATEFORMAT_YYYYMMDDHHMMSSSSS)
             + RandomUtil.randomNumbers(numCount);
     }

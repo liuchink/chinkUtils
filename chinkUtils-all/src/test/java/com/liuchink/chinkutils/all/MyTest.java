@@ -26,6 +26,8 @@ import com.liuchink.chinkutils.string.ChinkHashUtils;
 import cn.hutool.core.img.ImgUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.RandomUtil;
+import cn.hutool.crypto.symmetric.SymmetricAlgorithm;
+import cn.hutool.crypto.symmetric.SymmetricCrypto;
 import lombok.extern.slf4j.Slf4j;
 
 /**
@@ -123,5 +125,13 @@ public class MyTest {
     @Test
     public void test10() {
         System.out.println(ChinkHashUtils.getCrc("你好你好你好你好你好你好你好你好你好你好你好你好你好你好".getBytes(StandardCharsets.UTF_8)));
+    }
+
+    @Test
+    public void test11() {
+        String str = "d7iv+xAFDqQ5lQ0N0NqOKg==";
+        SymmetricCrypto symmetricCrypto =
+            new SymmetricCrypto(SymmetricAlgorithm.AES, "e69e81e4b990e9b8".getBytes(StandardCharsets.UTF_8));
+        System.out.println(symmetricCrypto.decryptStr(str));;
     }
 }

@@ -34,4 +34,8 @@ public class ChinkIdGenerateUtilsTest {
         final String toSerialCodeByConverPosition = ChinkIdGenerateUtils.toSerialCodeByConverPosition(51501485457670144L, 15);
         System.out.println(toSerialCodeByConverPosition);
     }
+    @Test
+    public void test5() throws InterruptedException {
+        System.out.println(ChinkIdGenerateUtils.mixtureOrderId());
+    }
 }
