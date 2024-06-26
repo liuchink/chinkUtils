@@ -143,6 +143,6 @@ public class MyTest {
         String data1 = "2024-05-29 11:04:45";
         String data2 =
             ChinkDateValueUtils.getNowDateTime().toString(ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS);
-        System.out.println(ChinkDateOperationUtils.isBefore(data1, data2));
+        log.info("{}", ChinkDateOperationUtils.isBefore(data1, data2));
     }
 }
