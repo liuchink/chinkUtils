@@ -52,7 +52,7 @@ public class ChinkOkHttpV2Utils {
     private int callTimeout = 120000;
     private int readTimeout = 60000;
     private int writeTimeout = 60000;
-    private static volatile OkHttpClient okHttpClient;
+    private static OkHttpClient okHttpClient;
     private HttpProxy httpProxy;
 
     public ChinkOkHttpV2Utils() {}

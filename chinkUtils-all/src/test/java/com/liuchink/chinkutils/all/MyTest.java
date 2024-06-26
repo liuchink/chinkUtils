@@ -17,6 +17,9 @@ import org.junit.Test;
 import com.alibaba.fastjson2.JSON;
 import com.github.houbb.sensitive.word.bs.SensitiveWordBs;
 import com.google.common.collect.Maps;
+import com.liuchink.chinkutils.date.ChinkDateFormatUtils;
+import com.liuchink.chinkutils.date.ChinkDateOperationUtils;
+import com.liuchink.chinkutils.date.ChinkDateValueUtils;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.net.ChinkOkHttpV2Utils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
@@ -133,5 +136,13 @@ public class MyTest {
         SymmetricCrypto symmetricCrypto =
             new SymmetricCrypto(SymmetricAlgorithm.AES, "e69e81e4b990e9b8".getBytes(StandardCharsets.UTF_8));
         System.out.println(symmetricCrypto.decryptStr(str));;
+    }
+
+    @Test
+    public void test12() {
+        String data1 = "2024-05-29 11:04:45";
+        String data2 =
+            ChinkDateValueUtils.getNowDateTime().toString(ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS);
+        System.out.println(ChinkDateOperationUtils.isBefore(data1, data2));
     }
 }
