@@ -31,11 +31,15 @@ public class ChinkIdGenerateUtilsTest {
 
     @Test
     public void test4() {
-        final String toSerialCodeByConverPosition = ChinkIdGenerateUtils.toSerialCodeByConverPosition(51501485457670144L, 15);
+        final String toSerialCodeByConverPosition = ChinkIdGenerateUtils.toSerialCodeByConverPosition(51501485457670144L, 18);
         System.out.println(toSerialCodeByConverPosition);
     }
     @Test
     public void test5() throws InterruptedException {
+        System.out.println(ChinkIdGenerateUtils.mixtureOrderId());
+    }
+    @Test
+    public void test6() throws InterruptedException {
         System.out.println(ChinkIdGenerateUtils.mixtureOrderId());
     }
 }
