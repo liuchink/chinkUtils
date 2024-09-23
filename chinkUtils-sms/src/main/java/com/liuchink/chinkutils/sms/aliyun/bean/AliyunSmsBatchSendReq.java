@@ -1,4 +1,4 @@
-package com.liuchink.chinkutils.aliyun.sms.bean;
+package com.liuchink.chinkutils.sms.aliyun.bean;
 
 import com.google.common.collect.Lists;
 import lombok.Data;

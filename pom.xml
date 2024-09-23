@@ -32,6 +32,7 @@
         <module>chinkUtils-qr-code</module>
         <module>chinkUtils-aliyun</module>
         <module>chinkUtils-tianditu</module>
+        <module>chinkUtils-sms</module>
     </modules>
 
     <properties>

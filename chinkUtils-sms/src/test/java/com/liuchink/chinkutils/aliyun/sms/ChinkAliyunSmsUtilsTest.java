@@ -7,9 +7,10 @@ import org.junit.Test;
 import com.alibaba.fastjson2.JSON;
 import com.aliyun.dysmsapi20170525.models.SendSmsResponse;
 import com.google.common.collect.Maps;
-import com.liuchink.chinkutils.aliyun.sms.bean.AliyunSmsBatchSendReq;
-import com.liuchink.chinkutils.aliyun.sms.bean.AliyunSmsQuerySendDetailsReq;
-import com.liuchink.chinkutils.aliyun.sms.bean.AliyunSmsSendReq;
+import com.liuchink.chinkutils.sms.aliyun.ChinkAliyunSmsUtils;
+import com.liuchink.chinkutils.sms.aliyun.bean.AliyunSmsBatchSendReq;
+import com.liuchink.chinkutils.sms.aliyun.bean.AliyunSmsQuerySendDetailsReq;
+import com.liuchink.chinkutils.sms.aliyun.bean.AliyunSmsSendReq;
 
 import lombok.extern.slf4j.Slf4j;
 

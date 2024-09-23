@@ -145,4 +145,10 @@ public class MyTest {
             ChinkDateValueUtils.getNowDateTime().toString(ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS);
         log.info("{}", ChinkDateOperationUtils.isBefore(data1, data2));
     }
+
+    @Test
+    public void test13() {
+        String data1 = "2024";
+        log.info("{}", ChinkDateValueUtils.getDayOfYearMaxVaule(data1, ChinkDateFormatUtils.DATEFORMAT_YYYY));
+    }
 }

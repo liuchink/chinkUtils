@@ -1,12 +1,11 @@
-package com.liuchink.chinkutils.aliyun.sms;
+package com.liuchink.chinkutils.sms.aliyun;
 
 import com.aliyun.dysmsapi20170525.models.QuerySendDetailsResponse;
 import com.aliyun.dysmsapi20170525.models.SendBatchSmsResponse;
 import com.aliyun.dysmsapi20170525.models.SendSmsResponse;
-import com.liuchink.chinkutils.aliyun.AliyunClient;
-import com.liuchink.chinkutils.aliyun.sms.bean.AliyunSmsBatchSendReq;
-import com.liuchink.chinkutils.aliyun.sms.bean.AliyunSmsQuerySendDetailsReq;
-import com.liuchink.chinkutils.aliyun.sms.bean.AliyunSmsSendReq;
+import com.liuchink.chinkutils.sms.aliyun.bean.AliyunSmsBatchSendReq;
+import com.liuchink.chinkutils.sms.aliyun.bean.AliyunSmsQuerySendDetailsReq;
+import com.liuchink.chinkutils.sms.aliyun.bean.AliyunSmsSendReq;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 
 import lombok.extern.slf4j.Slf4j;
