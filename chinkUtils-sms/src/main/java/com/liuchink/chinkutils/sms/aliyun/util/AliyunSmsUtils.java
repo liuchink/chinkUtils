@@ -35,7 +35,7 @@ public class AliyunSmsUtils {
      *
      * @param aliyunSmsSendReq aliyunSmsSendReq
      *
-     * @return Map<String,String>
+     * 
      * @author liugang
      * @since 2024/9/25 10:50
      */
@@ -56,7 +56,6 @@ public class AliyunSmsUtils {
      *
      * @param aliyunQuerySendDetailsReq aliyunSmsSendReq
      *
-     * @return Map<String,String>
      * @author liugang
      * @since 2024/9/25 10:50
      */
