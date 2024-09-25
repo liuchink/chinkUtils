@@ -1,12 +1,17 @@
 package com.liuchink.chinkutils.sms.aliyun;
 
-import com.aliyun.dysmsapi20170525.models.QuerySendDetailsResponse;
-import com.aliyun.dysmsapi20170525.models.SendBatchSmsResponse;
-import com.aliyun.dysmsapi20170525.models.SendSmsResponse;
-import com.liuchink.chinkutils.sms.aliyun.bean.AliyunSmsBatchSendReq;
-import com.liuchink.chinkutils.sms.aliyun.bean.AliyunSmsQuerySendDetailsReq;
-import com.liuchink.chinkutils.sms.aliyun.bean.AliyunSmsSendReq;
-import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
+import java.util.Map;
+
+import com.alibaba.fastjson2.JSON;
+import com.google.common.collect.Maps;
+import com.liuchink.chinkutils.net.ChinkHttpMediaType;
+import com.liuchink.chinkutils.net.ChinkOkHttpV2Utils;
+import com.liuchink.chinkutils.net.bean.HttpResponse;
+import com.liuchink.chinkutils.sms.aliyun.bean.req.AliyunQuerySendDetailsReq;
+import com.liuchink.chinkutils.sms.aliyun.bean.req.AliyunSmsSendReq;
+import com.liuchink.chinkutils.sms.aliyun.bean.resp.AliyunQuerySendDetailsResp;
+import com.liuchink.chinkutils.sms.aliyun.bean.resp.AliyunSendSmsResp;
+import com.liuchink.chinkutils.sms.aliyun.util.AliyunSmsUtils;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -28,85 +33,60 @@ public class ChinkAliyunSmsUtils {
 
     /**
      *
-     * 发送
+     * 短信发送
      *
      * @param aliyunSmsSendReq aliyunSmsSendReq
      *
-     * @return com.aliyuncs.dysmsapi.model.v20170525.SendSmsResponse
      * @author liugang
-     * @since 2023/7/6 16:23
+     * @since 2024/9/25 10:45
      */
-    public SendSmsResponse send(AliyunSmsSendReq aliyunSmsSendReq) throws Exception {
-        AliyunClient aliyunClient = new AliyunClient(accessKeyId, accessKeySecret);
-        com.aliyun.dysmsapi20170525.models.SendSmsRequest sendSmsRequest =
-            new com.aliyun.dysmsapi20170525.models.SendSmsRequest().setPhoneNumbers(aliyunSmsSendReq.getPhone())
-                .setSignName(aliyunSmsSendReq.getSignName()).setTemplateCode(aliyunSmsSendReq.getTemplateCode())
-                .setTemplateParam(aliyunSmsSendReq.getTemplateParam())
-                .setSmsUpExtendCode(aliyunSmsSendReq.getSmsUpExtendCode()).setOutId(aliyunSmsSendReq.getOutId());
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        log.debug("阿里云-单条短信发送-请求报文：{}", ChinkFastJson2Utils.toJsonString(aliyunSmsSendReq));
-        SendSmsResponse sendSmsResponse =
-            aliyunClient.getDysmsapi20170525Client().sendSmsWithOptions(sendSmsRequest, runtime);
-        log.debug("阿里云-单条短信发送-应答报文：{}", ChinkFastJson2Utils.toJsonString(sendSmsResponse));
-        return sendSmsResponse;
-    }
-
-    /**
-     *
-     * 发送
-     *
-     * @param aliyunSmsBatchSendReq aliyunSmsBatchSendReq
-     *
-     * @return com.aliyuncs.dysmsapi.model.v20170525.SendSmsResponse
-     * @author liugang
-     * @since 2023/7/6 16:23
-     */
-    public SendBatchSmsResponse batchSend(AliyunSmsBatchSendReq aliyunSmsBatchSendReq) throws Exception {
-        AliyunClient aliyunClient = new AliyunClient(accessKeyId, accessKeySecret);
-        com.aliyun.dysmsapi20170525.models.SendBatchSmsRequest sendBatchSmsRequest =
-            new com.aliyun.dysmsapi20170525.models.SendBatchSmsRequest()
-                .setPhoneNumberJson(ChinkFastJson2Utils.toJsonString(aliyunSmsBatchSendReq.getPhone()))
-                .setSignNameJson(ChinkFastJson2Utils.toJsonString(aliyunSmsBatchSendReq.getSignName()))
-                .setTemplateCode(aliyunSmsBatchSendReq.getTemplateCode())
-                .setTemplateParamJson(ChinkFastJson2Utils.toJsonString(aliyunSmsBatchSendReq.getTemplateParam()))
-                .setOutId(aliyunSmsBatchSendReq.getOutId());
-        if (!aliyunSmsBatchSendReq.getSmsUpExtendCode().isEmpty()) {
-            sendBatchSmsRequest
-                .setSmsUpExtendCodeJson(ChinkFastJson2Utils.toJsonString(aliyunSmsBatchSendReq.getSmsUpExtendCode()));
-        }
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        log.debug("阿里云-批量短信发送-请求报文：{}", ChinkFastJson2Utils.toJsonString(aliyunSmsBatchSendReq));
-        SendBatchSmsResponse sendBatchSmsResponse =
-            aliyunClient.getDysmsapi20170525Client().sendBatchSmsWithOptions(sendBatchSmsRequest, runtime);
-        log.debug("阿里云-批量短信发送-应答报文：{}", ChinkFastJson2Utils.toJsonString(sendBatchSmsResponse));
-        return sendBatchSmsResponse;
+    public AliyunSendSmsResp sendSms(AliyunSmsSendReq aliyunSmsSendReq) throws Exception {
+        Map<String, String> paramMap = AliyunSmsUtils.genSendSmsParams(aliyunSmsSendReq);
+        String reqStr = AliyunSmsUtils.genParamBody(paramMap);
+        Map<String, String> headMap = Maps.newHashMap();
+        headMap.put("Content-Type", "application/x-www-form-urlencoded");
+        String url = AliyunSmsUtils.generateRequestUrl("SendSms", paramMap, accessKeyId, accessKeySecret);
+        log.debug("aliyun-sendSms-requestUrl：{}", url);
+        log.debug("aliyun-sendSms-requestBody：{}", reqStr);
+        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
+        final HttpResponse httpResponse =
+            chinkOkHttpV2Utils.doHttpPost(url, reqStr, headMap, ChinkHttpMediaType.APPLICATION_X_WWW_FORM_URLENCODED);
+        String respStr = httpResponse.getResult().getBody();
+        log.info("aliyun-sendSms-httpResponse:{}", respStr);
+        final AliyunSendSmsResp aliyunSendSmsResp = JSON.parseObject(respStr, AliyunSendSmsResp.class);
+        log.info("aliyun-sendSms-aliyunSendSmsResp:{}", aliyunSendSmsResp);
+        aliyunSendSmsResp.setSuccess("OK".equalsIgnoreCase(aliyunSendSmsResp.getCode()));
+        return aliyunSendSmsResp;
     }
 
     /**
      *
      * 查询短信发送详情
      *
-     * @param aliyunSmsQuerySendDetailsReq aliyunSmsQuerySendDetailsReq
+     * @param aliyunQuerySendDetailsReq aliyunSmsSendReq
      *
-     * @return com.aliyuncs.dysmsapi.model.v20170525.SendSmsResponse
      * @author liugang
-     * @since 2023/7/6 16:23
+     * @since 2024/9/25 10:45
      */
-    public QuerySendDetailsResponse querySendDetails(AliyunSmsQuerySendDetailsReq aliyunSmsQuerySendDetailsReq)
+    public AliyunQuerySendDetailsResp querySendDetails(AliyunQuerySendDetailsReq aliyunQuerySendDetailsReq)
         throws Exception {
-        AliyunClient aliyunClient = new AliyunClient(accessKeyId, accessKeySecret);
-        com.aliyun.dysmsapi20170525.models.QuerySendDetailsRequest querySendDetailsRequest =
-            new com.aliyun.dysmsapi20170525.models.QuerySendDetailsRequest()
-                .setPhoneNumber(aliyunSmsQuerySendDetailsReq.getPhoneNumber())
-                .setBizId(aliyunSmsQuerySendDetailsReq.getBizId())
-                .setSendDate(aliyunSmsQuerySendDetailsReq.getSendDate())
-                .setPageSize(aliyunSmsQuerySendDetailsReq.getPageSize())
-                .setCurrentPage(aliyunSmsQuerySendDetailsReq.getCurrentPage());
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        log.debug("阿里云-查询短信发送详情-请求报文：{}", ChinkFastJson2Utils.toJsonString(aliyunSmsQuerySendDetailsReq));
-        QuerySendDetailsResponse querySendDetailsResponse =
-            aliyunClient.getDysmsapi20170525Client().querySendDetailsWithOptions(querySendDetailsRequest, runtime);
-        log.debug("阿里云-查询短信发送详情-应答报文：{}", ChinkFastJson2Utils.toJsonString(querySendDetailsResponse));
-        return querySendDetailsResponse;
+        Map<String, String> paramMap = AliyunSmsUtils.genQuerySendDetailsParams(aliyunQuerySendDetailsReq);
+        String reqStr = AliyunSmsUtils.genParamBody(paramMap);
+        Map<String, String> headMap = Maps.newHashMap();
+        headMap.put("Content-Type", "application/x-www-form-urlencoded");
+        String url = AliyunSmsUtils.generateRequestUrl("QuerySendDetails", paramMap, accessKeyId, accessKeySecret);
+        log.debug("aliyun-querySendDetails-requestUrl：{}", url);
+        log.debug("aliyun-querySendDetails-requestBody：{}", reqStr);
+        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
+        final HttpResponse httpResponse =
+            chinkOkHttpV2Utils.doHttpPost(url, reqStr, headMap, ChinkHttpMediaType.APPLICATION_X_WWW_FORM_URLENCODED);
+        String respStr = httpResponse.getResult().getBody();
+        log.info("aliyun-querySendDetails-httpResponse:{}", respStr);
+        final AliyunQuerySendDetailsResp aliyunQuerySendDetailsResp =
+            JSON.parseObject(respStr, AliyunQuerySendDetailsResp.class);
+        log.info("aliyun-querySendDetails-aliyunQuerySendDetailsResp:{}", aliyunQuerySendDetailsResp);
+        aliyunQuerySendDetailsResp.setSuccess("OK".equalsIgnoreCase(aliyunQuerySendDetailsResp.getCode()));
+        return aliyunQuerySendDetailsResp;
     }
+
 }

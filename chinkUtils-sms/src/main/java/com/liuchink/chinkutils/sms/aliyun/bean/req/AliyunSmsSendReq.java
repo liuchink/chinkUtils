@@ -1,4 +1,4 @@
-package com.liuchink.chinkutils.sms.aliyun.bean;
+package com.liuchink.chinkutils.sms.aliyun.bean.req;
 
 import lombok.Data;
 
