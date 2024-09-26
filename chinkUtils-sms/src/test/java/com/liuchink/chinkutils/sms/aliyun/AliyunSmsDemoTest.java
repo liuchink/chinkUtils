@@ -1,4 +1,4 @@
-package com.liuchink.chinkutils.aliyun.sms;
+package com.liuchink.chinkutils.sms.aliyun;
 
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
@@ -91,15 +91,16 @@ public class AliyunSmsDemoTest {
         // RPC接口请求
         String httpMethod = "POST"; // 请求方式
         String canonicalUri = "/";
-        String host = "ecs.cn-beijing.aliyuncs.com"; // endpoint
-        String xAcsAction = "DescribeInstances"; // API名称
-        String xAcsVersion = "2014-05-26"; // API版本号
+        String host = "dysmsapi.aliyuncs.com"; // endpoint
+        String xAcsAction = "QuerySendDetails"; // API名称
+        String xAcsVersion = "2017-05-25"; // API版本号
         Request request = new Request(httpMethod, canonicalUri, host, xAcsAction, xAcsVersion);
 
         // 调用API所需要的参数，参数按照参数名的字符代码升序排列，具有重复名称的参数应按值进行排序。
-        request.queryParam.put("RegionId", "cn-beijing");
-        request.queryParam.put("VpcId", "vpc-2zeo42r27y4opXXXXXXXX");
-
+        // request.queryParam.put("RegionId", "cn-beijing");
+        // request.queryParam.put("VpcId", "vpc-2zeo42r27y4opXXXXXXXX");
+        request.body =
+            "{\"BizId\":\"586514927241052167^0\",\"CurrentPage\":1,\"PageSize\":10,\"PhoneNumber\":\"18646006388\",\"SendDate\":\"20240925\"}";
         /*         // ROA接口POST请求
         String httpMethod = "POST";
         String canonicalUri = "/clusters";
@@ -134,7 +135,7 @@ public class AliyunSmsDemoTest {
         // 签名过程
         getAuthorization(request);
         // 调用API
-//        callApi(request);
+         callApi(request);
     }
 
     private static void callApi(Request request) {

@@ -11,7 +11,7 @@ import com.liuchink.chinkutils.sms.aliyun.bean.req.AliyunQuerySendDetailsReq;
 import com.liuchink.chinkutils.sms.aliyun.bean.req.AliyunSmsSendReq;
 import com.liuchink.chinkutils.sms.aliyun.bean.resp.AliyunQuerySendDetailsResp;
 import com.liuchink.chinkutils.sms.aliyun.bean.resp.AliyunSendSmsResp;
-import com.liuchink.chinkutils.sms.aliyun.util.AliyunSmsUtils;
+import com.liuchink.chinkutils.sms.aliyun.util.AliyunSmsOpenApiUtils;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -41,16 +41,16 @@ public class ChinkAliyunSmsUtils {
      * @since 2024/9/25 10:45
      */
     public AliyunSendSmsResp sendSms(AliyunSmsSendReq aliyunSmsSendReq) throws Exception {
-        Map<String, String> paramMap = AliyunSmsUtils.genSendSmsParams(aliyunSmsSendReq);
-        String reqStr = AliyunSmsUtils.genParamBody(paramMap);
+        Map<String, String> paramMap = AliyunSmsOpenApiUtils.genSendSms(aliyunSmsSendReq);
+        String body = AliyunSmsOpenApiUtils.genBody(AliyunSmsOpenApiUtils.genSendSms(aliyunSmsSendReq));
         Map<String, String> headMap = Maps.newHashMap();
         headMap.put("Content-Type", "application/x-www-form-urlencoded");
-        String url = AliyunSmsUtils.generateRequestUrl("SendSms", paramMap, accessKeyId, accessKeySecret);
+        String url = AliyunSmsOpenApiUtils.genRequestUrl("SendSms", paramMap, accessKeyId, accessKeySecret);
         log.debug("aliyun-sendSms-requestUrl：{}", url);
-        log.debug("aliyun-sendSms-requestBody：{}", reqStr);
+        log.debug("aliyun-sendSms-requestBody：{}", body);
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         final HttpResponse httpResponse =
-            chinkOkHttpV2Utils.doHttpPost(url, reqStr, headMap, ChinkHttpMediaType.APPLICATION_X_WWW_FORM_URLENCODED);
+            chinkOkHttpV2Utils.doHttpPost(url, body, headMap, ChinkHttpMediaType.APPLICATION_X_WWW_FORM_URLENCODED);
         String respStr = httpResponse.getResult().getBody();
         log.info("aliyun-sendSms-httpResponse:{}", respStr);
         final AliyunSendSmsResp aliyunSendSmsResp = JSON.parseObject(respStr, AliyunSendSmsResp.class);
@@ -70,16 +70,16 @@ public class ChinkAliyunSmsUtils {
      */
     public AliyunQuerySendDetailsResp querySendDetails(AliyunQuerySendDetailsReq aliyunQuerySendDetailsReq)
         throws Exception {
-        Map<String, String> paramMap = AliyunSmsUtils.genQuerySendDetailsParams(aliyunQuerySendDetailsReq);
-        String reqStr = AliyunSmsUtils.genParamBody(paramMap);
+        Map<String, String> paramMap = AliyunSmsOpenApiUtils.genQuerySendDetails(aliyunQuerySendDetailsReq);
+        String body = AliyunSmsOpenApiUtils.genBody(paramMap);
         Map<String, String> headMap = Maps.newHashMap();
         headMap.put("Content-Type", "application/x-www-form-urlencoded");
-        String url = AliyunSmsUtils.generateRequestUrl("QuerySendDetails", paramMap, accessKeyId, accessKeySecret);
+        String url = AliyunSmsOpenApiUtils.genRequestUrl("QuerySendDetails", paramMap, accessKeyId, accessKeySecret);
         log.debug("aliyun-querySendDetails-requestUrl：{}", url);
-        log.debug("aliyun-querySendDetails-requestBody：{}", reqStr);
+        log.debug("aliyun-querySendDetails-requestBody：{}", body);
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         final HttpResponse httpResponse =
-            chinkOkHttpV2Utils.doHttpPost(url, reqStr, headMap, ChinkHttpMediaType.APPLICATION_X_WWW_FORM_URLENCODED);
+            chinkOkHttpV2Utils.doHttpPost(url, body, headMap, ChinkHttpMediaType.APPLICATION_X_WWW_FORM_URLENCODED);
         String respStr = httpResponse.getResult().getBody();
         log.info("aliyun-querySendDetails-httpResponse:{}", respStr);
         final AliyunQuerySendDetailsResp aliyunQuerySendDetailsResp =

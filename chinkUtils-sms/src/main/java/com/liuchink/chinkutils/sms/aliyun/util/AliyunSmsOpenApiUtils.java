@@ -23,7 +23,7 @@ import cn.hutool.crypto.digest.HmacAlgorithm;
  * @author liugang
  * @since 2024/9/25 10:36
  */
-public class AliyunSmsUtils {
+public class AliyunSmsOpenApiUtils {
     private static final String ALGORITHM = "HMAC-SHA1";
     private static final String HOST = "https://dysmsapi.aliyuncs.com";
     private static final String VERSION = "2017-05-25";
@@ -35,11 +35,11 @@ public class AliyunSmsUtils {
      *
      * @param aliyunSmsSendReq aliyunSmsSendReq
      *
-     * 
+     *
      * @author liugang
      * @since 2024/9/25 10:50
      */
-    public static Map<String, String> genSendSmsParams(AliyunSmsSendReq aliyunSmsSendReq) {
+    public static Map<String, String> genSendSms(AliyunSmsSendReq aliyunSmsSendReq) {
         Map<String, String> map = new HashMap<>(6);
         map.put("PhoneNumbers", aliyunSmsSendReq.getPhone());
         map.put("SignName", aliyunSmsSendReq.getSignName());
@@ -59,7 +59,7 @@ public class AliyunSmsUtils {
      * @author liugang
      * @since 2024/9/25 10:50
      */
-    public static Map<String, String> genQuerySendDetailsParams(AliyunQuerySendDetailsReq aliyunQuerySendDetailsReq) {
+    public static Map<String, String> genQuerySendDetails(AliyunQuerySendDetailsReq aliyunQuerySendDetailsReq) {
         Map<String, String> map = new HashMap<>(6);
         map.put("PhoneNumber", aliyunQuerySendDetailsReq.getPhoneNumber());
         map.put("BizId", aliyunQuerySendDetailsReq.getBizId());
@@ -69,7 +69,7 @@ public class AliyunSmsUtils {
         return map;
     }
 
-    public static String generateRequestUrl(String action, Map<String, String> paramMap, String accessKeyId,
+    public static String genRequestUrl(String action, Map<String, String> paramMap, String accessKeyId,
         String accessKeySecret) throws Exception {
         Map<String, String> publicParamMap = new HashMap<>(6);
         // 1. 公共请求参数
@@ -93,29 +93,29 @@ public class AliyunSmsUtils {
         StringBuilder sortQueryStringTmp = new StringBuilder();
         for (Map.Entry<String, String> entry : sortParam.entrySet()) {
             if (entry.getValue() != null) {
-                sortQueryStringTmp.append("&").append(AliyunSmsUtils.specialUrlEncode(entry.getKey())).append("=")
-                    .append(AliyunSmsUtils.specialUrlEncode(sortParam.get(entry.getKey())));
+                sortQueryStringTmp.append("&").append(AliyunSmsOpenApiUtils.specialUrlEncode(entry.getKey()))
+                    .append("=").append(AliyunSmsOpenApiUtils.specialUrlEncode(sortParam.get(entry.getKey())));
             }
         }
-        String stringToSign = "POST" + "&" + AliyunSmsUtils.specialUrlEncode("/") + "&"
-            + AliyunSmsUtils.specialUrlEncode(sortQueryStringTmp.substring(1));
-        String signature = AliyunSmsUtils.sign(accessKeySecret + "&", stringToSign);
+        String stringToSign = "POST" + "&" + AliyunSmsOpenApiUtils.specialUrlEncode("/") + "&"
+            + AliyunSmsOpenApiUtils.specialUrlEncode(sortQueryStringTmp.substring(1));
+        String signature = AliyunSmsOpenApiUtils.sign(accessKeySecret + "&", stringToSign);
         // 5. 生成请求的url参数
         StringBuilder sortQueryString = new StringBuilder();
         for (Map.Entry<String, String> entry : publicParamMap.entrySet()) {
             if (entry.getValue() != null) {
-                sortQueryString.append("&").append(AliyunSmsUtils.specialUrlEncode(entry.getKey())).append("=")
-                    .append(AliyunSmsUtils.specialUrlEncode(publicParamMap.get(entry.getKey())));
+                sortQueryString.append("&").append(AliyunSmsOpenApiUtils.specialUrlEncode(entry.getKey())).append("=")
+                    .append(AliyunSmsOpenApiUtils.specialUrlEncode(publicParamMap.get(entry.getKey())));
             }
         }
         // 6.生成合法请求URL
-        return HOST + "/?Signature=" + AliyunSmsUtils.specialUrlEncode(signature) + sortQueryString;
+        return HOST + "/?Signature=" + AliyunSmsOpenApiUtils.specialUrlEncode(signature) + sortQueryString;
 
     }
 
-    public static String genParamBody(Map<String, String> paramsMap) throws Exception {
+    public static String genBody(Map<String, String> paramMap) throws Exception {
         StringBuilder sortQueryString = new StringBuilder();
-        for (Map.Entry<String, String> entry : paramsMap.entrySet()) {
+        for (Map.Entry<String, String> entry : paramMap.entrySet()) {
             if (entry.getValue() != null) {
                 sortQueryString.append("&").append(specialUrlEncode(entry.getKey())).append("=")
                     .append(specialUrlEncode(entry.getValue()));
@@ -127,7 +127,7 @@ public class AliyunSmsUtils {
     /**
      * url编码
      */
-    public static String specialUrlEncode(String value) throws Exception {
+    private static String specialUrlEncode(String value) throws Exception {
         return URLEncoder.encode(value, StandardCharsets.UTF_8.name()).replace("+", "%20").replace("*", "%2A")
             .replace("%7E", "~");
     }
@@ -138,7 +138,7 @@ public class AliyunSmsUtils {
      * @param accessSecret accessSecret
      * @param stringToSign 待生成签名的字符串
      */
-    public static String sign(String accessSecret, String stringToSign) {
+    private static String sign(String accessSecret, String stringToSign) {
         HMac hMac = new HMac(HmacAlgorithm.HmacSHA1, accessSecret.getBytes());
         return hMac.digestBase64(stringToSign, StandardCharsets.UTF_8, false);
     }

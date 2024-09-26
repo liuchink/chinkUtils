@@ -1,4 +1,4 @@
-package com.liuchink.chinkutils.aliyun.sms;
+package com.liuchink.chinkutils.sms.aliyun;
 
 import java.util.Map;
 
@@ -8,7 +8,6 @@ import com.alibaba.fastjson2.JSON;
 import com.google.common.collect.Maps;
 import com.liuchink.chinkutils.date.ChinkDateFormatUtils;
 import com.liuchink.chinkutils.date.ChinkDateValueUtils;
-import com.liuchink.chinkutils.sms.aliyun.ChinkAliyunSmsUtils;
 import com.liuchink.chinkutils.sms.aliyun.bean.req.AliyunQuerySendDetailsReq;
 import com.liuchink.chinkutils.sms.aliyun.bean.req.AliyunSmsSendReq;
 import com.liuchink.chinkutils.sms.aliyun.bean.resp.AliyunQuerySendDetailsResp;
