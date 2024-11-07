@@ -12,7 +12,7 @@ import lombok.Data;
  * @since 2018/6/2713:27
  */
 @Data
-public class WeChatMessageList  {
+public class WeChatMessageListReq {
 	@JSONField(name = "starttime")
 	private Long startTime;
 	@JSONField(name = "endtime")

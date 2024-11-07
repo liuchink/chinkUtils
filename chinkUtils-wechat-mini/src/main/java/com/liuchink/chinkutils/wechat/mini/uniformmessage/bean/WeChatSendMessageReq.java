@@ -12,7 +12,7 @@ import lombok.ToString;
  */
 @Data
 @ToString(callSuper = true)
-public class WeChatSendMessage {
+public class WeChatSendMessageReq {
 	@JSONField(name = "template_id")
 	private String templateId;
 	@JSONField(name = "page")
@@ -26,7 +26,7 @@ public class WeChatSendMessage {
 	@JSONField(name = "lang")
 	private String lang;
 
-	public WeChatSendMessage() {
+	public WeChatSendMessageReq() {
 		this.lang = "zh_CN";
 	}
 }

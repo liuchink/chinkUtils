@@ -1,15 +1,18 @@
-package com.liuchink.chinkutils.wechat.pay.closeorder.bean;
+package com.liuchink.chinkutils.wechat.pay.unifiedorder.bean;
 
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 
 import lombok.Data;
 
 /**
+ * 统一订单请求结果
+ *
  * @author liugang
- * @since 2018/7/26 17:21
+ * @since 2019/4/16 21:00
  */
 @Data
-public class WeChatCloseOrderResult  {
+public class WeChatUnifiedorderResp {
+
 	@XStreamAlias("return_code")
 	private String returnCode;
 	@XStreamAlias("return_msg")
@@ -18,17 +21,25 @@ public class WeChatCloseOrderResult  {
 	private String appId;
 	@XStreamAlias("mch_id")
 	private String mchId;
+	@XStreamAlias("device_info")
+	private String deviceInfo;
 	@XStreamAlias("nonce_str")
 	private String nonceStr;
 	@XStreamAlias("sign")
 	private String sign;
 	@XStreamAlias("result_code")
 	private String resultCode;
-	@XStreamAlias("result_msg")
-	private String resultMsg;
 	@XStreamAlias("err_code")
 	private String errCode;
 	@XStreamAlias("err_code_des")
 	private String errCodeDes;
+	@XStreamAlias("trade_type")
+	private String tradeType;
+	@XStreamAlias("prepay_id")
+	private String prepayId;
+	private WeChatUnifiedorderPrepayId weChatUnifiedorderPrepayId;
 
+	public WeChatUnifiedorderResp() {
+		this.weChatUnifiedorderPrepayId = new WeChatUnifiedorderPrepayId();
+	}
 }

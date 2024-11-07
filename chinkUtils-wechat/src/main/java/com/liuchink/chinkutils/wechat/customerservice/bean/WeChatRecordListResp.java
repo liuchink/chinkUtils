@@ -19,9 +19,9 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class WeChatRecordList extends WeChatCommonResp {
+public class WeChatRecordListResp extends WeChatCommonResp {
 
-	public WeChatRecordList() {
+	public WeChatRecordListResp() {
 		this.recordList = Lists.newArrayList();
 	}
 

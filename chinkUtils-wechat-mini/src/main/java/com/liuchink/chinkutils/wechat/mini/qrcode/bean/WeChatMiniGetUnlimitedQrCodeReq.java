@@ -16,9 +16,9 @@ import lombok.ToString;
  */
 @Data
 @ToString(callSuper = true)
-public class WeChatMiniGetUnlimitedQrCode {
+public class WeChatMiniGetUnlimitedQrCodeReq {
 
-	public WeChatMiniGetUnlimitedQrCode() {
+	public WeChatMiniGetUnlimitedQrCodeReq() {
 		this.lineColor = Maps.newHashMap();
 	}
 

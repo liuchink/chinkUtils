@@ -12,13 +12,13 @@ import lombok.ToString;
  */
 @Data
 @ToString(callSuper = true)
-public class WeChatGetTagUserInfo {
+public class WeChatGetTagUserInfoReq {
 	@JSONField(name = "tagid")
 	private String tagid;
 	@JSONField(name = "next_openid")
 	private String nextOpenid;
 
-	public WeChatGetTagUserInfo() {
+	public WeChatGetTagUserInfoReq() {
 		this.nextOpenid = "";
 	}
 }

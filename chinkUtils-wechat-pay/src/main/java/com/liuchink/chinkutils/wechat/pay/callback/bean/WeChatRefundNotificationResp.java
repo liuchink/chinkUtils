@@ -9,7 +9,7 @@ import lombok.Data;
  * @since 2018/1/7 21:45
  */
 @Data
-public class WeChatRefundNotificationResult  {
+public class WeChatRefundNotificationResp {
 	@XStreamAlias("return_code")
 	private String returnCode;
 	@XStreamAlias("return_msg")

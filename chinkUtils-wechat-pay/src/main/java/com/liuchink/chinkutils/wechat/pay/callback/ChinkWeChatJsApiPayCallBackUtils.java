@@ -9,7 +9,7 @@ import org.dom4j.Element;
 
 import com.google.common.collect.Lists;
 import com.liuchink.chinkutils.wechat.common.bean.WeChatConstant;
-import com.liuchink.chinkutils.wechat.pay.callback.bean.WeChatPayCallBackResult;
+import com.liuchink.chinkutils.wechat.pay.callback.bean.WeChatPayCallBackResp;
 import com.liuchink.chinkutils.xml.ChinkXmlUtils;
 
 import cn.hutool.core.convert.Convert;
@@ -39,11 +39,11 @@ public final class ChinkWeChatJsApiPayCallBackUtils {
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
-	public static WeChatPayCallBackResult resultParse(String xml)
+	public static WeChatPayCallBackResp resultParse(String xml)
 			throws DocumentException {
 		log.debug("<chink工具包-微信支付模块-支付结果解析>：接收内容：【{}】", xml);
-		WeChatPayCallBackResult weChatJsApiCallBackResult = ChinkXmlUtils
-				.xmlToBean(xml, WeChatPayCallBackResult.class);
+		WeChatPayCallBackResp weChatJsApiCallBackResult = ChinkXmlUtils
+				.xmlToBean(xml, WeChatPayCallBackResp.class);
 		if (WeChatConstant.SUCCESS_STRING
 				.equals(weChatJsApiCallBackResult.getReturnCode())) {
 			List<String> listCouponType = Lists.newArrayList();

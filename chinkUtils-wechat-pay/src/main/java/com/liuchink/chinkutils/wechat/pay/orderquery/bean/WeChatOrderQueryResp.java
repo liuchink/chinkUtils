@@ -1,4 +1,4 @@
-package com.liuchink.chinkutils.wechat.pay.callback.bean;
+package com.liuchink.chinkutils.wechat.pay.orderquery.bean;
 
 import java.util.List;
 
@@ -12,7 +12,7 @@ import lombok.Data;
  * @since 2018/1/7 21:45
  */
 @Data
-public class WeChatPayCallBackResult  {
+public class WeChatOrderQueryResp {
 	@XStreamAlias("return_code")
 	private String returnCode;
 	@XStreamAlias("return_msg")
@@ -21,26 +21,26 @@ public class WeChatPayCallBackResult  {
 	private String appId;
 	@XStreamAlias("mch_id")
 	private String mchId;
-	@XStreamAlias("device_info")
-	private String deviceInfo;
 	@XStreamAlias("nonce_str")
 	private String nonceStr;
 	@XStreamAlias("sign")
 	private String sign;
-	@XStreamAlias("sign_type")
-	private String signType;
 	@XStreamAlias("result_code")
 	private String resultCode;
 	@XStreamAlias("err_code")
 	private String errCode;
 	@XStreamAlias("err_code_des")
 	private String errCodeDes;
+	@XStreamAlias("device_info")
+	private String deviceInfo;
 	@XStreamAlias("openid")
 	private String openId;
 	@XStreamAlias("is_subscribe")
 	private String isSubscribe;
 	@XStreamAlias("trade_type")
 	private String tradeType;
+	@XStreamAlias("trade_state")
+	private String tradeState;
 	@XStreamAlias("bank_type")
 	private String bankType;
 	@XStreamAlias("total_fee")
@@ -68,8 +68,10 @@ public class WeChatPayCallBackResult  {
 	private String attach;
 	@XStreamAlias("time_end")
 	private String timeEnd;
+	@XStreamAlias("trade_state_desc")
+	private String tradeStateDesc;
 
-	private WeChatPayCallBackResult() {
+	public WeChatOrderQueryResp() {
 		this.listCouponType = Lists.newArrayList();
 		this.listCouponId = Lists.newArrayList();
 		this.listCouponFee = Lists.newArrayList();

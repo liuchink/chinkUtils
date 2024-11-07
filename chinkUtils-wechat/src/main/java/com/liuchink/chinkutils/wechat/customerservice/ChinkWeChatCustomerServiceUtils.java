@@ -30,8 +30,8 @@ public final class ChinkWeChatCustomerServiceUtils {
 	 *
 	 * @param accessToken
 	 *            accessToken
-	 * @param weChatKfAccount
-	 *            weChatKfAccount
+	 * @param weChatKfAccountReq
+	 *            weChatKfAccountReq
 	 * @throws NoSuchAlgorithmException
 	 *             NoSuchAlgorithmException
 	 * @throws IOException
@@ -47,12 +47,12 @@ public final class ChinkWeChatCustomerServiceUtils {
 	 * @since 2018/6/27 13:00
 	 */
 	public static ErrorInfo addAccount(String accessToken,
-			WeChatKfAccount weChatKfAccount) throws IOException,
+			WeChatKfAccountReq weChatKfAccountReq) throws IOException,
 			NoSuchAlgorithmException, KeyManagementException,
 			InstantiationException, IllegalAccessException {
 		String url = "https://api.weixin.qq.com/customservice/WeChatKfAccount/add?access_token="
 				+ accessToken;
-		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(weChatKfAccount);
+		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(weChatKfAccountReq);
 		return ChinkWeChatSendRequestUtils
 				.sendPostRequest(WeChatCommonResp.class, url, postValue,
 						"<chink工具包-客服模块-添加客服>")
@@ -78,13 +78,13 @@ public final class ChinkWeChatCustomerServiceUtils {
 	 * @author liugang
 	 * @since 2018/6/29 15:49
 	 */
-	public static WeChatKfList listAccount(String accessToken)
+	public static WeChatKfListResp listAccount(String accessToken)
 			throws IOException, NoSuchAlgorithmException,
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
 		String url = "https://api.weixin.qq.com/cgi-bin/customservic/getkflist?access_token="
 				+ accessToken;
-		return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatKfList.class, url,
+		return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatKfListResp.class, url,
 				"<chink工具包-客服模块-获取客服基本信息>");
 	}
 
@@ -107,13 +107,13 @@ public final class ChinkWeChatCustomerServiceUtils {
 	 * @author liugang
 	 * @since 2018/7/6 15:02
 	 */
-	public static WeChatKfOnlineList getOnlineKfList(String accessToken)
+	public static WeChatKfOnlineListResp getOnlineKfList(String accessToken)
 			throws IOException, NoSuchAlgorithmException,
 			KeyManagementException, InstantiationException,
 			IllegalAccessException {
 		String url = "https://api.weixin.qq.com/cgi-bin/customservice/getonlinekflist?access_token="
 				+ accessToken;
-		return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatKfOnlineList.class,
+		return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatKfOnlineListResp.class,
 				url, "<chink工具包-客服模块-获取所有在线客服>");
 	}
 
@@ -122,8 +122,8 @@ public final class ChinkWeChatCustomerServiceUtils {
 	 *
 	 * @param accessToken
 	 *            accessToken
-	 * @param weChatKfAccount
-	 *            weChatKfAccount
+	 * @param weChatKfAccountReq
+	 *            weChatKfAccountReq
 	 * @throws NoSuchAlgorithmException
 	 *             NoSuchAlgorithmException
 	 * @throws IOException
@@ -139,12 +139,12 @@ public final class ChinkWeChatCustomerServiceUtils {
 	 * @since 2018/6/27 13:00
 	 */
 	public static ErrorInfo updateAccount(String accessToken,
-			WeChatKfAccount weChatKfAccount) throws IOException,
+			WeChatKfAccountReq weChatKfAccountReq) throws IOException,
 			NoSuchAlgorithmException, KeyManagementException,
 			InstantiationException, IllegalAccessException {
 		String url = "https://api.weixin.qq.com/customservice/WeChatKfAccount/update?access_token="
 				+ accessToken;
-		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(weChatKfAccount);
+		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(weChatKfAccountReq);
 		return ChinkWeChatSendRequestUtils
 				.sendPostRequest(WeChatCommonResp.class, url, postValue,
 						"<chink工具包-客服模块-设置客服信息>")
@@ -156,8 +156,8 @@ public final class ChinkWeChatCustomerServiceUtils {
 	 *
 	 * @param accessToken
 	 *            accessToken
-	 * @param weChatKfAccount
-	 *            weChatKfAccount
+	 * @param weChatKfAccountReq
+	 *            weChatKfAccountReq
 	 * @throws NoSuchAlgorithmException
 	 *             NoSuchAlgorithmException
 	 * @throws IOException
@@ -173,11 +173,11 @@ public final class ChinkWeChatCustomerServiceUtils {
 	 * @since 2018/6/27 13:00
 	 */
 	public static ErrorInfo delAccount(String accessToken,
-			WeChatKfAccount weChatKfAccount) throws IOException,
+			WeChatKfAccountReq weChatKfAccountReq) throws IOException,
 			NoSuchAlgorithmException, KeyManagementException,
 			InstantiationException, IllegalAccessException {
 		String url = "https://api.weixin.qq.com/customservice/WeChatKfAccount/del?access_token="
-				+ accessToken + "&kf_account=" + weChatKfAccount.getKfAccount();
+				+ accessToken + "&kf_account=" + weChatKfAccountReq.getKfAccount();
 		return ChinkWeChatSendRequestUtils
 				.sendGetRequest(WeChatCommonResp.class, url, "<chink工具包-客服模块-删除客服>")
 				.getErrorInfo();
@@ -188,8 +188,8 @@ public final class ChinkWeChatCustomerServiceUtils {
 	 *
 	 * @param accessToken
 	 *            accessToken
-	 * @param weChatKfAccount
-	 *            weChatKfAccount
+	 * @param weChatKfAccountReq
+	 *            weChatKfAccountReq
 	 * @throws NoSuchAlgorithmException
 	 *             NoSuchAlgorithmException
 	 * @throws IOException
@@ -205,12 +205,12 @@ public final class ChinkWeChatCustomerServiceUtils {
 	 * @since 2018/6/27 13:00
 	 */
 	public static ErrorInfo inviteWorker(String accessToken,
-			WeChatKfAccount weChatKfAccount) throws IOException,
+			WeChatKfAccountReq weChatKfAccountReq) throws IOException,
 			NoSuchAlgorithmException, KeyManagementException,
 			InstantiationException, IllegalAccessException {
 		String url = "https://api.weixin.qq.com/customservice/WeChatKfAccount/inviteworker?access_token="
 				+ accessToken;
-		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(weChatKfAccount);
+		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(weChatKfAccountReq);
 		return ChinkWeChatSendRequestUtils
 				.sendPostRequest(WeChatCommonResp.class, url, postValue,
 						"<chink工具包-客服模块-邀请绑定客服帐号>")
@@ -222,8 +222,8 @@ public final class ChinkWeChatCustomerServiceUtils {
 	 *
 	 * @param accessToken
 	 *            accessToken
-	 * @param weChatKfAccount
-	 *            weChatKfAccount
+	 * @param weChatKfAccountReq
+	 *            weChatKfAccountReq
 	 * @throws NoSuchAlgorithmException
 	 *             NoSuchAlgorithmException
 	 * @throws IOException
@@ -239,12 +239,12 @@ public final class ChinkWeChatCustomerServiceUtils {
 	 * @since 2018/6/27 13:00
 	 */
 	public static ErrorInfo uploadHeadImg(String accessToken,
-			WeChatKfAccount weChatKfAccount) throws IOException,
+			WeChatKfAccountReq weChatKfAccountReq) throws IOException,
 			NoSuchAlgorithmException, KeyManagementException,
 			InstantiationException, IllegalAccessException {
 		String url = "https://api.weixin.qq.com/customservice/WeChatKfAccount/uploadheadimg?access_token="
-				+ accessToken + "&kf_account=WeChatKfAccount;";
-		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(weChatKfAccount);
+				+ accessToken + "&kf_account=WeChatKfAccountReq;";
+		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(weChatKfAccountReq);
 		return ChinkWeChatSendRequestUtils
 				.sendPostRequest(WeChatCommonResp.class, url, postValue,
 						"<chink工具包-客服模块-上传客服头像>")
@@ -256,8 +256,8 @@ public final class ChinkWeChatCustomerServiceUtils {
 	 *
 	 * @param accessToken
 	 *            accessToken
-	 * @param weChatMessageList
-	 *            weChatMessageList
+	 * @param weChatMessageListReq
+	 *            weChatMessageListReq
 	 * @throws NoSuchAlgorithmException
 	 *             NoSuchAlgorithmException
 	 * @throws IOException
@@ -272,15 +272,15 @@ public final class ChinkWeChatCustomerServiceUtils {
 	 * @author liugang
 	 * @since 2018/6/27 13:42
 	 */
-	public static WeChatRecordList getMsgList(String accessToken,
-			WeChatMessageList weChatMessageList) throws IOException,
+	public static WeChatRecordListResp getMsgList(String accessToken,
+												  WeChatMessageListReq weChatMessageListReq) throws IOException,
 			NoSuchAlgorithmException, KeyManagementException,
 			InstantiationException, IllegalAccessException {
 		String url = "https://api.weixin.qq.com/customservice/msgrecord/getmsglist?access_token="
 				+ accessToken;
 		String postValue = ChinkFastJson2Utils
-				.toJsonStringByNoNull(weChatMessageList);
-		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatRecordList.class,
+				.toJsonStringByNoNull(weChatMessageListReq);
+		return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatRecordListResp.class,
 				url, postValue, "<chink工具包-客服模块-获取聊天记录>");
 	}
 
@@ -289,8 +289,8 @@ public final class ChinkWeChatCustomerServiceUtils {
 	 *
 	 * @param accessToken
 	 *            accessToken
-	 * @param weChatKfAccount
-	 *            weChatKfAccount
+	 * @param weChatKfAccountReq
+	 *            weChatKfAccountReq
 	 * @throws NoSuchAlgorithmException
 	 *             NoSuchAlgorithmException
 	 * @throws IOException
@@ -306,12 +306,12 @@ public final class ChinkWeChatCustomerServiceUtils {
 	 * @since 2018/7/6 15:08
 	 */
 	public static ErrorInfo createSession(String accessToken,
-			WeChatKfAccount weChatKfAccount) throws IOException,
+			WeChatKfAccountReq weChatKfAccountReq) throws IOException,
 			NoSuchAlgorithmException, KeyManagementException,
 			InstantiationException, IllegalAccessException {
 		String url = "https://api.weixin.qq.com/customservice/kfsession/create?access_token="
 				+ accessToken;
-		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(weChatKfAccount);
+		String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(weChatKfAccountReq);
 		return ChinkWeChatSendRequestUtils
 				.sendPostRequest(WeChatCommonResp.class, url, postValue,
 						"<chink工具包-客服模块-创建会话>")

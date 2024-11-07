@@ -15,7 +15,7 @@ import org.xml.sax.SAXException;
 import com.liuchink.chinkutils.net.ChinkOkHttpUtils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
 import com.liuchink.chinkutils.wechat.pay.redpack.bean.WeChatCommonRedPack;
-import com.liuchink.chinkutils.wechat.pay.redpack.bean.WeChatCommonRedPackResult;
+import com.liuchink.chinkutils.wechat.pay.redpack.bean.WeChatCommonRedPackResp;
 import com.liuchink.chinkutils.wechat.security.ChinkWeChatSingnatureUtils;
 import com.liuchink.chinkutils.xml.ChinkXmlUtils;
 
@@ -60,12 +60,12 @@ public final class ChinkWeChatCommonRedPackUtils {
 	 *             KeyStoreException
 	 * @throws KeyManagementException
 	 *             KeyManagementException
-	 * @return com.liuchink.hcutils.wechat.redpack.bean.WeChatCommonRedPackResult
+	 * @return com.liuchink.hcutils.wechat.redpack.bean.WeChatCommonRedPackResp
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
 
-	public static WeChatCommonRedPackResult sendCommonRedPack(
+	public static WeChatCommonRedPackResp sendCommonRedPack(
 			WeChatCommonRedPack weChatCommonRedPack, String credentialPath,
 			String key, String mchId) throws ParserConfigurationException,
 			SAXException, IOException, UnrecoverableKeyException,
@@ -84,6 +84,6 @@ public final class ChinkWeChatCommonRedPackUtils {
 		log.debug("<chink工具包-红包模块-发送普通红包>：应答内容：【{}】",
 				httpResponse.getResult().getBody());
 		return ChinkXmlUtils.xmlToBean(httpResponse.getResult().getBody(),
-				WeChatCommonRedPackResult.class);
+				WeChatCommonRedPackResp.class);
 	}
 }

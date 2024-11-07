@@ -10,7 +10,7 @@ import lombok.Data;
  * @author liugang 2017-08-31
  */
 @Data
-public class WeChatUnifiedorder  {
+public class WeChatUnifiedorderReq {
 	@XStreamAlias("appid")
 	private String appId;
 	@XStreamAlias("mch_id")
@@ -58,7 +58,7 @@ public class WeChatUnifiedorder  {
 	@XStreamAlias("scene_info")
 	private String sceneInfo;
 
-	public WeChatUnifiedorder() {
+	public WeChatUnifiedorderReq() {
 		this.tradeType = "JSAPI";
 	}
 }

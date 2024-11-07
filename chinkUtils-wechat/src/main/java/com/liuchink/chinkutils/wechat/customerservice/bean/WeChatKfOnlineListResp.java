@@ -19,9 +19,9 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class WeChatKfOnlineList extends WeChatCommonResp {
+public class WeChatKfOnlineListResp extends WeChatCommonResp {
 
-	public WeChatKfOnlineList() {
+	public WeChatKfOnlineListResp() {
 		this.kfOnLineList = Lists.newArrayList();
 	}
 

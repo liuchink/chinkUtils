@@ -23,7 +23,7 @@ import com.liuchink.chinkutils.net.ChinkOkHttpUtils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
 import com.liuchink.chinkutils.wechat.common.bean.WeChatConstant;
 import com.liuchink.chinkutils.wechat.pay.refund.bean.WeChatApplyRefund;
-import com.liuchink.chinkutils.wechat.pay.refund.bean.WeChatApplyRefundResult;
+import com.liuchink.chinkutils.wechat.pay.refund.bean.WeChatApplyRefundResp;
 import com.liuchink.chinkutils.wechat.security.ChinkWeChatSingnatureUtils;
 import com.liuchink.chinkutils.xml.ChinkXmlUtils;
 
@@ -67,7 +67,7 @@ public final class ChinkWeChatJsApiApplyRefundUtils {
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
-	public static WeChatApplyRefundResult applyRefund(
+	public static WeChatApplyRefundResp applyRefund(
 			WeChatApplyRefund weChatApplyRefund, String credentialPath,
 			String key, String mchId) throws ParserConfigurationException,
 			SAXException, IOException, UnrecoverableKeyException,
@@ -90,22 +90,22 @@ public final class ChinkWeChatJsApiApplyRefundUtils {
 				applyRefundXml, credentialPath, mchId);
 		log.debug("<chink工具包-微信支付模块-退款申请>：应答内容：【{}】",
 				httpResponse.getResult().getBody());
-		WeChatApplyRefundResult weChatApplyRefundResult = ChinkXmlUtils
+		WeChatApplyRefundResp weChatApplyRefundResp = ChinkXmlUtils
 				.xmlToBean(httpResponse.getResult().getBody(),
-						WeChatApplyRefundResult.class);
+						WeChatApplyRefundResp.class);
 		if (WeChatConstant.SUCCESS_STRING
-				.equals(weChatApplyRefundResult.getReturnCode())
+				.equals(weChatApplyRefundResp.getReturnCode())
 				&& WeChatConstant.SUCCESS_STRING
-						.equals(weChatApplyRefundResult.getResultCode())) {
-			if (weChatApplyRefundResult.getCouponRefundCount() != null
-					&& weChatApplyRefundResult.getCouponRefundCount() > 0) {
+						.equals(weChatApplyRefundResp.getResultCode())) {
+			if (weChatApplyRefundResp.getCouponRefundCount() != null
+					&& weChatApplyRefundResp.getCouponRefundCount() > 0) {
 				List<String> listCouponType = Lists.newArrayList();
 				List<String> listCouponId = Lists.newArrayList();
 				List<Integer> listCouponFee = Lists.newArrayList();
 				Document document = DocumentHelper
 						.parseText(httpResponse.getResult().getBody());
 				Element root = document.getRootElement();
-				for (int i = 0; i < weChatApplyRefundResult
+				for (int i = 0; i < weChatApplyRefundResp
 						.getCouponRefundCount(); i++) {
 					Element couponType = root
 							.element("coupon_refund_type_" + i);
@@ -116,11 +116,11 @@ public final class ChinkWeChatJsApiApplyRefundUtils {
 					listCouponFee
 							.add(Convert.toInt(couponFee.getStringValue()));
 				}
-				weChatApplyRefundResult.setListCouponType(listCouponType);
-				weChatApplyRefundResult.setListCouponRefundFee(listCouponFee);
-				weChatApplyRefundResult.setListCouponRefundId(listCouponId);
+				weChatApplyRefundResp.setListCouponType(listCouponType);
+				weChatApplyRefundResp.setListCouponRefundFee(listCouponFee);
+				weChatApplyRefundResp.setListCouponRefundId(listCouponId);
 			}
 		}
-		return weChatApplyRefundResult;
+		return weChatApplyRefundResp;
 	}
 }

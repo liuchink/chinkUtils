@@ -13,7 +13,7 @@ import com.liuchink.chinkutils.date.ChinkDateValueUtils;
 import com.liuchink.chinkutils.net.ChinkOkHttpV2Utils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
 import com.liuchink.chinkutils.wechat.pay.closeorder.bean.WeChatCloseOrder;
-import com.liuchink.chinkutils.wechat.pay.closeorder.bean.WeChatCloseOrderResult;
+import com.liuchink.chinkutils.wechat.pay.closeorder.bean.WeChatCloseOrderResp;
 import com.liuchink.chinkutils.wechat.security.ChinkWeChatSingnatureUtils;
 import com.liuchink.chinkutils.xml.ChinkXmlUtils;
 
@@ -40,11 +40,11 @@ public final class ChinkWeChatJsApiCloseOrderUtils {
      * @throws SAXException SAXException
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws KeyManagementException KeyManagementException
-     * @return com.liuchink.hcutils.wechat.pay.jsapi.closeorder.bean.WeChatCloseOrderResult
+     * @return com.liuchink.hcutils.wechat.pay.jsapi.closeorder.bean.WeChatCloseOrderResp
      * @author liugang
      * @since 2020/12/28 9:43
      */
-    public static WeChatCloseOrderResult closeOrder(WeChatCloseOrder weChatCloseOrder, String key) throws IOException,
+    public static WeChatCloseOrderResp closeOrder(WeChatCloseOrder weChatCloseOrder, String key) throws IOException,
         ParserConfigurationException, SAXException, NoSuchAlgorithmException, KeyManagementException {
         // 如果客户端程序没有传入 随机字符串，由系统自动添加
         if (StringUtils.isBlank(weChatCloseOrder.getNonceStr())) {
@@ -61,6 +61,6 @@ public final class ChinkWeChatJsApiCloseOrderUtils {
         HttpResponse httpResponse =
             chinkOkHttpV2Utils.doHttpPost("https://api.mch.weixin.qq.com/pay/closeorder", closeOrderXml);
         log.debug("<chink工具包-微信支付模块-关闭订单>：应答内容：" + httpResponse.getResult().getBody());
-        return ChinkXmlUtils.xmlToBean(httpResponse.getResult().getBody(), WeChatCloseOrderResult.class);
+        return ChinkXmlUtils.xmlToBean(httpResponse.getResult().getBody(), WeChatCloseOrderResp.class);
     }
 }

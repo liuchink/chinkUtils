@@ -12,7 +12,7 @@ import lombok.ToString;
  */
 @Data
 @ToString(callSuper = true)
-public class WeChatCreateTag {
+public class WeChatUpdateTagReq {
 	@JSONField(name = "tag")
-	private WeChatCreateTagName tag;
+	private WeChatUpdateTagId tag;
 }

@@ -10,7 +10,7 @@ import lombok.Data;
  * @since 2021/12/28 13:17
  */
 @Data
-public class WeChatMiniSendUniformMessage {
+public class WeChatMiniSendUniformMessageReq {
 	@JSONField(name = "touser")
 	private String touser;
 	@JSONField(name = "weapp_template_msg")

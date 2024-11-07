@@ -20,7 +20,7 @@ import com.liuchink.chinkutils.net.ChinkOkHttpV2Utils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
 import com.liuchink.chinkutils.wechat.common.bean.WeChatConstant;
 import com.liuchink.chinkutils.wechat.pay.orderquery.bean.WeChatOrderQuery;
-import com.liuchink.chinkutils.wechat.pay.orderquery.bean.WeChatOrderQueryResult;
+import com.liuchink.chinkutils.wechat.pay.orderquery.bean.WeChatOrderQueryResp;
 import com.liuchink.chinkutils.wechat.security.ChinkWeChatSingnatureUtils;
 import com.liuchink.chinkutils.xml.ChinkXmlUtils;
 
@@ -52,7 +52,7 @@ public final class ChinkWeChatJsApiOrderQueryUtils {
      * @author liugang
      * @since 2020/12/28 9:43
      */
-    public static WeChatOrderQueryResult query(WeChatOrderQuery weChatOrderQuery, String key)
+    public static WeChatOrderQueryResp query(WeChatOrderQuery weChatOrderQuery, String key)
         throws IOException, ParserConfigurationException, SAXException, NoSuchAlgorithmException,
         KeyManagementException, DocumentException {
         // 如果客户端程序没有传入 随机字符串，由系统自动添加
@@ -70,18 +70,18 @@ public final class ChinkWeChatJsApiOrderQueryUtils {
             chinkOkHttpV2Utils.doHttpPost("https://api.mch.weixin.qq.com/pay/orderquery", orderQueryXml);
         log.debug("<chink工具包-微信支付模块-订单查询>：应答内容：【{}】", httpResponse.getResult().getBody());
         // 解析返回结果
-        WeChatOrderQueryResult weChatOrderQueryResult =
-            ChinkXmlUtils.xmlToBean(httpResponse.getResult().getBody(), WeChatOrderQueryResult.class);
-        if (WeChatConstant.SUCCESS_STRING.equals(weChatOrderQueryResult.getReturnCode())
-            && WeChatConstant.SUCCESS_STRING.equals(weChatOrderQueryResult.getResultCode())) {
+        WeChatOrderQueryResp weChatOrderQueryResp =
+            ChinkXmlUtils.xmlToBean(httpResponse.getResult().getBody(), WeChatOrderQueryResp.class);
+        if (WeChatConstant.SUCCESS_STRING.equals(weChatOrderQueryResp.getReturnCode())
+            && WeChatConstant.SUCCESS_STRING.equals(weChatOrderQueryResp.getResultCode())) {
             // 判断是否有代金券
-            if (weChatOrderQueryResult.getCouponCount() != null && weChatOrderQueryResult.getCouponCount() > 0) {
+            if (weChatOrderQueryResp.getCouponCount() != null && weChatOrderQueryResp.getCouponCount() > 0) {
                 List<String> listCouponType = Lists.newArrayList();
                 List<String> listCouponId = Lists.newArrayList();
                 List<Integer> listCouponFee = Lists.newArrayList();
                 Document document = DocumentHelper.parseText(httpResponse.getResult().getBody());
                 Element root = document.getRootElement();
-                for (int i = 0; i < weChatOrderQueryResult.getCouponCount(); i++) {
+                for (int i = 0; i < weChatOrderQueryResp.getCouponCount(); i++) {
                     Element couponType = root.element("coupon_type_" + i);
                     Element couponId = root.element("coupon_id_" + i);
                     Element couponFee = root.element("coupon_fee_" + i);
@@ -89,12 +89,12 @@ public final class ChinkWeChatJsApiOrderQueryUtils {
                     listCouponId.add(couponId.getStringValue());
                     listCouponFee.add(Convert.toInt(couponFee.getStringValue()));
                 }
-                weChatOrderQueryResult.setListCouponType(listCouponType);
-                weChatOrderQueryResult.setListCouponId(listCouponId);
-                weChatOrderQueryResult.setListCouponFee(listCouponFee);
+                weChatOrderQueryResp.setListCouponType(listCouponType);
+                weChatOrderQueryResp.setListCouponId(listCouponId);
+                weChatOrderQueryResp.setListCouponFee(listCouponFee);
             }
         }
-        return weChatOrderQueryResult;
+        return weChatOrderQueryResp;
     }
 
 }

@@ -10,7 +10,7 @@ import lombok.Data;
  * @since 2018/1/4 14:55
  */
 @Data
-public class WeChatCommonRedPackResult  {
+public class WeChatCommonRedPackResp {
 	@XStreamAlias("return_code")
 	private String returnCode;
 	@XStreamAlias("return_msg")

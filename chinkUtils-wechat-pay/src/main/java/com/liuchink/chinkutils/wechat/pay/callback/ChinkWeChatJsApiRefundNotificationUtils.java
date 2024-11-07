@@ -12,7 +12,7 @@ import javax.crypto.spec.SecretKeySpec;
 
 import org.apache.commons.codec.digest.DigestUtils;
 
-import com.liuchink.chinkutils.wechat.pay.callback.bean.WeChatRefundNotificationResult;
+import com.liuchink.chinkutils.wechat.pay.callback.bean.WeChatRefundNotificationResp;
 import com.liuchink.chinkutils.xml.ChinkXmlUtils;
 
 import lombok.extern.slf4j.Slf4j;
@@ -66,19 +66,19 @@ public final class ChinkWeChatJsApiRefundNotificationUtils {
 	 * @author liugang
 	 * @since 2020/12/28 9:43
 	 */
-	public static WeChatRefundNotificationResult resultParse(String xml,
-															 String key) throws NoSuchPaddingException, NoSuchAlgorithmException,
+	public static WeChatRefundNotificationResp resultParse(String xml,
+														   String key) throws NoSuchPaddingException, NoSuchAlgorithmException,
 			IOException, BadPaddingException, IllegalBlockSizeException,
 			InvalidKeyException {
 		log.debug("<chink工具包-微信支付模块-退款结果解析>：接收内容：【{}】", xml);
-		WeChatRefundNotificationResult weChatRefundNotificationResult = ChinkXmlUtils
-				.xmlToBean(xml, WeChatRefundNotificationResult.class);
+		WeChatRefundNotificationResp weChatRefundNotificationResp = ChinkXmlUtils
+				.xmlToBean(xml, WeChatRefundNotificationResp.class);
 		// 退款结果解密
 		String reqInfo = resultParseDecode(
-				weChatRefundNotificationResult.getReqInfo(), key);
+				weChatRefundNotificationResp.getReqInfo(), key);
 		log.debug("<chink工具包-微信支付模块-退款结果解析>：解密后内容：【{}】", reqInfo);
 		return ChinkXmlUtils.xmlToBean(reqInfo,
-				WeChatRefundNotificationResult.class);
+				WeChatRefundNotificationResp.class);
 	}
 
 	/**

@@ -12,7 +12,7 @@ import lombok.Data;
  * @since  2018/6/2711:47
  */
 @Data
-public class WeChatKfAccount  {
+public class WeChatKfAccountReq {
 	@JSONField(name = "kf_account")
 	private String kfAccount;
 	@JSONField(name = "nickname")

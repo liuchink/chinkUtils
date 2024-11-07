@@ -11,7 +11,7 @@ import lombok.ToString;
  */
 @Data
 @ToString(callSuper = true)
-public class WeChatMiniGetUnlimitedQrCodeResult {
+public class WeChatMiniGetQrCodeResp {
 	private byte[] qrStr;
 	private String qrStrBase64;
 	private File file;

@@ -6,9 +6,9 @@ import java.security.NoSuchAlgorithmException;
 
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.wechat.mini.common.ChinkWeChatMiniSendRequestUtils;
-import com.liuchink.chinkutils.wechat.mini.uniformmessage.bean.WeChatMiniSendUniformMessage;
+import com.liuchink.chinkutils.wechat.mini.uniformmessage.bean.WeChatMiniSendUniformMessageReq;
 import com.liuchink.chinkutils.wechat.mini.uniformmessage.bean.WeChatMiniSendUniformMessageResp;
-import com.liuchink.chinkutils.wechat.mini.uniformmessage.bean.WeChatSendMessage;
+import com.liuchink.chinkutils.wechat.mini.uniformmessage.bean.WeChatSendMessageReq;
 import com.liuchink.chinkutils.wechat.mini.uniformmessage.bean.WeChatSendMessageResp;
 
 /**
@@ -24,15 +24,15 @@ public class ChinkWeChatMiniUniformMessageUtils {
 	 *
 	 * @param accessToken
 	 *            accessToken
-	 * @param weChatMiniSendUniformMessage
-	 *            WeChatMiniSendUniformMessage
+	 * @param weChatMiniSendUniformMessageReq
+	 *            WeChatMiniSendUniformMessageReq
 	 *            com.liuchink.hcutils.wechat.mini.uniformmessage.bean.SendResult
 	 * @author liugang
 	 * @since 2021/12/28 13:07
 	 */
 	public WeChatMiniSendUniformMessageResp sendUniformMessage(
 			String accessToken,
-			WeChatMiniSendUniformMessage weChatMiniSendUniformMessage)
+			WeChatMiniSendUniformMessageReq weChatMiniSendUniformMessageReq)
 			throws NoSuchAlgorithmException, IOException,
 			KeyManagementException, IllegalAccessException,
 			InstantiationException {
@@ -41,7 +41,7 @@ public class ChinkWeChatMiniUniformMessageUtils {
 		return ChinkWeChatMiniSendRequestUtils.sendPostRequest(
 				WeChatMiniSendUniformMessageResp.class, url,
 				ChinkFastJson2Utils
-						.toJsonString(weChatMiniSendUniformMessage),
+						.toJsonString(weChatMiniSendUniformMessageReq),
 				"<chink工具包-微信小程序-统一消息服务>");
 	}
 
@@ -58,7 +58,7 @@ public class ChinkWeChatMiniUniformMessageUtils {
 	 * @since 2021/12/28 13:07
 	 */
 	public WeChatSendMessageResp sendMessage(String accessToken,
-											 WeChatSendMessage weChatMiniSendReq)
+											 WeChatSendMessageReq weChatMiniSendReq)
 			throws NoSuchAlgorithmException, IOException,
 			KeyManagementException, IllegalAccessException,
 			InstantiationException {

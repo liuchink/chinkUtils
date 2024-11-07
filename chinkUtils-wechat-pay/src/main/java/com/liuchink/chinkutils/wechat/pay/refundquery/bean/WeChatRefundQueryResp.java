@@ -12,7 +12,7 @@ import lombok.Data;
  * @since 2018/1/7 21:45
  */
 @Data
-public class WeChatRefundQueryResult  {
+public class WeChatRefundQueryResp {
 	@XStreamAlias("return_code")
 	private String returnCode;
 	@XStreamAlias("return_msg")
@@ -106,7 +106,7 @@ public class WeChatRefundQueryResult  {
 	 */
 	private List<String> listRefundSuccessTime;
 
-	public WeChatRefundQueryResult() {
+	public WeChatRefundQueryResp() {
 		this.listOutRefundNo = Lists.newArrayList();
 		this.listRefundId = Lists.newArrayList();
 		this.listRefundChannel = Lists.newArrayList();
