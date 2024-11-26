@@ -5,6 +5,7 @@ import java.util.Date;
 import org.apache.commons.lang3.time.StopWatch;
 import org.joda.time.DateTime;
 import org.joda.time.Seconds;
+import org.joda.time.format.DateTimeFormat;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -53,6 +54,7 @@ public class ChinkDateFormatUtils {
     public static DateTime toDateTime(Date date) {
         return new DateTime(date);
     }
+
     /**
      * 将给定的日期类型转换成字符串类型
      *
@@ -63,6 +65,18 @@ public class ChinkDateFormatUtils {
      */
     public static DateTime toDateTime(String date) {
         return new DateTime(date);
+    }
+
+    /**
+     * 将给定的日期类型转换成字符串类型
+     *
+     * @param date 日期
+     * @return java.lang.String 转换后的日期
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
+    public static DateTime toDateTime(String date, String dateFormat) {
+        return DateTime.parse(date, DateTimeFormat.forPattern(dateFormat));
     }
 
     /**
@@ -80,8 +94,6 @@ public class ChinkDateFormatUtils {
         int second = secondValue % ONE_HOUR_SECOND % ONE_MINUTE_SECOND;
         return hours + ":" + minutes + ":" + second;
     }
-
-
 
     /**
      * 简单时间计数器，没有具体功能，只是作为样例代码记录

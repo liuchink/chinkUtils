@@ -9,14 +9,12 @@ import java.net.Proxy;
 import java.net.UnknownHostException;
 import java.security.*;
 import java.security.cert.CertificateException;
+import java.util.Arrays;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 
-import javax.net.ssl.HostnameVerifier;
-import javax.net.ssl.SSLContext;
-import javax.net.ssl.SSLSocketFactory;
-import javax.net.ssl.TrustManager;
+import javax.net.ssl.*;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.http.ssl.SSLContexts;
@@ -2602,7 +2600,8 @@ public class ChinkOkHttpUtils {
             return new OkHttpClient().newBuilder().connectTimeout(connTimeout, TimeUnit.MILLISECONDS)
                 .readTimeout(READ_TIMEOUT, TimeUnit.MILLISECONDS).callTimeout(CALL_TIMEOUT, TimeUnit.MILLISECONDS)
                 .writeTimeout(WRITE_TIMEOUT, TimeUnit.MILLISECONDS)
-                .sslSocketFactory(Objects.requireNonNull(getSocketFactory(credentialPath, password)))
+                .sslSocketFactory(Objects.requireNonNull(getSocketFactory(credentialPath, password)),
+                    getX509TrustManager())
                 .retryOnConnectionFailure(true)
                 // 此处将hostnameVerifier
                 // 验证关闭掉,会使SSL的安全性降低,如果想要使用这个验证,请不要使用私签证书,注释掉下面这段代码,运行体验一下
@@ -2644,4 +2643,18 @@ public class ChinkOkHttpUtils {
         // SSLConnectionSocketFactory.BROWSER_COMPATIBLE_HOSTNAME_VERIFIER);
         return sslcontext.getSocketFactory();
     }
+
+    public static X509TrustManager getX509TrustManager() throws NoSuchAlgorithmException, KeyStoreException {
+        X509TrustManager trustManager = null;
+        TrustManagerFactory trustManagerFactory =
+            TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());
+        trustManagerFactory.init((KeyStore)null);
+        TrustManager[] trustManagers = trustManagerFactory.getTrustManagers();
+        if (trustManagers.length != 1 || !(trustManagers[0] instanceof X509TrustManager)) {
+            throw new IllegalStateException("Unexpected default trust managers:" + Arrays.toString(trustManagers));
+        }
+        trustManager = (X509TrustManager)trustManagers[0];
+        return trustManager;
+    }
+
 }
