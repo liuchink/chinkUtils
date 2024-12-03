@@ -1,10 +1,11 @@
 package com.liuchink.chinkutils.aliyun.dypns;
 
+import com.aliyun.dypnsapi20170525.models.GetMobileRequest;
 import com.aliyun.dypnsapi20170525.models.GetMobileResponse;
+import com.aliyun.dypnsapi20170525.models.VerifyMobileRequest;
 import com.aliyun.dypnsapi20170525.models.VerifyMobileResponse;
+import com.aliyun.teautil.models.RuntimeOptions;
 import com.liuchink.chinkutils.aliyun.AliyunClient;
-import com.liuchink.chinkutils.aliyun.dypns.bean.AliyunDypnsGetMobileReq;
-import com.liuchink.chinkutils.aliyun.dypns.bean.AliyunDypnsVerifyMobileReq;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 
 import lombok.extern.slf4j.Slf4j;
@@ -29,21 +30,19 @@ public class ChinkAliyunDypnsUtils {
      *
      * 一键登录取号
      *
-     * @param aliyunDypnsGetMobileReq aliyunDypnsGetMobileReq
+     * @param getMobileRequest getMobileRequest
+     * @param runtimeOptions runtimeOptions
      *
      * @return com.aliyuncs.dysmsapi.model.v20170525.SendSmsResponse
      * @author liugang
      * @since 2023/7/6 16:23
      */
-    public GetMobileResponse getMobile(AliyunDypnsGetMobileReq aliyunDypnsGetMobileReq) throws Exception {
+    public GetMobileResponse getMobile(GetMobileRequest getMobileRequest, RuntimeOptions runtimeOptions)
+        throws Exception {
         AliyunClient aliyunClient = new AliyunClient(accessKeyId, accessKeySecret);
-        com.aliyun.dypnsapi20170525.models.GetMobileRequest getMobileRequest =
-            new com.aliyun.dypnsapi20170525.models.GetMobileRequest()
-                .setAccessToken(aliyunDypnsGetMobileReq.getAccessToken()).setOutId(aliyunDypnsGetMobileReq.getOutId());
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        log.debug("阿里云-一键登录取号-请求报文：{}", ChinkFastJson2Utils.toJsonString(aliyunDypnsGetMobileReq));
+        log.debug("阿里云-一键登录取号-请求报文：{}", ChinkFastJson2Utils.toJsonString(getMobileRequest));
         GetMobileResponse getMobileResponse =
-            aliyunClient.getDypnsapi20170525Client().getMobileWithOptions(getMobileRequest, runtime);
+            aliyunClient.getDypnsapi20170525Client().getMobileWithOptions(getMobileRequest, runtimeOptions);
         log.debug("阿里云-一键登录取号-应答报文：{}", ChinkFastJson2Utils.toJsonString(getMobileResponse));
         return getMobileResponse;
     }
@@ -52,23 +51,19 @@ public class ChinkAliyunDypnsUtils {
      *
      * 本机号码校验认证
      *
-     * @param aliyunDypnsVerifyMobileReq aliyunDypnsVerifyMobileReq
+     * @param verifyMobileRequest verifyMobileRequest
+     * @param runtimeOptions runtimeOptions
      *
      * @return com.aliyuncs.dysmsapi.model.v20170525.SendSmsResponse
      * @author liugang
      * @since 2023/7/6 16:23
      */
-    public VerifyMobileResponse verifyMobile(AliyunDypnsVerifyMobileReq aliyunDypnsVerifyMobileReq) throws Exception {
+    public VerifyMobileResponse verifyMobile(VerifyMobileRequest verifyMobileRequest, RuntimeOptions runtimeOptions)
+        throws Exception {
         AliyunClient aliyunClient = new AliyunClient(accessKeyId, accessKeySecret);
-        com.aliyun.dypnsapi20170525.models.VerifyMobileRequest verifyMobileRequest =
-            new com.aliyun.dypnsapi20170525.models.VerifyMobileRequest()
-                .setAccessCode(aliyunDypnsVerifyMobileReq.getAccessCode())
-                .setPhoneNumber(aliyunDypnsVerifyMobileReq.getPhoneNumber())
-                .setOutId(aliyunDypnsVerifyMobileReq.getOutId());
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        log.debug("阿里云-本机号码校验认证-请求报文：{}", ChinkFastJson2Utils.toJsonString(aliyunDypnsVerifyMobileReq));
+        log.debug("阿里云-本机号码校验认证-请求报文：{}", ChinkFastJson2Utils.toJsonString(verifyMobileRequest));
         VerifyMobileResponse verifyMobileResponse =
-            aliyunClient.getDypnsapi20170525Client().verifyMobileWithOptions(verifyMobileRequest, runtime);
+            aliyunClient.getDypnsapi20170525Client().verifyMobileWithOptions(verifyMobileRequest, runtimeOptions);
         log.debug("阿里云-本机号码校验认证-应答报文：{}", ChinkFastJson2Utils.toJsonString(verifyMobileResponse));
         return verifyMobileResponse;
     }
