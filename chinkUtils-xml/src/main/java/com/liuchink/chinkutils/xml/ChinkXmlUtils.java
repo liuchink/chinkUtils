@@ -36,213 +36,204 @@ import com.thoughtworks.xstream.security.AnyTypePermission;
  * @since 2019/7/11 15:36
  */
 public class ChinkXmlUtils {
-	private ChinkXmlUtils() {
+    private ChinkXmlUtils() {
 
-	}
+    }
 
-	/**
-	 * Xml转Map
-	 *
-	 * @param xml
-	 *            xml
-	 * @return 转换后的map
-	 * @throws ParserConfigurationException
-	 *             ParserConfigurationException
-	 * @throws IOException
-	 *             IOException
-	 * @throws SAXException
-	 *             SAXException
-	 * @author liugang
-	 * @since 2017-09-01 16:56
-	 */
+    /**
+     * Xml转Map
+     *
+     * @param xml xml
+     * @return 转换后的map
+     * @throws ParserConfigurationException ParserConfigurationException
+     * @throws IOException IOException
+     * @throws SAXException SAXException
+     * @author liugang
+     * @since 2017-09-01 16:56
+     */
 
-	public static Map<String, String> simpleXmlToMap(String xml)
-			throws ParserConfigurationException, IOException, SAXException {
-		Map<String, String> data = new TreeMap<>();
-		DocumentBuilderFactory documentBuilderFactory = DocumentBuilderFactory
-				.newInstance();
-		DocumentBuilder documentBuilder = documentBuilderFactory
-				.newDocumentBuilder();
-		InputStream stream = new ByteArrayInputStream(
-				xml.getBytes(StandardCharsets.UTF_8));
-		org.w3c.dom.Document doc = documentBuilder.parse(stream);
-		doc.getDocumentElement().normalize();
-		NodeList nodeList = doc.getDocumentElement().getChildNodes();
-		for (int idx = 0; idx < nodeList.getLength(); ++idx) {
-			Node node = nodeList.item(idx);
-			if (node.getNodeType() == Node.ELEMENT_NODE) {
-				org.w3c.dom.Element element = (org.w3c.dom.Element) node;
-				data.put(element.getNodeName(), element.getTextContent());
-			}
-		}
-		stream.close();
-		return data;
-	}
+    public static Map<String, String> simpleXmlToMap(String xml)
+        throws ParserConfigurationException, IOException, SAXException {
+        Map<String, String> data = new TreeMap<>();
+        DocumentBuilderFactory documentBuilderFactory = DocumentBuilderFactory.newInstance();
+        DocumentBuilder documentBuilder = documentBuilderFactory.newDocumentBuilder();
+        InputStream stream = new ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8));
+        org.w3c.dom.Document doc = documentBuilder.parse(stream);
+        doc.getDocumentElement().normalize();
+        NodeList nodeList = doc.getDocumentElement().getChildNodes();
+        for (int idx = 0; idx < nodeList.getLength(); ++idx) {
+            Node node = nodeList.item(idx);
+            if (node.getNodeType() == Node.ELEMENT_NODE) {
+                org.w3c.dom.Element element = (org.w3c.dom.Element)node;
+                data.put(element.getNodeName(), element.getTextContent());
+            }
+        }
+        stream.close();
+        return data;
+    }
 
-	/**
-	 * Xml转Map
-	 *
-	 * @param xml
-	 *            xml
-	 * @return 转换后的map
-	 * @throws DocumentException
-	 *             DocumentException
-	 * @throws IOException
-	 *             IOException
-	 * @author liugang
-	 * @since 2017-09-01 16:56
-	 */
+    /**
+     * Xml转Map
+     *
+     * @param xml xml
+     * @return 转换后的map
+     * @throws DocumentException DocumentException
+     * @throws IOException IOException
+     * @author liugang
+     * @since 2017-09-01 16:56
+     */
 
-	public static Map<String, String> simpleXmlToMap(InputStream xml)
-			throws IOException, DocumentException {
-		Map<String, String> params = new TreeMap<>();
-		BufferedReader reader = new BufferedReader(new InputStreamReader(xml));
-		StringBuilder sb = new StringBuilder();
-		String line;
-		while ((line = reader.readLine()) != null) {
-			sb.append(line);
-		}
-		if (StringUtils.isNotBlank(sb.toString())) {
-			Document doc = DocumentHelper.parseText(sb.toString());
-			Element root = doc.getRootElement();
-			for (Iterator iterator = root.elementIterator(); iterator
-					.hasNext();) {
-				Element e = (Element) iterator.next();
-				params.put(e.getName(), e.getText());
-			}
-		}
-		return params;
-	}
+    public static Map<String, String> simpleXmlToMap(InputStream xml) throws IOException, DocumentException {
+        Map<String, String> params = new TreeMap<>();
+        BufferedReader reader = new BufferedReader(new InputStreamReader(xml));
+        StringBuilder sb = new StringBuilder();
+        String line;
+        while ((line = reader.readLine()) != null) {
+            sb.append(line);
+        }
+        if (StringUtils.isNotBlank(sb.toString())) {
+            Document doc = DocumentHelper.parseText(sb.toString());
+            Element root = doc.getRootElement();
+            for (Iterator iterator = root.elementIterator(); iterator.hasNext();) {
+                Element e = (Element)iterator.next();
+                params.put(e.getName(), e.getText());
+            }
+        }
+        return params;
+    }
 
-	/**
-	 * Map转换Xml
-	 *
-	 * @param map
-	 *            map
-	 * @return java.lang.String
-	 * @author liugang
-	 * @since 2017-09-07 9:34
-	 */
+    /**
+     * Map转换Xml
+     *
+     * @param map map
+     * @return java.lang.String
+     * @author liugang
+     * @since 2017-09-07 9:34
+     */
 
-	public static String simpleMapToXml(Map<String, String> map) {
-		StringBuilder builder = new StringBuilder();
-		builder.append("<?xml version='1.0' encoding='UTF-8'?>");
-		for (Map.Entry<String, String> entry : map.entrySet()) {
-			if (StringUtils.isNotBlank(entry.getValue())) {
-				builder.append("<").append(entry.getKey()).append(">")
-						.append("<![CDATA[").append(entry.getValue())
-						.append("]]>").append("</").append(entry.getKey())
-						.append(">");
-			}
-		}
-		builder.append("</xml>");
-		return builder.toString();
-	}
+    public static String simpleMapToXml(Map<String, String> map) {
+        StringBuilder builder = new StringBuilder();
+        builder.append("<?xml version='1.0' encoding='UTF-8'?>");
+        for (Map.Entry<String, String> entry : map.entrySet()) {
+            if (StringUtils.isNotBlank(entry.getValue())) {
+                builder.append("<").append(entry.getKey()).append(">").append("<![CDATA[").append(entry.getValue())
+                    .append("]]>").append("</").append(entry.getKey()).append(">");
+            }
+        }
+        builder.append("</xml>");
+        return builder.toString();
+    }
 
-	/**
-	 * 对象转xml
-	 *
-	 * @param toXmlBean
-	 *            toXmlBean
-	 * @param father
-	 *            father
-	 * @return java.lang.String
-	 * @author liugang
-	 * @since 2019/9/9 14:52
-	 */
-	public static String beanToXml(String father, Object toXmlBean) {
-		XStream xStream = new XStream(new XppDriver(new NoNameCoder()) {
-			@Override
-			public HierarchicalStreamWriter createWriter(Writer out) {
-				return new PrettyPrintWriter(out) {
-					boolean cdata = true;
+    /**
+     * 对象转xml
+     *
+     * @param toXmlBean toXmlBean
+     * @param father father
+     * @return java.lang.String
+     * @author liugang
+     * @since 2019/9/9 14:52
+     */
+    public static String beanToXml(String father, Object toXmlBean) {
+        XStream xStream = new XStream(new XppDriver(new NoNameCoder()) {
+            @Override
+            public HierarchicalStreamWriter createWriter(Writer out) {
+                return new PrettyPrintWriter(out) {
+                    boolean cdata = true;
 
-					@Override
-					public void startNode(String name, Class clazz) {
-						super.startNode(name, clazz);
-					}
+                    @Override
+                    public void startNode(String name, Class clazz) {
+                        super.startNode(name, clazz);
+                    }
 
-					@Override
-					public String encodeNode(String name) {
-						return name;
-					}
+                    @Override
+                    public String encodeNode(String name) {
+                        return name;
+                    }
 
-					@Override
-					protected void writeText(QuickWriter writer, String text) {
-						if (cdata) {
-							writer.write("<![CDATA[");
-							writer.write(text);
-							writer.write("]]>");
-						} else {
-							writer.write(text);
-						}
-					}
-				};
-			}
-		});
-		// xStream.processAnnotations(new Class[] { toXmlBean.getClass() });
-		xStream.autodetectAnnotations(true);
-		if (StringUtils.isNotBlank(father)) {
-			xStream.alias(father, toXmlBean.getClass());
-		}
-		return xStream.toXML(toXmlBean);
-	}
+                    @Override
+                    protected void writeText(QuickWriter writer, String text) {
+                        if (cdata) {
+                            writer.write("<![CDATA[");
+                            writer.write(text);
+                            writer.write("]]>");
+                        } else {
+                            writer.write(text);
+                        }
+                    }
+                };
+            }
+        });
+        // xStream.processAnnotations(new Class[] { toXmlBean.getClass() });
+        xStream.autodetectAnnotations(true);
+        if (StringUtils.isNotBlank(father)) {
+            xStream.alias(father, toXmlBean.getClass());
+        }
+        return xStream.toXML(toXmlBean);
+    }
 
-	/**
-	 * 对象转xml
-	 *
-	 * @param toXmlBean
-	 *            toXmlBean
-	 * @return java.lang.String
-	 * @author liugang
-	 * @since 2019/4/16 21:43
-	 */
-	public static String beanToXml(Object toXmlBean) {
-		return beanToXml("xml", toXmlBean);
-	}
+    /**
+     * 对象转xml
+     *
+     * @param toXmlBean toXmlBean
+     * @return java.lang.String
+     * @author liugang
+     * @since 2019/4/16 21:43
+     */
+    public static String beanToXml(Object toXmlBean) {
+        return beanToXml("xml", toXmlBean);
+    }
 
-	/**
-	 * 对象转xml
-	 *
-	 * @param xml
-	 *            xml
-	 * @param <T>
-	 *            clazz
-	 * @return T
-	 * @author liugang
-	 * @since 2019/4/16 21:43
-	 */
-	public static <T> T xmlToBean(String xml, Class<T> clazz) {
-		XStream xStream = new XStream(new DomDriver("UTF-8")) {
-			/**
-			 * 忽略xml中多余字段
-			 */
-			@Override
-			protected MapperWrapper wrapMapper(MapperWrapper next) {
-				return new MapperWrapper(next) {
-					@SuppressWarnings("rawtypes")
-					@Override
-					public boolean shouldSerializeMember(Class definedIn,
-							String fieldName) {
-						if (definedIn == Object.class) {
-							return false;
-						}
-						return super.shouldSerializeMember(definedIn,
-								fieldName);
-					}
-				};
-			}
-		};
+    /**
+     * 对象转xml
+     *
+     * @param xml xml
+     * @param <T> clazz
+     * @return T
+     * @author liugang
+     * @since 2019/4/16 21:43
+     */
+    public static <T> T xmlToBean(String xml, Class<T> clazz) {
+        return xmlToBean("xml", xml, clazz);
+    }
 
-		// 设置默认的安全校验
-		XStream.setupDefaultSecurity(xStream);
-		// 使用本地的类加载器
-		xStream.setClassLoader(ChinkXmlUtils.class.getClassLoader());
-		// 允许所有的类进行转换
-		xStream.addPermission(AnyTypePermission.ANY);
-		xStream.processAnnotations(clazz);
-		xStream.alias("xml", clazz);
-		Object object = xStream.fromXML(xml);
-		return clazz.cast(object);
-	}
+    /**
+     * 对象转xml
+     *
+     * @param xml xml
+     * @param <T> clazz
+     * @return T
+     * @author liugang
+     * @since 2019/4/16 21:43
+     */
+    public static <T> T xmlToBean(String father, String xml, Class<T> clazz) {
+        XStream xStream = new XStream(new DomDriver("UTF-8")) {
+            /**
+             * 忽略xml中多余字段
+             */
+            @Override
+            protected MapperWrapper wrapMapper(MapperWrapper next) {
+                return new MapperWrapper(next) {
+                    @SuppressWarnings("rawtypes")
+                    @Override
+                    public boolean shouldSerializeMember(Class definedIn, String fieldName) {
+                        if (definedIn == Object.class) {
+                            return false;
+                        }
+                        return super.shouldSerializeMember(definedIn, fieldName);
+                    }
+                };
+            }
+        };
+
+        // 设置默认的安全校验
+        XStream.setupDefaultSecurity(xStream);
+        // 使用本地的类加载器
+        xStream.setClassLoader(ChinkXmlUtils.class.getClassLoader());
+        // 允许所有的类进行转换
+        xStream.addPermission(AnyTypePermission.ANY);
+        xStream.processAnnotations(clazz);
+        xStream.alias(father, clazz);
+        Object object = xStream.fromXML(xml);
+        return clazz.cast(object);
+    }
 }
