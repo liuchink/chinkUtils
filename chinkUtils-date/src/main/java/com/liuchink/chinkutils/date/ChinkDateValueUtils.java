@@ -909,6 +909,45 @@ public class ChinkDateValueUtils {
         return getStartDayOfMonth(new Date());
     }
 
+    public static DateTime getStartDayOfQuarter() {
+        return getStartDayOfQuarter(new Date());
+    }
+
+    public static DateTime getStartDayOfQuarter(Date date) {
+        DateTime dateTime = new DateTime(date);
+        int month = dateTime.getMonthOfYear();
+        if (month >= 1 && month <= 3) {
+            return getStartDayOfYear();
+        } else if (month >= 4 && month <= 6) {
+            return getStartDayOfYear().plusMonths(3);
+        } else if (month >= 7 && month <= 9) {
+            return getStartDayOfYear().plusMonths(6);
+        } else if (month >= 10 && month <= 12) {
+            return getStartDayOfYear().plusMonths(9);
+        }
+        return getNowDateTime().toDateTime();
+    }
+
+    public static DateTime getStartDayOfQuarter(String date, String dateFormat) {
+        DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
+        final DateTime dateTime = new DateTime(dateTimeFormatter.parseDateTime(date));
+        final int month = dateTime.getMonthOfYear();
+        if (month >= 1 && month <= 3) {
+            return getStartDayOfYear();
+        } else if (month >= 4 && month <= 6) {
+            return getStartDayOfYear().plusMonths(3);
+        } else if (month >= 7 && month <= 9) {
+            return getStartDayOfYear().plusMonths(6);
+        } else if (month >= 10 && month <= 12) {
+            return getStartDayOfYear().plusMonths(9);
+        }
+        return getNowDateTime().toDateTime();
+    }
+
+    public static DateTime getStartDayOfQuarter(String date) {
+        return getStartDayOfQuarter(date, ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS);
+    }
+
     /**
      * 返回给定日期的星期第一天
      *
@@ -1203,6 +1242,45 @@ public class ChinkDateValueUtils {
      */
     public static DateTime getEndTimeOfDay() {
         return getEndTimeOfDay(new Date());
+    }
+
+    public static DateTime getEndDayOfQuarter() {
+        return getEndDayOfQuarter(new Date());
+    }
+
+    public static DateTime getEndDayOfQuarter(Date date) {
+        DateTime dateTime = new DateTime(date);
+        int month = dateTime.getMonthOfYear();
+        if (month >= 1 && month <= 3) {
+            return getEndDayOfYear().plusMonths(-9);
+        } else if (month >= 4 && month <= 6) {
+            return getEndDayOfYear().plusMonths(-6);
+        } else if (month >= 7 && month <= 9) {
+            return getEndDayOfYear().plusMonths(-7);
+        } else if (month >= 10 && month <= 12) {
+            return getEndDayOfYear();
+        }
+        return getNowDateTime().toDateTime();
+    }
+
+    public static DateTime getEndDayOfQuarter(String date, String dateFormat) {
+        DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
+        final DateTime dateTime = new DateTime(dateTimeFormatter.parseDateTime(date));
+        final int month = dateTime.getMonthOfYear();
+        if (month >= 1 && month <= 3) {
+            return getEndDayOfYear().plusMonths(-9);
+        } else if (month >= 4 && month <= 6) {
+            return getEndDayOfYear().plusMonths(-6);
+        } else if (month >= 7 && month <= 9) {
+            return getEndDayOfYear().plusMonths(-7);
+        } else if (month >= 10 && month <= 12) {
+            return getEndDayOfYear();
+        }
+        return getNowDateTime().toDateTime();
+    }
+
+    public static DateTime getEndDayOfQuarter(String date) {
+        return getEndDayOfQuarter(date, ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS);
     }
 
     /**
