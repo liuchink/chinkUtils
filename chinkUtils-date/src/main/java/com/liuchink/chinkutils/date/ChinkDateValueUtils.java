@@ -687,8 +687,9 @@ public class ChinkDateValueUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
-    public static LocalDateTime getNowDateTime() {
-        return LocalDateTime.now();
+
+    public static DateTime getNowDateTime() {
+        return new DateTime();
     }
 
     /**
