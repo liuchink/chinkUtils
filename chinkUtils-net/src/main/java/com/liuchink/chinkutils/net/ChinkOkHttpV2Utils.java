@@ -673,6 +673,71 @@ public class ChinkOkHttpV2Utils {
         return client.newCall(request).execute();
     }
 
+    /**
+     * 以POST方式请求URL地址
+     *
+     * @param url url
+     * @param postBody postBody
+     * @param header header
+     * @param mediaType mediaType
+     * @throws NoSuchAlgorithmException NoSuchAlgorithmException
+     * @throws IOException IOException
+     * @throws KeyManagementException KeyManagementException
+     * @return com.liuchink.chinkutils.net.bean.HttpResponse
+     * @author liugang
+     * @since 2020/10/27 16:08
+     */
+    public HttpResponse doHttpPostReturnBodyByte(String url, String postBody, MediaType mediaType,
+        Map<String, String> header) throws IOException, NoSuchAlgorithmException, KeyManagementException {
+        Response response = sendPostRequest(url, postBody, header, mediaType);
+        return responseResultByByte(response);
+    }
+
+    /**
+     * 以POST方式请求URL地址
+     *
+     * @param url url
+     * @param postBody postBody
+     * @throws NoSuchAlgorithmException NoSuchAlgorithmException
+     * @throws IOException IOException
+     * @throws KeyManagementException KeyManagementException
+     * @return com.liuchink.chinkutils.net.bean.HttpResponse
+     * @author liugang
+     * @since 2020/10/27 16:08
+     */
+    public HttpResponse doHttpPostReturnBodyByte(String url, String postBody)
+        throws IOException, NoSuchAlgorithmException, KeyManagementException {
+        Response response = sendPostRequest(url, postBody, null, ChinkHttpMediaType.APPLICATION_JSON);
+        return responseResultByByte(response);
+    }
+
+    /**
+     * 请求结果
+     *
+     * @param response response
+     * @throws IOException IOException
+     * @return byte[]
+     * @author liugang
+     * @since 2020/10/27 16:08 2019/7/10 9:44
+     */
+    private static HttpResponse responseResultByByte(Response response) throws IOException {
+        HttpResponse httpResponse = new HttpResponse();
+        if (response != null) {
+            httpResponse.getStatus().setCode(response.code());
+            httpResponse.getStatus().setMessage(response.message());
+            httpResponse.getStatus().setHeaders(response.headers());
+            ResponseBody responseBody = response.body();
+            if (responseBody != null) {
+                httpResponse.getResult().setBodyByte(responseBody.bytes());
+            }
+            if (response.body() != null) {
+                response.body().close();
+            }
+            response.close();
+        }
+        return httpResponse;
+    }
+
     // ----------------------------------------------------------------------------------------
     /**
      * 请求结果
