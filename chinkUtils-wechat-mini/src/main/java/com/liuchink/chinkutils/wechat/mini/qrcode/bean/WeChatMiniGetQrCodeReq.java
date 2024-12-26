@@ -18,18 +18,18 @@ import lombok.ToString;
 @ToString(callSuper = true)
 public class WeChatMiniGetQrCodeReq {
 
-	public WeChatMiniGetQrCodeReq() {
-		this.lineColor = Maps.newHashMap();
-	}
+    public WeChatMiniGetQrCodeReq() {
+        this.lineColor = Maps.newHashMap();
+    }
 
-	@JSONField(name = "path")
-	private String path;
-	@JSONField(name = "width")
-	private Integer width;
-	@JSONField(name = "auto_color")
-	private Boolean autoColor;
-	@JSONField(name = "line_color")
-	private Map<String, Integer> lineColor;
-	@JSONField(name = "is_hyaline")
-	private Boolean isHyaline;
+    @JSONField(name = "path")
+    private String path;
+    @JSONField(name = "width")
+    private Integer width = 430;
+    @JSONField(name = "auto_color")
+    private Boolean autoColor = false;
+    @JSONField(name = "line_color")
+    private Map<String, Integer> lineColor;
+    @JSONField(name = "is_hyaline")
+    private Boolean isHyaline = false;
 }

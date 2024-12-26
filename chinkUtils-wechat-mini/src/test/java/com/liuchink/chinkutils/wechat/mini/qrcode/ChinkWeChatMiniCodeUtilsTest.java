@@ -6,8 +6,9 @@ import java.security.NoSuchAlgorithmException;
 
 import org.junit.Test;
 
-import com.liuchink.chinkutils.wechat.mini.qrcode.bean.WeChatMiniGetQrCodeReq;
-import com.liuchink.chinkutils.wechat.mini.qrcode.bean.WeChatMiniGetQrCodeResp;
+import com.liuchink.chinkutils.wechat.mini.qrcode.bean.WeChatMiniGetUnlimitedQrCodeReq;
+import com.liuchink.chinkutils.wechat.mini.qrcode.bean.WeChatMiniGetUnlimitedQrCodeResp;
+import com.liuchink.chinkutils.wechat.mini.security.ChinkWeChatMiniAccessTokenUtilsTest;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -17,16 +18,14 @@ import lombok.extern.slf4j.Slf4j;
  */
 @Slf4j
 public class ChinkWeChatMiniCodeUtilsTest {
-	private static final String accessToken = "63_J3pCPOgQWg2DHUsAIALNa0Mzhw369jpXbPKnsOvyTsAECsXmFKH1yyF2vANyxymSCb3cyWwogFcmyj6KvbMwIMabaMHupQyY5L5ZBgA5ai03OZVLRgMp0ft4LZkUEZbAHAXHC";
 
-	@Test
-	public void getQrCode() throws NoSuchAlgorithmException, IOException,
-			KeyManagementException {
-		WeChatMiniGetQrCodeReq getQrCodeReq = new WeChatMiniGetQrCodeReq();
-		getQrCodeReq.setPath("/page/info");
-		getQrCodeReq.setWidth(100);
-		final WeChatMiniGetQrCodeResp getQrCodeResp = ChinkWeChatMiniQrCodeUtils
-				.getQrCode(accessToken, getQrCodeReq);
-		log.info("getQRCode:{}", getQrCodeResp);
-	}
+    @Test
+    public void test1() throws NoSuchAlgorithmException, IOException, KeyManagementException {
+        WeChatMiniGetUnlimitedQrCodeReq weChatMiniGetUnlimitedQrCodeReq = new WeChatMiniGetUnlimitedQrCodeReq();
+        weChatMiniGetUnlimitedQrCodeReq.setPath("pages/index/index");
+        weChatMiniGetUnlimitedQrCodeReq.setScene("12345");
+        final WeChatMiniGetUnlimitedQrCodeResp weChatMiniGetUnlimitedQrCodeResp = ChinkWeChatMiniQrCodeUtils
+            .getUnlimitedQrCode(ChinkWeChatMiniAccessTokenUtilsTest.accessToken, weChatMiniGetUnlimitedQrCodeReq);
+        log.info("weChatMiniGetUnlimitedQrCodeResp:{}", weChatMiniGetUnlimitedQrCodeResp);
+    }
 }
