@@ -43,13 +43,15 @@ public final class ChinkWeChatJsApiPayCallBackUtils {
             List<Integer> listCouponFee = Lists.newArrayList();
             Document document = DocumentHelper.parseText(xml);
             Element root = document.getRootElement();
-            for (int i = 0; i < weChatJsApiCallBackResult.getCouponCount(); i++) {
-                Element couponType = root.element("coupon_type_" + i);
-                Element couponId = root.element("coupon_id_" + i);
-                Element couponFee = root.element("coupon_fee_" + i);
-                listCouponType.add(couponType.getStringValue());
-                listCouponId.add(couponId.getStringValue());
-                listCouponFee.add(Convert.toInt(couponFee.getStringValue()));
+            if (weChatJsApiCallBackResult.getCouponCount() != null) {
+                for (int i = 0; i < weChatJsApiCallBackResult.getCouponCount(); i++) {
+                    Element couponType = root.element("coupon_type_" + i);
+                    Element couponId = root.element("coupon_id_" + i);
+                    Element couponFee = root.element("coupon_fee_" + i);
+                    listCouponType.add(couponType.getStringValue());
+                    listCouponId.add(couponId.getStringValue());
+                    listCouponFee.add(Convert.toInt(couponFee.getStringValue()));
+                }
             }
             weChatJsApiCallBackResult.setListCouponFee(listCouponFee);
             weChatJsApiCallBackResult.setListCouponType(listCouponType);
