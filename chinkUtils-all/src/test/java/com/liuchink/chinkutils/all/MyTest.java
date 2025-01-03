@@ -5,6 +5,8 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
+import java.security.PrivateKey;
+import java.security.PublicKey;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -25,10 +27,13 @@ import com.liuchink.chinkutils.net.ChinkOkHttpV2Utils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
 import com.liuchink.chinkutils.random.ChinkIdGenerateUtils;
 import com.liuchink.chinkutils.string.ChinkHashUtils;
+import com.wechat.pay.java.core.util.PemUtil;
 
 import cn.hutool.core.img.ImgUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.RandomUtil;
+import cn.hutool.crypto.asymmetric.KeyType;
+import cn.hutool.crypto.asymmetric.RSA;
 import cn.hutool.crypto.symmetric.SymmetricAlgorithm;
 import cn.hutool.crypto.symmetric.SymmetricCrypto;
 import lombok.extern.slf4j.Slf4j;
@@ -150,5 +155,22 @@ public class MyTest {
     public void test13() {
         String data1 = "2024";
         log.info("{}", ChinkDateValueUtils.getDayOfYearMaxVaule(data1, ChinkDateFormatUtils.DATEFORMAT_YYYY));
+    }
+
+    @Test
+    public void test14() {
+        final PrivateKey privateKey = PemUtil.loadPrivateKeyFromPath("c:\\apiclient_key.pem");
+        final PublicKey publicKey = PemUtil.loadPublicKeyFromPath("c:\\apiclient_cert.pem");
+        RSA rsa = new RSA("RSA");
+        rsa.setPublicKey(publicKey);
+        rsa.setPrivateKey(privateKey);
+        String a = "wxdce7996323956160\\n";
+        String b = "1723691310813\\n";
+        String c = "ff6ow9e1smvq3hg5qotr5m9q896i6nb7\\n";
+        String d = "wx15110833050799e86af8a2989edddf0001\\n";
+        String e = a + b + c + d;
+        System.out.println(e);
+        final String s = rsa.encryptBase64(e, KeyType.PrivateKey);
+        System.out.println(s);
     }
 }
