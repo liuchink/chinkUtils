@@ -55,13 +55,13 @@ public class ChinkWeChatJsApiUnifiedorderV3UtilsTest {
     @Test
     public void queryOrder() throws IOException {
         Config config =
-            new RSAAutoCertificateConfig.Builder().merchantId("1409779902").privateKeyFromPath("c://apiclient_key.pem")
-                .merchantSerialNumber("2FAD41A0A5EA472F6E9A2DF510DA7F4BAA23DD53")
-                .apiV3Key("my888888888888888888888888888888").build();
+            new RSAAutoCertificateConfig.Builder().merchantId("1703918086").privateKeyFromPath("c://apiclient_key.pem")
+                .merchantSerialNumber("7EED161E0933E50457BD43DEF2A49CCE07AFCD7F")
+                .apiV3Key("PuJiHuaTang202588888888888888888").build();
         JsapiServiceExtension service = new JsapiServiceExtension.Builder().config(config).build();
         QueryOrderByOutTradeNoRequest queryRequest = new QueryOrderByOutTradeNoRequest();
-        queryRequest.setMchid("1409779902");
-        queryRequest.setOutTradeNo("44747821161095172");
+        queryRequest.setMchid("1703918086");
+        queryRequest.setOutTradeNo("4200002556202501060677985103");
 
         try {
             Transaction result = service.queryOrderByOutTradeNo(queryRequest);
