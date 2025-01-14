@@ -9,6 +9,7 @@ import com.wechat.pay.java.service.payments.model.Transaction;
 import com.wechat.pay.java.service.refund.RefundService;
 
 import com.wechat.pay.java.service.refund.model.CreateRequest;
+import com.wechat.pay.java.service.refund.model.QueryByOutRefundNoRequest;
 import com.wechat.pay.java.service.refund.model.Refund;
 import lombok.extern.slf4j.Slf4j;
 
@@ -17,7 +18,7 @@ import lombok.extern.slf4j.Slf4j;
  * @since 2025/1/13 16:11
  */
 @Slf4j
-public class ChinkWechatPayV3Utils {
+public class ChinkWechatMiniPayV3Utils {
 
     /**
      * 小程序下单
@@ -42,6 +43,10 @@ public class ChinkWechatPayV3Utils {
             log.debug("wechat_pay_v3_prepayWithRequestPayment_response:{}", exception);
             resp.setErrorCode(exception.getErrorCode());
             resp.setErrorMessage(exception.getErrorMessage());
+        } catch (Exception exception) {
+            log.error("{}", exception.getMessage(), exception);
+            resp.setErrorCode("500");
+            resp.setErrorMessage(exception.getMessage());
         }
         return resp;
     }
@@ -69,6 +74,10 @@ public class ChinkWechatPayV3Utils {
             log.debug("wechat_pay_v3_queryOrderByOutTradeNo_response:{}", exception);
             resp.setErrorCode(exception.getErrorCode());
             resp.setErrorMessage(exception.getErrorMessage());
+        } catch (Exception exception) {
+            log.error("{}", exception.getMessage(), exception);
+            resp.setErrorCode("500");
+            resp.setErrorMessage(exception.getMessage());
         }
         return resp;
     }
@@ -95,6 +104,10 @@ public class ChinkWechatPayV3Utils {
             log.debug("wechat_pay_v3_queryOrderById_response:{}", exception);
             resp.setErrorCode(exception.getErrorCode());
             resp.setErrorMessage(exception.getErrorMessage());
+        } catch (Exception exception) {
+            log.error("{}", exception.getMessage(), exception);
+            resp.setErrorCode("500");
+            resp.setErrorMessage(exception.getMessage());
         }
         return resp;
     }
@@ -116,6 +129,8 @@ public class ChinkWechatPayV3Utils {
             jsapiServiceExtension.closeOrder(closeOrderRequest);
         } catch (ServiceException exception) {
             log.debug("wechat_pay_v3_closeOrder_response:{}", exception);
+        } catch (Exception exception) {
+            log.error("{}", exception.getMessage(), exception);
         }
     }
 
@@ -136,10 +151,45 @@ public class ChinkWechatPayV3Utils {
         try {
             final Refund refund = refundService.create(createRequest);
             resp.setResult(refund);
+            log.debug("wechat_pay_v3_refundCreate_response:{}", refund);
         } catch (ServiceException exception) {
-            log.debug("wechat_pay_v3_closeOrder_response:{}", exception);
+            log.debug("wechat_pay_v3_refundCreate_response:{}", exception);
             resp.setErrorCode(exception.getErrorCode());
             resp.setErrorMessage(exception.getErrorMessage());
+        } catch (Exception exception) {
+            log.error("{}", exception.getMessage(), exception);
+            resp.setErrorCode("500");
+            resp.setErrorMessage(exception.getMessage());
+        }
+        return resp;
+    }
+
+    /**
+     *
+     * 退款申请
+     *
+     * @param config config
+     * @param queryByOutRefundNoRequest createRequest
+     *
+     * @return com.liuchink.chinkutils.wechat.pay.v3.bean.WechatV3Resp<com.wechat.pay.java.service.refund.model.Refund>
+     * @author liugang
+     * @since 2025/1/13 17:19
+     */
+    public WechatV3Resp<Refund> queryByOutRefundNo(Config config, QueryByOutRefundNoRequest queryByOutRefundNoRequest) {
+        WechatV3Resp<Refund> resp = new WechatV3Resp<>();
+        RefundService refundService = new RefundService.Builder().config(config).build();
+        try {
+            final Refund refund = refundService.queryByOutRefundNo(queryByOutRefundNoRequest);
+            resp.setResult(refund);
+            log.debug("wechat_pay_v3_queryByOutRefundNoe_response:{}", refund);
+        } catch (ServiceException exception) {
+            log.debug("wechat_pay_v3_queryByOutRefundNo_response:{}", exception);
+            resp.setErrorCode(exception.getErrorCode());
+            resp.setErrorMessage(exception.getErrorMessage());
+        } catch (Exception exception) {
+            log.error("{}", exception.getMessage(), exception);
+            resp.setErrorCode("500");
+            resp.setErrorMessage(exception.getMessage());
         }
         return resp;
     }

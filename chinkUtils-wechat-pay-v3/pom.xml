@@ -11,5 +11,11 @@
 
     <artifactId>chinkUtils-wechat-pay-v3</artifactId>
 
-
+    <dependencies>
+        <dependency>
+            <groupId>com.github.liuchink.chinkutils</groupId>
+            <artifactId>chinkUtils-json</artifactId>
+            <version>${project.parent.version}</version>
+        </dependency>
+    </dependencies>
 </project>

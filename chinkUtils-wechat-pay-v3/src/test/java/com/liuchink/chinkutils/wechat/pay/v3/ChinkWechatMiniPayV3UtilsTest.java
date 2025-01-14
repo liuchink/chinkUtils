@@ -16,7 +16,7 @@ import lombok.extern.slf4j.Slf4j;
  * @since 2025/1/13 16:30
  */
 @Slf4j
-public class ChinkWechatPayV3UtilsTest {
+public class ChinkWechatMiniPayV3UtilsTest {
     String appId = "wxee63086ac09175f2";
     String merchantId = "1409779902";
     String keyPath = "c://apiclient_key.pem";
@@ -27,7 +27,7 @@ public class ChinkWechatPayV3UtilsTest {
 
     @Test
     public void test() {
-        ChinkWechatPayV3Utils chinkWechatPayV3Utils = new ChinkWechatPayV3Utils();
+        ChinkWechatMiniPayV3Utils chinkWechatMiniPayV3Utils = new ChinkWechatMiniPayV3Utils();
         PrepayRequest prepayRequest = new PrepayRequest();
         prepayRequest.setAppid(appId);
         prepayRequest.setMchid(merchantId);
@@ -42,7 +42,7 @@ public class ChinkWechatPayV3UtilsTest {
         payer.setOpenid("oyLKt4vKHBi19iwPcXL_KLuENkHg");
         prepayRequest.setPayer(payer);
         final WechatV3Resp<PrepayWithRequestPaymentResponse> prepayWithRequestPaymentResponseWechatV3Resp =
-            chinkWechatPayV3Utils.prepayWithRequestPayment(config, prepayRequest);
+            chinkWechatMiniPayV3Utils.prepayWithRequestPayment(config, prepayRequest);
         log.info("prepayWithRequestPaymentResponseWechatV3Resp:{}", prepayWithRequestPaymentResponseWechatV3Resp);
     }
 
@@ -51,9 +51,9 @@ public class ChinkWechatPayV3UtilsTest {
         QueryOrderByOutTradeNoRequest queryRequest = new QueryOrderByOutTradeNoRequest();
         queryRequest.setMchid(merchantId);
         queryRequest.setOutTradeNo("4200002556202501060677985103");
-        ChinkWechatPayV3Utils chinkWechatPayV3Utils = new ChinkWechatPayV3Utils();
+        ChinkWechatMiniPayV3Utils chinkWechatMiniPayV3Utils = new ChinkWechatMiniPayV3Utils();
         final WechatV3Resp<Transaction> transactionWechatV3Resp =
-            chinkWechatPayV3Utils.queryOrderByOutTradeNo(config, queryRequest);
+            chinkWechatMiniPayV3Utils.queryOrderByOutTradeNo(config, queryRequest);
         log.info("transactionWechatV3Resp:{}", transactionWechatV3Resp);
     }
 
@@ -62,7 +62,7 @@ public class ChinkWechatPayV3UtilsTest {
         CloseOrderRequest closeOrderRequest = new CloseOrderRequest();
         closeOrderRequest.setMchid(merchantId);
         closeOrderRequest.setOutTradeNo("4200002556202501060677985103");
-        ChinkWechatPayV3Utils chinkWechatPayV3Utils = new ChinkWechatPayV3Utils();
-        chinkWechatPayV3Utils.closeOrder(config, closeOrderRequest);
+        ChinkWechatMiniPayV3Utils chinkWechatMiniPayV3Utils = new ChinkWechatMiniPayV3Utils();
+        chinkWechatMiniPayV3Utils.closeOrder(config, closeOrderRequest);
     }
 }
