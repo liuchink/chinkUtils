@@ -22,8 +22,8 @@ public class ChinkWeChatMiniCodeUtilsTest {
     @Test
     public void test1() throws NoSuchAlgorithmException, IOException, KeyManagementException {
         WeChatMiniGetUnlimitedQrCodeReq weChatMiniGetUnlimitedQrCodeReq = new WeChatMiniGetUnlimitedQrCodeReq();
-        weChatMiniGetUnlimitedQrCodeReq.setPath("pages/index/index");
-        weChatMiniGetUnlimitedQrCodeReq.setScene("12345");
+        weChatMiniGetUnlimitedQrCodeReq.setPage("subpages/cart/detail");
+        weChatMiniGetUnlimitedQrCodeReq.setScene("56556919641833488");
         final WeChatMiniGetUnlimitedQrCodeResp weChatMiniGetUnlimitedQrCodeResp = ChinkWeChatMiniQrCodeUtils
             .getUnlimitedQrCode(ChinkWeChatMiniAccessTokenUtilsTest.accessToken, weChatMiniGetUnlimitedQrCodeReq);
         log.info("weChatMiniGetUnlimitedQrCodeResp:{}", weChatMiniGetUnlimitedQrCodeResp);

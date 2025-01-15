@@ -24,8 +24,8 @@ public class WeChatMiniGetUnlimitedQrCodeReq {
 
     @JSONField(name = "scene")
     private String scene;
-    @JSONField(name = "path")
-    private String path;
+    @JSONField(name = "page")
+    private String page;
     @JSONField(name = "check_path")
     private Boolean checkPath = true;
     @JSONField(name = "env_version")
