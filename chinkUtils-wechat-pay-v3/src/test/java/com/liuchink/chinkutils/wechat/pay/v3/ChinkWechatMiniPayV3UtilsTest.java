@@ -1,12 +1,12 @@
 package com.liuchink.chinkutils.wechat.pay.v3;
 
-import com.wechat.pay.java.service.payments.jsapi.model.*;
-import com.wechat.pay.java.service.payments.model.Transaction;
 import org.junit.Test;
 
-import com.liuchink.chinkutils.wechat.pay.v3.bean.WechatV3Resp;
+import com.liuchink.chinkutils.wechat.pay.v3.bean.WechatPayV3Resp;
 import com.wechat.pay.java.core.Config;
 import com.wechat.pay.java.core.RSAAutoCertificateConfig;
+import com.wechat.pay.java.service.payments.jsapi.model.*;
+import com.wechat.pay.java.service.payments.model.Transaction;
 
 import cn.hutool.core.util.IdUtil;
 import lombok.extern.slf4j.Slf4j;
@@ -41,7 +41,7 @@ public class ChinkWechatMiniPayV3UtilsTest {
         Payer payer = new Payer();
         payer.setOpenid("oyLKt4vKHBi19iwPcXL_KLuENkHg");
         prepayRequest.setPayer(payer);
-        final WechatV3Resp<PrepayWithRequestPaymentResponse> prepayWithRequestPaymentResponseWechatV3Resp =
+        final WechatPayV3Resp<PrepayWithRequestPaymentResponse> prepayWithRequestPaymentResponseWechatV3Resp =
             chinkWechatMiniPayV3Utils.prepayWithRequestPayment(config, prepayRequest);
         log.info("prepayWithRequestPaymentResponseWechatV3Resp:{}", prepayWithRequestPaymentResponseWechatV3Resp);
     }
@@ -52,7 +52,7 @@ public class ChinkWechatMiniPayV3UtilsTest {
         queryRequest.setMchid(merchantId);
         queryRequest.setOutTradeNo("4200002556202501060677985103");
         ChinkWechatMiniPayV3Utils chinkWechatMiniPayV3Utils = new ChinkWechatMiniPayV3Utils();
-        final WechatV3Resp<Transaction> transactionWechatV3Resp =
+        final WechatPayV3Resp<Transaction> transactionWechatV3Resp =
             chinkWechatMiniPayV3Utils.queryOrderByOutTradeNo(config, queryRequest);
         log.info("transactionWechatV3Resp:{}", transactionWechatV3Resp);
     }

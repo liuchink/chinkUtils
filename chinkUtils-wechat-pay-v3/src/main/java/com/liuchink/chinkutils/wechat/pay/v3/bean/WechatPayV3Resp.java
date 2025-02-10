@@ -7,14 +7,14 @@ import lombok.Data;
  * @since 2025/1/13 16:25
  */
 @Data
-public class WechatV3Resp<T> {
+public class WechatPayV3Resp<T> {
     private int httpStatusCode;
     private String responseBody;
     private String errorCode;
     private String errorMessage;
     private T result;
 
-    public WechatV3Resp() {
+    public WechatPayV3Resp() {
         this.errorCode = "0";
         this.errorMessage = "请求成功";
     }

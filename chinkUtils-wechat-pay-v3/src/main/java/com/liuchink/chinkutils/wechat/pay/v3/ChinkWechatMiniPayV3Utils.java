@@ -1,16 +1,16 @@
 package com.liuchink.chinkutils.wechat.pay.v3;
 
-import com.liuchink.chinkutils.wechat.pay.v3.bean.WechatV3Resp;
+import com.liuchink.chinkutils.wechat.pay.v3.bean.WechatPayV3Resp;
 import com.wechat.pay.java.core.Config;
 import com.wechat.pay.java.core.exception.ServiceException;
 import com.wechat.pay.java.service.payments.jsapi.JsapiServiceExtension;
 import com.wechat.pay.java.service.payments.jsapi.model.*;
 import com.wechat.pay.java.service.payments.model.Transaction;
 import com.wechat.pay.java.service.refund.RefundService;
-
 import com.wechat.pay.java.service.refund.model.CreateRequest;
 import com.wechat.pay.java.service.refund.model.QueryByOutRefundNoRequest;
 import com.wechat.pay.java.service.refund.model.Refund;
+
 import lombok.extern.slf4j.Slf4j;
 
 /**
@@ -30,9 +30,9 @@ public class ChinkWechatMiniPayV3Utils {
      * @author liugang
      * @since 2025/1/13 16:56
      */
-    public WechatV3Resp<PrepayWithRequestPaymentResponse> prepayWithRequestPayment(Config config,
-        PrepayRequest prepayRequest) {
-        WechatV3Resp<PrepayWithRequestPaymentResponse> resp = new WechatV3Resp<>();
+    public WechatPayV3Resp<PrepayWithRequestPaymentResponse> prepayWithRequestPayment(Config config,
+                                                                                      PrepayRequest prepayRequest) {
+        WechatPayV3Resp<PrepayWithRequestPaymentResponse> resp = new WechatPayV3Resp<>();
         JsapiServiceExtension jsapiServiceExtension = new JsapiServiceExtension.Builder().config(config).build();
         try {
             final PrepayWithRequestPaymentResponse prepayWithRequestPaymentResponse =
@@ -62,9 +62,9 @@ public class ChinkWechatMiniPayV3Utils {
      * @author liugang
      * @since 2025/1/13 16:56
      */
-    public WechatV3Resp<Transaction> queryOrderByOutTradeNo(Config config,
+    public WechatPayV3Resp<Transaction> queryOrderByOutTradeNo(Config config,
         QueryOrderByOutTradeNoRequest queryOrderByOutTradeNoRequest) {
-        WechatV3Resp<Transaction> resp = new WechatV3Resp<>();
+        WechatPayV3Resp<Transaction> resp = new WechatPayV3Resp<>();
         JsapiServiceExtension jsapiServiceExtension = new JsapiServiceExtension.Builder().config(config).build();
         try {
             final Transaction transaction = jsapiServiceExtension.queryOrderByOutTradeNo(queryOrderByOutTradeNoRequest);
@@ -93,8 +93,8 @@ public class ChinkWechatMiniPayV3Utils {
      * @author liugang
      * @since 2025/1/13 16:56
      */
-    public WechatV3Resp<Transaction> queryOrderById(Config config, QueryOrderByIdRequest queryOrderByIdRequest) {
-        WechatV3Resp<Transaction> resp = new WechatV3Resp<>();
+    public WechatPayV3Resp<Transaction> queryOrderById(Config config, QueryOrderByIdRequest queryOrderByIdRequest) {
+        WechatPayV3Resp<Transaction> resp = new WechatPayV3Resp<>();
         JsapiServiceExtension jsapiServiceExtension = new JsapiServiceExtension.Builder().config(config).build();
         try {
             final Transaction transaction = jsapiServiceExtension.queryOrderById(queryOrderByIdRequest);
@@ -145,8 +145,8 @@ public class ChinkWechatMiniPayV3Utils {
      * @author liugang
      * @since 2025/1/13 17:19
      */
-    public WechatV3Resp<Refund> refundCreate(Config config, CreateRequest createRequest) {
-        WechatV3Resp<Refund> resp = new WechatV3Resp<>();
+    public WechatPayV3Resp<Refund> refundCreate(Config config, CreateRequest createRequest) {
+        WechatPayV3Resp<Refund> resp = new WechatPayV3Resp<>();
         RefundService refundService = new RefundService.Builder().config(config).build();
         try {
             final Refund refund = refundService.create(createRequest);
@@ -166,7 +166,7 @@ public class ChinkWechatMiniPayV3Utils {
 
     /**
      *
-     * 退款申请
+     * 退款查询
      *
      * @param config config
      * @param queryByOutRefundNoRequest createRequest
@@ -175,8 +175,8 @@ public class ChinkWechatMiniPayV3Utils {
      * @author liugang
      * @since 2025/1/13 17:19
      */
-    public WechatV3Resp<Refund> queryByOutRefundNo(Config config, QueryByOutRefundNoRequest queryByOutRefundNoRequest) {
-        WechatV3Resp<Refund> resp = new WechatV3Resp<>();
+    public WechatPayV3Resp<Refund> queryByOutRefundNo(Config config, QueryByOutRefundNoRequest queryByOutRefundNoRequest) {
+        WechatPayV3Resp<Refund> resp = new WechatPayV3Resp<>();
         RefundService refundService = new RefundService.Builder().config(config).build();
         try {
             final Refund refund = refundService.queryByOutRefundNo(queryByOutRefundNoRequest);
