@@ -63,9 +63,9 @@ public class ChinkWeChatMiniAccessTokenUtils {
      * @author liugang
      * @since 2020/11/16 15:45
      */
-    public static WeChatAccessTokenResp createStableAccessToken(String appId, String appSecret,
-                                                                boolean forceRefresh) throws IOException, NoSuchAlgorithmException, KeyManagementException,
-        InstantiationException, IllegalAccessException {
+    public static WeChatAccessTokenResp createStableAccessToken(String appId, String appSecret, boolean forceRefresh)
+        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
+        IllegalAccessException {
         String url = "https://api.weixin.qq.com/cgi-bin/stable_token";
         Map<String, Object> map = Maps.newHashMap();
         map.put("grant_type", "client_credential");

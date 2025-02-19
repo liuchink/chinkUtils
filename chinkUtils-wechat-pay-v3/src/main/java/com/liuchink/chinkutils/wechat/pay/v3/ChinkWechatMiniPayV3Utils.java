@@ -31,7 +31,7 @@ public class ChinkWechatMiniPayV3Utils {
      * @since 2025/1/13 16:56
      */
     public WechatPayV3Resp<PrepayWithRequestPaymentResponse> prepayWithRequestPayment(Config config,
-                                                                                      PrepayRequest prepayRequest) {
+        PrepayRequest prepayRequest) {
         WechatPayV3Resp<PrepayWithRequestPaymentResponse> resp = new WechatPayV3Resp<>();
         JsapiServiceExtension jsapiServiceExtension = new JsapiServiceExtension.Builder().config(config).build();
         try {
@@ -175,7 +175,8 @@ public class ChinkWechatMiniPayV3Utils {
      * @author liugang
      * @since 2025/1/13 17:19
      */
-    public WechatPayV3Resp<Refund> queryByOutRefundNo(Config config, QueryByOutRefundNoRequest queryByOutRefundNoRequest) {
+    public WechatPayV3Resp<Refund> queryByOutRefundNo(Config config,
+        QueryByOutRefundNoRequest queryByOutRefundNoRequest) {
         WechatPayV3Resp<Refund> resp = new WechatPayV3Resp<>();
         RefundService refundService = new RefundService.Builder().config(config).build();
         try {
