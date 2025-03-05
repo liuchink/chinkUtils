@@ -32,6 +32,7 @@ import com.wechat.pay.java.core.util.PemUtil;
 import cn.hutool.core.img.ImgUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.RandomUtil;
+import cn.hutool.core.util.StrUtil;
 import cn.hutool.crypto.asymmetric.KeyType;
 import cn.hutool.crypto.asymmetric.RSA;
 import cn.hutool.crypto.symmetric.SymmetricAlgorithm;
@@ -172,5 +173,12 @@ public class MyTest {
         System.out.println(e);
         final String s = rsa.encryptBase64(e, KeyType.PrivateKey);
         System.out.println(s);
+    }
+    @Test
+    public void test15() {
+        String data1 = "M_123456";
+        String s1 = StrUtil.removePrefix(data1, "N_");
+         s1 = StrUtil.removePrefix(s1, "M_");
+        log.info("{}", s1);
     }
 }
