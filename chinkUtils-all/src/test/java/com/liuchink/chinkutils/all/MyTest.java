@@ -174,11 +174,18 @@ public class MyTest {
         final String s = rsa.encryptBase64(e, KeyType.PrivateKey);
         System.out.println(s);
     }
+
     @Test
     public void test15() {
         String data1 = "M_123456";
         String s1 = StrUtil.removePrefix(data1, "N_");
-         s1 = StrUtil.removePrefix(s1, "M_");
+        s1 = StrUtil.removePrefix(s1, "M_");
         log.info("{}", s1);
+    }
+
+    @Test
+    public void test16() {
+        String data1 = "2025-03-01";
+        log.info("{}", ChinkDateValueUtils.getStartTimeOfDay(data1, ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD));
     }
 }
