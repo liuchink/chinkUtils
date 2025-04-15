@@ -121,7 +121,7 @@ public class MyTest {
         paraMap.put("phone", "18646006388");
         paraMap.put("code", "1234");
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
-        final HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpPost(url, ChinkFastJson2Utils.toJsonString(paraMap));
+        final HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpPost(url, ChinkFastJson2Utils.toJsonString(paraMap),false);
         log.info("{}", httpResponse);
     }
 

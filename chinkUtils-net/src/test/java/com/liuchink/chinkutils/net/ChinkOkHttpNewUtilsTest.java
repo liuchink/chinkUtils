@@ -23,7 +23,7 @@ public class ChinkOkHttpNewUtilsTest {
     public void test1() throws NoSuchAlgorithmException, KeyManagementException, IOException {
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         try {
-            final HttpResponse httpResponse1 = chinkOkHttpV2Utils.doHttpGet("http://www.baidu.com");
+            final HttpResponse httpResponse1 = chinkOkHttpV2Utils.doHttpGet("http://www.baidu.com", false);
             log.info("{}", httpResponse1.getResult().getBodyByte().length);
             log.info("{}", httpResponse1.getResult().getBody());
 

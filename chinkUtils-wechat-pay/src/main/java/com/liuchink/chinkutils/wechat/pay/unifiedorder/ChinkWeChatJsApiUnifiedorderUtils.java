@@ -67,7 +67,7 @@ public final class ChinkWeChatJsApiUnifiedorderUtils {
         log.debug("<chink工具包-微信支付模块-统一下单>：请求内容：{}", unifiedorderXml);
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         HttpResponse httpResponse =
-            chinkOkHttpV2Utils.doHttpPost("https://api.mch.weixin.qq.com/pay/unifiedorder", unifiedorderXml);
+            chinkOkHttpV2Utils.doHttpPost("https://api.mch.weixin.qq.com/pay/unifiedorder", unifiedorderXml, false);
         log.debug("<chink工具包-微信支付模块-统一下单>：应答内容：{}", httpResponse.getResult().getBody());
         WeChatUnifiedorderResp weChatUnifiedorderResp =
             ChinkXmlUtils.xmlToBean(httpResponse.getResult().getBody(), WeChatUnifiedorderResp.class);

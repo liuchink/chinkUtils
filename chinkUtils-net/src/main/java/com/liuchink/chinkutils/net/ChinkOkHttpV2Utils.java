@@ -109,9 +109,10 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2022/11/21 16:50
      */
-    public HttpResponse doHttpGet(String url) throws NoSuchAlgorithmException, IOException, KeyManagementException {
+    public HttpResponse doHttpGet(String url, boolean isByte)
+        throws NoSuchAlgorithmException, IOException, KeyManagementException {
         Response response = sendGetRequest(url, null, null);
-        return parseResponse(response);
+        return parseResponse(response, isByte);
     }
 
     /**
@@ -124,10 +125,10 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2022/11/21 16:50
      */
-    public HttpResponse doHttpGet(String url, Map<String, String> params)
+    public HttpResponse doHttpGet(String url, Map<String, String> params, boolean isByte)
         throws NoSuchAlgorithmException, IOException, KeyManagementException {
         Response response = sendGetRequest(url, params, null);
-        return parseResponse(response);
+        return parseResponse(response, isByte);
     }
 
     /**
@@ -140,10 +141,10 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2022/11/21 16:50
      */
-    public HttpResponse doHttpGet(String url, Map<String, String> params, Map<String, String> header)
+    public HttpResponse doHttpGet(String url, Map<String, String> params, Map<String, String> header, boolean isByte)
         throws NoSuchAlgorithmException, IOException, KeyManagementException {
         Response response = sendGetRequest(url, params, header);
-        return parseResponse(response);
+        return parseResponse(response, isByte);
     }
 
     /**
@@ -192,9 +193,10 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public HttpResponse doHttpPost(String url) throws IOException, KeyManagementException, NoSuchAlgorithmException {
+    public HttpResponse doHttpPost(String url, boolean isByte)
+        throws IOException, KeyManagementException, NoSuchAlgorithmException {
         Response response = sendPostRequest(url, null, null);
-        return parseResponse(response);
+        return parseResponse(response, isByte);
     }
 
     /**
@@ -208,10 +210,10 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public HttpResponse doHttpPost(String url, Map<String, String> params)
+    public HttpResponse doHttpPost(String url, Map<String, String> params, boolean isByte)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
         Response response = sendPostRequest(url, params, null);
-        return parseResponse(response);
+        return parseResponse(response, isByte);
     }
 
     /**
@@ -225,10 +227,10 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public HttpResponse doHttpPost(String url, Map<String, String> params, Map<String, String> header)
+    public HttpResponse doHttpPost(String url, Map<String, String> params, Map<String, String> header, boolean isByte)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
         Response response = sendPostRequest(url, params, header);
-        return parseResponse(response);
+        return parseResponse(response, isByte);
     }
 
     /**
@@ -276,10 +278,10 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public HttpResponse doHttpPost(String url, String postBody)
+    public HttpResponse doHttpPost(String url, String postBody, boolean isByte)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
         Response response = sendPostRequest(url, postBody, null, ChinkHttpMediaType.APPLICATION_JSON);
-        return parseResponse(response);
+        return parseResponse(response, isByte);
     }
 
     /**
@@ -293,10 +295,10 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public HttpResponse doHttpPost(String url, String postBody, Map<String, String> header)
+    public HttpResponse doHttpPost(String url, String postBody, Map<String, String> header, boolean isByte)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
         Response response = sendPostRequest(url, postBody, header, ChinkHttpMediaType.APPLICATION_JSON);
-        return parseResponse(response);
+        return parseResponse(response, isByte);
     }
 
     /**
@@ -310,10 +312,10 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public HttpResponse doHttpPost(String url, String postBody, Map<String, String> header, MediaType mediaType)
-        throws IOException, KeyManagementException, NoSuchAlgorithmException {
+    public HttpResponse doHttpPost(String url, String postBody, Map<String, String> header, MediaType mediaType,
+        boolean isByte) throws IOException, KeyManagementException, NoSuchAlgorithmException {
         Response response = sendPostRequest(url, postBody, header, mediaType);
-        return parseResponse(response);
+        return parseResponse(response, isByte);
     }
 
     /**
@@ -356,9 +358,10 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public HttpResponse doHttpDelete(String url) throws IOException, KeyManagementException, NoSuchAlgorithmException {
+    public HttpResponse doHttpDelete(String url, boolean isByte)
+        throws IOException, KeyManagementException, NoSuchAlgorithmException {
         Response response = sendDeleteRequest(url, null, null);
-        return parseResponse(response);
+        return parseResponse(response, isByte);
     }
 
     /**
@@ -372,10 +375,10 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public HttpResponse doHttpDelete(String url, Map<String, String> params)
+    public HttpResponse doHttpDelete(String url, Map<String, String> params, boolean isByte)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
         Response response = sendDeleteRequest(url, params, null);
-        return parseResponse(response);
+        return parseResponse(response, isByte);
     }
 
     /**
@@ -389,10 +392,10 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public HttpResponse doHttpDelete(String url, Map<String, String> params, Map<String, String> header)
+    public HttpResponse doHttpDelete(String url, Map<String, String> params, Map<String, String> header, boolean isByte)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
         Response response = sendDeleteRequest(url, params, header);
-        return parseResponse(response);
+        return parseResponse(response, isByte);
     }
 
     /**
@@ -439,10 +442,10 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public HttpResponse doHttpDelete(String url, String postBody)
+    public HttpResponse doHttpDelete(String url, String postBody, boolean isByte)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
         Response response = sendDeleteRequest(url, postBody, null, ChinkHttpMediaType.APPLICATION_JSON);
-        return parseResponse(response);
+        return parseResponse(response, isByte);
     }
 
     /**
@@ -456,10 +459,10 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public HttpResponse doHttpDelete(String url, String postBody, Map<String, String> header)
+    public HttpResponse doHttpDelete(String url, String postBody, Map<String, String> header, boolean isByte)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
         Response response = sendDeleteRequest(url, postBody, header, ChinkHttpMediaType.APPLICATION_JSON);
-        return parseResponse(response);
+        return parseResponse(response, isByte);
     }
 
     /**
@@ -473,10 +476,10 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public HttpResponse doHttpDelete(String url, String postBody, Map<String, String> header, MediaType mediaType)
-        throws IOException, KeyManagementException, NoSuchAlgorithmException {
+    public HttpResponse doHttpDelete(String url, String postBody, Map<String, String> header, MediaType mediaType,
+        boolean isByte) throws IOException, KeyManagementException, NoSuchAlgorithmException {
         Response response = sendDeleteRequest(url, postBody, header, mediaType);
-        return parseResponse(response);
+        return parseResponse(response, isByte);
     }
 
     /**
@@ -519,9 +522,10 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public HttpResponse doHttpPut(String url) throws IOException, KeyManagementException, NoSuchAlgorithmException {
+    public HttpResponse doHttpPut(String url, boolean isByte)
+        throws IOException, KeyManagementException, NoSuchAlgorithmException {
         Response response = sendPutRequest(url, null, null);
-        return parseResponse(response);
+        return parseResponse(response, isByte);
     }
 
     /**
@@ -535,10 +539,10 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public HttpResponse doHttpPut(String url, Map<String, String> params)
+    public HttpResponse doHttpPut(String url, Map<String, String> params, boolean isByte)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
         Response response = sendPutRequest(url, params, null);
-        return parseResponse(response);
+        return parseResponse(response, isByte);
     }
 
     /**
@@ -552,10 +556,10 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public HttpResponse doHttpPut(String url, Map<String, String> params, Map<String, String> header)
+    public HttpResponse doHttpPut(String url, Map<String, String> params, Map<String, String> header, boolean isByte)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
         Response response = sendPutRequest(url, params, header);
-        return parseResponse(response);
+        return parseResponse(response, isByte);
     }
 
     /**
@@ -603,10 +607,10 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public HttpResponse doHttpPut(String url, String postBody)
+    public HttpResponse doHttpPut(String url, String postBody, boolean isByte)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
         Response response = sendPutRequest(url, postBody, null, ChinkHttpMediaType.APPLICATION_JSON);
-        return parseResponse(response);
+        return parseResponse(response, isByte);
     }
 
     /**
@@ -621,10 +625,10 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public HttpResponse doHttpPut(String url, String postBody, Map<String, String> header)
+    public HttpResponse doHttpPut(String url, String postBody, Map<String, String> header, boolean isByte)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
         Response response = sendPutRequest(url, postBody, header, ChinkHttpMediaType.APPLICATION_JSON);
-        return parseResponse(response);
+        return parseResponse(response, isByte);
     }
 
     /**
@@ -639,10 +643,10 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public HttpResponse doHttpPut(String url, String postBody, Map<String, String> header, MediaType mediaType)
-        throws IOException, KeyManagementException, NoSuchAlgorithmException {
+    public HttpResponse doHttpPut(String url, String postBody, Map<String, String> header, MediaType mediaType,
+        boolean isByte) throws IOException, KeyManagementException, NoSuchAlgorithmException {
         Response response = sendPutRequest(url, postBody, header, mediaType);
-        return parseResponse(response);
+        return parseResponse(response, isByte);
     }
 
     /**
@@ -673,71 +677,6 @@ public class ChinkOkHttpV2Utils {
         return client.newCall(request).execute();
     }
 
-    /**
-     * 以POST方式请求URL地址
-     *
-     * @param url url
-     * @param postBody postBody
-     * @param header header
-     * @param mediaType mediaType
-     * @throws NoSuchAlgorithmException NoSuchAlgorithmException
-     * @throws IOException IOException
-     * @throws KeyManagementException KeyManagementException
-     * @return com.liuchink.chinkutils.net.bean.HttpResponse
-     * @author liugang
-     * @since 2020/10/27 16:08
-     */
-    public HttpResponse doHttpPostReturnBodyByte(String url, String postBody, MediaType mediaType,
-        Map<String, String> header) throws IOException, NoSuchAlgorithmException, KeyManagementException {
-        Response response = sendPostRequest(url, postBody, header, mediaType);
-        return responseResultByByte(response);
-    }
-
-    /**
-     * 以POST方式请求URL地址
-     *
-     * @param url url
-     * @param postBody postBody
-     * @throws NoSuchAlgorithmException NoSuchAlgorithmException
-     * @throws IOException IOException
-     * @throws KeyManagementException KeyManagementException
-     * @return com.liuchink.chinkutils.net.bean.HttpResponse
-     * @author liugang
-     * @since 2020/10/27 16:08
-     */
-    public HttpResponse doHttpPostReturnBodyByte(String url, String postBody)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException {
-        Response response = sendPostRequest(url, postBody, null, ChinkHttpMediaType.APPLICATION_JSON);
-        return responseResultByByte(response);
-    }
-
-    /**
-     * 请求结果
-     *
-     * @param response response
-     * @throws IOException IOException
-     * @return byte[]
-     * @author liugang
-     * @since 2020/10/27 16:08 2019/7/10 9:44
-     */
-    private static HttpResponse responseResultByByte(Response response) throws IOException {
-        HttpResponse httpResponse = new HttpResponse();
-        if (response != null) {
-            httpResponse.getStatus().setCode(response.code());
-            httpResponse.getStatus().setMessage(response.message());
-            httpResponse.getStatus().setHeaders(response.headers());
-            ResponseBody responseBody = response.body();
-            if (responseBody != null) {
-                httpResponse.getResult().setBodyByte(responseBody.bytes());
-            }
-            if (response.body() != null) {
-                response.body().close();
-            }
-            response.close();
-        }
-        return httpResponse;
-    }
-
     // ----------------------------------------------------------------------------------------
     /**
      * 请求结果
@@ -748,7 +687,7 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public HttpResponse parseResponse(Response response) throws IOException {
+    public HttpResponse parseResponse(Response response, boolean isByte) throws IOException {
         HttpResponse httpResponse = new HttpResponse();
         if (response != null) {
             httpResponse.getStatus().setCode(response.code());
@@ -756,9 +695,11 @@ public class ChinkOkHttpV2Utils {
             httpResponse.getStatus().setHeaders(response.headers());
             ResponseBody responseBody = response.body();
             if (responseBody != null) {
-                httpResponse.getResult().setBodyByte(responseBody.bytes());
-                httpResponse.getResult()
-                    .setBody(new String(httpResponse.getResult().getBodyByte(), StandardCharsets.UTF_8));
+                if (isByte) {
+                    httpResponse.getResult().setBodyByte(responseBody.bytes());
+                } else {
+                    httpResponse.getResult().setBody(new String(responseBody.bytes(), StandardCharsets.UTF_8));
+                }
             }
             if (response.body() != null) {
                 response.body().close();

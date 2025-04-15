@@ -67,7 +67,7 @@ public final class ChinkWeChatJsApiOrderQueryUtils {
         log.debug("<chink工具包-微信支付模块-订单查询>：请求内容：【{}】", orderQueryXml);
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         HttpResponse httpResponse =
-            chinkOkHttpV2Utils.doHttpPost("https://api.mch.weixin.qq.com/pay/orderquery", orderQueryXml);
+            chinkOkHttpV2Utils.doHttpPost("https://api.mch.weixin.qq.com/pay/orderquery", orderQueryXml, false);
         log.debug("<chink工具包-微信支付模块-订单查询>：应答内容：【{}】", httpResponse.getResult().getBody());
         // 解析返回结果
         WeChatOrderQueryResp weChatOrderQueryResp =

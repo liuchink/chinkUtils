@@ -29,7 +29,7 @@ public class ChinkTianDiTuWebApiUtils {
         String ds = ChinkFastJson2Utils.toJsonString(keyWordMap);
         String url = "http://api.tianditu.gov.cn/geocoder?ds=" + ds + "&tk=" + geoCoderRequest.getTk();
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
-        final HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(url);
+        final HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(url, false);
         GeoCoderResponse geoCoderResponse = new GeoCoderResponse();
         if (httpResponse.getStatus().getCode() == 200) {
             return JSON.parseObject(httpResponse.getResult().getBody(), GeoCoderResponse.class);

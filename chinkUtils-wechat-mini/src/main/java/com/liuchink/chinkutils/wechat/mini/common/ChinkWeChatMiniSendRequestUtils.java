@@ -48,7 +48,7 @@ public class ChinkWeChatMiniSendRequestUtils {
         InstantiationException {
         log.debug("【{}】->请求报文：【{}】,【{}】", methodName, url, postValue);
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
-        HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpPost(url, postValue);
+        HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpPost(url, postValue, false);
         log.debug("【{}】->应答报文：【{}】，应答状态码：【{}】", methodName, httpResponse.getResult().getBody(),
             httpResponse.getStatus().getCode());
         return parseResult(resultClass, httpResponse.getResult().getBody());
@@ -74,7 +74,7 @@ public class ChinkWeChatMiniSendRequestUtils {
         InstantiationException {
         log.debug("【{}】->请求报文：【{}】", methodName, url);
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
-        HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(url);
+        HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(url, false);
         log.debug("【{}】->应答报文：【{}】,应答状态码：【{}】", methodName, httpResponse.getResult().getBody(),
             httpResponse.getStatus().getCode());
         return parseResult(resultClass, httpResponse.getResult().getBody());

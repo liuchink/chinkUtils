@@ -49,7 +49,7 @@ public class ChinkBaiDuMapIpUtils {
         String postUrl = CharSequenceUtil.removeSuffix(url, "&");
         log.debug("<chink工具包-百度地图-ip地址定位>：请求报文：【{}】", postUrl);
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
-        HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(postUrl);
+        HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(postUrl, false);
         IpResp ipResp = new IpResp();
         log.debug("<chink工具包-百度地图-ip地址定位>：应答报文：【{}】", httpResponse.getResult().getBody());
         if (httpResponse.getStatus().getCode() == 200) {

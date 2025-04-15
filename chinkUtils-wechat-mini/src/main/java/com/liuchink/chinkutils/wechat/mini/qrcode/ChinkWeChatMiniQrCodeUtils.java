@@ -76,7 +76,7 @@ public class ChinkWeChatMiniQrCodeUtils {
         String postValue = ChinkFastJson2Utils.toJsonString(weChatMiniGetQrCodeReq);
         log.debug("<chink工具包-微信小程序-小程序二维码>：请求内容：【{}】", postValue);
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
-        HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpPostReturnBodyByte(url, postValue);
+        HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpPost(url, postValue, true);
         String resultStr = new String(httpResponse.getResult().getBodyByte());
         WeChatMiniGetQrCodeResp weChatMiniGetQrCodeResp = new WeChatMiniGetQrCodeResp();
         try {
@@ -88,7 +88,7 @@ public class ChinkWeChatMiniQrCodeUtils {
                 return weChatMiniGetQrCodeResp;
             }
         } catch (Exception e) {
-
+            throw new RuntimeException(e);
         }
         log.debug("<chink工具包-微信小程序-小程序二维码>：应答结果：【请求成功】");
         weChatMiniGetQrCodeResp.setQrStr(httpResponse.getResult().getBodyByte());
@@ -144,7 +144,7 @@ public class ChinkWeChatMiniQrCodeUtils {
         String postValue = ChinkFastJson2Utils.toJsonString(weChatMiniGetUnlimitedQrCodeReq);
         log.debug("<chink工具包-微信小程序-小程序二维码>：请求内容：【{}】", postValue);
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
-        HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpPostReturnBodyByte(url, postValue);
+        HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpPost(url, postValue, true);
         String resultStr = new String(httpResponse.getResult().getBodyByte());
         WeChatMiniGetUnlimitedQrCodeResp weChatMiniGetUnlimitedQrCodeResp = new WeChatMiniGetUnlimitedQrCodeResp();
         try {
@@ -156,7 +156,7 @@ public class ChinkWeChatMiniQrCodeUtils {
                 return weChatMiniGetUnlimitedQrCodeResp;
             }
         } catch (Exception e) {
-
+            throw new RuntimeException(e);
         }
         log.debug("<chink工具包-微信小程序-小程序二维码>：应答结果：【请求成功】");
         weChatMiniGetUnlimitedQrCodeResp.setQrStr(httpResponse.getResult().getBodyByte());
@@ -206,7 +206,7 @@ public class ChinkWeChatMiniQrCodeUtils {
         String postValue = ChinkFastJson2Utils.toJsonString(weChatMiniCreateQrCodeReq);
         log.debug("<chink工具包-微信小程序-小程序二维码>：请求内容：【{}】", postValue);
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
-        HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpPostReturnBodyByte(url, postValue);
+        HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpPost(url, postValue, true);
         String resultStr = new String(httpResponse.getResult().getBodyByte());
         WeChatMiniCreateQrCodeResp weChatMiniCreateQrCodeResp = new WeChatMiniCreateQrCodeResp();
         try {
@@ -218,7 +218,7 @@ public class ChinkWeChatMiniQrCodeUtils {
                 return weChatMiniCreateQrCodeResp;
             }
         } catch (Exception e) {
-
+            throw new RuntimeException(e);
         }
         log.debug("<chink工具包-微信小程序-小程序二维码>：应答结果：【请求成功】");
         weChatMiniCreateQrCodeResp.setQrStr(httpResponse.getResult().getBodyByte());

@@ -59,7 +59,7 @@ public final class ChinkWeChatJsApiCloseOrderUtils {
         // 发起请求
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         HttpResponse httpResponse =
-            chinkOkHttpV2Utils.doHttpPost("https://api.mch.weixin.qq.com/pay/closeorder", closeOrderXml);
+            chinkOkHttpV2Utils.doHttpPost("https://api.mch.weixin.qq.com/pay/closeorder", closeOrderXml, false);
         log.debug("<chink工具包-微信支付模块-关闭订单>：应答内容：" + httpResponse.getResult().getBody());
         return ChinkXmlUtils.xmlToBean(httpResponse.getResult().getBody(), WeChatCloseOrderResp.class);
     }

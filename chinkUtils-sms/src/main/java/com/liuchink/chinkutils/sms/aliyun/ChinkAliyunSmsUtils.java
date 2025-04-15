@@ -49,8 +49,8 @@ public class ChinkAliyunSmsUtils {
         log.debug("aliyun-sendSms-requestUrl：{}", url);
         log.debug("aliyun-sendSms-requestBody：{}", body);
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
-        final HttpResponse httpResponse =
-            chinkOkHttpV2Utils.doHttpPost(url, body, headMap, ChinkHttpMediaType.APPLICATION_X_WWW_FORM_URLENCODED);
+        final HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpPost(url, body, headMap,
+            ChinkHttpMediaType.APPLICATION_X_WWW_FORM_URLENCODED, false);
         String respStr = httpResponse.getResult().getBody();
         log.info("aliyun-sendSms-httpResponse:{}", respStr);
         final AliyunSendSmsResp aliyunSendSmsResp = JSON.parseObject(respStr, AliyunSendSmsResp.class);
@@ -78,8 +78,8 @@ public class ChinkAliyunSmsUtils {
         log.debug("aliyun-querySendDetails-requestUrl：{}", url);
         log.debug("aliyun-querySendDetails-requestBody：{}", body);
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
-        final HttpResponse httpResponse =
-            chinkOkHttpV2Utils.doHttpPost(url, body, headMap, ChinkHttpMediaType.APPLICATION_X_WWW_FORM_URLENCODED);
+        final HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpPost(url, body, headMap,
+            ChinkHttpMediaType.APPLICATION_X_WWW_FORM_URLENCODED, false);
         String respStr = httpResponse.getResult().getBody();
         log.info("aliyun-querySendDetails-httpResponse:{}", respStr);
         final AliyunQuerySendDetailsResp aliyunQuerySendDetailsResp =

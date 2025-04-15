@@ -68,7 +68,7 @@ public final class ChinkWeChatJsApiRefundQueryUtils {
         // 请求微退单查询地址
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         HttpResponse httpResponse =
-            chinkOkHttpV2Utils.doHttpPost("https://api.mch.weixin.qq.com/pay/refundquery", refundQueryXml);
+            chinkOkHttpV2Utils.doHttpPost("https://api.mch.weixin.qq.com/pay/refundquery", refundQueryXml, false);
         log.debug("<chink工具包-微信支付模块-退单查询>：请求内容：【{}】", httpResponse.getResult().getBody());
         WeChatRefundQueryResp weChatRefundQueryResp =
             ChinkXmlUtils.xmlToBean(httpResponse.getResult().getBody(), WeChatRefundQueryResp.class);
