@@ -6,7 +6,7 @@ import com.alipay.api.DefaultAlipayClient;
 import com.alipay.api.request.AlipaySystemOauthTokenRequest;
 import com.alipay.api.response.AlipaySystemOauthTokenResponse;
 
-import com.liuchink.chinkutils.alipay.bean.AlipayConfigReq;
+import com.liuchink.chinkutils.alipay.bean.AliPayConfigReq;
 import lombok.extern.slf4j.Slf4j;
 
 /**
@@ -14,9 +14,9 @@ import lombok.extern.slf4j.Slf4j;
  * @since 2022/5/30 14:23
  */
 @Slf4j
-public class ChinkAlipayTokenUtils {
+public class ChinkAliPayTokenUtils {
 
-    private ChinkAlipayTokenUtils() {
+    private ChinkAliPayTokenUtils() {
 
     }
 
@@ -31,7 +31,7 @@ public class ChinkAlipayTokenUtils {
      * @author liugang
      * @since 2022/5/31 10:18
      */
-    public static AlipaySystemOauthTokenResponse getOauthToken(AlipayConfigReq alipayConfigReq, String code)
+    public static AlipaySystemOauthTokenResponse getOauthToken(AliPayConfigReq alipayConfigReq, String code)
         throws AlipayApiException {
         AlipayClient alipayClient =
             new DefaultAlipayClient("https://openapi.alipay.com/gateway.do", alipayConfigReq.getPayAppId(),

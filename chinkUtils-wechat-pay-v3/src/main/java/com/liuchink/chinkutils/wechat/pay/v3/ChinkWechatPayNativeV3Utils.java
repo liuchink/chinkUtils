@@ -8,10 +8,6 @@ import com.wechat.pay.java.service.payments.model.Transaction;
 import com.wechat.pay.java.service.payments.nativepay.NativePayService;
 import com.wechat.pay.java.service.payments.nativepay.model.*;
 
-import com.wechat.pay.java.service.refund.RefundService;
-import com.wechat.pay.java.service.refund.model.CreateRequest;
-import com.wechat.pay.java.service.refund.model.QueryByOutRefundNoRequest;
-import com.wechat.pay.java.service.refund.model.Refund;
 import lombok.extern.slf4j.Slf4j;
 
 /**
@@ -19,7 +15,7 @@ import lombok.extern.slf4j.Slf4j;
  * @since 2025/1/13 16:11
  */
 @Slf4j
-public class ChinkWechatNativePayV3Utils {
+public class ChinkWechatPayNativeV3Utils {
 
     /**
      * 扫码下单

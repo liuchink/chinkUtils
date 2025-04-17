@@ -7,7 +7,7 @@ import lombok.Data;
  * @since 2025/4/17 10:33
  */
 @Data
-public class AlipayTradeCloseReq {
+public class AliPayTradeCloseReq {
     private String tradeNo;
     private String outTradeNo;
 }

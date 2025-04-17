@@ -18,7 +18,7 @@ import cn.hutool.core.util.IdUtil;
  * @since 2025/3/5 14:02
  */
 @Slf4j
-public class ChinkWechatNativePayV3UtilsTest {
+public class ChinkWechatPayNativeV3UtilsTest {
     String appId = "wxee63086ac09175f2";
     String merchantId = "1409779902";
     String keyPath = "c://apiclient_key.pem";
@@ -29,7 +29,7 @@ public class ChinkWechatNativePayV3UtilsTest {
 
     @Test
     public void prepay() {
-        ChinkWechatNativePayV3Utils chinkWechatNativePayV3Utils = new ChinkWechatNativePayV3Utils();
+        ChinkWechatPayNativeV3Utils chinkWechatPayNativeV3Utils = new ChinkWechatPayNativeV3Utils();
         PrepayRequest prepayRequest = new PrepayRequest();
         prepayRequest.setAppid(appId);
         prepayRequest.setMchid(merchantId);
@@ -40,7 +40,7 @@ public class ChinkWechatNativePayV3UtilsTest {
         amount.setCurrency("CNY");
         amount.setTotal(1);
         prepayRequest.setAmount(amount);
-        final WechatPayV3Resp<PrepayResponse> prepay = chinkWechatNativePayV3Utils.prepay(config, prepayRequest);
+        final WechatPayV3Resp<PrepayResponse> prepay = chinkWechatPayNativeV3Utils.prepay(config, prepayRequest);
         log.info("prepay:{}", ChinkFastJson2Utils.toJsonString(prepay));
 
     }

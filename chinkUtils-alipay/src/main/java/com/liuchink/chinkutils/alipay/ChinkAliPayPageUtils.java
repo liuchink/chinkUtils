@@ -5,16 +5,16 @@ import com.alipay.api.AlipayApiException;
 import com.alipay.api.AlipayClient;
 import com.alipay.api.AlipayConfig;
 import com.alipay.api.DefaultAlipayClient;
-import com.alipay.api.domain.AlipayTradeAppPayModel;
 import com.alipay.api.domain.AlipayTradeQueryModel;
-import com.alipay.api.request.AlipayTradeAppPayRequest;
+import com.alipay.api.domain.AlipayTradePagePayModel;
 import com.alipay.api.request.AlipayTradeCloseRequest;
 import com.alipay.api.request.AlipayTradeQueryRequest;
-import com.alipay.api.response.AlipayTradeAppPayResponse;
+import com.alipay.api.request.AlipayTradePagePayRequest;
 import com.alipay.api.response.AlipayTradeCloseResponse;
 import com.alipay.api.response.AlipayTradeQueryResponse;
-import com.liuchink.chinkutils.alipay.bean.AlipayConfigReq;
-import com.liuchink.chinkutils.alipay.bean.AlipayTradeCloseReq;
+import com.alipay.api.response.AlipayTradePagePayResponse;
+import com.liuchink.chinkutils.alipay.bean.AliPayConfigReq;
+import com.liuchink.chinkutils.alipay.bean.AliPayTradeCloseReq;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 
 import cn.hutool.core.text.CharSequenceUtil;
@@ -25,28 +25,29 @@ import lombok.extern.slf4j.Slf4j;
  * @since 2022/5/30 14:23
  */
 @Slf4j
-public class ChinkAlipayAppUtils {
+public class ChinkAliPayPageUtils {
 
     /**
      *
      * 下单
      *
      * @param alipayConfigReq alipayConfigReq
-     * @param alipayTradeAppPayModel alipayTradeAppPayModel
+     * @param alipayTradePagePayModel alipayTradePagePayModel
      *
      * @return java.lang.String
      * @author liugang
      * @since 2025/3/5 8:39
      */
-    public AlipayTradeAppPayResponse alipayTradeAppPay(AlipayConfigReq alipayConfigReq,
-        AlipayTradeAppPayModel alipayTradeAppPayModel) throws AlipayApiException {
+    public AlipayTradePagePayResponse alipayTradePagePay(AliPayConfigReq alipayConfigReq,
+                                                         AlipayTradePagePayModel alipayTradePagePayModel) throws AlipayApiException {
         AlipayClient alipayClient = new DefaultAlipayClient(getAlipayConfig(alipayConfigReq));
-        AlipayTradeAppPayRequest alipayTradeAppPayRequest = new AlipayTradeAppPayRequest();
-        alipayTradeAppPayRequest.setBizModel(alipayTradeAppPayModel);
-        log.debug("alipay-app-alipayTradeAppPay-req:{}", ChinkFastJson2Utils.toJsonString(alipayTradeAppPayModel));
-        AlipayTradeAppPayResponse alipayTradeAppPayResponse = alipayClient.sdkExecute(alipayTradeAppPayRequest);
-        log.debug("wechat-app-alipayTradeAppPay-resp:{}", ChinkFastJson2Utils.toJsonString(alipayTradeAppPayResponse));
-        return alipayTradeAppPayResponse;
+        AlipayTradePagePayRequest alipayTradePagePayRequest = new AlipayTradePagePayRequest();
+        alipayTradePagePayRequest.setBizModel(alipayTradePagePayModel);
+        log.debug("alipay-page-alipayTradePagePay-req:{}", ChinkFastJson2Utils.toJsonString(alipayTradePagePayModel));
+        AlipayTradePagePayResponse alipayTradePagePayResponse = alipayClient.sdkExecute(alipayTradePagePayRequest);
+        log.debug("wechat-page-alipayTradePagePay-resp:{}",
+            ChinkFastJson2Utils.toJsonString(alipayTradePagePayResponse));
+        return alipayTradePagePayResponse;
     }
 
     /**
@@ -58,8 +59,8 @@ public class ChinkAlipayAppUtils {
      * @author liugang
      * @since 2025/3/5 8:51
      */
-    public AlipayTradeCloseResponse alipayTradeClose(AlipayConfigReq alipayConfigReq,
-        AlipayTradeCloseReq alipayTradeCloseReq) throws AlipayApiException {
+    public AlipayTradeCloseResponse alipayTradeClose(AliPayConfigReq alipayConfigReq,
+                                                     AliPayTradeCloseReq alipayTradeCloseReq) throws AlipayApiException {
         AlipayClient alipayClient = new DefaultAlipayClient(getAlipayConfig(alipayConfigReq));
         AlipayTradeCloseRequest alipayTradeCloseRequest = new AlipayTradeCloseRequest();
         JSONObject bizContent = new JSONObject();
@@ -70,9 +71,9 @@ public class ChinkAlipayAppUtils {
             bizContent.put("out_trade_no", alipayTradeCloseReq.getOutTradeNo());
         }
         alipayTradeCloseRequest.setBizContent(bizContent.toString());
-        log.debug("alipay-app-alipayTradeClose-req:{}", ChinkFastJson2Utils.toJsonString(alipayTradeCloseReq));
+        log.debug("alipay-page-alipayTradeClose-req:{}", ChinkFastJson2Utils.toJsonString(alipayTradeCloseReq));
         AlipayTradeCloseResponse alipayTradeCloseResponse = alipayClient.execute(alipayTradeCloseRequest);
-        log.debug("wechat-app-alipayTradeClose-resp:{}", ChinkFastJson2Utils.toJsonString(alipayTradeCloseResponse));
+        log.debug("wechat-page-alipayTradeClose-resp:{}", ChinkFastJson2Utils.toJsonString(alipayTradeCloseResponse));
         return alipayTradeCloseResponse;
     }
 
@@ -86,18 +87,18 @@ public class ChinkAlipayAppUtils {
      * @author liugang
      * @since 2025/3/5 8:55
      */
-    public AlipayTradeQueryResponse alipayTradeQuery(AlipayConfigReq alipayConfigReq,
-        AlipayTradeQueryModel alipayTradeQueryModel) throws AlipayApiException {
+    public AlipayTradeQueryResponse alipayTradeQuery(AliPayConfigReq alipayConfigReq,
+                                                     AlipayTradeQueryModel alipayTradeQueryModel) throws AlipayApiException {
         AlipayClient alipayClient = new DefaultAlipayClient(getAlipayConfig(alipayConfigReq));
         AlipayTradeQueryRequest alipayTradeQueryRequest = new AlipayTradeQueryRequest();
         alipayTradeQueryRequest.setBizModel(alipayTradeQueryModel);
-        log.debug("alipay-app-alipayTradeQuery-req:{}", ChinkFastJson2Utils.toJsonString(alipayTradeQueryModel));
+        log.debug("alipay-page-alipayTradeQuery-req:{}", ChinkFastJson2Utils.toJsonString(alipayTradeQueryModel));
         AlipayTradeQueryResponse alipayTradeQueryResponse = alipayClient.execute(alipayTradeQueryRequest);
-        log.debug("alipay-app-alipayTradeQuery-resp:{}", ChinkFastJson2Utils.toJsonString(alipayTradeQueryResponse));
+        log.debug("alipay-page-alipayTradeQuery-resp:{}", ChinkFastJson2Utils.toJsonString(alipayTradeQueryResponse));
         return alipayTradeQueryResponse;
     }
 
-    private AlipayConfig getAlipayConfig(AlipayConfigReq alipayConfigReq) {
+    private AlipayConfig getAlipayConfig(AliPayConfigReq alipayConfigReq) {
         AlipayConfig alipayConfig = new AlipayConfig();
         alipayConfig.setServerUrl("https://openapi.alipay.com/gateway.do");
         alipayConfig.setAppId(alipayConfigReq.getPayAppId());
