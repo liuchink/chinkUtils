@@ -16,7 +16,7 @@ import lombok.extern.slf4j.Slf4j;
  * @since 2025/1/13 16:11
  */
 @Slf4j
-public class ChinkWechatRefundPayV3Utils {
+public class ChinkWechatPayRefundV3Utils {
 
     /**
      *
