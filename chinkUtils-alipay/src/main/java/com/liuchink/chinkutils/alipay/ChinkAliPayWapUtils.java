@@ -9,6 +9,7 @@ import com.alipay.api.domain.*;
 import com.alipay.api.request.*;
 import com.alipay.api.response.*;
 import com.liuchink.chinkutils.alipay.bean.AliPayConfigReq;
+import com.liuchink.chinkutils.alipay.bean.AliPayPageExcuteMethod;
 import com.liuchink.chinkutils.alipay.bean.AliPayTradeCloseReq;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 
@@ -34,14 +35,33 @@ public class ChinkAliPayWapUtils {
      * @since 2025/3/5 8:39
      */
     public AlipayTradeWapPayResponse alipayTradeWapPay(AliPayConfigReq alipayConfigReq,
-        AlipayTradeWapPayRequest alipayTradeWapPayRequest, AlipayTradeWapPayModel alipayTradeWapPayModel)
-        throws AlipayApiException {
+        AlipayTradeWapPayRequest alipayTradeWapPayRequest, AlipayTradeWapPayModel alipayTradeWapPayModel,
+        AliPayPageExcuteMethod aliPayPageExcuteMethod) throws AlipayApiException {
         AlipayClient alipayClient = new DefaultAlipayClient(getAlipayConfig(alipayConfigReq));
         alipayTradeWapPayRequest.setBizModel(alipayTradeWapPayModel);
         log.debug("alipay-wap-alipayTradeWapPay-req:{}", ChinkFastJson2Utils.toJsonString(alipayTradeWapPayModel));
-        AlipayTradeWapPayResponse alipayTradeWapPayResponse = alipayClient.sdkExecute(alipayTradeWapPayRequest);
+        AlipayTradeWapPayResponse alipayTradeWapPayResponse =
+            alipayClient.pageExecute(alipayTradeWapPayRequest, aliPayPageExcuteMethod.getValue());
         log.debug("wechat-wap-alipayTradeWapPay-resp:{}", ChinkFastJson2Utils.toJsonString(alipayTradeWapPayResponse));
         return alipayTradeWapPayResponse;
+    }
+
+    /**
+     *
+     * 下单
+     *
+     * @param alipayConfigReq alipayConfigReq
+     * @param alipayTradeWapPayModel alipayTradeWapPayModel
+     *
+     * @return java.lang.String
+     * @author liugang
+     * @since 2025/3/5 8:39
+     */
+    public AlipayTradeWapPayResponse alipayTradeWapPay(AliPayConfigReq alipayConfigReq,
+        AlipayTradeWapPayRequest alipayTradeWapPayRequest, AlipayTradeWapPayModel alipayTradeWapPayModel)
+        throws AlipayApiException {
+        return alipayTradeWapPay(alipayConfigReq, alipayTradeWapPayRequest, alipayTradeWapPayModel,
+            AliPayPageExcuteMethod.POST);
     }
 
     /**
