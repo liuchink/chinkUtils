@@ -34,9 +34,9 @@ public class ChinkAliPayWapUtils {
      * @since 2025/3/5 8:39
      */
     public AlipayTradeWapPayResponse alipayTradeWapPay(AliPayConfigReq alipayConfigReq,
-        AlipayTradeWapPayModel alipayTradeWapPayModel) throws AlipayApiException {
+        AlipayTradeWapPayRequest alipayTradeWapPayRequest, AlipayTradeWapPayModel alipayTradeWapPayModel)
+        throws AlipayApiException {
         AlipayClient alipayClient = new DefaultAlipayClient(getAlipayConfig(alipayConfigReq));
-        AlipayTradeWapPayRequest alipayTradeWapPayRequest = new AlipayTradeWapPayRequest();
         alipayTradeWapPayRequest.setBizModel(alipayTradeWapPayModel);
         log.debug("alipay-wap-alipayTradeWapPay-req:{}", ChinkFastJson2Utils.toJsonString(alipayTradeWapPayModel));
         AlipayTradeWapPayResponse alipayTradeWapPayResponse = alipayClient.sdkExecute(alipayTradeWapPayRequest);
@@ -54,9 +54,9 @@ public class ChinkAliPayWapUtils {
      * @since 2025/3/5 8:51
      */
     public AlipayTradeCloseResponse alipayTradeClose(AliPayConfigReq alipayConfigReq,
-        AliPayTradeCloseReq alipayTradeCloseReq) throws AlipayApiException {
+        AlipayTradeCloseRequest alipayTradeCloseRequest, AliPayTradeCloseReq alipayTradeCloseReq)
+        throws AlipayApiException {
         AlipayClient alipayClient = new DefaultAlipayClient(getAlipayConfig(alipayConfigReq));
-        AlipayTradeCloseRequest alipayTradeCloseRequest = new AlipayTradeCloseRequest();
         JSONObject bizContent = new JSONObject();
         if (CharSequenceUtil.isNotBlank(alipayTradeCloseReq.getTradeNo())) {
             bizContent.put("trade_no", alipayTradeCloseReq.getTradeNo());
@@ -66,7 +66,7 @@ public class ChinkAliPayWapUtils {
         }
         alipayTradeCloseRequest.setBizContent(bizContent.toString());
         log.debug("alipay-wap-alipayTradeClose-req:{}", ChinkFastJson2Utils.toJsonString(alipayTradeCloseReq));
-        AlipayTradeCloseResponse alipayTradeCloseResponse = alipayClient.execute(alipayTradeCloseRequest);
+        AlipayTradeCloseResponse alipayTradeCloseResponse = alipayClient.pageExecute(alipayTradeCloseRequest);
         log.debug("wechat-wap-alipayTradeClose-resp:{}", ChinkFastJson2Utils.toJsonString(alipayTradeCloseResponse));
         return alipayTradeCloseResponse;
     }
@@ -82,9 +82,9 @@ public class ChinkAliPayWapUtils {
      * @since 2025/3/5 8:55
      */
     public AlipayTradeQueryResponse alipayTradeQuery(AliPayConfigReq alipayConfigReq,
-        AlipayTradeQueryModel alipayTradeQueryModel) throws AlipayApiException {
+        AlipayTradeQueryRequest alipayTradeQueryRequest, AlipayTradeQueryModel alipayTradeQueryModel)
+        throws AlipayApiException {
         AlipayClient alipayClient = new DefaultAlipayClient(getAlipayConfig(alipayConfigReq));
-        AlipayTradeQueryRequest alipayTradeQueryRequest = new AlipayTradeQueryRequest();
         alipayTradeQueryRequest.setBizModel(alipayTradeQueryModel);
         log.debug("alipay-wap-alipayTradeQuery-req:{}", ChinkFastJson2Utils.toJsonString(alipayTradeQueryModel));
         AlipayTradeQueryResponse alipayTradeQueryResponse = alipayClient.execute(alipayTradeQueryRequest);

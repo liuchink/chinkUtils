@@ -39,9 +39,9 @@ public class ChinkAliPayAppUtils {
      * @since 2025/3/5 8:39
      */
     public AlipayTradeAppPayResponse alipayTradeAppPay(AliPayConfigReq alipayConfigReq,
-        AlipayTradeAppPayModel alipayTradeAppPayModel) throws AlipayApiException {
+        AlipayTradeAppPayRequest alipayTradeAppPayRequest, AlipayTradeAppPayModel alipayTradeAppPayModel)
+        throws AlipayApiException {
         AlipayClient alipayClient = new DefaultAlipayClient(getAlipayConfig(alipayConfigReq));
-        AlipayTradeAppPayRequest alipayTradeAppPayRequest = new AlipayTradeAppPayRequest();
         alipayTradeAppPayRequest.setBizModel(alipayTradeAppPayModel);
         log.debug("alipay-app-alipayTradeAppPay-req:{}", ChinkFastJson2Utils.toJsonString(alipayTradeAppPayModel));
         AlipayTradeAppPayResponse alipayTradeAppPayResponse = alipayClient.sdkExecute(alipayTradeAppPayRequest);
@@ -59,9 +59,9 @@ public class ChinkAliPayAppUtils {
      * @since 2025/3/5 8:51
      */
     public AlipayTradeCloseResponse alipayTradeClose(AliPayConfigReq alipayConfigReq,
-        AliPayTradeCloseReq alipayTradeCloseReq) throws AlipayApiException {
+        AlipayTradeCloseRequest alipayTradeCloseRequest, AliPayTradeCloseReq alipayTradeCloseReq)
+        throws AlipayApiException {
         AlipayClient alipayClient = new DefaultAlipayClient(getAlipayConfig(alipayConfigReq));
-        AlipayTradeCloseRequest alipayTradeCloseRequest = new AlipayTradeCloseRequest();
         JSONObject bizContent = new JSONObject();
         if (CharSequenceUtil.isNotBlank(alipayTradeCloseReq.getTradeNo())) {
             bizContent.put("trade_no", alipayTradeCloseReq.getTradeNo());
@@ -87,9 +87,9 @@ public class ChinkAliPayAppUtils {
      * @since 2025/3/5 8:55
      */
     public AlipayTradeQueryResponse alipayTradeQuery(AliPayConfigReq alipayConfigReq,
-        AlipayTradeQueryModel alipayTradeQueryModel) throws AlipayApiException {
+        AlipayTradeQueryRequest alipayTradeQueryRequest, AlipayTradeQueryModel alipayTradeQueryModel)
+        throws AlipayApiException {
         AlipayClient alipayClient = new DefaultAlipayClient(getAlipayConfig(alipayConfigReq));
-        AlipayTradeQueryRequest alipayTradeQueryRequest = new AlipayTradeQueryRequest();
         alipayTradeQueryRequest.setBizModel(alipayTradeQueryModel);
         log.debug("alipay-app-alipayTradeQuery-req:{}", ChinkFastJson2Utils.toJsonString(alipayTradeQueryModel));
         AlipayTradeQueryResponse alipayTradeQueryResponse = alipayClient.execute(alipayTradeQueryRequest);

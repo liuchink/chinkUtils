@@ -34,9 +34,9 @@ public class ChinkAliPayRefundUtils {
      * @since 2025/3/5 8:51
      */
     public AlipayTradeRefundResponse alipayTradeRefund(AliPayConfigReq alipayConfigReq,
-                                                       AlipayTradeRefundModel alipayTradeRefundModel) throws AlipayApiException {
+        AlipayTradeRefundRequest alipayTradeRefundRequest, AlipayTradeRefundModel alipayTradeRefundModel)
+        throws AlipayApiException {
         AlipayClient alipayClient = new DefaultAlipayClient(getAlipayConfig(alipayConfigReq));
-        AlipayTradeRefundRequest alipayTradeRefundRequest = new AlipayTradeRefundRequest();
         alipayTradeRefundRequest.setBizModel(alipayTradeRefundModel);
         log.debug("alipay-alipayTradeRefund-req:{}", ChinkFastJson2Utils.toJsonString(alipayTradeRefundModel));
         AlipayTradeRefundResponse alipayTradeRefundResponse = alipayClient.execute(alipayTradeRefundRequest);
@@ -55,10 +55,9 @@ public class ChinkAliPayRefundUtils {
      * @since 2025/3/5 8:52
      */
     public AlipayTradeFastpayRefundQueryResponse alipayTradeFastpayRefundQuery(AliPayConfigReq alipayConfigReq,
-                                                                               AlipayTradeFastpayRefundQueryModel alipayTradeFastpayRefundQueryModel) throws AlipayApiException {
+        AlipayTradeFastpayRefundQueryRequest alipayTradeFastpayRefundQueryRequest,
+        AlipayTradeFastpayRefundQueryModel alipayTradeFastpayRefundQueryModel) throws AlipayApiException {
         AlipayClient alipayClient = new DefaultAlipayClient(getAlipayConfig(alipayConfigReq));
-        AlipayTradeFastpayRefundQueryRequest alipayTradeFastpayRefundQueryRequest =
-            new AlipayTradeFastpayRefundQueryRequest();
         alipayTradeFastpayRefundQueryRequest.setBizModel(alipayTradeFastpayRefundQueryModel);
         log.debug("alipay-alipayTradeRefund-req:{}",
             ChinkFastJson2Utils.toJsonString(alipayTradeFastpayRefundQueryRequest));

@@ -1,5 +1,8 @@
 package com.liuchink.chinkutils.alipay;
 
+import com.alipay.api.request.AlipayTradeAppPayRequest;
+import com.alipay.api.request.AlipayTradeFastpayRefundQueryRequest;
+import com.alipay.api.request.AlipayTradeQueryRequest;
 import org.junit.Test;
 
 import com.alipay.api.AlipayApiException;
@@ -27,12 +30,13 @@ public class ChinkAliPayAppUtilsTest {
             "MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCFSPCwOLY03adr4eVfPHE8FmU5QdB9LtnArooMJrb0GrrT8Fu0gkYmjcJG1pGOdyur2vEBxIoHOcTU7jkp2mJJ5dI6oyJEdLxtmE6x6gwqMN2I1Qnub909ruYvGAfQtqJXDNcdbKGaxLPJILC6VqvlGh3Vc7XyCWupQenmn16pYZmMwESoLsZKekNiw1zQEukL0EIbHOTO34rc1eVx1rn+zpDKJKTDWCTztnoyFhEg1kaZkWW12eHVNJfMWs8hvH5cbJg7ypPPMfH3ZhOGE/bjp/Z0Uhd5od8d7iUwEZ798G6Ghyg432yYMNLpFAvBCzWu5CGZD1JeTUr0qGZLulQ7AgMBAAECggEAc8EOL62BKNab8YjFYPmoSgwVKy3qeN24havP/o+c8tFIEoq7ykAd1pvk7wqobTc4OU+zYdqkGXRlapveD2g3VoB/HSfSues8Pl45cjCXEglQTObgcjC6zzhXdu0C1JPY14syQ761dymADpwSgDKHpTgSUu/kQ2lFFEFHd2BPoP/+pYDF3lQYxL48iDlTAu0YhULvXBWiPLngwQ+DP+Cm8exUwBmhiTUnQB4e2/CuaW4peo5jlTu76Jh21dssUxM/6hLey0AMUI18evLQ1MB0pqtEvSHyRktac4OAx9asLaIQn318ofpVgUOUhA++2NBlHR+B7UuKComRetbTr0cuSQKBgQC8f2dzOywLFCbqGPUf9JnU9YZfJxvkLS4mnf5E4gtCFBWvplBQagc0kfygqjo5kpl3hCsD5gjsktyvTBnPFK1mvG5fUWbjkGqHBz2FMkrBX4hAWIMp2WOr+WwOGu17F5yGRuloAEMzgRjvP+dEku43GA5CJUNTkoMlCKR35SXPvQKBgQC1A+LgLG+tEBuiMfj4VSIDUn5q880yFByDU00uAYxsgy6ehqOtvQrTWO05M+DZ2C/6J9PygvBVeocnyavMkqUVjx0mTsfPmd1G2uDLf773PmrtBSr8pb7UD2jHpCxG0a+1z/sbLp3IFLM640oeEfcPgMVjZmel+4tXUbaVyh3XVwKBgFySzYGgG99NBFeP7kLFZA9cjaOJl38WWUYJ7ehyg0juiD/9lBAKIoPE9qcJMxM3VjuGI4IEpXlaHxvQahRzeT2taR9S4Q79y/OIsMQLkP8rJcVEMxaIdxTsqA69VshPLkYb6WF0T4yp6E8HuVLKPke8frQpjMkseU/k0LE5TrqZAoGAQHDgvNO08hRw8f3+V1HfaPVeQe8HVtOoDuyB5mXwutS8rPzbmkdZakIXOa0JWCRJeDHjl0scCiIzqWt3OL3f/VvUkcWsBnENQGM9cdTJhDV5VWXolsbet5nAwInmpVOSzRP8ngGrdAZChC1UPn5AyQkbvDZBoep6AZz6djrdAsMCgYApZFW4WZFv4nmbDss+EJCeMfDtunzo27T4OzLkaZ32PcOOtdvhlN60PcYwzAH3jFb+DlrCwqVRRhKgcwv/7yIEEsJo1QiiuMlnjWBdKHbdnYWgpRwKRpJ5UJR6AYHjxcHk1aLXnXBJc3zxhlV1yi23rWgEd6Q24p8iwIYHo+sg3A==");
         alipayConfigReq.setPayPublicKey(
             "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAhUjwsDi2NN2na+HlXzxxPBZlOUHQfS7ZwK6KDCa29Bq60/BbtIJGJo3CRtaRjncrq9rxAcSKBznE1O45KdpiSeXSOqMiRHS8bZhOseoMKjDdiNUJ7m/dPa7mLxgH0LaiVwzXHWyhmsSzySCwular5Rod1XO18glrqUHp5p9eqWGZjMBEqC7GSnpDYsNc0BLpC9BCGxzkzt+K3NXlcda5/s6QyiSkw1gk87Z6MhYRINZGmZFltdnh1TSXzFrPIbx+XGyYO8qTzzHx92YThhP246f2dFIXeaHfHe4lMBGe/fBuhocoON9smDDS6RQLwQs1ruQhmQ9SXk1K9KhmS7pUOwIDAQAB");
+        AlipayTradeAppPayRequest alipayTradeAppPayRequest = new AlipayTradeAppPayRequest();
         AlipayTradeAppPayModel alipayTradeAppPayModel = new AlipayTradeAppPayModel();
         alipayTradeAppPayModel.setOutTradeNo("105970741723176996");
         alipayTradeAppPayModel.setTotalAmount("0.01");
         alipayTradeAppPayModel.setSubject("测试商品");
         ChinkAliPayAppUtils chinkAlipayAppUtils = new ChinkAliPayAppUtils();
-        chinkAlipayAppUtils.alipayTradeAppPay(alipayConfigReq, alipayTradeAppPayModel);
+        chinkAlipayAppUtils.alipayTradeAppPay(alipayConfigReq, alipayTradeAppPayRequest, alipayTradeAppPayModel);
     }
 
     @Test
@@ -67,12 +71,15 @@ public class ChinkAliPayAppUtilsTest {
             "MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCFSPCwOLY03adr4eVfPHE8FmU5QdB9LtnArooMJrb0GrrT8Fu0gkYmjcJG1pGOdyur2vEBxIoHOcTU7jkp2mJJ5dI6oyJEdLxtmE6x6gwqMN2I1Qnub909ruYvGAfQtqJXDNcdbKGaxLPJILC6VqvlGh3Vc7XyCWupQenmn16pYZmMwESoLsZKekNiw1zQEukL0EIbHOTO34rc1eVx1rn+zpDKJKTDWCTztnoyFhEg1kaZkWW12eHVNJfMWs8hvH5cbJg7ypPPMfH3ZhOGE/bjp/Z0Uhd5od8d7iUwEZ798G6Ghyg432yYMNLpFAvBCzWu5CGZD1JeTUr0qGZLulQ7AgMBAAECggEAc8EOL62BKNab8YjFYPmoSgwVKy3qeN24havP/o+c8tFIEoq7ykAd1pvk7wqobTc4OU+zYdqkGXRlapveD2g3VoB/HSfSues8Pl45cjCXEglQTObgcjC6zzhXdu0C1JPY14syQ761dymADpwSgDKHpTgSUu/kQ2lFFEFHd2BPoP/+pYDF3lQYxL48iDlTAu0YhULvXBWiPLngwQ+DP+Cm8exUwBmhiTUnQB4e2/CuaW4peo5jlTu76Jh21dssUxM/6hLey0AMUI18evLQ1MB0pqtEvSHyRktac4OAx9asLaIQn318ofpVgUOUhA++2NBlHR+B7UuKComRetbTr0cuSQKBgQC8f2dzOywLFCbqGPUf9JnU9YZfJxvkLS4mnf5E4gtCFBWvplBQagc0kfygqjo5kpl3hCsD5gjsktyvTBnPFK1mvG5fUWbjkGqHBz2FMkrBX4hAWIMp2WOr+WwOGu17F5yGRuloAEMzgRjvP+dEku43GA5CJUNTkoMlCKR35SXPvQKBgQC1A+LgLG+tEBuiMfj4VSIDUn5q880yFByDU00uAYxsgy6ehqOtvQrTWO05M+DZ2C/6J9PygvBVeocnyavMkqUVjx0mTsfPmd1G2uDLf773PmrtBSr8pb7UD2jHpCxG0a+1z/sbLp3IFLM640oeEfcPgMVjZmel+4tXUbaVyh3XVwKBgFySzYGgG99NBFeP7kLFZA9cjaOJl38WWUYJ7ehyg0juiD/9lBAKIoPE9qcJMxM3VjuGI4IEpXlaHxvQahRzeT2taR9S4Q79y/OIsMQLkP8rJcVEMxaIdxTsqA69VshPLkYb6WF0T4yp6E8HuVLKPke8frQpjMkseU/k0LE5TrqZAoGAQHDgvNO08hRw8f3+V1HfaPVeQe8HVtOoDuyB5mXwutS8rPzbmkdZakIXOa0JWCRJeDHjl0scCiIzqWt3OL3f/VvUkcWsBnENQGM9cdTJhDV5VWXolsbet5nAwInmpVOSzRP8ngGrdAZChC1UPn5AyQkbvDZBoep6AZz6djrdAsMCgYApZFW4WZFv4nmbDss+EJCeMfDtunzo27T4OzLkaZ32PcOOtdvhlN60PcYwzAH3jFb+DlrCwqVRRhKgcwv/7yIEEsJo1QiiuMlnjWBdKHbdnYWgpRwKRpJ5UJR6AYHjxcHk1aLXnXBJc3zxhlV1yi23rWgEd6Q24p8iwIYHo+sg3A==");
         alipayConfigReq.setPayPublicKey(
             "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAhUjwsDi2NN2na+HlXzxxPBZlOUHQfS7ZwK6KDCa29Bq60/BbtIJGJo3CRtaRjncrq9rxAcSKBznE1O45KdpiSeXSOqMiRHS8bZhOseoMKjDdiNUJ7m/dPa7mLxgH0LaiVwzXHWyhmsSzySCwular5Rod1XO18glrqUHp5p9eqWGZjMBEqC7GSnpDYsNc0BLpC9BCGxzkzt+K3NXlcda5/s6QyiSkw1gk87Z6MhYRINZGmZFltdnh1TSXzFrPIbx+XGyYO8qTzzHx92YThhP246f2dFIXeaHfHe4lMBGe/fBuhocoON9smDDS6RQLwQs1ruQhmQ9SXk1K9KhmS7pUOwIDAQAB");
+        AlipayTradeFastpayRefundQueryRequest alipayTradeFastpayRefundQueryRequest =
+            new AlipayTradeFastpayRefundQueryRequest();
         AlipayTradeFastpayRefundQueryModel alipayTradeFastpayRefundQueryModel =
             new AlipayTradeFastpayRefundQueryModel();
         alipayTradeFastpayRefundQueryModel.setOutRequestNo("105970741723176996");
         alipayTradeFastpayRefundQueryModel.setOutTradeNo("105970741723176996");
         ChinkAliPayRefundUtils chinkAlipayRefundUtils = new ChinkAliPayRefundUtils();
-        chinkAlipayRefundUtils.alipayTradeFastpayRefundQuery(alipayConfigReq, alipayTradeFastpayRefundQueryModel);
+        chinkAlipayRefundUtils.alipayTradeFastpayRefundQuery(alipayConfigReq, alipayTradeFastpayRefundQueryRequest,
+            alipayTradeFastpayRefundQueryModel);
     }
 
     @Test
@@ -86,8 +93,9 @@ public class ChinkAliPayAppUtilsTest {
         AlipayTradeQueryModel alipayTradeQueryModel = new AlipayTradeQueryModel();
         alipayTradeQueryModel.setOutTradeNo("135676281731334144");
         ChinkAliPayAppUtils chinkAlipayAppUtils = new ChinkAliPayAppUtils();
+        AlipayTradeQueryRequest alipayTradeQueryRequest = new AlipayTradeQueryRequest();
         final AlipayTradeQueryResponse alipayTradeQueryResponse =
-            chinkAlipayAppUtils.alipayTradeQuery(alipayConfigReq, alipayTradeQueryModel);
+            chinkAlipayAppUtils.alipayTradeQuery(alipayConfigReq, alipayTradeQueryRequest, alipayTradeQueryModel);
         log.info("alipayTradeQueryResponse:{}", ChinkFastJson2Utils.toJsonString(alipayTradeQueryResponse));
     }
 }
