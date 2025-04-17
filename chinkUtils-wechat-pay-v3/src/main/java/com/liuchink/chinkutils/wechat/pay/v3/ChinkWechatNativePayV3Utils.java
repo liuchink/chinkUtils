@@ -1,5 +1,6 @@
 package com.liuchink.chinkutils.wechat.pay.v3;
 
+import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.wechat.pay.v3.bean.WechatPayV3Resp;
 import com.wechat.pay.java.core.Config;
 import com.wechat.pay.java.core.exception.ServiceException;
@@ -33,11 +34,12 @@ public class ChinkWechatNativePayV3Utils {
         NativePayService nativePayService = new NativePayService.Builder().config(config).build();
         WechatPayV3Resp<PrepayResponse> resp = new WechatPayV3Resp<>();
         try {
+            log.debug("wechat-native-prepay-req:{}", ChinkFastJson2Utils.toJsonString(prepayRequest));
             PrepayResponse prepayResponse = nativePayService.prepay(prepayRequest);
             resp.setResult(prepayResponse);
-            log.debug("wechat_native_v3_prepay_response:{}", prepayResponse);
+            log.debug("wechat-native-prepay-resp:{}", ChinkFastJson2Utils.toJsonString(prepayResponse));
         } catch (ServiceException exception) {
-            log.debug("wechat_native_v3_prepay_response:{}", exception);
+            log.debug("wechat-native-prepay-resp:{}", exception);
             resp.setErrorCode(exception.getErrorCode());
             resp.setErrorMessage(exception.getErrorMessage());
         } catch (Exception exception) {
@@ -62,10 +64,11 @@ public class ChinkWechatNativePayV3Utils {
         NativePayService nativePayService = new NativePayService.Builder().config(config).build();
         WechatPayV3Resp<String> resp = new WechatPayV3Resp<>();
         try {
+            log.debug("wechat-nativecloseOrder-req:{}", ChinkFastJson2Utils.toJsonString(closeOrderRequest));
             nativePayService.closeOrder(closeOrderRequest);
-            log.debug("wechat_mini_v3_closeOrder_response:{}", "success");
+            log.debug("wechat-nativecloseOrder-resp:{}", "success");
         } catch (ServiceException exception) {
-            log.debug("wechat_mini_v3_closeOrder_response:{}", exception);
+            log.debug("wechat-native-closeOrder-resp:{}", exception);
             resp.setErrorCode(exception.getErrorCode());
             resp.setErrorMessage(exception.getErrorMessage());
         } catch (Exception exception) {
@@ -90,11 +93,13 @@ public class ChinkWechatNativePayV3Utils {
         NativePayService nativePayService = new NativePayService.Builder().config(config).build();
         WechatPayV3Resp<Transaction> resp = new WechatPayV3Resp<>();
         try {
+            log.debug("wechat-native-queryOrderByOutTradeNo-req:{}",
+                ChinkFastJson2Utils.toJsonString(queryOrderByOutTradeNoRequest));
             Transaction transaction = nativePayService.queryOrderByOutTradeNo(queryOrderByOutTradeNoRequest);
             resp.setResult(transaction);
-            log.debug("wechat_native_v3_queryOrderByOutTradeNo_response:{}", transaction);
+            log.debug("wechat-native-queryOrderByOutTradeNo-resp:{}", ChinkFastJson2Utils.toJsonString(transaction));
         } catch (ServiceException exception) {
-            log.debug("wechat_native_v3_queryOrderByOutTradeNo_response:{}", exception);
+            log.debug("wechat-native-queryOrderByOutTradeNo-resp:{}", exception);
             resp.setErrorCode(exception.getErrorCode());
             resp.setErrorMessage(exception.getErrorMessage());
         } catch (Exception exception) {
@@ -118,11 +123,12 @@ public class ChinkWechatNativePayV3Utils {
         NativePayService nativePayService = new NativePayService.Builder().config(config).build();
         WechatPayV3Resp<Transaction> resp = new WechatPayV3Resp<>();
         try {
+            log.debug("wechat-native-queryOrderById-req:{}", ChinkFastJson2Utils.toJsonString(queryOrderByIdRequest));
             Transaction transaction = nativePayService.queryOrderById(queryOrderByIdRequest);
             resp.setResult(transaction);
-            log.debug("wechat_native_v3_queryOrderById_response:{}", transaction);
+            log.debug("wechat-native-queryOrderById-resp:{}", ChinkFastJson2Utils.toJsonString(transaction));
         } catch (ServiceException exception) {
-            log.debug("wechat_native_v3_queryOrderById_response:{}", exception);
+            log.debug("wechat-native-queryOrderById-resp:{}", exception);
             resp.setErrorCode(exception.getErrorCode());
             resp.setErrorMessage(exception.getErrorMessage());
         } catch (Exception exception) {

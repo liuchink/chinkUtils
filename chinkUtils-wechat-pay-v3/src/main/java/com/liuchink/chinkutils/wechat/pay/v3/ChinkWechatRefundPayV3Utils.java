@@ -1,12 +1,9 @@
 package com.liuchink.chinkutils.wechat.pay.v3;
 
+import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.wechat.pay.v3.bean.WechatPayV3Resp;
 import com.wechat.pay.java.core.Config;
 import com.wechat.pay.java.core.exception.ServiceException;
-import com.wechat.pay.java.service.payments.app.AppService;
-import com.wechat.pay.java.service.payments.app.AppServiceExtension;
-import com.wechat.pay.java.service.payments.app.model.*;
-import com.wechat.pay.java.service.payments.model.Transaction;
 import com.wechat.pay.java.service.refund.RefundService;
 import com.wechat.pay.java.service.refund.model.CreateRequest;
 import com.wechat.pay.java.service.refund.model.QueryByOutRefundNoRequest;
@@ -20,7 +17,6 @@ import lombok.extern.slf4j.Slf4j;
  */
 @Slf4j
 public class ChinkWechatRefundPayV3Utils {
-
 
     /**
      *
@@ -37,11 +33,12 @@ public class ChinkWechatRefundPayV3Utils {
         WechatPayV3Resp<Refund> resp = new WechatPayV3Resp<>();
         RefundService refundService = new RefundService.Builder().config(config).build();
         try {
+            log.debug("wechat-refundCreate-req:{}", ChinkFastJson2Utils.toJsonString(createRequest));
             final Refund refund = refundService.create(createRequest);
             resp.setResult(refund);
-            log.debug("wechat_app_v3_refundCreate_response:{}", refund);
+            log.debug("wechat-refundCreate-resp:{}", ChinkFastJson2Utils.toJsonString(refund));
         } catch (ServiceException exception) {
-            log.debug("wechat_app_v3_refundCreate_response:{}", exception);
+            log.debug("wechat-refundCreate-resp:{}", exception);
             resp.setErrorCode(exception.getErrorCode());
             resp.setErrorMessage(exception.getErrorMessage());
         } catch (Exception exception) {
@@ -68,11 +65,12 @@ public class ChinkWechatRefundPayV3Utils {
         WechatPayV3Resp<Refund> resp = new WechatPayV3Resp<>();
         RefundService refundService = new RefundService.Builder().config(config).build();
         try {
+            log.debug("wechat-queryByOutRefundNo-req:{}", ChinkFastJson2Utils.toJsonString(queryByOutRefundNoRequest));
             final Refund refund = refundService.queryByOutRefundNo(queryByOutRefundNoRequest);
             resp.setResult(refund);
-            log.debug("wechat_app_v3_queryByOutRefundNoe_response:{}", refund);
+            log.debug("wechat-queryByOutRefundNo-resp:{}", ChinkFastJson2Utils.toJsonString(refund));
         } catch (ServiceException exception) {
-            log.debug("wechat_app_v3_queryByOutRefundNo_response:{}", exception);
+            log.debug("wechat-queryByOutRefundNo-resp:{}", exception);
             resp.setErrorCode(exception.getErrorCode());
             resp.setErrorMessage(exception.getErrorMessage());
         } catch (Exception exception) {

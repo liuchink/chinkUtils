@@ -71,8 +71,8 @@ public class ChinkAlipayAppUtilsTest {
             new AlipayTradeFastpayRefundQueryModel();
         alipayTradeFastpayRefundQueryModel.setOutRequestNo("105970741723176996");
         alipayTradeFastpayRefundQueryModel.setOutTradeNo("105970741723176996");
-        ChinkAlipayAppUtils chinkAlipayAppUtils = new ChinkAlipayAppUtils();
-        chinkAlipayAppUtils.alipayTradeFastpayRefundQuery(alipayConfigReq, alipayTradeFastpayRefundQueryModel);
+        ChinkAlipayRefundUtils chinkAlipayRefundUtils = new ChinkAlipayRefundUtils();
+        chinkAlipayRefundUtils.alipayTradeFastpayRefundQuery(alipayConfigReq, alipayTradeFastpayRefundQueryModel);
     }
 
     @Test
