@@ -101,9 +101,9 @@ public class ChinkAliPayAppUtils {
         AlipayConfig alipayConfig = new AlipayConfig();
         alipayConfig.setServerUrl("https://openapi.alipay.com/gateway.do");
         alipayConfig.setAppId(alipayConfigReq.getPayAppId());
-        alipayConfig.setPrivateKey(alipayConfigReq.getAppPrivateKey());
+        alipayConfig.setPrivateKey(alipayConfigReq.getPayPrivateKey());
         alipayConfig.setFormat("json");
-        alipayConfig.setAlipayPublicKey(alipayConfigReq.getAppPublicKey());
+        alipayConfig.setAlipayPublicKey(alipayConfigReq.getPayPublicKey());
         alipayConfig.setCharset("UTF-8");
         alipayConfig.setSignType("RSA2");
         return alipayConfig;

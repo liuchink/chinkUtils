@@ -9,6 +9,6 @@ import lombok.Data;
 @Data
 public class AliPayConfigReq {
     private String payAppId;
-    private String appPrivateKey;
-    private String appPublicKey;
+    private String payPrivateKey;
+    private String payPublicKey;
 }

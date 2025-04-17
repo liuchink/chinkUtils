@@ -35,7 +35,7 @@ public class ChinkAliPayTokenUtils {
         throws AlipayApiException {
         AlipayClient alipayClient =
             new DefaultAlipayClient("https://openapi.alipay.com/gateway.do", alipayConfigReq.getPayAppId(),
-                alipayConfigReq.getAppPrivateKey(), "json", "GBK", alipayConfigReq.getAppPublicKey(), "RSA2");
+                alipayConfigReq.getPayPrivateKey(), "json", "GBK", alipayConfigReq.getPayPublicKey(), "RSA2");
         AlipaySystemOauthTokenRequest alipaySystemOauthTokenRequest = new AlipaySystemOauthTokenRequest();
         alipaySystemOauthTokenRequest.setGrantType("authorization_code");
         alipaySystemOauthTokenRequest.setCode(code);

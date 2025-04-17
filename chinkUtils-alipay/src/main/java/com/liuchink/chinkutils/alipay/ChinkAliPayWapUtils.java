@@ -34,7 +34,7 @@ public class ChinkAliPayWapUtils {
      * @since 2025/3/5 8:39
      */
     public AlipayTradeWapPayResponse alipayTradeWapPay(AliPayConfigReq alipayConfigReq,
-                                                       AlipayTradeWapPayModel alipayTradeWapPayModel) throws AlipayApiException {
+        AlipayTradeWapPayModel alipayTradeWapPayModel) throws AlipayApiException {
         AlipayClient alipayClient = new DefaultAlipayClient(getAlipayConfig(alipayConfigReq));
         AlipayTradeWapPayRequest alipayTradeWapPayRequest = new AlipayTradeWapPayRequest();
         alipayTradeWapPayRequest.setBizModel(alipayTradeWapPayModel);
@@ -54,7 +54,7 @@ public class ChinkAliPayWapUtils {
      * @since 2025/3/5 8:51
      */
     public AlipayTradeCloseResponse alipayTradeClose(AliPayConfigReq alipayConfigReq,
-                                                     AliPayTradeCloseReq alipayTradeCloseReq) throws AlipayApiException {
+        AliPayTradeCloseReq alipayTradeCloseReq) throws AlipayApiException {
         AlipayClient alipayClient = new DefaultAlipayClient(getAlipayConfig(alipayConfigReq));
         AlipayTradeCloseRequest alipayTradeCloseRequest = new AlipayTradeCloseRequest();
         JSONObject bizContent = new JSONObject();
@@ -82,7 +82,7 @@ public class ChinkAliPayWapUtils {
      * @since 2025/3/5 8:55
      */
     public AlipayTradeQueryResponse alipayTradeQuery(AliPayConfigReq alipayConfigReq,
-                                                     AlipayTradeQueryModel alipayTradeQueryModel) throws AlipayApiException {
+        AlipayTradeQueryModel alipayTradeQueryModel) throws AlipayApiException {
         AlipayClient alipayClient = new DefaultAlipayClient(getAlipayConfig(alipayConfigReq));
         AlipayTradeQueryRequest alipayTradeQueryRequest = new AlipayTradeQueryRequest();
         alipayTradeQueryRequest.setBizModel(alipayTradeQueryModel);
@@ -96,9 +96,9 @@ public class ChinkAliPayWapUtils {
         AlipayConfig alipayConfig = new AlipayConfig();
         alipayConfig.setServerUrl("https://openapi.alipay.com/gateway.do");
         alipayConfig.setAppId(alipayConfigReq.getPayAppId());
-        alipayConfig.setPrivateKey(alipayConfigReq.getAppPrivateKey());
+        alipayConfig.setPrivateKey(alipayConfigReq.getPayPrivateKey());
         alipayConfig.setFormat("json");
-        alipayConfig.setAlipayPublicKey(alipayConfigReq.getAppPublicKey());
+        alipayConfig.setAlipayPublicKey(alipayConfigReq.getPayPublicKey());
         alipayConfig.setCharset("UTF-8");
         alipayConfig.setSignType("RSA2");
         return alipayConfig;
