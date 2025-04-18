@@ -25,6 +25,6 @@ public class ChinkWeChatEventParseUtilsTest {
 				+ "</xml>";
 		final WeChatTextMsgEvent weChatTextMsgEvent = ChinkWeChatEventParseUtils
 				.parseEvent(xml, WeChatTextMsgEvent.class);
-		log.info("WeChatTextMsgEvent->【{}】", weChatTextMsgEvent);
+		log.info("WeChatTextMsgEvent->{}", weChatTextMsgEvent);
 	}
 }

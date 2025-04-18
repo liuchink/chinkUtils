@@ -35,7 +35,7 @@ public final class ChinkWeChatJsApiPayCallBackUtils {
      * @since 2020/12/28 9:43
      */
     public static WeChatPayCallBackResp resultParse(String xml) throws DocumentException {
-        log.debug("<chink工具包-微信支付模块-支付结果解析>：接收内容：【{}】", xml);
+        log.debug("chinkUtils-wechatPay-resultParse-resp：{}", xml);
         WeChatPayCallBackResp weChatJsApiCallBackResult = ChinkXmlUtils.xmlToBean(xml, WeChatPayCallBackResp.class);
         if (WeChatConstant.SUCCESS_STRING.equals(weChatJsApiCallBackResult.getReturnCode())) {
             List<String> listCouponType = Lists.newArrayList();

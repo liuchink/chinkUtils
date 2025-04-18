@@ -28,6 +28,10 @@ import lombok.extern.slf4j.Slf4j;
  */
 @Slf4j
 public class ChinkBaiDuMapWeatherUtils {
+    public ChinkBaiDuMapWeatherUtils() {
+
+    }
+
     /**
      * 天气
      *
@@ -46,11 +50,11 @@ public class ChinkBaiDuMapWeatherUtils {
             }
         }
         String postUrl = CharSequenceUtil.removeSuffix(url, "&");
-        log.debug("<chink工具包-百度地图-天气>：请求报文：【{}】", postUrl);
+        log.debug("chinkUtils-baiduMap-weather-req：{}", postUrl);
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(postUrl, false);
         WeatherResp<WeatherRespResult> weatherBaseResp = new WeatherResp<>();
-        log.debug("<chink工具包-百度地图-天气>：应答报文：【{}】", httpResponse.getResult().getBody());
+        log.debug("chinkUtils-baiduMap-weather-resp：{}", httpResponse.getResult().getBody());
         if (httpResponse.getStatus().getCode() == 200) {
             weatherBaseResp = JSON.parseObject(httpResponse.getResult().getBody(),
                 new TypeReference<WeatherResp<WeatherRespResult>>() {});

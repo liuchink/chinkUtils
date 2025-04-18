@@ -11,7 +11,6 @@ import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.TypeReference;
 import com.liuchink.chinkutils.baidu.bean.placesearch.*;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
-import com.liuchink.chinkutils.net.ChinkOkHttpUtils;
 import com.liuchink.chinkutils.net.ChinkOkHttpV2Utils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
 
@@ -50,11 +49,11 @@ public class ChinkBaiDuMapPlaceSearch2Utils {
             }
         }
         String postUrl = CharSequenceUtil.removeSuffix(url, "&");
-        log.debug("<chink工具包-百度地图-地点检索>：请求报文：【{}】", postUrl);
+        log.debug("chinkUtils-baiduMap-placeSearchRegion-req：{}", postUrl);
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(postUrl, false);
         PlaceSearchResp<PlaceSearchRespResult> placeSearchBaseResp = new PlaceSearchResp<>();
-        log.debug("<chink工具包-百度地图-地点检索>：应答报文：【{}】", httpResponse.getResult().getBody());
+        log.debug("chinkUtils-baiduMap-placeSearchRegion-resp：{}", httpResponse.getResult().getBody());
         if (httpResponse.getStatus().getCode() == 200) {
             if ("json".equals(placeSearchRegionReq.getOutput())) {
                 placeSearchBaseResp = JSON.parseObject(httpResponse.getResult().getBody(),
@@ -88,10 +87,11 @@ public class ChinkBaiDuMapPlaceSearch2Utils {
             }
         }
         String postUrl = CharSequenceUtil.removeSuffix(url, "&");
-        log.debug("<chink工具包-百度地图-地点检索>：请求报文：【{}】", postUrl);
-        HttpResponse httpResponse = ChinkOkHttpUtils.doHttpGet(postUrl);
+        log.debug("chinkUtils-baiduMap-placeSearchRadius-req：{}", postUrl);
+        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
+        HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(postUrl, false);
         PlaceSearchResp<PlaceSearchRespResult> placeSearchBaseResp = new PlaceSearchResp<>();
-        log.debug("<chink工具包-百度地图-地点检索>：应答报文：【{}】", httpResponse.getResult().getBody());
+        log.debug("chinkUtils-baiduMap-placeSearchRadius-resp：{}", httpResponse.getResult().getBody());
         if (httpResponse.getStatus().getCode() == 200) {
             if ("json".equals(placeSearchRadiusReq.getOutput())) {
                 placeSearchBaseResp = JSON.parseObject(httpResponse.getResult().getBody(),
@@ -124,10 +124,11 @@ public class ChinkBaiDuMapPlaceSearch2Utils {
             }
         }
         String postUrl = CharSequenceUtil.removeSuffix(url, "&");
-        log.debug("<chink工具包-百度地图-地点详情>：请求报文：【{}】", postUrl);
-        HttpResponse httpResponse = ChinkOkHttpUtils.doHttpGet(postUrl);
+        log.debug("chinkUtils-baiduMap-placeSearchDetail-req：{}", postUrl);
+        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
+        HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(postUrl, false);
         PlaceSearchResp<PlaceSearchRespResult> placeSearchBaseResp = new PlaceSearchResp<>();
-        log.debug("<chink工具包-百度地图-地点详情>：应答报文：【{}】", httpResponse.getResult().getBody());
+        log.debug("chinkUtils-baiduMap-placeSearchDetail-resp：{}", httpResponse.getResult().getBody());
         if (httpResponse.getStatus().getCode() == 200) {
             if ("json".equals(placeSearchDetailReq.getOutput())) {
                 placeSearchBaseResp = JSON.parseObject(httpResponse.getResult().getBody(),

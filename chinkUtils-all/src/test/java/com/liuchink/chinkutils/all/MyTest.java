@@ -30,6 +30,7 @@ import com.liuchink.chinkutils.string.ChinkHashUtils;
 import com.wechat.pay.java.core.util.PemUtil;
 
 import cn.hutool.core.img.ImgUtil;
+import cn.hutool.core.thread.ThreadUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.RandomUtil;
 import cn.hutool.core.util.StrUtil;
@@ -84,7 +85,7 @@ public class MyTest {
         ExecutorService executorService = Executors.newCachedThreadPool();
         CountDownLatch countDownLatch = new CountDownLatch(100);
         for (int i = 0; i < 100; i++) {
-            Thread.sleep(100);
+            ThreadUtil.safeSleep(100);
             executorService.execute(() -> log.info("{}", "xxxxxxxx"));
             countDownLatch.countDown();
         }
@@ -100,7 +101,7 @@ public class MyTest {
     @Test
     public void test6() throws InterruptedException {
         for (int i = 0; i < 10; i++) {
-            Thread.sleep(1000);
+            ThreadUtil.safeSleep(1000);
             System.out
                 .println(IdUtil.getSnowflake(RandomUtil.randomInt(31, 1024), RandomUtil.randomInt(0, 31)).nextId());
         }

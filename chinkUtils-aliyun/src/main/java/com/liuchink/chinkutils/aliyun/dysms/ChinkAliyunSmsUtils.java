@@ -35,10 +35,10 @@ public class ChinkAliyunSmsUtils {
      * @since 2024/9/25 10:45
      */
     public SendSmsResponse sendSms(SendSmsRequest sendSmsRequest) throws Exception {
-        log.debug("阿里云-短信发送-请求报文：{}", ChinkFastJson2Utils.toJsonString(sendSmsRequest));
+        log.debug("aliyun-sendSms-req：{}", ChinkFastJson2Utils.toJsonString(sendSmsRequest));
         AliyunClient aliyunClient = new AliyunClient(accessKeyId, accessKeySecret);
         final SendSmsResponse sendSmsResponse = aliyunClient.getDysmsapi20170525Client().sendSms(sendSmsRequest);
-        log.debug("阿里云-短信发送-应答报文：{}", ChinkFastJson2Utils.toJsonString(sendSmsResponse));
+        log.debug("aliyun-sendSms-resp：{}", ChinkFastJson2Utils.toJsonString(sendSmsResponse));
         return sendSmsResponse;
     }
 
@@ -53,10 +53,10 @@ public class ChinkAliyunSmsUtils {
      */
     public QuerySendDetailsResponse querySendDetails(QuerySendDetailsRequest querySendDetailsRequest) throws Exception {
         AliyunClient aliyunClient = new AliyunClient(accessKeyId, accessKeySecret);
-        log.debug("阿里云-短信发送详情-请求报文：{}", ChinkFastJson2Utils.toJsonString(querySendDetailsRequest));
+        log.debug("aliyun-querySendDetails-req：{}", ChinkFastJson2Utils.toJsonString(querySendDetailsRequest));
         final QuerySendDetailsResponse querySendDetailsResponse =
             aliyunClient.getDysmsapi20170525Client().querySendDetails(querySendDetailsRequest);
-        log.debug("阿里云-短信发送详情-应答报文：{}", ChinkFastJson2Utils.toJsonString(querySendDetailsResponse));
+        log.debug("aliyun-querySendDetails-resp：{}", ChinkFastJson2Utils.toJsonString(querySendDetailsResponse));
         return querySendDetailsResponse;
     }
 

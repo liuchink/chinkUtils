@@ -49,11 +49,11 @@ public class ChinkBaiDuMapGeocoding3Utils {
             }
         }
         String postUrl = CharSequenceUtil.removeSuffix(url, "&");
-        log.debug("<chink工具包-百度地图-地理编码解析>：请求报文：【{}】", postUrl);
+        log.debug("chinkUtils-baiduMap-geocoding-req：{}", postUrl);
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(postUrl, false);
         GeocodingResp<GeocodingRespResult> geocodingResp = new GeocodingResp<>();
-        log.debug("<chink工具包-百度地图-地理编码解析>：应答报文：【{}】", httpResponse.getResult().getBody());
+        log.debug("chinkUtils-baiduMap-geocoding-resp：{}", httpResponse.getResult().getBody());
         if (httpResponse.getStatus().getCode() == 200) {
             if ("json".equals(geocodingReq.getOutput())) {
                 geocodingResp = JSON.parseObject(httpResponse.getResult().getBody(),
@@ -86,11 +86,11 @@ public class ChinkBaiDuMapGeocoding3Utils {
             }
         }
         String postUrl = CharSequenceUtil.removeSuffix(url, "&");
-        log.debug("<chink工具包-百度地图-逆地理编码解析>：请求报文：【{}】", postUrl);
+        log.debug("chinkUtils-baiduMap-reverGeocoding-req：{}", postUrl);
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(postUrl, false);
         ReverseGeocodingResp<ReverseGeocodingRespResult> reverseGeocodingResp = new ReverseGeocodingResp<>();
-        log.debug("<chink工具包-百度地图-逆地理编码解析>：应答报文：【{}】", httpResponse.getResult().getBody());
+        log.debug("chinkUtils-baiduMap-reverGeocoding-resp：{}", httpResponse.getResult().getBody());
         if (httpResponse.getStatus().getCode() == 200) {
             if ("json".equals(reverseGeocodingReq.getOutput())) {
                 reverseGeocodingResp = JSON.parseObject(httpResponse.getResult().getBody(),

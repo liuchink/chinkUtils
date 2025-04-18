@@ -21,6 +21,7 @@ import lombok.extern.slf4j.Slf4j;
  * @author liugang
  * @since 2023/7/6 16:20
  */
+@Deprecated
 @Slf4j
 public class ChinkAliyunSmsUtils {
     public ChinkAliyunSmsUtils(String accessKeyId, String accessKeySecret) {

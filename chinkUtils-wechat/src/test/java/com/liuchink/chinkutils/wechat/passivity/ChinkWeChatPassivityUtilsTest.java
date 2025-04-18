@@ -22,7 +22,7 @@ public class ChinkWeChatPassivityUtilsTest {
         weChatPassivityTextMsg.setCreateTime("12345678");
         weChatPassivityTextMsg.setContent("内容");
         final String s = ChinkWeChatPassivityUtils.writerEvent(weChatPassivityTextMsg);
-        log.info("event->【{}】", s);
+        log.info("event->{}", s);
     }
 
     @Test
@@ -36,7 +36,7 @@ public class ChinkWeChatPassivityUtilsTest {
         image.setMediaId("mediaId");
         weChatPassivityTextMsg.setImage(image);
         final String s = ChinkWeChatPassivityUtils.writerEvent(weChatPassivityTextMsg);
-        log.info("event->【{}】", s);
+        log.info("event->{}", s);
     }
 
     @Test
@@ -50,7 +50,7 @@ public class ChinkWeChatPassivityUtilsTest {
         weChatPassivityVoiceMsgVoice.setMediaId("mediaId");
         weChatPassivityVoiceMsg.setVoice(weChatPassivityVoiceMsgVoice);
         final String s = ChinkWeChatPassivityUtils.writerEvent(weChatPassivityVoiceMsg);
-        log.info("event->【{}】", s);
+        log.info("event->{}", s);
     }
 
     @Test
@@ -66,7 +66,7 @@ public class ChinkWeChatPassivityUtilsTest {
         weChatPassivityVideoMsgVideo.setDescription("description");
         weChatPassivityVideoMsg.setVideo(weChatPassivityVideoMsgVideo);
         final String s = ChinkWeChatPassivityUtils.writerEvent(weChatPassivityVideoMsg);
-        log.info("event->【{}】", s);
+        log.info("event->{}", s);
     }
 
     @Test
@@ -84,7 +84,7 @@ public class ChinkWeChatPassivityUtilsTest {
         weChatPassivityMusicMsgMusic.setThumbMediaId("ThumbMediaId");
         weChatPassivityVideoMsg.setMusic(weChatPassivityMusicMsgMusic);
         final String s = ChinkWeChatPassivityUtils.writerEvent(weChatPassivityVideoMsg);
-        log.info("event->【{}】", s);
+        log.info("event->{}", s);
     }
 
     @Test
@@ -102,7 +102,7 @@ public class ChinkWeChatPassivityUtilsTest {
         weChatPassivityMusicMsgMusic.setThumbMediaId("ThumbMediaId");
         weChatPassivityVideoMsg.setMusic(weChatPassivityMusicMsgMusic);
         final String s = ChinkWeChatPassivityUtils.writerEvent(weChatPassivityVideoMsg);
-        log.info("event->【{}】", s);
+        log.info("event->{}", s);
     }
 
     @Test
@@ -130,6 +130,6 @@ public class ChinkWeChatPassivityUtilsTest {
         weChatPassivityMpNewsMsgArticles.getItem().add(weChatPassivityMpNewsMsgArticlesItem2);
         weChatPassivityMpNewsMsg.setArticles(weChatPassivityMpNewsMsgArticles);
         final String s = ChinkWeChatPassivityUtils.writerEvent(weChatPassivityMpNewsMsg);
-        log.info("event->【{}】", s);
+        log.info("event->{}", s);
     }
 }

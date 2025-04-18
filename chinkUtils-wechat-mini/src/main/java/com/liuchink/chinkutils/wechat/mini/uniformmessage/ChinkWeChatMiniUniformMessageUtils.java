@@ -42,7 +42,7 @@ public class ChinkWeChatMiniUniformMessageUtils {
 				WeChatMiniSendUniformMessageResp.class, url,
 				ChinkFastJson2Utils
 						.toJsonString(weChatMiniSendUniformMessageReq),
-				"<chink工具包-微信小程序-统一消息服务>");
+				"chinkUtils-wechatMini-sendUniformMessage");
 	}
 
 	/**
@@ -67,6 +67,6 @@ public class ChinkWeChatMiniUniformMessageUtils {
 		return ChinkWeChatMiniSendRequestUtils.sendPostRequest(
 				WeChatSendMessageResp.class, url,
 				ChinkFastJson2Utils.toJsonString(weChatMiniSendReq),
-				"<chink工具包-微信小程序-发送订阅消息>");
+				"chinkUtils-wechatMini-sendMessage");
 	}
 }

@@ -46,10 +46,10 @@ public class ChinkDingTalkCertificateUtils {
         com.aliyun.dingtalkoauth2_1_0.models.CreateJsapiTicketHeaders createJsapiTicketHeaders =
             new com.aliyun.dingtalkoauth2_1_0.models.CreateJsapiTicketHeaders();
         createJsapiTicketHeaders.xAcsDingtalkAccessToken = accessToken;
-        log.debug("钉钉开放平台-获取凭证-生成jsapi ticket-请求报文：{}", accessToken);
+        log.debug("dingTalk-createJsapiTickets-req：{}", accessToken);
         final CreateJsapiTicketResponse createJsapiTicketResponse = client
             .createJsapiTicketWithOptions(createJsapiTicketHeaders, new com.aliyun.teautil.models.RuntimeOptions());
-        log.debug("钉钉开放平台-获取凭证-生成jsapi ticket-返回报文：{}", ChinkFastJson2Utils.toJsonString(createJsapiTicketResponse));
+        log.debug("dingTalk-createJsapiTickets-resp：{}", ChinkFastJson2Utils.toJsonString(createJsapiTicketResponse));
         return createJsapiTicketResponse;
     }
 
@@ -69,11 +69,10 @@ public class ChinkDingTalkCertificateUtils {
             new com.aliyun.dingtalkoauth2_1_0.models.GetSsoAccessTokenRequest()
                 .setCorpid(dingTalkCreateSsoAccessTokenReq.getCorpid())
                 .setSsoSecret(dingTalkCreateSsoAccessTokenReq.getSsoSecret());
-        log.debug("钉钉开放平台-获取凭证-生成微应用管理后台accessToken-请求报文：{}",
+        log.debug("dingTalk-createSsoAccessToken-req：{}",
             ChinkFastJson2Utils.toJsonString(dingTalkCreateSsoAccessTokenReq));
         final GetSsoAccessTokenResponse getSsoAccessTokenResponse = client.getSsoAccessToken(getSsoAccessTokenRequest);
-        log.debug("钉钉开放平台-获取凭证-生成微应用管理后台accessToken-返回报文：{}",
-            ChinkFastJson2Utils.toJsonString(getSsoAccessTokenResponse));
+        log.debug("dingTalk-createSsoAccessToken-resp：{}", ChinkFastJson2Utils.toJsonString(getSsoAccessTokenResponse));
         return getSsoAccessTokenResponse;
     }
 
@@ -91,10 +90,10 @@ public class ChinkDingTalkCertificateUtils {
         com.aliyun.dingtalkoauth2_1_0.models.GetPersonalAuthRuleHeaders getPersonalAuthRuleHeaders =
             new com.aliyun.dingtalkoauth2_1_0.models.GetPersonalAuthRuleHeaders();
         getPersonalAuthRuleHeaders.xAcsDingtalkAccessToken = "accessToken";
-        log.debug("钉钉开放平台-获取凭证-查询个人授权记录-请求报文：{}", accessToken);
+        log.debug("dingTalk-queryAuthRules-req：{}", accessToken);
         final GetPersonalAuthRuleResponse personalAuthRuleWithOptions =
             client.getPersonalAuthRuleWithOptions(getPersonalAuthRuleHeaders, new RuntimeOptions());
-        log.debug("钉钉开放平台-获取凭证-查询个人授权记录-返回报文：{}", ChinkFastJson2Utils.toJsonString(personalAuthRuleWithOptions));
+        log.debug("dingTalk-queryAuthRules-resp：{}", ChinkFastJson2Utils.toJsonString(personalAuthRuleWithOptions));
         return personalAuthRuleWithOptions;
     }
 
@@ -115,10 +114,9 @@ public class ChinkDingTalkCertificateUtils {
             new com.aliyun.dingtalkoauth2_1_0.models.GetAccessTokenRequest()
                 .setAppKey(dingTalkCreateAccessTokenReq.getAppKey())
                 .setAppSecret(dingTalkCreateAccessTokenReq.getAppSecret());
-        log.debug("钉钉开放平台-获取凭证-获取企业内部应用的accessToken-请求报文：{}",
-            ChinkFastJson2Utils.toJsonString(dingTalkCreateAccessTokenReq));
+        log.debug("dingTalk-createAccessToken-req：{}", ChinkFastJson2Utils.toJsonString(dingTalkCreateAccessTokenReq));
         final GetAccessTokenResponse getAccessTokenResponse = client.getAccessToken(getAccessTokenRequest);
-        log.debug("钉钉开放平台-获取凭证-获取企业内部应用的accessToken-返回报文：{}", ChinkFastJson2Utils.toJsonString(getAccessTokenResponse));
+        log.debug("dingTalk-createAccessToken-resp：{}", ChinkFastJson2Utils.toJsonString(getAccessTokenResponse));
         return getAccessTokenResponse;
     }
 
@@ -141,11 +139,11 @@ public class ChinkDingTalkCertificateUtils {
                 .setSuiteSecret(dingTalkCreateCorpAccessTokenReq.getSuiteSecret())
                 .setAuthCorpId(dingTalkCreateCorpAccessTokenReq.getAuthCorpId())
                 .setSuiteTicket(dingTalkCreateCorpAccessTokenReq.getSuiteTicket());
-        log.debug("钉钉开放平台-获取凭证-获取企业应用商店应用的accessToken-请求报文：{}",
+        log.debug("dingTalk-createCorpAccessToken-req：{}",
             ChinkFastJson2Utils.toJsonString(dingTalkCreateCorpAccessTokenReq));
         final GetCorpAccessTokenResponse getCorpAccessTokenResponse =
             client.getCorpAccessToken(getCorpAccessTokenRequest);
-        log.debug("钉钉开放平台-获取凭证-获取企业应用商店应用的accessToken-返回报文：{}",
+        log.debug("dingTalk-createCorpAccessToken-resp：{}",
             ChinkFastJson2Utils.toJsonString(getCorpAccessTokenResponse));
         return getCorpAccessTokenResponse;
     }
@@ -170,9 +168,10 @@ public class ChinkDingTalkCertificateUtils {
                 .setCode(dingTalkGetUserAccessTokenReq.getCode())
                 .setGrantType(dingTalkGetUserAccessTokenReq.getGrantType())
                 .setRefreshToken(dingTalkGetUserAccessTokenReq.getRefreshToken());
-        log.debug("钉钉开放平台-获取凭证-获取用户token-请求报文：{}", ChinkFastJson2Utils.toJsonString(dingTalkGetUserAccessTokenReq));
+        log.debug("dingTalk-getUserAccessToken-req：{}",
+            ChinkFastJson2Utils.toJsonString(dingTalkGetUserAccessTokenReq));
         final GetUserTokenResponse getUserTokenResponse = client.getUserToken(getUserTokenRequest);
-        log.debug("钉钉开放平台-获取凭证-获取用户token-返回报文：{}", ChinkFastJson2Utils.toJsonString(getUserTokenResponse));
+        log.debug("dingTalk-getUserAccessToken-resp：{}", ChinkFastJson2Utils.toJsonString(getUserTokenResponse));
         return getUserTokenResponse;
     }
 
@@ -191,13 +190,11 @@ public class ChinkDingTalkCertificateUtils {
         DingTalkClient client = new DefaultDingTalkClient("https://oapi.dingtalk.com/service/get_corp_token");
         OapiServiceGetCorpTokenRequest oapiServiceGetCorpTokenRequest = new OapiServiceGetCorpTokenRequest();
         oapiServiceGetCorpTokenRequest.setAuthCorpid(dingTalkGetCorpTokenReq.getAuthCorpid());
-        log.debug("钉钉开放平台-获取凭证-获取第三方应用授权企业的access_token-请求报文：{}",
-            ChinkFastJson2Utils.toJsonString(dingTalkGetCorpTokenReq));
+        log.debug("dingTalk-getCorpToken-req：{}", ChinkFastJson2Utils.toJsonString(dingTalkGetCorpTokenReq));
         OapiServiceGetCorpTokenResponse oapiServiceGetCorpTokenResponse =
             client.execute(oapiServiceGetCorpTokenRequest, dingTalkGetCorpTokenReq.getAccessKey(),
                 dingTalkGetCorpTokenReq.getAccessSecret(), dingTalkGetCorpTokenReq.getSuiteTicket());
-        log.debug("钉钉开放平台-获取凭证-获取第三方应用授权企业的access_token-返回报文：{}",
-            ChinkFastJson2Utils.toJsonString(oapiServiceGetCorpTokenResponse));
+        log.debug("dingTalk-getCorpToken-resp：{}", ChinkFastJson2Utils.toJsonString(oapiServiceGetCorpTokenResponse));
         return oapiServiceGetCorpTokenResponse;
     }
 
@@ -217,9 +214,9 @@ public class ChinkDingTalkCertificateUtils {
         oapiSsoGettokenRequest.setCorpid(dingTalkGetSsoToken.getCorpId());
         oapiSsoGettokenRequest.setCorpsecret(dingTalkGetSsoToken.getCorpSecret());
         oapiSsoGettokenRequest.setHttpMethod("GET");
-        log.debug("钉钉开放平台-获取凭证-获取应用后台免登凭证-请求报文：{}", ChinkFastJson2Utils.toJsonString(dingTalkGetSsoToken));
+        log.debug("dingTalk-getSsoToken-req：{}", ChinkFastJson2Utils.toJsonString(dingTalkGetSsoToken));
         OapiSsoGettokenResponse oapiSsoGettokenResponse = client.execute(oapiSsoGettokenRequest);
-        log.debug("钉钉开放平台-获取凭证-获取应用后台免登凭证-返回报文：{}", ChinkFastJson2Utils.toJsonString(oapiSsoGettokenResponse));
+        log.debug("dingTalk-getSsoToken-resp：{}", ChinkFastJson2Utils.toJsonString(oapiSsoGettokenResponse));
         return oapiSsoGettokenResponse;
     }
 
@@ -237,9 +234,9 @@ public class ChinkDingTalkCertificateUtils {
         DingTalkClient client = new DefaultDingTalkClient("https://oapi.dingtalk.com/get_jsapi_ticket");
         OapiGetJsapiTicketRequest req = new OapiGetJsapiTicketRequest();
         req.setHttpMethod("GET");
-        log.debug("钉钉开放平台-获取凭证-获取jsapi_ticket-请求报文：{}", accessToken);
+        log.debug("dingTalk-getJsApiTicket-req：{}", accessToken);
         OapiGetJsapiTicketResponse oapiGetJsapiTicketResponse = client.execute(req, accessToken);
-        log.debug("钉钉开放平台-获取凭证-获取jsapi_ticket-返回报文：{}", ChinkFastJson2Utils.toJsonString(oapiGetJsapiTicketResponse));
+        log.debug("dingTalk-getJsApiTicket-resp：{}", ChinkFastJson2Utils.toJsonString(oapiGetJsapiTicketResponse));
         return oapiGetJsapiTicketResponse;
     }
 
@@ -259,9 +256,9 @@ public class ChinkDingTalkCertificateUtils {
         req.setAppkey(dingTalkGetToken.getAppkey());
         req.setAppsecret(dingTalkGetToken.getAppsecret());
         req.setHttpMethod("GET");
-        log.debug("钉钉开放平台-获取企业内部应用的accessToken-请求报文：{}", ChinkFastJson2Utils.toJsonString(dingTalkGetToken));
+        log.debug("dingTalk-getToken-req：{}", ChinkFastJson2Utils.toJsonString(dingTalkGetToken));
         OapiGettokenResponse oapiGettokenResponse = client.execute(req);
-        log.debug("钉钉开放平台-获取凭证-获取企业内部应用的accessToken-返回报文：{}", ChinkFastJson2Utils.toJsonString(oapiGettokenResponse));
+        log.debug("dingTalk-getToken-resp：{}", ChinkFastJson2Utils.toJsonString(oapiGettokenResponse));
         return oapiGettokenResponse;
     }
 }

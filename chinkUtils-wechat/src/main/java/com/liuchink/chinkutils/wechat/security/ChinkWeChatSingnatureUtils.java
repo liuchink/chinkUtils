@@ -155,7 +155,7 @@ public final class ChinkWeChatSingnatureUtils {
             }
         }
         builder.append("key=").append(key);
-        log.debug("<chink工具包-微信签名>：签名字符串：{}", builder);
+        log.debug("chinkUtils-wechat-paySign：{}", builder);
         return DigestUtils.md5Hex(builder.toString()).toUpperCase();
     }
 }

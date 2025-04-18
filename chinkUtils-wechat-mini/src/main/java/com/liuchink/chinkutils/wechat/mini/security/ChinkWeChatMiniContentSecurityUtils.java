@@ -13,7 +13,7 @@ import java.util.concurrent.TimeUnit;
 import com.alibaba.fastjson2.JSON;
 import com.google.common.collect.Maps;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
-import com.liuchink.chinkutils.net.ChinkOkHttpUtils;
+import com.liuchink.chinkutils.net.ChinkOkHttpV2Utils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
 import com.liuchink.chinkutils.wechat.common.bean.ErrorInfo;
 
@@ -82,7 +82,9 @@ public class ChinkWeChatMiniContentSecurityUtils {
         String url = "https://api.weixin.qq.com/wxa/msg_sec_check?access_token=" + accessToken;
         Map<String, String> map = Maps.newHashMap();
         map.put("content", content);
-        HttpResponse httpResponse = ChinkOkHttpUtils.doHttpPost(url, ChinkFastJson2Utils.toJsonStringByNoNull(map));
+        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
+        HttpResponse httpResponse =
+            chinkOkHttpV2Utils.doHttpPost(url, ChinkFastJson2Utils.toJsonStringByNoNull(map), false);
         return JSON.parseObject(httpResponse.getResult().getBody(), ErrorInfo.class);
     }
 

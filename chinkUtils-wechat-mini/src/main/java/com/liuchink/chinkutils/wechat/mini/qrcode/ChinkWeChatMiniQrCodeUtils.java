@@ -74,7 +74,7 @@ public class ChinkWeChatMiniQrCodeUtils {
             weChatMiniGetQrCodeReq.setLineColor(map);
         }
         String postValue = ChinkFastJson2Utils.toJsonString(weChatMiniGetQrCodeReq);
-        log.debug("<chink工具包-微信小程序-小程序二维码>：请求内容：【{}】", postValue);
+        log.debug("chinkUtils-wechatMini-getQrCode-req：{}", postValue);
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpPost(url, postValue, true);
         String resultStr = new String(httpResponse.getResult().getBodyByte());
@@ -84,13 +84,13 @@ public class ChinkWeChatMiniQrCodeUtils {
             if (!WeChatConstant.SUCCESS_STRING_0.equalsIgnoreCase(errorInfo.getErrCode())) {
                 weChatMiniGetQrCodeResp.getErrorInfo().setErrCode(errorInfo.getErrCode());
                 weChatMiniGetQrCodeResp.getErrorInfo().setErrMsg(errorInfo.getErrMsg());
-                log.debug("<chink工具包-微信小程序-小程序二维码>：应答结果：【{}】", resultStr);
+                log.debug("chinkUtils-wechatMini-getQrCode-resp：{}", resultStr);
                 return weChatMiniGetQrCodeResp;
             }
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
-        log.debug("<chink工具包-微信小程序-小程序二维码>：应答结果：【请求成功】");
+        log.debug("chinkUtils-wechatMini-getQrCode-resp：请求成功");
         weChatMiniGetQrCodeResp.setQrStr(httpResponse.getResult().getBodyByte());
         weChatMiniGetQrCodeResp.setQrStrBase64(new String(Base64.encode(weChatMiniGetQrCodeResp.getQrStr())));
         if (file != null) {
@@ -142,7 +142,7 @@ public class ChinkWeChatMiniQrCodeUtils {
             weChatMiniGetUnlimitedQrCodeReq.setLineColor(map);
         }
         String postValue = ChinkFastJson2Utils.toJsonString(weChatMiniGetUnlimitedQrCodeReq);
-        log.debug("<chink工具包-微信小程序-小程序二维码>：请求内容：【{}】", postValue);
+        log.debug("chinkUtils-wechatMini-getUnlimitedQrCode-req：{}", postValue);
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpPost(url, postValue, true);
         String resultStr = new String(httpResponse.getResult().getBodyByte());
@@ -152,13 +152,13 @@ public class ChinkWeChatMiniQrCodeUtils {
             if (!WeChatConstant.SUCCESS_STRING_0.equalsIgnoreCase(errorInfo.getErrCode())) {
                 weChatMiniGetUnlimitedQrCodeResp.getErrorInfo().setErrCode(errorInfo.getErrCode());
                 weChatMiniGetUnlimitedQrCodeResp.getErrorInfo().setErrMsg(errorInfo.getErrMsg());
-                log.debug("<chink工具包-微信小程序-小程序二维码>：应答结果：【{}】", resultStr);
+                log.debug("chinkUtils-wechatMini-getUnlimitedQrCode-resp：{}", resultStr);
                 return weChatMiniGetUnlimitedQrCodeResp;
             }
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
-        log.debug("<chink工具包-微信小程序-小程序二维码>：应答结果：【请求成功】");
+        log.debug("chinkUtils-wechatMini-getUnlimitedQrCode-resp：请求成功");
         weChatMiniGetUnlimitedQrCodeResp.setQrStr(httpResponse.getResult().getBodyByte());
         weChatMiniGetUnlimitedQrCodeResp
             .setQrStrBase64(new String(Base64.encode(weChatMiniGetUnlimitedQrCodeResp.getQrStr())));
@@ -204,7 +204,7 @@ public class ChinkWeChatMiniQrCodeUtils {
         throws NoSuchAlgorithmException, IOException, KeyManagementException {
         String url = "https://api.weixin.qq.com/cgi-bin/wxaapp/createwxaqrcode?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatMiniCreateQrCodeReq);
-        log.debug("<chink工具包-微信小程序-小程序二维码>：请求内容：【{}】", postValue);
+        log.debug("chinkUtils-wechatMini-createQrCode-req：{}", postValue);
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpPost(url, postValue, true);
         String resultStr = new String(httpResponse.getResult().getBodyByte());
@@ -214,13 +214,13 @@ public class ChinkWeChatMiniQrCodeUtils {
             if (!WeChatConstant.SUCCESS_STRING_0.equalsIgnoreCase(errorInfo.getErrCode())) {
                 weChatMiniCreateQrCodeResp.getErrorInfo().setErrCode(errorInfo.getErrCode());
                 weChatMiniCreateQrCodeResp.getErrorInfo().setErrMsg(errorInfo.getErrMsg());
-                log.debug("<chink工具包-微信小程序-小程序二维码>：应答结果：【{}】", resultStr);
+                log.debug("chinkUtils-wechatMini-createQrCode-resp：{}", resultStr);
                 return weChatMiniCreateQrCodeResp;
             }
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
-        log.debug("<chink工具包-微信小程序-小程序二维码>：应答结果：【请求成功】");
+        log.debug("chinkUtils-wechatMini-createQrCode-resp：请求成功");
         weChatMiniCreateQrCodeResp.setQrStr(httpResponse.getResult().getBodyByte());
         weChatMiniCreateQrCodeResp.setQrStrBase64(new String(Base64.encode(weChatMiniCreateQrCodeResp.getQrStr())));
         if (file != null) {

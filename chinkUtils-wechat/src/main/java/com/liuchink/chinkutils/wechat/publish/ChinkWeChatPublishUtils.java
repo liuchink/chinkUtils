@@ -30,7 +30,7 @@ public final class ChinkWeChatPublishUtils {
         String url = "https://api.weixin.qq.com/cgi-bin/freepublish/batchget?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(weChatPublishBatchGeReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatPublishBatchGeResp.class, url, postValue,
-            "<chink工具包-发布模块-获取成功发布列表>");
+            "chinkUtils-wechat-publish-batchget");
     }
 
 }

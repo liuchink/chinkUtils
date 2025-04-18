@@ -40,10 +40,10 @@ public class ChinkAliyunDypnsUtils {
     public GetMobileResponse getMobile(GetMobileRequest getMobileRequest, RuntimeOptions runtimeOptions)
         throws Exception {
         AliyunClient aliyunClient = new AliyunClient(accessKeyId, accessKeySecret);
-        log.debug("阿里云-一键登录取号-请求报文：{}", ChinkFastJson2Utils.toJsonString(getMobileRequest));
+        log.debug("aliyun-getMobile-req：{}", ChinkFastJson2Utils.toJsonString(getMobileRequest));
         GetMobileResponse getMobileResponse =
             aliyunClient.getDypnsapi20170525Client().getMobileWithOptions(getMobileRequest, runtimeOptions);
-        log.debug("阿里云-一键登录取号-应答报文：{}", ChinkFastJson2Utils.toJsonString(getMobileResponse));
+        log.debug("aliyun-getMobile-resp：{}", ChinkFastJson2Utils.toJsonString(getMobileResponse));
         return getMobileResponse;
     }
 
@@ -61,10 +61,10 @@ public class ChinkAliyunDypnsUtils {
     public VerifyMobileResponse verifyMobile(VerifyMobileRequest verifyMobileRequest, RuntimeOptions runtimeOptions)
         throws Exception {
         AliyunClient aliyunClient = new AliyunClient(accessKeyId, accessKeySecret);
-        log.debug("阿里云-本机号码校验认证-请求报文：{}", ChinkFastJson2Utils.toJsonString(verifyMobileRequest));
+        log.debug("aliyun-verifyMobile-req：{}", ChinkFastJson2Utils.toJsonString(verifyMobileRequest));
         VerifyMobileResponse verifyMobileResponse =
             aliyunClient.getDypnsapi20170525Client().verifyMobileWithOptions(verifyMobileRequest, runtimeOptions);
-        log.debug("阿里云-本机号码校验认证-应答报文：{}", ChinkFastJson2Utils.toJsonString(verifyMobileResponse));
+        log.debug("aliyun-verifyMobile-resp：{}", ChinkFastJson2Utils.toJsonString(verifyMobileResponse));
         return verifyMobileResponse;
     }
 }

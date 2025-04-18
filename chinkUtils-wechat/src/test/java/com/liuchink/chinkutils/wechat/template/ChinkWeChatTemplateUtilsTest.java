@@ -51,6 +51,6 @@ public class ChinkWeChatTemplateUtilsTest {
 		template.setTemplateContent(templateContent);
 		final SendTemplateResp sendTemplateResp = ChinkWeChatTemplateUtils
 				.sendTemplate(accessToken, template);
-		log.info("sendTemplateResult->【{}】", sendTemplateResp);
+		log.info("sendTemplateResult->{}", sendTemplateResp);
 	}
 }

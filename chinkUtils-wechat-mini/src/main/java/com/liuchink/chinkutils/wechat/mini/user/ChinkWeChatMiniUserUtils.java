@@ -7,10 +7,9 @@ import java.util.Map;
 
 import com.google.common.collect.Maps;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
-import com.liuchink.chinkutils.wechat.mini.user.bean.WeChatMiniGetUserPhoneNumberResp;
 import com.liuchink.chinkutils.wechat.mini.common.ChinkWeChatMiniSendRequestUtils;
-
 import com.liuchink.chinkutils.wechat.mini.user.bean.*;
+
 import lombok.extern.slf4j.Slf4j;
 
 /**
@@ -43,7 +42,7 @@ public class ChinkWeChatMiniUserUtils {
         map.put("code", code);
         String body = ChinkFastJson2Utils.toJsonString(map);
         return ChinkWeChatMiniSendRequestUtils.sendPostRequest(WeChatMiniGetPluginOpenPidResp.class, url, body,
-            "<chink工具包-微信小程序-获得插件用户标志凭证>");
+            "chinkUtils-wechatMini-getPluginOpenPid");
     }
 
     /**
@@ -61,7 +60,7 @@ public class ChinkWeChatMiniUserUtils {
         InstantiationException {
         String url = "https://api.weixin.qq.com/wxa/business/checkencryptedmsg?access_token=" + accessToken;
         return ChinkWeChatMiniSendRequestUtils.sendPostRequest(WeChatMiniCheckEncryptedDataResp.class, url,
-            encryptedMsgHash, "<chink工具包-微信小程序-检查加密信息>");
+            encryptedMsgHash, "chinkUtils-wechatMini-checkEncryptedData");
     }
 
     /**
@@ -80,7 +79,7 @@ public class ChinkWeChatMiniUserUtils {
         InstantiationException {
         String url = "https://api.weixin.qq.com/wxa/getpaidunionid?access_token=" + accessToken + "&openid=" + openid;
         return ChinkWeChatMiniSendRequestUtils.sendGetRequest(WeChatMiniGetPaidUnionIdResp.class, url,
-            "<chink工具包-微信小程序-获取该用户的UnionId>");
+            "chinkUtils-wechatMini-getPaidUnionId");
     }
 
     /**
@@ -100,7 +99,7 @@ public class ChinkWeChatMiniUserUtils {
             + weChatMiniGetUserEncryptKey.getAccessToken();
         String body = ChinkFastJson2Utils.toJsonString(weChatMiniGetUserEncryptKey);
         return ChinkWeChatMiniSendRequestUtils.sendPostRequest(WeChatMiniGetUserEncryptKeyResp.class, url, body,
-            "<chink工具包-微信小程序-获取用户encryptKey>");
+            "chinkUtils-wechatMini-getUserEncryptKey");
     }
 
     /**
@@ -121,6 +120,6 @@ public class ChinkWeChatMiniUserUtils {
         map.put("code", code);
         String body = ChinkFastJson2Utils.toJsonString(map);
         return ChinkWeChatMiniSendRequestUtils.sendPostRequest(WeChatMiniGetUserPhoneNumberResp.class, url, body,
-            "<chink工具包-微信小程序-获取用户手机号>");
+            "chinkUtils-wechatMini-getUserPhoneNumber");
     }
 }

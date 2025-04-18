@@ -64,12 +64,12 @@ public final class ChinkWeChatJsApiRefundQueryUtils {
             weChatRefundQuery.setSign(ChinkWeChatSingnatureUtils.paySign(weChatRefundQuery, key));
         }
         String refundQueryXml = ChinkXmlUtils.beanToXml(weChatRefundQuery);
-        log.debug("<chink工具包-微信支付模块-退单查询>：请求内容：【{}】", refundQueryXml);
+        log.debug("chinkUtils-wechatPay-refundQuery-res：{}", refundQueryXml);
         // 请求微退单查询地址
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         HttpResponse httpResponse =
             chinkOkHttpV2Utils.doHttpPost("https://api.mch.weixin.qq.com/pay/refundquery", refundQueryXml, false);
-        log.debug("<chink工具包-微信支付模块-退单查询>：请求内容：【{}】", httpResponse.getResult().getBody());
+        log.debug("chinkUtils-wechatPay-refundQuery-resp：{}", httpResponse.getResult().getBody());
         WeChatRefundQueryResp weChatRefundQueryResp =
             ChinkXmlUtils.xmlToBean(httpResponse.getResult().getBody(), WeChatRefundQueryResp.class);
         if (WeChatConstant.SUCCESS_STRING.equals(weChatRefundQueryResp.getReturnCode())) {

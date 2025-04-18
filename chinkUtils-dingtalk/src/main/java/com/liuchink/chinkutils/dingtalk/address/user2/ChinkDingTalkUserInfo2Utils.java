@@ -15,7 +15,7 @@ import lombok.extern.slf4j.Slf4j;
 
 /**
  *
- * 用户管理2.0
+ * user
  *
  * @author liugang
  * @since 2022/5/7 15:06
@@ -41,10 +41,11 @@ public class ChinkDingTalkUserInfo2Utils {
         OapiV2UserGetRequest oapiV2UserGetRequest = new OapiV2UserGetRequest();
         oapiV2UserGetRequest.setUserid(dingTalkGetUserInfoDetailReq.getUserId());
         oapiV2UserGetRequest.setLanguage(dingTalkGetUserInfoDetailReq.getLanguage());
-        log.debug("钉钉开放平台-用户管理2.0-查询用户详情-请求报文：{}", ChinkFastJson2Utils.toJsonString(dingTalkGetUserInfoDetailReq));
+        log.debug("dingTalk-user-getUserInfoDetail-req：{}",
+            ChinkFastJson2Utils.toJsonString(dingTalkGetUserInfoDetailReq));
         OapiV2UserGetResponse oapiV2UserGetResponse =
             client.execute(oapiV2UserGetRequest, dingTalkGetUserInfoDetailReq.getAccessToken());
-        log.debug("钉钉开放平台-用户管理2.0-查询用户详情-返回报文：{}", ChinkFastJson2Utils.toJsonString(oapiV2UserGetResponse));
+        log.debug("dingTalk-user-getUserInfoDetail-resp：{}", ChinkFastJson2Utils.toJsonString(oapiV2UserGetResponse));
         return oapiV2UserGetResponse;
     }
 
@@ -62,10 +63,10 @@ public class ChinkDingTalkUserInfo2Utils {
         DingTalkClient client = new DefaultDingTalkClient("https://oapi.dingtalk.com/topapi/v2/user/getbymobile");
         OapiV2UserGetbymobileRequest oapiV2UserGetbymobileRequest = new OapiV2UserGetbymobileRequest();
         oapiV2UserGetbymobileRequest.setMobile(dingTalkGetUserInfoMobileReq.getMobile());
-        log.debug("钉钉开放平台-用户管理2.0-根据手机号查询用户-请求报文：{}", ChinkFastJson2Utils.toJsonString(dingTalkGetUserInfoMobileReq));
+        log.debug("dingTalk-user-getByMobile-req：{}", ChinkFastJson2Utils.toJsonString(dingTalkGetUserInfoMobileReq));
         OapiV2UserGetbymobileResponse oapiV2UserGetbymobileResponse =
             client.execute(oapiV2UserGetbymobileRequest, dingTalkGetUserInfoMobileReq.getAccessToken());
-        log.debug("钉钉开放平台-用户管理2.0-根据手机号查询用户-返回报文：{}", ChinkFastJson2Utils.toJsonString(oapiV2UserGetbymobileResponse));
+        log.debug("dingTalk-user-getByMobile-resp：{}", ChinkFastJson2Utils.toJsonString(oapiV2UserGetbymobileResponse));
         return oapiV2UserGetbymobileResponse;
     }
 }

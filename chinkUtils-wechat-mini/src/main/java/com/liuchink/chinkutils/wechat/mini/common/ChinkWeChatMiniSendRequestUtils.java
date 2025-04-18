@@ -46,10 +46,10 @@ public class ChinkWeChatMiniSendRequestUtils {
     public static <T extends WeChatCommonResp> T sendPostRequest(Class<T> resultClass, String url, String postValue,
         String methodName) throws NoSuchAlgorithmException, IOException, KeyManagementException, IllegalAccessException,
         InstantiationException {
-        log.debug("【{}】->请求报文：【{}】,【{}】", methodName, url, postValue);
+        log.debug("{}->-req：{},{}", methodName, url, postValue);
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpPost(url, postValue, false);
-        log.debug("【{}】->应答报文：【{}】，应答状态码：【{}】", methodName, httpResponse.getResult().getBody(),
+        log.debug("{}->-resp：{}，code：{}", methodName, httpResponse.getResult().getBody(),
             httpResponse.getStatus().getCode());
         return parseResult(resultClass, httpResponse.getResult().getBody());
     }
@@ -72,10 +72,10 @@ public class ChinkWeChatMiniSendRequestUtils {
     public static <T extends WeChatCommonResp> T sendGetRequest(Class<T> resultClass, String url, String methodName)
         throws NoSuchAlgorithmException, IOException, KeyManagementException, IllegalAccessException,
         InstantiationException {
-        log.debug("【{}】->请求报文：【{}】", methodName, url);
+        log.debug("{}->-req：{}", methodName, url);
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(url, false);
-        log.debug("【{}】->应答报文：【{}】,应答状态码：【{}】", methodName, httpResponse.getResult().getBody(),
+        log.debug("{}->-resp：{},code：{}", methodName, httpResponse.getResult().getBody(),
             httpResponse.getStatus().getCode());
         return parseResult(resultClass, httpResponse.getResult().getBody());
     }

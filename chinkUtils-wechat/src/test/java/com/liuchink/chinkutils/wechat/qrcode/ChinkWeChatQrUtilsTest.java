@@ -28,7 +28,7 @@ public class ChinkWeChatQrUtilsTest {
 		weChatQr.getActionInfo().getScene().setSceneStr("123");
 		final WeChatQrResp weChatQrResp = ChinkWeChatQrUtils
 				.getWeChatParamQr(accessToken, weChatQr);
-		log.info("weChatQrResult->【{}】", weChatQrResp);
+		log.info("weChatQrResult->{}", weChatQrResp);
 	}
 
 	@Test

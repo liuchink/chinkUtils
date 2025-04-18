@@ -39,88 +39,65 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public final class ChinkWeChatJsApiApplyRefundUtils {
 
-	private ChinkWeChatJsApiApplyRefundUtils() {
-	}
+    private ChinkWeChatJsApiApplyRefundUtils() {}
 
-	/**
-	 * 申请退款
-	 *
-	 * @param weChatApplyRefund
-	 *            申请退款数据
-	 * @param credentialPath
-	 *            退款证书地址
-	 * @param key
-	 *            商户KEY
-	 * @param mchId
-	 *            商户ID
-	 * @throws IOException
-	 *             IOException
-	 * @throws ParserConfigurationException
-	 *             ParserConfigurationException
-	 * @throws SAXException
-	 *             SAXException
-	 * @throws NoSuchAlgorithmException
-	 *             NoSuchAlgorithmException
-	 * @throws KeyManagementException
-	 *             KeyManagementException
-	 * @return WxApplyRefundResult
-	 * @author liugang
-	 * @since 2020/12/28 9:43
-	 */
-	public static WeChatApplyRefundResp applyRefund(
-			WeChatApplyRefund weChatApplyRefund, String credentialPath,
-			String key, String mchId) throws ParserConfigurationException,
-			SAXException, IOException, UnrecoverableKeyException,
-			CertificateException, NoSuchAlgorithmException, KeyStoreException,
-			KeyManagementException, DocumentException {
-		// 如果客户端程序没有传入 随机字符串，由系统自动添加
-		if (StringUtils.isBlank(weChatApplyRefund.getNonceStr())) {
-			weChatApplyRefund.setNonceStr(String
-					.valueOf(ChinkDateValueUtils.getTimeStampByMilliSecond()));
-		}
-		// 如果客户端程序没有进行签名，由系统自动进行签名
-		if (StringUtils.isBlank(weChatApplyRefund.getSign())) {
-			weChatApplyRefund.setSign(
-					ChinkWeChatSingnatureUtils.paySign(weChatApplyRefund, key));
-		}
-		String applyRefundXml = ChinkXmlUtils.beanToXml(weChatApplyRefund);
-		log.debug("<chink工具包-微信支付模块-退款申请>：请求内容：【{}】", applyRefundXml);
-		HttpResponse httpResponse = ChinkOkHttpUtils.doHttpPostWithSsl(
-				"https://api.mch.weixin.qq.com/secapi/pay/refund",
-				applyRefundXml, credentialPath, mchId);
-		log.debug("<chink工具包-微信支付模块-退款申请>：应答内容：【{}】",
-				httpResponse.getResult().getBody());
-		WeChatApplyRefundResp weChatApplyRefundResp = ChinkXmlUtils
-				.xmlToBean(httpResponse.getResult().getBody(),
-						WeChatApplyRefundResp.class);
-		if (WeChatConstant.SUCCESS_STRING
-				.equals(weChatApplyRefundResp.getReturnCode())
-				&& WeChatConstant.SUCCESS_STRING
-						.equals(weChatApplyRefundResp.getResultCode())) {
-			if (weChatApplyRefundResp.getCouponRefundCount() != null
-					&& weChatApplyRefundResp.getCouponRefundCount() > 0) {
-				List<String> listCouponType = Lists.newArrayList();
-				List<String> listCouponId = Lists.newArrayList();
-				List<Integer> listCouponFee = Lists.newArrayList();
-				Document document = DocumentHelper
-						.parseText(httpResponse.getResult().getBody());
-				Element root = document.getRootElement();
-				for (int i = 0; i < weChatApplyRefundResp
-						.getCouponRefundCount(); i++) {
-					Element couponType = root
-							.element("coupon_refund_type_" + i);
-					Element couponId = root.element("coupon_refund_id_" + i);
-					Element couponFee = root.element("coupon_refund_fee_" + i);
-					listCouponType.add(couponType.getStringValue());
-					listCouponId.add(couponId.getStringValue());
-					listCouponFee
-							.add(Convert.toInt(couponFee.getStringValue()));
-				}
-				weChatApplyRefundResp.setListCouponType(listCouponType);
-				weChatApplyRefundResp.setListCouponRefundFee(listCouponFee);
-				weChatApplyRefundResp.setListCouponRefundId(listCouponId);
-			}
-		}
-		return weChatApplyRefundResp;
-	}
+    /**
+     * 申请退款
+     *
+     * @param weChatApplyRefund 申请退款数据
+     * @param credentialPath 退款证书地址
+     * @param key 商户KEY
+     * @param mchId 商户ID
+     * @throws IOException IOException
+     * @throws ParserConfigurationException ParserConfigurationException
+     * @throws SAXException SAXException
+     * @throws NoSuchAlgorithmException NoSuchAlgorithmException
+     * @throws KeyManagementException KeyManagementException
+     * @return WxApplyRefundResult
+     * @author liugang
+     * @since 2020/12/28 9:43
+     */
+    public static WeChatApplyRefundResp applyRefund(WeChatApplyRefund weChatApplyRefund, String credentialPath,
+        String key, String mchId)
+        throws ParserConfigurationException, SAXException, IOException, UnrecoverableKeyException, CertificateException,
+        NoSuchAlgorithmException, KeyStoreException, KeyManagementException, DocumentException {
+        // 如果客户端程序没有传入 随机字符串，由系统自动添加
+        if (StringUtils.isBlank(weChatApplyRefund.getNonceStr())) {
+            weChatApplyRefund.setNonceStr(String.valueOf(ChinkDateValueUtils.getTimeStampByMilliSecond()));
+        }
+        // 如果客户端程序没有进行签名，由系统自动进行签名
+        if (StringUtils.isBlank(weChatApplyRefund.getSign())) {
+            weChatApplyRefund.setSign(ChinkWeChatSingnatureUtils.paySign(weChatApplyRefund, key));
+        }
+        String applyRefundXml = ChinkXmlUtils.beanToXml(weChatApplyRefund);
+        log.debug("chinkUtils-wechatPay-applyRefund-req：{}", applyRefundXml);
+        HttpResponse httpResponse = ChinkOkHttpUtils.doHttpPostWithSsl(
+            "https://api.mch.weixin.qq.com/secapi/pay/refund", applyRefundXml, credentialPath, mchId);
+        log.debug("chinkUtils-wechatPay-applyRefund-resp：{}", httpResponse.getResult().getBody());
+        WeChatApplyRefundResp weChatApplyRefundResp =
+            ChinkXmlUtils.xmlToBean(httpResponse.getResult().getBody(), WeChatApplyRefundResp.class);
+        if (WeChatConstant.SUCCESS_STRING.equals(weChatApplyRefundResp.getReturnCode())
+            && WeChatConstant.SUCCESS_STRING.equals(weChatApplyRefundResp.getResultCode())) {
+            if (weChatApplyRefundResp.getCouponRefundCount() != null
+                && weChatApplyRefundResp.getCouponRefundCount() > 0) {
+                List<String> listCouponType = Lists.newArrayList();
+                List<String> listCouponId = Lists.newArrayList();
+                List<Integer> listCouponFee = Lists.newArrayList();
+                Document document = DocumentHelper.parseText(httpResponse.getResult().getBody());
+                Element root = document.getRootElement();
+                for (int i = 0; i < weChatApplyRefundResp.getCouponRefundCount(); i++) {
+                    Element couponType = root.element("coupon_refund_type_" + i);
+                    Element couponId = root.element("coupon_refund_id_" + i);
+                    Element couponFee = root.element("coupon_refund_fee_" + i);
+                    listCouponType.add(couponType.getStringValue());
+                    listCouponId.add(couponId.getStringValue());
+                    listCouponFee.add(Convert.toInt(couponFee.getStringValue()));
+                }
+                weChatApplyRefundResp.setListCouponType(listCouponType);
+                weChatApplyRefundResp.setListCouponRefundFee(listCouponFee);
+                weChatApplyRefundResp.setListCouponRefundId(listCouponId);
+            }
+        }
+        return weChatApplyRefundResp;
+    }
 }

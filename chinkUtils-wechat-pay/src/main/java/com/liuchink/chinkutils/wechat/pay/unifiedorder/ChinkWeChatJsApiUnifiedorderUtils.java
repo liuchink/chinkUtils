@@ -64,11 +64,11 @@ public final class ChinkWeChatJsApiUnifiedorderUtils {
             weChatUnifiedorderReq.setSign(ChinkWeChatSingnatureUtils.paySign(weChatUnifiedorderReq, key));
         }
         String unifiedorderXml = ChinkXmlUtils.beanToXml(weChatUnifiedorderReq);
-        log.debug("<chink工具包-微信支付模块-统一下单>：请求内容：{}", unifiedorderXml);
+        log.debug("chinkUtils-wechatPay-unifiedorder-req：{}", unifiedorderXml);
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         HttpResponse httpResponse =
             chinkOkHttpV2Utils.doHttpPost("https://api.mch.weixin.qq.com/pay/unifiedorder", unifiedorderXml, false);
-        log.debug("<chink工具包-微信支付模块-统一下单>：应答内容：{}", httpResponse.getResult().getBody());
+        log.debug("chinkUtils-wechatPay-unifiedorder-resp：{}", httpResponse.getResult().getBody());
         WeChatUnifiedorderResp weChatUnifiedorderResp =
             ChinkXmlUtils.xmlToBean(httpResponse.getResult().getBody(), WeChatUnifiedorderResp.class);
         if (WeChatConstant.SUCCESS_STRING.equals(weChatUnifiedorderResp.getReturnCode())

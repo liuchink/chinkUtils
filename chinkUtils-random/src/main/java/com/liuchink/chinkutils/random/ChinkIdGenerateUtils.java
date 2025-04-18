@@ -6,6 +6,7 @@ import com.google.common.collect.ImmutableList;
 import com.liuchink.chinkutils.date.ChinkDateFormatUtils;
 import com.liuchink.chinkutils.date.ChinkDateValueUtils;
 
+import cn.hutool.core.thread.ThreadUtil;
 import cn.hutool.core.util.RandomUtil;
 import lombok.extern.slf4j.Slf4j;
 
@@ -64,12 +65,11 @@ public final class ChinkIdGenerateUtils {
      *
      * @param prefix prefix
      * @return java.lang.String
-     * @throws InterruptedException InterruptedException
      * @author liugang
      * @since 2019/4/11 11:14
      */
-    public static synchronized String batchNumber(String prefix) throws InterruptedException {
-        Thread.sleep(6);
+    public static synchronized String batchNumber(String prefix) {
+        ThreadUtil.safeSleep(6);
         return prefix
             + ChinkDateValueUtils.getNowDateTime().toString(ChinkDateFormatUtils.DATEFORMAT_YYYYMMDDHHMMSSSSS);
     }
@@ -80,12 +80,11 @@ public final class ChinkIdGenerateUtils {
      * @param strCount strCount
      * @param numCount numCount
      * @return java.lang.String
-     * @throws InterruptedException InterruptedException
      * @author liugang
      * @since 2019/7/10 21:23
      */
-    public static synchronized String mixtureOrderId(int strCount, int numCount) throws InterruptedException {
-        Thread.sleep(6);
+    public static synchronized String mixtureOrderId(int strCount, int numCount) {
+        ThreadUtil.safeSleep(6);
         StringBuilder orderId = new StringBuilder();
         orderId
             .append(ChinkDateValueUtils.getNowDateTime().toString(ChinkDateFormatUtils.DATEFORMAT_YYYYMMDDHHMMSSSSS));
@@ -100,11 +99,10 @@ public final class ChinkIdGenerateUtils {
      * 字母数字混合订单编号生成器
      *
      * @return java.lang.String
-     * @throws InterruptedException InterruptedException
      * @author liugang
      * @since 2019/7/10 21:26
      */
-    public static synchronized String mixtureOrderId() throws InterruptedException {
+    public static synchronized String mixtureOrderId() {
         return mixtureOrderId(4, 4);
     }
 
@@ -113,12 +111,11 @@ public final class ChinkIdGenerateUtils {
      *
      * @param numCount numCount
      * @return java.lang.String
-     * @throws InterruptedException InterruptedException
      * @author liugang
      * @since 2019/7/10 21:27
      */
-    public static synchronized String simpleOrderId(int numCount) throws InterruptedException {
-        Thread.sleep(6);
+    public static synchronized String simpleOrderId(int numCount) {
+        ThreadUtil.safeSleep(6);
         return ChinkDateValueUtils.getNowDateTime().toString(ChinkDateFormatUtils.DATEFORMAT_YYYYMMDDHHMMSSSSS)
             + RandomUtil.randomNumbers(numCount);
     }
@@ -127,11 +124,10 @@ public final class ChinkIdGenerateUtils {
      * 简单订单编号生成器
      *
      * @return java.lang.String
-     * @throws InterruptedException InterruptedException
      * @author liugang
      * @since 2019/7/10 21:28
      */
-    public static synchronized String simpleOrderId() throws InterruptedException {
+    public static synchronized String simpleOrderId() {
         return simpleOrderId(6);
     }
 

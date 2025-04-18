@@ -51,11 +51,11 @@ public class ChinkBaiDuMapPlaceSuggestion2Utils {
             }
         }
         String postUrl = CharSequenceUtil.removeSuffix(url, "&");
-        log.debug("<chink工具包-百度地图-地点输入提示>：请求报文：【{}】", postUrl);
+        log.debug("chinkUtils-baiduMap-suggestion-req：{}", postUrl);
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(postUrl, false);
         PlaceSuggestionResp<PlaceSuggestionRespResult> placeSuggestionBaseResp = new PlaceSuggestionResp<>();
-        log.debug("<chink工具包-百度地图-地点输入提示>：应答报文：【{}】", httpResponse.getResult().getBody());
+        log.debug("chinkUtils-baiduMap-suggestion-resp：{}", httpResponse.getResult().getBody());
         if (httpResponse.getStatus().getCode() == 200) {
             if ("json".equals(placeSuggestionReq.getOutput())) {
                 placeSuggestionBaseResp = JSON.parseObject(httpResponse.getResult().getBody(),

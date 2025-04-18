@@ -46,7 +46,7 @@ public class ChinkWeChatAccessTokenUtils {
         String url = "https://api.weixin.qq.com/cgi-bin/token?grant_type=client_credential&appid=" + appId + "&secret="
             + appSecret;
         WeChatAccessTokenResp weChatAccessTokenResp = ChinkWeChatSendRequestUtils
-            .sendGetRequest(WeChatAccessTokenResp.class, url, "<chink工具包-安全模块-微信AccessToken>");
+            .sendGetRequest(WeChatAccessTokenResp.class, url, "chinkUtils-wechat-token-createAccessToken");
         weChatAccessTokenResp.setAddTime(new Date());
         return weChatAccessTokenResp;
     }
@@ -62,7 +62,7 @@ public class ChinkWeChatAccessTokenUtils {
         map.put("force_refresh", forceRefresh);
         WeChatAccessTokenResp weChatAccessTokenResp =
             ChinkWeChatSendRequestUtils.sendPostRequest(WeChatAccessTokenResp.class, url,
-                ChinkFastJson2Utils.toJsonString(map), "<chink工具包-安全模块-微信getStableAccessToken>");
+                ChinkFastJson2Utils.toJsonString(map), "chinkUtils-wechat-token-createStableAccessToken");
         weChatAccessTokenResp.setAddTime(new Date());
         return weChatAccessTokenResp;
     }
@@ -83,8 +83,8 @@ public class ChinkWeChatAccessTokenUtils {
     public static WeChatApiTicketResp createApiTicket(String accessToken) throws IOException, NoSuchAlgorithmException,
         KeyManagementException, InstantiationException, IllegalAccessException {
         String url = "https://api.weixin.qq.com/cgi-bin/ticket/getticket?access_token=" + accessToken + "&type=wx_card";
-        WeChatApiTicketResp weChatApiTicketResponse =
-            ChinkWeChatSendRequestUtils.sendGetRequest(WeChatApiTicketResp.class, url, "<chink工具包-安全模块-微信ApiTicket>");
+        WeChatApiTicketResp weChatApiTicketResponse = ChinkWeChatSendRequestUtils
+            .sendGetRequest(WeChatApiTicketResp.class, url, "chinkUtils-wechat-token-createApiTicket");
         weChatApiTicketResponse.setAddTime(new Date());
         return weChatApiTicketResponse;
     }
@@ -108,7 +108,7 @@ public class ChinkWeChatAccessTokenUtils {
         // 获取jsapi_ticket
         String url = "https://api.weixin.qq.com/cgi-bin/ticket/getticket?access_token=" + accessToken + "&type=jsapi";
         WeChatJsApiTicketResp weChatJsApiTicketResp = ChinkWeChatSendRequestUtils
-            .sendGetRequest(WeChatJsApiTicketResp.class, url, "<chink工具包-安全模块-微信JsApiTicket>");
+            .sendGetRequest(WeChatJsApiTicketResp.class, url, "chinkUtils-wechat-token-createJsApiTicket");
         weChatJsApiTicketResp.setAddTime(new Date());
         return weChatJsApiTicketResp;
     }

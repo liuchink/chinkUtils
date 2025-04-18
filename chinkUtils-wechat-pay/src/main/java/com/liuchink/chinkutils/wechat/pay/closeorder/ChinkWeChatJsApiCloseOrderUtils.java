@@ -55,12 +55,12 @@ public final class ChinkWeChatJsApiCloseOrderUtils {
             weChatCloseOrder.setSign(ChinkWeChatSingnatureUtils.paySign(weChatCloseOrder, key));
         }
         String closeOrderXml = ChinkXmlUtils.beanToXml(weChatCloseOrder);
-        log.debug("<chink工具包-微信支付模块-关闭订单>：请求内容：【{}】", closeOrderXml);
+        log.debug("chinkUtils-wechatPay-closeOrder-resp：{}", closeOrderXml);
         // 发起请求
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         HttpResponse httpResponse =
             chinkOkHttpV2Utils.doHttpPost("https://api.mch.weixin.qq.com/pay/closeorder", closeOrderXml, false);
-        log.debug("<chink工具包-微信支付模块-关闭订单>：应答内容：" + httpResponse.getResult().getBody());
+        log.debug("chinkUtils-wechatPay-closeOrder-resp：" + httpResponse.getResult().getBody());
         return ChinkXmlUtils.xmlToBean(httpResponse.getResult().getBody(), WeChatCloseOrderResp.class);
     }
 }

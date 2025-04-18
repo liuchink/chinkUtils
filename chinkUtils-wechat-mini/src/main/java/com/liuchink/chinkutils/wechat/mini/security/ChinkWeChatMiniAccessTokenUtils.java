@@ -44,7 +44,7 @@ public class ChinkWeChatMiniAccessTokenUtils {
         String url = "https://api.weixin.qq.com/cgi-bin/token?grant_type=client_credential&appid=" + appId + "&secret="
             + appSecret;
         WeChatAccessTokenResp weChatAccessTokenResp = ChinkWeChatSendRequestUtils
-            .sendGetRequest(WeChatAccessTokenResp.class, url, "<chink工具包-安全模块-微信AccessToken>");
+            .sendGetRequest(WeChatAccessTokenResp.class, url, "chinkUtils-wechatMini-token-createAccessToken");
         weChatAccessTokenResp.setAddTime(new Date());
         return weChatAccessTokenResp;
     }
@@ -74,7 +74,7 @@ public class ChinkWeChatMiniAccessTokenUtils {
         map.put("force_refresh", forceRefresh);
         WeChatAccessTokenResp weChatAccessTokenResp =
             ChinkWeChatSendRequestUtils.sendPostRequest(WeChatAccessTokenResp.class, url,
-                ChinkFastJson2Utils.toJsonString(map), "<chink工具包-安全模块-微信StableAccessToken>");
+                ChinkFastJson2Utils.toJsonString(map), "chinkUtils-wechatMini-token-createStableAccessToken");
         weChatAccessTokenResp.setAddTime(new Date());
         return weChatAccessTokenResp;
     }
@@ -102,7 +102,7 @@ public class ChinkWeChatMiniAccessTokenUtils {
         map.put("secret", appSecret);
         WeChatAccessTokenResp weChatAccessTokenResp =
             ChinkWeChatSendRequestUtils.sendPostRequest(WeChatAccessTokenResp.class, url,
-                ChinkFastJson2Utils.toJsonString(map), "<chink工具包-安全模块-微信StableAccessToken>");
+                ChinkFastJson2Utils.toJsonString(map), "chinkUtils-wechatMini-token-createStableAccessToken");
         weChatAccessTokenResp.setAddTime(new Date());
         return weChatAccessTokenResp;
     }
