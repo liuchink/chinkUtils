@@ -65,11 +65,11 @@ public class ChinkWechatPayAppV3Utils {
     public WechatPayV3Resp<Transaction> queryOrderByOutTradeNo(Config config,
         QueryOrderByOutTradeNoRequest queryOrderByOutTradeNoRequest) {
         WechatPayV3Resp<Transaction> resp = new WechatPayV3Resp<>();
-        AppService appService = new AppService.Builder().config(config).build();
+        AppServiceExtension appServiceExtension = new AppServiceExtension.Builder().config(config).build();
         try {
             log.debug("wechat-app-queryOrderByOutTradeNo-req:{}",
                 ChinkFastJson2Utils.toJsonString(queryOrderByOutTradeNoRequest));
-            final Transaction transaction = appService.queryOrderByOutTradeNo(queryOrderByOutTradeNoRequest);
+            final Transaction transaction = appServiceExtension.queryOrderByOutTradeNo(queryOrderByOutTradeNoRequest);
             resp.setResult(transaction);
             log.debug("wechat-app-queryOrderByOutTradeNo-resp:{}", ChinkFastJson2Utils.toJsonString(transaction));
         } catch (ServiceException exception) {
@@ -97,10 +97,10 @@ public class ChinkWechatPayAppV3Utils {
      */
     public WechatPayV3Resp<Transaction> queryOrderById(Config config, QueryOrderByIdRequest queryOrderByIdRequest) {
         WechatPayV3Resp<Transaction> resp = new WechatPayV3Resp<>();
-        AppService appService = new AppService.Builder().config(config).build();
+        AppServiceExtension appServiceExtension = new AppServiceExtension.Builder().config(config).build();
         try {
             log.debug("wechat-app-queryOrderById-req:{}", ChinkFastJson2Utils.toJsonString(queryOrderByIdRequest));
-            final Transaction transaction = appService.queryOrderById(queryOrderByIdRequest);
+            final Transaction transaction = appServiceExtension.queryOrderById(queryOrderByIdRequest);
             resp.setResult(transaction);
             log.debug("wechat-app-queryOrderById-resp:{}", ChinkFastJson2Utils.toJsonString(transaction));
         } catch (ServiceException exception) {
@@ -128,10 +128,10 @@ public class ChinkWechatPayAppV3Utils {
      */
     public WechatPayV3Resp<String> closeOrder(Config config, CloseOrderRequest closeOrderRequest) {
         WechatPayV3Resp<String> resp = new WechatPayV3Resp<>();
-        AppService appService = new AppService.Builder().config(config).build();
+        AppServiceExtension appServiceExtension = new AppServiceExtension.Builder().config(config).build();
         try {
             log.debug("wechat-app-closeOrder-req:{}", ChinkFastJson2Utils.toJsonString(closeOrderRequest));
-            appService.closeOrder(closeOrderRequest);
+            appServiceExtension.closeOrder(closeOrderRequest);
             log.debug("wechat-app-closeOrder-resp:{}", "success");
         } catch (ServiceException exception) {
             log.debug("wechat-app-closeOrder-resp:{}", exception);

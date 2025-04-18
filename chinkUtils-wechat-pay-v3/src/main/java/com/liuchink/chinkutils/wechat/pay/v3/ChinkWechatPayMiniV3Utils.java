@@ -65,11 +65,11 @@ public class ChinkWechatPayMiniV3Utils {
     public WechatPayV3Resp<Transaction> queryOrderByOutTradeNo(Config config,
         QueryOrderByOutTradeNoRequest queryOrderByOutTradeNoRequest) {
         WechatPayV3Resp<Transaction> resp = new WechatPayV3Resp<>();
-        JsapiService jsapiService = new JsapiService.Builder().config(config).build();
+        JsapiServiceExtension jsapiServiceExtension = new JsapiServiceExtension.Builder().config(config).build();
         try {
             log.debug("wechat-mini-queryOrderByOutTradeNo-req:{}",
                 ChinkFastJson2Utils.toJsonString(queryOrderByOutTradeNoRequest));
-            final Transaction transaction = jsapiService.queryOrderByOutTradeNo(queryOrderByOutTradeNoRequest);
+            final Transaction transaction = jsapiServiceExtension.queryOrderByOutTradeNo(queryOrderByOutTradeNoRequest);
             resp.setResult(transaction);
             log.debug("wechat-mini-queryOrderByOutTradeNo-resp:{}", ChinkFastJson2Utils.toJsonString(transaction));
         } catch (ServiceException exception) {
@@ -97,10 +97,10 @@ public class ChinkWechatPayMiniV3Utils {
      */
     public WechatPayV3Resp<Transaction> queryOrderById(Config config, QueryOrderByIdRequest queryOrderByIdRequest) {
         WechatPayV3Resp<Transaction> resp = new WechatPayV3Resp<>();
-        JsapiService jsapiService = new JsapiService.Builder().config(config).build();
+        JsapiServiceExtension jsapiServiceExtension = new JsapiServiceExtension.Builder().config(config).build();
         try {
             log.debug("wechat-mini-queryOrderById-req:{}", ChinkFastJson2Utils.toJsonString(queryOrderByIdRequest));
-            final Transaction transaction = jsapiService.queryOrderById(queryOrderByIdRequest);
+            final Transaction transaction = jsapiServiceExtension.queryOrderById(queryOrderByIdRequest);
             resp.setResult(transaction);
             log.debug("wechat-mini-queryOrderById-resp:{}", ChinkFastJson2Utils.toJsonString(transaction));
         } catch (ServiceException exception) {
@@ -128,10 +128,10 @@ public class ChinkWechatPayMiniV3Utils {
      */
     public WechatPayV3Resp<String> closeOrder(Config config, CloseOrderRequest closeOrderRequest) {
         WechatPayV3Resp<String> resp = new WechatPayV3Resp<>();
-        JsapiService jsapiService = new JsapiService.Builder().config(config).build();
+        JsapiServiceExtension jsapiServiceExtension = new JsapiServiceExtension.Builder().config(config).build();
         try {
             log.debug("wechat-mini-closeOrder-req:{}", ChinkFastJson2Utils.toJsonString(closeOrderRequest));
-            jsapiService.closeOrder(closeOrderRequest);
+            jsapiServiceExtension.closeOrder(closeOrderRequest);
             log.debug("wechat-mini-closeOrder-resp:{}", "success");
         } catch (ServiceException exception) {
             log.debug("wechat-mini-closeOrder-resp:{}", exception);
