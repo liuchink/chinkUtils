@@ -91,7 +91,7 @@ public class ChinkAliPayAppUtilsTest {
         alipayConfigReq.setPayPublicKey(
             "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvaluVilUxN4r3+sf532ehE1+Rwp929zkZWywxG0eA9+7sUtU07bQ6KvXR3+3TyhyUB+zdkDs+Kih2HF1kgGTYYMfQbYL3zYNyVFPMeIT/bbVedhiaZ+AbYwt6JbiSMq0QtR3NzTzQw3ywMM19/fzy/YtMhCWnZz5JdfC+KDfu+Rx8g1FbMTYUMk82uHDEEkGX2FWQZYkFTgTiQnGT2EIh8GRbfK/HoP1fVBsCXX9Hxg1CDk3nDe6Tv0bjYQgU16lXK4c/X0t1wBSoXpqKjvEIH1zbjSrFYBasdW/nedYJJ4LptYN6dCZKI2/aeAme1/lXqUouItRxyNk2+DRd0lf+QIDAQAB");
         AlipayTradeQueryModel alipayTradeQueryModel = new AlipayTradeQueryModel();
-        alipayTradeQueryModel.setOutTradeNo("135676281731334144");
+        alipayTradeQueryModel.setOutTradeNo("803598603117199360");
         ChinkAliPayAppUtils chinkAlipayAppUtils = new ChinkAliPayAppUtils();
         AlipayTradeQueryRequest alipayTradeQueryRequest = new AlipayTradeQueryRequest();
         final AlipayTradeQueryResponse alipayTradeQueryResponse =
