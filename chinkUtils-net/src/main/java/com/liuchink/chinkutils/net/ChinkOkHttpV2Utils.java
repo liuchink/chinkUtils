@@ -8,20 +8,14 @@ import java.net.InetSocketAddress;
 import java.net.Proxy;
 import java.net.UnknownHostException;
 import java.nio.charset.StandardCharsets;
-import java.security.KeyManagementException;
-import java.security.KeyStore;
-import java.security.KeyStoreException;
-import java.security.NoSuchAlgorithmException;
-import java.security.SecureRandom;
-import java.security.UnrecoverableKeyException;
+import java.security.*;
 import java.security.cert.CertificateException;
+import java.util.Arrays;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 
-import javax.net.ssl.HostnameVerifier;
-import javax.net.ssl.SSLContext;
-import javax.net.ssl.SSLSocketFactory;
-import javax.net.ssl.TrustManager;
+import javax.net.ssl.*;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.http.ssl.SSLContexts;
@@ -31,14 +25,7 @@ import com.liuchink.chinkutils.net.bean.HttpResponse;
 import com.liuchink.chinkutils.net.bean.TrustAllManager;
 
 import lombok.extern.slf4j.Slf4j;
-import okhttp3.ConnectionPool;
-import okhttp3.FormBody;
-import okhttp3.MediaType;
-import okhttp3.OkHttpClient;
-import okhttp3.Request;
-import okhttp3.RequestBody;
-import okhttp3.Response;
-import okhttp3.ResponseBody;
+import okhttp3.*;
 
 /**
  * http请求工具类
@@ -319,6 +306,31 @@ public class ChinkOkHttpV2Utils {
     }
 
     /**
+     * 以POST方式请求URL地址
+     *
+     * @param url url
+     * @param postBody postBody
+     * @param credentialPath credentialPath
+     * @param password password
+     * @throws NoSuchAlgorithmException NoSuchAlgorithmException
+     * @throws IOException IOException
+     * @throws KeyManagementException KeyManagementException
+     * @throws UnrecoverableKeyException UnrecoverableKeyException
+     * @throws CertificateException CertificateException
+     * @throws KeyStoreException KeyStoreException
+     * @return com.liuchink.chinkutils.net.bean.HttpResponse
+     * @author liugang
+     * @since 2020/10/27 16:08
+     */
+    public HttpResponse doHttpPostWithSsl(String url, String postBody, String credentialPath, String password,
+        boolean isByte) throws IOException, UnrecoverableKeyException, CertificateException, NoSuchAlgorithmException,
+        KeyStoreException, KeyManagementException {
+        Response response = sendPostRequestWithSsl(url, postBody, connTimeout, ChinkHttpMediaType.APPLICATION_JSON,
+            null, credentialPath, password);
+        return parseResponse(response, isByte);
+    }
+
+    /**
      * 发送请求
      *
      * @param url url
@@ -342,6 +354,36 @@ public class ChinkOkHttpV2Utils {
             }
         }
         postBody = StringUtils.defaultString(postBody, null);
+        Request request = requestBuild.url(url).post(RequestBody.create(mediaType, postBody)).build();
+        return client.newCall(request).execute();
+    }
+
+    /**
+     * 发送请求
+     *
+     * @param url url
+     * @param header header
+     * @param mediaType mediaType
+     * @param postBody postBody
+     * @param timeOut timeOut
+     * @throws NoSuchAlgorithmException NoSuchAlgorithmException
+     * @throws IOException IOException
+     * @throws KeyManagementException KeyManagementException
+     * @return okhttp3.Response
+     * @author liugang
+     * @since 2020/10/27 16:08
+     */
+    private Response sendPostRequestWithSsl(String url, String postBody, int timeOut, MediaType mediaType,
+        Map<String, String> header, String credentialPath, String password) throws NoSuchAlgorithmException,
+        KeyManagementException, IOException, UnrecoverableKeyException, CertificateException, KeyStoreException {
+        OkHttpClient client = initOkHttpClientWithSsl(timeOut, credentialPath, password, null);
+        Request.Builder requestBuild = new Request.Builder();
+        if (header != null) {
+            for (Map.Entry<String, String> stringEntry : header.entrySet()) {
+                requestBuild.addHeader(stringEntry.getKey(), stringEntry.getValue());
+            }
+        }
+        postBody = StringUtils.defaultString(postBody, "");
         Request request = requestBuild.url(url).post(RequestBody.create(mediaType, postBody)).build();
         return client.newCall(request).execute();
     }
@@ -799,5 +841,66 @@ public class ChinkOkHttpV2Utils {
         // sslcontext, new String[] { "TLSv1" }, null,
         // SSLConnectionSocketFactory.BROWSER_COMPATIBLE_HOSTNAME_VERIFIER);
         return sslcontext.getSocketFactory();
+    }
+
+    /**
+     * 证书专用
+     *
+     * @param connTimeout connTimeout
+     * @param credentialPath credentialPath
+     * @param password password
+     * @throws NoSuchAlgorithmException NoSuchAlgorithmException
+     * @throws IOException IOException
+     * @throws KeyManagementException KeyManagementException
+     * @throws CertificateException CertificateException
+     * @throws UnrecoverableKeyException UnrecoverableKeyException
+     * @throws KeyStoreException KeyStoreException
+     * @throws KeyManagementException KeyManagementException
+     * @return okhttp3.OkHttpClient
+     * @author liugang
+     * @since 2020/10/27 16:08 2019/4/27 14:02
+     * @deprecated
+     */
+    private OkHttpClient initOkHttpClientWithSsl(int connTimeout, String credentialPath, String password,
+        HttpProxy httpProxy) throws CertificateException, UnrecoverableKeyException, NoSuchAlgorithmException,
+        KeyStoreException, KeyManagementException, IOException {
+        if (httpProxy != null) {
+            InetAddress inetAddress = InetAddress.getByName(httpProxy.getHostName());
+            return new OkHttpClient().newBuilder()
+                .proxy(new Proxy(Proxy.Type.HTTP, new InetSocketAddress(inetAddress, httpProxy.getPort())))
+                .connectTimeout(connTimeout, TimeUnit.MILLISECONDS).callTimeout(callTimeout, TimeUnit.MILLISECONDS)
+                .readTimeout(readTimeout, TimeUnit.MILLISECONDS).writeTimeout(writeTimeout, TimeUnit.MILLISECONDS)
+                .sslSocketFactory(Objects.requireNonNull(getSocketFactory(credentialPath, password)))
+                .retryOnConnectionFailure(true)
+                // 此处将hostnameVerifier
+                // 验证关闭掉,会使SSL的安全性降低,如果想要使用这个验证,请不要使用私签证书,注释掉下面这段代码,运行体验一下
+                .hostnameVerifier((hostname, session) -> true).connectTimeout(connTimeout, TimeUnit.MILLISECONDS)
+                .writeTimeout(writeTimeout, TimeUnit.MILLISECONDS).readTimeout(readTimeout, TimeUnit.MILLISECONDS)
+                .build();
+        } else {
+            return new OkHttpClient().newBuilder().connectTimeout(connTimeout, TimeUnit.MILLISECONDS)
+                .readTimeout(readTimeout, TimeUnit.MILLISECONDS).callTimeout(callTimeout, TimeUnit.MILLISECONDS)
+                .writeTimeout(writeTimeout, TimeUnit.MILLISECONDS)
+                .sslSocketFactory(Objects.requireNonNull(getSocketFactory(credentialPath, password)),
+                    getX509TrustManager())
+                .retryOnConnectionFailure(true)
+                // 此处将hostnameVerifier
+                // 验证关闭掉,会使SSL的安全性降低,如果想要使用这个验证,请不要使用私签证书,注释掉下面这段代码,运行体验一下
+                .hostnameVerifier((hostname, session) -> true).connectTimeout(connTimeout, TimeUnit.SECONDS)
+                .writeTimeout(writeTimeout, TimeUnit.SECONDS).readTimeout(readTimeout, TimeUnit.SECONDS).build();
+        }
+    }
+
+    public static X509TrustManager getX509TrustManager() throws NoSuchAlgorithmException, KeyStoreException {
+        X509TrustManager trustManager = null;
+        TrustManagerFactory trustManagerFactory =
+            TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());
+        trustManagerFactory.init((KeyStore)null);
+        TrustManager[] trustManagers = trustManagerFactory.getTrustManagers();
+        if (trustManagers.length != 1 || !(trustManagers[0] instanceof X509TrustManager)) {
+            throw new IllegalStateException("Unexpected default trust managers:" + Arrays.toString(trustManagers));
+        }
+        trustManager = (X509TrustManager)trustManagers[0];
+        return trustManager;
     }
 }
