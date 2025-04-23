@@ -48,7 +48,7 @@ public class ChinkWeChatMemberUtils {
         String url = "https://api.weixin.qq.com/card/create?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(memberCard);
         return ChinkWeChatSendRequestUtils.sendPostRequest(MemberResp.class, url, postValue,
-            "chinkUtils-wechat-member-createMember>");
+            "chinkUtils-wechat-member-createMember");
     }
 
     /**
@@ -65,7 +65,7 @@ public class ChinkWeChatMemberUtils {
         String url = "https://api.weixin.qq.com/card/membercard/activate?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(activateMember);
         return ChinkWeChatSendRequestUtils
-            .sendPostRequest(WeChatCommonResp.class, url, postValue, "chinkUtils-wechat-member-activateMember>")
+            .sendPostRequest(WeChatCommonResp.class, url, postValue, "chinkUtils-wechat-member-activateMember")
             .getErrorInfo();
     }
 
@@ -84,7 +84,7 @@ public class ChinkWeChatMemberUtils {
         String url = "https://api.weixin.qq.com/card/membercard/activateuserform/set?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(activateMemberOpenCardField);
         return ChinkWeChatSendRequestUtils
-            .sendPostRequest(MemberResp.class, url, postValue, "chinkUtils-wechat-member-setCreateMemberField>")
+            .sendPostRequest(MemberResp.class, url, postValue, "chinkUtils-wechat-member-setCreateMemberField")
             .getErrorInfo();
     }
 
@@ -106,7 +106,7 @@ public class ChinkWeChatMemberUtils {
         map.put("code", code);
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
         return ChinkWeChatSendRequestUtils.sendPostRequest(MemberInfoResp.class, url, postValue,
-            "chinkUtils-wechat-member-getMemberInfo>");
+            "chinkUtils-wechat-member-getMemberInfo");
     }
 
     /**
@@ -127,7 +127,7 @@ public class ChinkWeChatMemberUtils {
         map.put("member_card", memberCard);
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
         return ChinkWeChatSendRequestUtils.sendPostRequest(MemberResp.class, url, postValue,
-            "chinkUtils-wechat-member-updateMemer>");
+            "chinkUtils-wechat-member-updateMemer");
     }
 
     /**
@@ -144,7 +144,7 @@ public class ChinkWeChatMemberUtils {
         String url = "https://api.weixin.qq.com/card/update?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(memberRecommend);
         return ChinkWeChatSendRequestUtils
-            .sendPostRequest(WeChatCommonResp.class, url, postValue, "chinkUtils-wechat-member-setRecommend>")
+            .sendPostRequest(WeChatCommonResp.class, url, postValue, "chinkUtils-wechat-member-setRecommend")
             .getErrorInfo();
     }
 
@@ -163,7 +163,7 @@ public class ChinkWeChatMemberUtils {
         String url = "https://api.weixin.qq.com/card/paygiftcard/add?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(memberPayCoupon);
         return ChinkWeChatSendRequestUtils.sendPostRequest(MemberPayCouponResp.class, url, postValue,
-            "chinkUtils-wechat-member-setPayCoupon>");
+            "chinkUtils-wechat-member-setPayCoupon");
     }
 
     /**
@@ -182,7 +182,7 @@ public class ChinkWeChatMemberUtils {
         map.put("rule_id", ruleId);
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
         return ChinkWeChatSendRequestUtils
-            .sendPostRequest(MemberPayCouponResp.class, url, postValue, "chinkUtils-wechat-member-deletePayCoupon>")
+            .sendPostRequest(MemberPayCouponResp.class, url, postValue, "chinkUtils-wechat-member-deletePayCoupon")
             .getErrorInfo();
     }
 
@@ -202,7 +202,7 @@ public class ChinkWeChatMemberUtils {
         map.put("encrypt_code", decryptStr);
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
         return ChinkWeChatSendRequestUtils.sendPostRequest(MemberResp.class, url, postValue,
-            "chinkUtils-wechat-member-decrypt>");
+            "chinkUtils-wechat-member-decrypt");
     }
 
     /**
@@ -224,7 +224,7 @@ public class ChinkWeChatMemberUtils {
         map.put("outer_str", outerStr);
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
         return ChinkWeChatSendRequestUtils.sendPostRequest(MemberResp.class, url, postValue,
-            "chinkUtils-wechat-member-getAppletCreateParams>");
+            "chinkUtils-wechat-member-getAppletCreateParams");
     }
 
 }

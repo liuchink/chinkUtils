@@ -73,7 +73,7 @@ public class ChinkWeChatCouponUtils {
         String url = "https://api.weixin.qq.com/card/create?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(weChatCoupon);
         return ChinkWeChatSendRequestUtils.sendPostRequest(CreateCouponResp.class, url, postValue,
-            "chinkUtils-wechat-card-createCoupon>");
+            "chinkUtils-wechat-card-createCoupon");
     }
 
     /**
@@ -99,7 +99,7 @@ public class ChinkWeChatCouponUtils {
         map.put("is_open", isOpen);
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
         return ChinkWeChatSendRequestUtils
-            .sendPostRequest(WeChatCommonResp.class, url, postValue, "chinkUtils-wechat-card-setPayCell>")
+            .sendPostRequest(WeChatCommonResp.class, url, postValue, "chinkUtils-wechat-card-setPayCell")
             .getErrorInfo();
     }
 
@@ -131,7 +131,7 @@ public class ChinkWeChatCouponUtils {
         map.put("need_remark_amount", needRemarkAmount);
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
         return ChinkWeChatSendRequestUtils
-            .sendPostRequest(WeChatCommonResp.class, url, postValue, "chinkUtils-wechat-card-selfConsumeCell>")
+            .sendPostRequest(WeChatCommonResp.class, url, postValue, "chinkUtils-wechat-card-selfConsumeCell")
             .getErrorInfo();
     }
 
@@ -154,7 +154,7 @@ public class ChinkWeChatCouponUtils {
         String url = "https://api.weixin.qq.com/card/qrcode/create?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(qrCode);
         return ChinkWeChatSendRequestUtils.sendPostRequest(QrCodeResp.class, url, postValue,
-            "chinkUtils-wechat-card-createQrCode>");
+            "chinkUtils-wechat-card-createQrCode");
     }
 
     /**
@@ -181,7 +181,7 @@ public class ChinkWeChatCouponUtils {
         map.put("code", listCode);
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
         return ChinkWeChatSendRequestUtils.sendPostRequest(ImportCodeResp.class, url, postValue,
-            "chinkUtils-wechat-card-importCode>");
+            "chinkUtils-wechat-card-importCode");
     }
 
     /**
@@ -205,7 +205,7 @@ public class ChinkWeChatCouponUtils {
         map.put("card_id", cardId);
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
         return ChinkWeChatSendRequestUtils.sendPostRequest(FindImportCodeResp.class, url, postValue,
-            "chinkUtils-wechat-card-findImportCode>");
+            "chinkUtils-wechat-card-findImportCode");
     }
 
     /**
@@ -232,7 +232,7 @@ public class ChinkWeChatCouponUtils {
         map.put("code", listCode);
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
         return ChinkWeChatSendRequestUtils.sendPostRequest(CheckImportCodeResp.class, url, postValue,
-            "chinkUtils-wechat-card-checkImportCode>");
+            "chinkUtils-wechat-card-checkImportCode");
     }
 
     /**
@@ -256,7 +256,7 @@ public class ChinkWeChatCouponUtils {
         map.put("card_id", cardId);
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
         return ChinkWeChatSendRequestUtils
-            .sendPostRequest(WeChatCommonResp.class, url, postValue, "chinkUtils-wechat-card-sendMpNews>")
+            .sendPostRequest(WeChatCommonResp.class, url, postValue, "chinkUtils-wechat-card-sendMpNews")
             .getErrorInfo();
     }
 
@@ -284,7 +284,7 @@ public class ChinkWeChatCouponUtils {
         map.put("username", userId);
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
         return ChinkWeChatSendRequestUtils
-            .sendPostRequest(WeChatCommonResp.class, url, postValue, "chinkUtils-wechat-card-testwhitelist>")
+            .sendPostRequest(WeChatCommonResp.class, url, postValue, "chinkUtils-wechat-card-testwhitelist")
             .getErrorInfo();
     }
 
@@ -314,7 +314,7 @@ public class ChinkWeChatCouponUtils {
         map.put("check_consume", checkConsume);
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
         return ChinkWeChatSendRequestUtils.sendPostRequest(FindCouponCodeResp.class, url, postValue,
-            "chinkUtils-wechat-card-findCouponCode>");
+            "chinkUtils-wechat-card-findCouponCode");
     }
 
     /**
@@ -341,7 +341,7 @@ public class ChinkWeChatCouponUtils {
         map.put("code", code);
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
         return ChinkWeChatSendRequestUtils.sendPostRequest(DestroyCouponCodeResp.class, url, postValue,
-            "chinkUtils-wechat-card-destoryCouponCode>");
+            "chinkUtils-wechat-card-destoryCouponCode");
     }
 
     /**
@@ -367,7 +367,7 @@ public class ChinkWeChatCouponUtils {
         map.put("openid", openId);
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
         return ChinkWeChatSendRequestUtils.sendPostRequest(GetUserCouponResp.class, url, postValue,
-            "chinkUtils-wechat-card-getUserCoupon>");
+            "chinkUtils-wechat-card-getUserCoupon");
     }
 
     /**
@@ -391,7 +391,7 @@ public class ChinkWeChatCouponUtils {
         map.put("card_id", cardId);
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
         return ChinkWeChatSendRequestUtils.sendPostRequest(CouponDetailResp.class, url, postValue,
-            "chinkUtils-wechat-card-getCouponDetail>");
+            "chinkUtils-wechat-card-getCouponDetail");
     }
 
     /**
@@ -420,7 +420,7 @@ public class ChinkWeChatCouponUtils {
         map.put("status_list", listStatus);
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
         return ChinkWeChatSendRequestUtils.sendPostRequest(BatchCouponListResp.class, url, postValue,
-            "chinkUtils-wechat-card-batchCouponList>");
+            "chinkUtils-wechat-card-batchCouponList");
     }
 
     /**
@@ -441,7 +441,7 @@ public class ChinkWeChatCouponUtils {
         String url = "https://api.weixin.qq.com/card/update?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(weChatCoupon.getWeChatCouponCard());
         return ChinkWeChatSendRequestUtils.sendPostRequest(UpdateCouponResp.class, url, postValue,
-            "chinkUtils-wechat-card-updateCoupon>");
+            "chinkUtils-wechat-card-updateCoupon");
     }
 
     /**
@@ -470,7 +470,7 @@ public class ChinkWeChatCouponUtils {
         map.put("reduce_stock_value", reduceStockValue);
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
         return ChinkWeChatSendRequestUtils
-            .sendPostRequest(WeChatCommonResp.class, url, postValue, "chinkUtils-wechat-card-modifyCouponStock>")
+            .sendPostRequest(WeChatCommonResp.class, url, postValue, "chinkUtils-wechat-card-modifyCouponStock")
             .getErrorInfo();
     }
 
@@ -500,7 +500,7 @@ public class ChinkWeChatCouponUtils {
         map.put("new_code", newCode);
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
         return ChinkWeChatSendRequestUtils
-            .sendPostRequest(WeChatCommonResp.class, url, postValue, "chinkUtils-wechat-card-modifyCouponCode>")
+            .sendPostRequest(WeChatCommonResp.class, url, postValue, "chinkUtils-wechat-card-modifyCouponCode")
             .getErrorInfo();
     }
 
@@ -525,7 +525,7 @@ public class ChinkWeChatCouponUtils {
         map.put("card_id", cardId);
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
         return ChinkWeChatSendRequestUtils
-            .sendPostRequest(WeChatCommonResp.class, url, postValue, "chinkUtils-wechat-card-deleteCoupon>")
+            .sendPostRequest(WeChatCommonResp.class, url, postValue, "chinkUtils-wechat-card-deleteCoupon")
             .getErrorInfo();
     }
 
@@ -555,7 +555,7 @@ public class ChinkWeChatCouponUtils {
         map.put("reason", reason);
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
         return ChinkWeChatSendRequestUtils
-            .sendPostRequest(WeChatCommonResp.class, url, postValue, "chinkUtils-wechat-card-unavailableCoupon>")
+            .sendPostRequest(WeChatCommonResp.class, url, postValue, "chinkUtils-wechat-card-unavailableCoupon")
             .getErrorInfo();
     }
 
@@ -585,7 +585,7 @@ public class ChinkWeChatCouponUtils {
         map.put("cond_source", condSource);
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
         return ChinkWeChatSendRequestUtils.sendPostRequest(StatisticsCouponResp.class, url, postValue,
-            "chinkUtils-wechat-card-statisticsCoupon>");
+            "chinkUtils-wechat-card-statisticsCoupon");
     }
 
     /**
@@ -605,7 +605,7 @@ public class ChinkWeChatCouponUtils {
         KeyManagementException, InstantiationException, IllegalAccessException {
         String url = "https://api.weixin.qq.com/card/getapplyprotocol?access_token=" + accessToken;
         return ChinkWeChatSendRequestUtils.sendGetRequest(CategoryResp.class, url,
-            "chinkUtils-wechat-card-getApplyProtocol>");
+            "chinkUtils-wechat-card-getApplyProtocol");
     }
 
 }

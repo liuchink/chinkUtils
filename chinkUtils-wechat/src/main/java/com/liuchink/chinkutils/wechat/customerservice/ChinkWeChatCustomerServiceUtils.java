@@ -44,7 +44,7 @@ public final class ChinkWeChatCustomerServiceUtils {
         String url = "https://api.weixin.qq.com/customservice/WeChatKfAccount/add?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(weChatKfAccountReq);
         return ChinkWeChatSendRequestUtils
-            .sendPostRequest(WeChatCommonResp.class, url, postValue, "chinkUtils-wechat-kefu-addAccount>")
+            .sendPostRequest(WeChatCommonResp.class, url, postValue, "chinkUtils-wechat-kefu-addAccount")
             .getErrorInfo();
     }
 
@@ -65,7 +65,7 @@ public final class ChinkWeChatCustomerServiceUtils {
         KeyManagementException, InstantiationException, IllegalAccessException {
         String url = "https://api.weixin.qq.com/cgi-bin/customservic/getkflist?access_token=" + accessToken;
         return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatKfListResp.class, url,
-            "chinkUtils-wechat-kefu-listAccount>");
+            "chinkUtils-wechat-kefu-listAccount");
     }
 
     /**
@@ -85,7 +85,7 @@ public final class ChinkWeChatCustomerServiceUtils {
         NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
         String url = "https://api.weixin.qq.com/cgi-bin/customservice/getonlinekflist?access_token=" + accessToken;
         return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatKfOnlineListResp.class, url,
-            "chinkUtils-wechat-kefu-getOnlineKfList>");
+            "chinkUtils-wechat-kefu-getOnlineKfList");
     }
 
     /**
@@ -107,7 +107,7 @@ public final class ChinkWeChatCustomerServiceUtils {
         String url = "https://api.weixin.qq.com/customservice/WeChatKfAccount/update?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(weChatKfAccountReq);
         return ChinkWeChatSendRequestUtils
-            .sendPostRequest(WeChatCommonResp.class, url, postValue, "chinkUtils-wechat-kefu-updateAccount>")
+            .sendPostRequest(WeChatCommonResp.class, url, postValue, "chinkUtils-wechat-kefu-updateAccount")
             .getErrorInfo();
     }
 
@@ -130,7 +130,7 @@ public final class ChinkWeChatCustomerServiceUtils {
         String url = "https://api.weixin.qq.com/customservice/WeChatKfAccount/del?access_token=" + accessToken
             + "&kf_account=" + weChatKfAccountReq.getKfAccount();
         return ChinkWeChatSendRequestUtils
-            .sendGetRequest(WeChatCommonResp.class, url, "chinkUtils-wechat-kefu-delAccount>").getErrorInfo();
+            .sendGetRequest(WeChatCommonResp.class, url, "chinkUtils-wechat-kefu-delAccount").getErrorInfo();
     }
 
     /**
@@ -152,7 +152,7 @@ public final class ChinkWeChatCustomerServiceUtils {
         String url = "https://api.weixin.qq.com/customservice/WeChatKfAccount/inviteworker?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(weChatKfAccountReq);
         return ChinkWeChatSendRequestUtils
-            .sendPostRequest(WeChatCommonResp.class, url, postValue, "chinkUtils-wechat-kefu-inviteWorker>")
+            .sendPostRequest(WeChatCommonResp.class, url, postValue, "chinkUtils-wechat-kefu-inviteWorker")
             .getErrorInfo();
     }
 
@@ -176,7 +176,7 @@ public final class ChinkWeChatCustomerServiceUtils {
             + "&kf_account=WeChatKfAccountReq;";
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(weChatKfAccountReq);
         return ChinkWeChatSendRequestUtils
-            .sendPostRequest(WeChatCommonResp.class, url, postValue, "chinkUtils-wechat-kefu-uploadHeadImg>")
+            .sendPostRequest(WeChatCommonResp.class, url, postValue, "chinkUtils-wechat-kefu-uploadHeadImg")
             .getErrorInfo();
     }
 
@@ -200,7 +200,7 @@ public final class ChinkWeChatCustomerServiceUtils {
         String url = "https://api.weixin.qq.com/customservice/msgrecord/getmsglist?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(weChatMessageListReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatRecordListResp.class, url, postValue,
-            "chinkUtils-wechat-kefu-getMsgList>");
+            "chinkUtils-wechat-kefu-getMsgList");
     }
 
     /**
@@ -222,7 +222,7 @@ public final class ChinkWeChatCustomerServiceUtils {
         String url = "https://api.weixin.qq.com/customservice/kfsession/create?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(weChatKfAccountReq);
         return ChinkWeChatSendRequestUtils
-            .sendPostRequest(WeChatCommonResp.class, url, postValue, "chinkUtils-wechat-kefu-createSession>")
+            .sendPostRequest(WeChatCommonResp.class, url, postValue, "chinkUtils-wechat-kefu-createSession")
             .getErrorInfo();
     }
 

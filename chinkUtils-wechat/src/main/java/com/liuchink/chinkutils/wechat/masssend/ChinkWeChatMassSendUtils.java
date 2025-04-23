@@ -50,7 +50,7 @@ public final class ChinkWeChatMassSendUtils {
         String url = "https://api.weixin.qq.com/cgi-bin/message/mass/sendall?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(weChatMassTagMsg);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMassResp.class, url, postValue,
-            "chinkUtils-wechat-sendMessage-wechat-sendMessageByTag>");
+            "chinkUtils-wechat-sendMessage-wechat-sendMessageByTag");
     }
 
     /**
@@ -78,7 +78,7 @@ public final class ChinkWeChatMassSendUtils {
         }
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(weChatMassOpenIdMsg);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMassResp.class, url, postValue,
-            "chinkUtils-wechat-sendMessage-wechat-sendMessageByOpenId>");
+            "chinkUtils-wechat-sendMessage-wechat-sendMessageByOpenId");
     }
 
     /**
@@ -106,7 +106,7 @@ public final class ChinkWeChatMassSendUtils {
         map.put("article_idx", articleIdx);
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
         return ChinkWeChatSendRequestUtils
-            .sendPostRequest(WeChatCommonResp.class, url, postValue, "chinkUtils-wechat-sendMessage-deleteMessage>")
+            .sendPostRequest(WeChatCommonResp.class, url, postValue, "chinkUtils-wechat-sendMessage-deleteMessage")
             .getErrorInfo();
     }
 
@@ -131,7 +131,7 @@ public final class ChinkWeChatMassSendUtils {
         String url = "https://api.weixin.qq.com/cgi-bin/message/mass/preview?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(weChatMassPreviewMsg);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMassResp.class, url, postValue,
-            "chinkUtils-wechat-sendMessage-previewMessage>");
+            "chinkUtils-wechat-sendMessage-previewMessage");
     }
 
     /**
@@ -156,7 +156,7 @@ public final class ChinkWeChatMassSendUtils {
         map.put("msg_id", msgId);
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMassResp.class, url, postValue,
-            "chinkUtils-wechat-sendMessage-getMessageStatus>");
+            "chinkUtils-wechat-sendMessage-getMessageStatus");
     }
 
     /**
@@ -177,7 +177,7 @@ public final class ChinkWeChatMassSendUtils {
         KeyManagementException, InstantiationException, IllegalAccessException {
         String url = "https://api.weixin.qq.com/cgi-bin/message/mass/speed/get?access_token=" + accessToken;
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMassSpeedResp.class, url, null,
-            "chinkUtils-wechat-sendMessage-getSpeed>");
+            "chinkUtils-wechat-sendMessage-getSpeed");
     }
 
     /**
@@ -202,7 +202,7 @@ public final class ChinkWeChatMassSendUtils {
         map.put("speed", speed);
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(map);
         return ChinkWeChatSendRequestUtils
-            .sendPostRequest(WeChatMassResp.class, url, postValue, "chinkUtils-wechat-sendMessage-setSpeed>")
+            .sendPostRequest(WeChatMassResp.class, url, postValue, "chinkUtils-wechat-sendMessage-setSpeed")
             .getErrorInfo();
     }
 }

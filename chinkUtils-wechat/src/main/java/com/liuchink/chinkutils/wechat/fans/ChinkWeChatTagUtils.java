@@ -44,7 +44,7 @@ public final class ChinkWeChatTagUtils {
         String url = "https://api.weixin.qq.com/cgi-bin/tags/create?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatCreateTagReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCreateTagResp.class, url, postValue,
-            "chinkUtils-tag-createTag>");
+            "chinkUtils-tag-createTag");
     }
 
     /**
@@ -64,7 +64,7 @@ public final class ChinkWeChatTagUtils {
     public static WeChatGetTagResp getTag(String accessToken) throws IOException, NoSuchAlgorithmException,
         KeyManagementException, InstantiationException, IllegalAccessException {
         String url = "https://api.weixin.qq.com/cgi-bin/tags/get?access_token=" + accessToken;
-        return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatGetTagResp.class, url, "chinkUtils-tag-getTag>");
+        return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatGetTagResp.class, url, "chinkUtils-tag-getTag");
     }
 
     /**
@@ -87,7 +87,7 @@ public final class ChinkWeChatTagUtils {
         String url = "https://api.weixin.qq.com/cgi-bin/tags/update?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatUpdateTagReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatUpdateTagResp.class, url, postValue,
-            "chinkUtils-tag-updateTag>");
+            "chinkUtils-tag-updateTag");
     }
 
     /**
@@ -110,7 +110,7 @@ public final class ChinkWeChatTagUtils {
         String url = "https://api.weixin.qq.com/cgi-bin/tags/delete?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatDeleteTagReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatDeleteTagResp.class, url, postValue,
-            "chinkUtils-tag-deleteTag>");
+            "chinkUtils-tag-deleteTag");
     }
 
     /**
@@ -133,7 +133,7 @@ public final class ChinkWeChatTagUtils {
         String url = "https://api.weixin.qq.com/cgi-bin/user/tag/get?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGetTagUserInfoReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGetTagUserInfoResp.class, url, postValue,
-            "chinkUtils-tag-getTagUserInfo>");
+            "chinkUtils-tag-getTagUserInfo");
     }
 
     /**
@@ -156,7 +156,7 @@ public final class ChinkWeChatTagUtils {
         String url = "https://api.weixin.qq.com/cgi-bin/tags/members/batchtagging?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatBatchMakeTagReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatBatchMakeTagResp.class, url, postValue,
-            "chinkUtils-tag-batchTagUserInfo>");
+            "chinkUtils-tag-batchTagUserInfo");
     }
 
     /**
@@ -179,7 +179,7 @@ public final class ChinkWeChatTagUtils {
         String url = "https://api.weixin.qq.com/cgi-bin/tags/members/batchuntagging?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(WeChatBatchUnMakeTagReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatBatchUnMakeTagResp.class, url, postValue,
-            "chinkUtils-tag-unBatchTagUserInfo>");
+            "chinkUtils-tag-unBatchTagUserInfo");
     }
 
     /**
@@ -203,6 +203,6 @@ public final class ChinkWeChatTagUtils {
         map.put("openid", openId);
         String postValue = ChinkFastJson2Utils.toJsonString(map);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGetGetIdListResp.class, url, postValue,
-            "chinkUtils-tag-getIdList>");
+            "chinkUtils-tag-getIdList");
     }
 }
