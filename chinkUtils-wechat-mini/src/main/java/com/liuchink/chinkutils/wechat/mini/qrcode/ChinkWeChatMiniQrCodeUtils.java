@@ -4,7 +4,6 @@ import java.io.File;
 import java.io.IOException;
 import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
-import java.util.Arrays;
 import java.util.Map;
 
 import org.bouncycastle.util.encoders.Base64;
@@ -156,7 +155,6 @@ public class ChinkWeChatMiniQrCodeUtils {
                 return weChatMiniGetUnlimitedQrCodeResp;
             }
         } catch (Exception e) {
-            throw new RuntimeException(e);
         }
         log.debug("chinkUtils-wechatMini-getUnlimitedQrCode-resp：请求成功");
         weChatMiniGetUnlimitedQrCodeResp.setQrStr(httpResponse.getResult().getBodyByte());
