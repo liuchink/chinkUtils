@@ -122,7 +122,8 @@ public class MyTest {
         paraMap.put("phone", "18646006388");
         paraMap.put("code", "1234");
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
-        final HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpPost(url, ChinkFastJson2Utils.toJsonString(paraMap),false);
+        final HttpResponse httpResponse =
+            chinkOkHttpV2Utils.doHttpPost(url, ChinkFastJson2Utils.toJsonString(paraMap), false);
         log.info("{}", httpResponse);
     }
 
@@ -188,5 +189,29 @@ public class MyTest {
     public void test16() {
         String data1 = "2025-03-01";
         log.info("{}", ChinkDateValueUtils.getStartTimeOfDay(data1, ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD));
+    }
+
+    @Test
+    public void test17() {
+        int r20 = 0;
+        int r60 = 0;
+        int r80 = 0;
+        for (int i = 0; i < 1000; i++) {
+
+            int random = RandomUtil.randomInt(0, 145);
+            if (random >= 0 && random < 5) {
+                r20++;
+            }
+            if (random >= 20 && random < 80) {
+                r60++;
+            }
+            if (random >= 80 && random <= 160) {
+                r80++;
+            }
+
+        }
+        log.info("{}", r20);
+        log.info("{}", r60);
+        log.info("{}", r80);
     }
 }

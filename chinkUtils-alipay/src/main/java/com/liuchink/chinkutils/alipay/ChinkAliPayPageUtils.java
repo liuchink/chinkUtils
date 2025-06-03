@@ -47,7 +47,7 @@ public class ChinkAliPayPageUtils {
         log.debug("alipay-page-alipayTradePagePay-req:{}", ChinkFastJson2Utils.toJsonString(alipayTradePagePayModel));
         AlipayTradePagePayResponse alipayTradePagePayResponse =
             alipayClient.pageExecute(alipayTradePagePayRequest, aliPayPageExcuteMethod.getValue());
-        log.debug("wechat-page-alipayTradePagePay-resp:{}",
+        log.debug("alipay-page-alipayTradePagePay-resp:{}",
             ChinkFastJson2Utils.toJsonString(alipayTradePagePayResponse));
         return alipayTradePagePayResponse;
     }
@@ -93,7 +93,7 @@ public class ChinkAliPayPageUtils {
         alipayTradeCloseRequest.setBizContent(bizContent.toString());
         log.debug("alipay-page-alipayTradeClose-req:{}", ChinkFastJson2Utils.toJsonString(alipayTradeCloseReq));
         AlipayTradeCloseResponse alipayTradeCloseResponse = alipayClient.execute(alipayTradeCloseRequest);
-        log.debug("wechat-page-alipayTradeClose-resp:{}", ChinkFastJson2Utils.toJsonString(alipayTradeCloseResponse));
+        log.debug("alipay-page-alipayTradeClose-resp:{}", ChinkFastJson2Utils.toJsonString(alipayTradeCloseResponse));
         return alipayTradeCloseResponse;
     }
 

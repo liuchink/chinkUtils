@@ -31,7 +31,9 @@ public class ChinkIdGenerateUtilsTest {
 
     @Test
     public void test4() {
-        final String toSerialCodeByConverPosition = ChinkIdGenerateUtils.toSerialCodeByConverPosition(51501485457670144L, 18);
+        //phbplfkzfybv
+        //phbplfkzfyby
+        final String toSerialCodeByConverPosition = ChinkIdGenerateUtils.toSerialCodeByConverPosition(707469675887788035L, 8);
         System.out.println(toSerialCodeByConverPosition);
     }
     @Test

@@ -50,7 +50,7 @@ public class ChinkWechatPayMiniV3UtilsTest {
     public void queryOrderByOutTradeNo() {
         QueryOrderByOutTradeNoRequest queryRequest = new QueryOrderByOutTradeNoRequest();
         queryRequest.setMchid(merchantId);
-        queryRequest.setOutTradeNo("382f6fb510ef454aabfc6d63eded4aac");
+        queryRequest.setOutTradeNo("382f6fb510ef454aabfc6d63eded4aa1");
         ChinkWechatPayMiniV3Utils chinkWechatPayMiniV3Utils = new ChinkWechatPayMiniV3Utils();
         final WechatPayV3Resp<Transaction> transactionWechatV3Resp =
             chinkWechatPayMiniV3Utils.queryOrderByOutTradeNo(config, queryRequest);

@@ -45,7 +45,7 @@ public class ChinkAliPayAppUtils {
         alipayTradeAppPayRequest.setBizModel(alipayTradeAppPayModel);
         log.debug("alipay-app-alipayTradeAppPay-req:{}", ChinkFastJson2Utils.toJsonString(alipayTradeAppPayModel));
         AlipayTradeAppPayResponse alipayTradeAppPayResponse = alipayClient.sdkExecute(alipayTradeAppPayRequest);
-        log.debug("wechat-app-alipayTradeAppPay-resp:{}", ChinkFastJson2Utils.toJsonString(alipayTradeAppPayResponse));
+        log.debug("alipay-app-alipayTradeAppPay-resp:{}", ChinkFastJson2Utils.toJsonString(alipayTradeAppPayResponse));
         return alipayTradeAppPayResponse;
     }
 
@@ -72,7 +72,7 @@ public class ChinkAliPayAppUtils {
         alipayTradeCloseRequest.setBizContent(bizContent.toString());
         log.debug("alipay-app-alipayTradeClose-req:{}", ChinkFastJson2Utils.toJsonString(alipayTradeCloseReq));
         AlipayTradeCloseResponse alipayTradeCloseResponse = alipayClient.execute(alipayTradeCloseRequest);
-        log.debug("wechat-app-alipayTradeClose-resp:{}", ChinkFastJson2Utils.toJsonString(alipayTradeCloseResponse));
+        log.debug("alipay-app-alipayTradeClose-resp:{}", ChinkFastJson2Utils.toJsonString(alipayTradeCloseResponse));
         return alipayTradeCloseResponse;
     }
 
