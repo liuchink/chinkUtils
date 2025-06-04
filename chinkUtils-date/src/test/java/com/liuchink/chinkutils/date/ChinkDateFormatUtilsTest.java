@@ -19,4 +19,10 @@ public class ChinkDateFormatUtilsTest {
         final DateTime dateTime = DateTime.parse("20141030133525", formatter);
         log.info("{}", dateTime.toDate());
     }
+
+    @Test
+    public void test2() {
+        String str = "2025-06-04 12:00:00";
+        System.out.println(ChinkDateFormatUtils.toDateTime(str).toDate());
+    }
 }

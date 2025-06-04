@@ -17,6 +17,8 @@ import java.util.concurrent.Executors;
 import org.junit.Test;
 
 import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONArray;
+import com.alibaba.fastjson2.JSONObject;
 import com.github.houbb.sensitive.word.bs.SensitiveWordBs;
 import com.google.common.collect.Maps;
 import com.liuchink.chinkutils.date.ChinkDateFormatUtils;
@@ -213,5 +215,19 @@ public class MyTest {
         log.info("{}", r20);
         log.info("{}", r60);
         log.info("{}", r80);
+    }
+
+    @Test
+    public void test18() {
+        String str =
+            "{\"attached\":null,\"result\":{\"data\":[{\"addTime\":\"2025-05-15 10:49:58\",\"alipayAppOpenid\":null,\"area\":null,\"areaId\":null,\"balance\":0.00,\"city\":null,\"cityId\":null,\"distributorId\":null,\"distributorUsername\":null,\"growth\":0,\"historyIntegration\":0,\"icon\":null,\"id\":\"843774757996666881\",\"identity\":1,\"integration\":0,\"lastLoginTime\":\"2025-05-29 15:48:10\",\"listMemberTag\":[],\"memberGroup\":{\"addTime\":null,\"id\":\"843734247865098256\",\"name\":\"会员分组1\",\"updateTime\":null},\"memberGroupId\":\"843734247865098256\",\"memberLevel\":{\"addTime\":null,\"backgroundPic\":null,\"discount\":null,\"experienceValue\":null,\"icon\":null,\"id\":null,\"level\":null,\"name\":null,\"showState\":null,\"updateTime\":null},\"memberLevelId\":null,\"nickname\":\"佳人\",\"promotionId\":null,\"promotionUsername\":null,\"province\":null,\"provinceId\":null,\"sex\":null,\"showState\":1,\"sourceType\":1,\"username\":\"18249057331\",\"wechatAppOpenid\":null,\"wechatMiniOpenid\":\"oWzMb7aRUslDDHULH6aDHI9GN_74\"},{\"addTime\":\"2025-05-15 10:49:58\",\"alipayAppOpenid\":null,\"area\":null,\"areaId\":null,\"balance\":0.00,\"city\":null,\"cityId\":null,\"distributorId\":null,\"distributorUsername\":null,\"growth\":0,\"historyIntegration\":0,\"icon\":null,\"id\":\"843774757996666880\",\"identity\":1,\"integration\":0,\"lastLoginTime\":\"2025-05-22 10:26:54\",\"listMemberTag\":[{\"addTime\":null,\"id\":\"843734247865098260\",\"memberTagType\":{\"addTime\":null,\"id\":\"843734247865098258\",\"name\":\"标签分类1\",\"updateTime\":null},\"name\":\"标签1\",\"tagTypeId\":\"843734247865098258\",\"updateTime\":null},{\"addTime\":null,\"id\":\"843734247865098262\",\"memberTagType\":{\"addTime\":null,\"id\":\"843734247865098258\",\"name\":\"标签分类1\",\"updateTime\":null},\"name\":\"标签2\",\"tagTypeId\":\"843734247865098258\",\"updateTime\":null}],\"memberGroup\":{\"addTime\":null,\"id\":\"843734247865098256\",\"name\":\"会员分组1\",\"updateTime\":null},\"memberGroupId\":\"843734247865098256\",\"memberLevel\":{\"addTime\":null,\"backgroundPic\":null,\"discount\":null,\"experienceValue\":null,\"icon\":null,\"id\":null,\"level\":null,\"name\":null,\"showState\":null,\"updateTime\":null},\"memberLevelId\":null,\"nickname\":null,\"promotionId\":null,\"promotionUsername\":null,\"province\":null,\"provinceId\":null,\"sex\":null,\"showState\":1,\"sourceType\":1,\"username\":\"18646006388\",\"wechatAppOpenid\":null,\"wechatMiniOpenid\":\"oWzMb7aRUslDDHULH6aDHI9GN_75\"}],\"total\":2},\"status\":{\"code\":\"200\",\"message\":\"请求成功\",\"requestId\":null,\"success\":true,\"timestamp\":\"2025-06-03 15:21:13\"}}";
+        final JSONObject parse = JSONObject.parseObject(str);
+        final JSONObject result = JSONObject.parseObject(parse.getString("result"));
+        final JSONArray data = JSON.parseArray(parse.getString("data"));
+        for (int i = 0; i < data.size(); i++) {
+            final JSONObject datavalue = data.getJSONObject(i);
+            final String addTime = datavalue.getString("id");
+            log.info("{}", addTime);
+        }
     }
 }
