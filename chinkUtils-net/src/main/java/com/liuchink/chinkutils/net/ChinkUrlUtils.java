@@ -32,7 +32,7 @@ public class ChinkUrlUtils {
 		String[] regSplit = originalUrl.split("\\*");
 		int regLen = regSplit.length;
 		boolean b = originalUrl.charAt(originalUrl.length() - 1) == '*';
-		while (tagUrl.length() > 0) {
+		while (!tagUrl.isEmpty()) {
 			if (index == regLen) {
 				return b;
 			}
