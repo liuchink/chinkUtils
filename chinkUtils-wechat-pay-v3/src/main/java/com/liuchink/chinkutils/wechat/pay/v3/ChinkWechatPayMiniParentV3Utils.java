@@ -41,6 +41,8 @@ public class ChinkWechatPayMiniParentV3Utils {
             log.debug("wechat-mini-prepayWithRequestPayment-resp:{}", exception.getMessage());
             resp.setErrorCode(exception.getErrorCode());
             resp.setErrorMessage(exception.getErrorMessage());
+            resp.setHttpStatusCode(exception.getHttpStatusCode());
+            resp.setResponseBody(exception.getResponseBody());
         }
         return resp;
     }
@@ -70,6 +72,8 @@ public class ChinkWechatPayMiniParentV3Utils {
             log.debug("wechat-mini-queryOrderByOutTradeNo-resp:{}", exception.getMessage());
             resp.setErrorCode(exception.getErrorCode());
             resp.setErrorMessage(exception.getErrorMessage());
+            resp.setHttpStatusCode(exception.getHttpStatusCode());
+            resp.setResponseBody(exception.getResponseBody());
         }
         return resp;
     }
@@ -97,6 +101,8 @@ public class ChinkWechatPayMiniParentV3Utils {
             log.debug("wechat-mini-queryOrderById-resp:{}", exception.getMessage());
             resp.setErrorCode(exception.getErrorCode());
             resp.setErrorMessage(exception.getErrorMessage());
+            resp.setHttpStatusCode(exception.getHttpStatusCode());
+            resp.setResponseBody(exception.getResponseBody());
         }
         return resp;
     }
@@ -123,6 +129,8 @@ public class ChinkWechatPayMiniParentV3Utils {
             log.debug("wechat-mini-closeOrder-resp:{}", exception.getMessage());
             resp.setErrorCode(exception.getErrorCode());
             resp.setErrorMessage(exception.getErrorMessage());
+            resp.setHttpStatusCode(exception.getHttpStatusCode());
+            resp.setResponseBody(exception.getResponseBody());
         }
         return resp;
     }

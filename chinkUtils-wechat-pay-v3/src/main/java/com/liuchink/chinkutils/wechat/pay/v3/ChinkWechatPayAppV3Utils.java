@@ -4,7 +4,6 @@ import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.wechat.pay.v3.bean.WechatPayV3Resp;
 import com.wechat.pay.java.core.Config;
 import com.wechat.pay.java.core.exception.ServiceException;
-import com.wechat.pay.java.service.payments.app.AppService;
 import com.wechat.pay.java.service.payments.app.AppServiceExtension;
 import com.wechat.pay.java.service.payments.app.model.*;
 import com.wechat.pay.java.service.payments.model.Transaction;
@@ -43,6 +42,8 @@ public class ChinkWechatPayAppV3Utils {
             log.debug("wechat-app-prepayWithRequestPayment-resp:{}", exception.getMessage());
             resp.setErrorCode(exception.getErrorCode());
             resp.setErrorMessage(exception.getErrorMessage());
+            resp.setHttpStatusCode(exception.getHttpStatusCode());
+            resp.setResponseBody(exception.getResponseBody());
         }
         return resp;
     }
@@ -72,6 +73,8 @@ public class ChinkWechatPayAppV3Utils {
             log.debug("wechat-app-queryOrderByOutTradeNo-resp:{}", exception.getMessage());
             resp.setErrorCode(exception.getErrorCode());
             resp.setErrorMessage(exception.getErrorMessage());
+            resp.setHttpStatusCode(exception.getHttpStatusCode());
+            resp.setResponseBody(exception.getResponseBody());
         }
         return resp;
     }
@@ -99,6 +102,8 @@ public class ChinkWechatPayAppV3Utils {
             log.debug("wechat-app-queryOrderById-resp:{}", exception.getMessage());
             resp.setErrorCode(exception.getErrorCode());
             resp.setErrorMessage(exception.getErrorMessage());
+            resp.setHttpStatusCode(exception.getHttpStatusCode());
+            resp.setResponseBody(exception.getResponseBody());
         }
         return resp;
     }
@@ -125,6 +130,8 @@ public class ChinkWechatPayAppV3Utils {
             log.debug("wechat-app-closeOrder-resp:{}", exception.getMessage());
             resp.setErrorCode(exception.getErrorCode());
             resp.setErrorMessage(exception.getErrorMessage());
+            resp.setHttpStatusCode(exception.getHttpStatusCode());
+            resp.setResponseBody(exception.getResponseBody());
         }
         return resp;
     }

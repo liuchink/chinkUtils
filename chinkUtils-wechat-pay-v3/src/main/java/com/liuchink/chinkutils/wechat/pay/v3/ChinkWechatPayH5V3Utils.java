@@ -39,6 +39,8 @@ public class ChinkWechatPayH5V3Utils {
             log.debug("wechat-h5-prepayWithRequestPayment-resp:{}", exception.getMessage());
             resp.setErrorCode(exception.getErrorCode());
             resp.setErrorMessage(exception.getErrorMessage());
+            resp.setHttpStatusCode(exception.getHttpStatusCode());
+            resp.setResponseBody(exception.getResponseBody());
         }
         return resp;
     }
@@ -68,6 +70,8 @@ public class ChinkWechatPayH5V3Utils {
             log.debug("wechat-h5-queryOrderByOutTradeNo-resp:{}", exception.getMessage());
             resp.setErrorCode(exception.getErrorCode());
             resp.setErrorMessage(exception.getErrorMessage());
+            resp.setHttpStatusCode(exception.getHttpStatusCode());
+            resp.setResponseBody(exception.getResponseBody());
         }
         return resp;
     }
@@ -95,6 +99,8 @@ public class ChinkWechatPayH5V3Utils {
             log.debug("wechat-h5-queryOrderById-resp:{}", exception.getMessage());
             resp.setErrorCode(exception.getErrorCode());
             resp.setErrorMessage(exception.getErrorMessage());
+            resp.setHttpStatusCode(exception.getHttpStatusCode());
+            resp.setResponseBody(exception.getResponseBody());
         }
         return resp;
     }
@@ -121,6 +127,8 @@ public class ChinkWechatPayH5V3Utils {
             log.debug("wechat-h5-closeOrder-resp:{}", exception.getMessage());
             resp.setErrorCode(exception.getErrorCode());
             resp.setErrorMessage(exception.getErrorMessage());
+            resp.setHttpStatusCode(exception.getHttpStatusCode());
+            resp.setResponseBody(exception.getResponseBody());
         }
         return resp;
     }
