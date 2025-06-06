@@ -8,8 +8,6 @@ import lombok.Data;
  */
 @Data
 public class WechatPayV3Resp<T> {
-    private Integer httpStatusCode;
-    private String responseBody;
     private String errorCode;
     private String errorMessage;
     private T result;

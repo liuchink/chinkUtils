@@ -35,13 +35,9 @@ public class ChinkWechatPayH5ParentV3Utils {
             resp.setResult(prepayResponse);
             log.debug("wechat-h5-prepayWithRequestPayment-resp:{}", ChinkFastJson2Utils.toJsonString(prepayResponse));
         } catch (ServiceException exception) {
-            log.debug("wechat-h5-prepayWithRequestPayment-resp:{}", exception);
+            log.debug("wechat-h5-prepayWithRequestPayment-resp:{}", exception.getMessage());
             resp.setErrorCode(exception.getErrorCode());
             resp.setErrorMessage(exception.getErrorMessage());
-        } catch (Exception exception) {
-            log.error("{}", exception.getMessage(), exception);
-            resp.setErrorCode("500");
-            resp.setErrorMessage(exception.getMessage());
         }
         return resp;
     }
@@ -68,13 +64,9 @@ public class ChinkWechatPayH5ParentV3Utils {
             resp.setResult(transaction);
             log.debug("wechat-h5-queryOrderByOutTradeNo-resp:{}", ChinkFastJson2Utils.toJsonString(transaction));
         } catch (ServiceException exception) {
-            log.debug("wechat-h5-queryOrderByOutTradeNo-resp:{}", exception);
+            log.debug("wechat-h5-queryOrderByOutTradeNo-resp:{}", exception.getMessage());
             resp.setErrorCode(exception.getErrorCode());
             resp.setErrorMessage(exception.getErrorMessage());
-        } catch (Exception exception) {
-            log.error("{}", exception.getMessage(), exception);
-            resp.setErrorCode("500");
-            resp.setErrorMessage(exception.getMessage());
         }
         return resp;
     }
@@ -99,13 +91,9 @@ public class ChinkWechatPayH5ParentV3Utils {
             resp.setResult(transaction);
             log.debug("wechat-h5-queryOrderById-resp:{}", ChinkFastJson2Utils.toJsonString(transaction));
         } catch (ServiceException exception) {
-            log.debug("wechat-h5-queryOrderById-resp:{}", exception);
+            log.debug("wechat-h5-queryOrderById-resp:{}", exception.getMessage());
             resp.setErrorCode(exception.getErrorCode());
             resp.setErrorMessage(exception.getErrorMessage());
-        } catch (Exception exception) {
-            log.error("{}", exception.getMessage(), exception);
-            resp.setErrorCode("500");
-            resp.setErrorMessage(exception.getMessage());
         }
         return resp;
     }
@@ -129,13 +117,9 @@ public class ChinkWechatPayH5ParentV3Utils {
             h5Service.closeOrder(closeOrderRequest);
             log.debug("wechat-h5-closeOrder-resp:{}", "success");
         } catch (ServiceException exception) {
-            log.debug("wechat-h5-closeOrder-resp:{}", exception);
+            log.debug("wechat-h5-closeOrder-resp:{}", exception.getMessage());
             resp.setErrorCode(exception.getErrorCode());
             resp.setErrorMessage(exception.getErrorMessage());
-        } catch (Exception exception) {
-            log.error("{}", exception.getMessage(), exception);
-            resp.setErrorCode("500");
-            resp.setErrorMessage(exception.getMessage());
         }
         return resp;
     }

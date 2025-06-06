@@ -64,7 +64,7 @@ public class ChinkDateFormatUtils {
      * @since 2020/12/11 9:56
      */
     public static DateTime toDateTime(String date) {
-        return toDateTime(date, ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS);
+        return new DateTime(date);
     }
 
     /**

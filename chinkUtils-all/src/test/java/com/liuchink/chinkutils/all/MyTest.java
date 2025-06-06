@@ -230,4 +230,11 @@ public class MyTest {
             log.info("{}", addTime);
         }
     }
+
+    @Test
+    public void test19() {
+//        String str = "2025-06-06T10:22:34+08:00";
+        String str = "2025-06-06 10:22:34";
+        log.info("{}", ChinkDateFormatUtils.toDateTime(str,ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS).toDate());
+    }
 }

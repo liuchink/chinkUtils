@@ -38,13 +38,9 @@ public class ChinkWechatPayRefundV3Utils {
             resp.setResult(refund);
             log.debug("wechat-refundCreate-resp:{}", ChinkFastJson2Utils.toJsonString(refund));
         } catch (ServiceException exception) {
-            log.debug("wechat-refundCreate-resp:{}", exception);
+            log.debug("wechat-refundCreate-resp:{}", exception.getMessage());
             resp.setErrorCode(exception.getErrorCode());
             resp.setErrorMessage(exception.getErrorMessage());
-        } catch (Exception exception) {
-            log.error("{}", exception.getMessage(), exception);
-            resp.setErrorCode("500");
-            resp.setErrorMessage(exception.getMessage());
         }
         return resp;
     }
@@ -70,13 +66,9 @@ public class ChinkWechatPayRefundV3Utils {
             resp.setResult(refund);
             log.debug("wechat-queryByOutRefundNo-resp:{}", ChinkFastJson2Utils.toJsonString(refund));
         } catch (ServiceException exception) {
-            log.debug("wechat-queryByOutRefundNo-resp:{}", exception);
+            log.debug("wechat-queryByOutRefundNo-resp:{}", exception.getMessage());
             resp.setErrorCode(exception.getErrorCode());
             resp.setErrorMessage(exception.getErrorMessage());
-        } catch (Exception exception) {
-            log.error("{}", exception.getMessage(), exception);
-            resp.setErrorCode("500");
-            resp.setErrorMessage(exception.getMessage());
         }
         return resp;
     }

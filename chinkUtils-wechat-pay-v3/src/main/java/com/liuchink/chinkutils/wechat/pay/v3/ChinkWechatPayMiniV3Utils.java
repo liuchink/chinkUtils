@@ -4,7 +4,6 @@ import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.wechat.pay.v3.bean.WechatPayV3Resp;
 import com.wechat.pay.java.core.Config;
 import com.wechat.pay.java.core.exception.ServiceException;
-import com.wechat.pay.java.service.payments.jsapi.JsapiService;
 import com.wechat.pay.java.service.payments.jsapi.JsapiServiceExtension;
 import com.wechat.pay.java.service.payments.jsapi.model.*;
 import com.wechat.pay.java.service.payments.model.Transaction;
@@ -40,13 +39,9 @@ public class ChinkWechatPayMiniV3Utils {
             log.debug("wechat-mini-prepayWithRequestPayment-resp:{}",
                 ChinkFastJson2Utils.toJsonString(prepayWithRequestPaymentResponse));
         } catch (ServiceException exception) {
-            log.debug("wechat-mini-prepayWithRequestPayment-resp:{}", exception);
+            log.debug("wechat-mini-prepayWithRequestPayment-resp:{}", exception.getMessage());
             resp.setErrorCode(exception.getErrorCode());
             resp.setErrorMessage(exception.getErrorMessage());
-        } catch (Exception exception) {
-            log.error("{}", exception.getMessage(), exception);
-            resp.setErrorCode("500");
-            resp.setErrorMessage(exception.getMessage());
         }
         return resp;
     }
@@ -73,13 +68,9 @@ public class ChinkWechatPayMiniV3Utils {
             resp.setResult(transaction);
             log.debug("wechat-mini-queryOrderByOutTradeNo-resp:{}", ChinkFastJson2Utils.toJsonString(transaction));
         } catch (ServiceException exception) {
-            log.debug("wechat-mini-queryOrderByOutTradeNo-resp:{}", exception);
+            log.debug("wechat-mini-queryOrderByOutTradeNo-resp:{}", exception.getMessage());
             resp.setErrorCode(exception.getErrorCode());
             resp.setErrorMessage(exception.getErrorMessage());
-        } catch (Exception exception) {
-            log.error("{}", exception.getMessage(), exception);
-            resp.setErrorCode("500");
-            resp.setErrorMessage(exception.getMessage());
         }
         return resp;
     }
@@ -104,13 +95,9 @@ public class ChinkWechatPayMiniV3Utils {
             resp.setResult(transaction);
             log.debug("wechat-mini-queryOrderById-resp:{}", ChinkFastJson2Utils.toJsonString(transaction));
         } catch (ServiceException exception) {
-            log.debug("wechat-mini-queryOrderById-resp:{}", exception);
+            log.debug("wechat-mini-queryOrderById-resp:{}", exception.getMessage());
             resp.setErrorCode(exception.getErrorCode());
             resp.setErrorMessage(exception.getErrorMessage());
-        } catch (Exception exception) {
-            log.error("{}", exception.getMessage(), exception);
-            resp.setErrorCode("500");
-            resp.setErrorMessage(exception.getMessage());
         }
         return resp;
     }
@@ -137,10 +124,6 @@ public class ChinkWechatPayMiniV3Utils {
             log.debug("wechat-mini-closeOrder-resp:{}", exception);
             resp.setErrorCode(exception.getErrorCode());
             resp.setErrorMessage(exception.getErrorMessage());
-        } catch (Exception exception) {
-            log.error("{}", exception.getMessage(), exception);
-            resp.setErrorCode("500");
-            resp.setErrorMessage(exception.getMessage());
         }
         return resp;
     }
