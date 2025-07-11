@@ -10,6 +10,7 @@ import java.security.PublicKey;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -19,6 +20,7 @@ import org.junit.Test;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
+import com.beust.jcommander.internal.Sets;
 import com.github.houbb.sensitive.word.bs.SensitiveWordBs;
 import com.google.common.collect.Maps;
 import com.liuchink.chinkutils.date.ChinkDateFormatUtils;
@@ -241,7 +243,11 @@ public class MyTest {
 
     @Test
     public void test20() {
-        System.out.println(ChinkDateValueUtils.getStartDayOfWeek());
-        System.out.println(ChinkDateValueUtils.getEndDayOfWeek());
+        Set<Integer> set = Sets.newHashSet();
+        do {
+            set.add(RandomUtil.randomInt(1, 10, true, true));
+            log.info("set:{}", set);
+        } while (set.size() < 3);
+
     }
 }
