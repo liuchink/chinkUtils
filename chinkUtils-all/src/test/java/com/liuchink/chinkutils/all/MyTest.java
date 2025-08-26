@@ -1,22 +1,14 @@
 package com.liuchink.chinkutils.all;
 
-import java.io.File;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
-import java.security.PrivateKey;
-import java.security.PublicKey;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-
-import org.junit.Test;
-
+import cn.hutool.core.img.ImgUtil;
+import cn.hutool.core.thread.ThreadUtil;
+import cn.hutool.core.util.IdUtil;
+import cn.hutool.core.util.RandomUtil;
+import cn.hutool.core.util.StrUtil;
+import cn.hutool.crypto.asymmetric.KeyType;
+import cn.hutool.crypto.asymmetric.RSA;
+import cn.hutool.crypto.symmetric.SymmetricAlgorithm;
+import cn.hutool.crypto.symmetric.SymmetricCrypto;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
@@ -32,17 +24,23 @@ import com.liuchink.chinkutils.net.bean.HttpResponse;
 import com.liuchink.chinkutils.random.ChinkIdGenerateUtils;
 import com.liuchink.chinkutils.string.ChinkHashUtils;
 import com.wechat.pay.java.core.util.PemUtil;
-
-import cn.hutool.core.img.ImgUtil;
-import cn.hutool.core.thread.ThreadUtil;
-import cn.hutool.core.util.IdUtil;
-import cn.hutool.core.util.RandomUtil;
-import cn.hutool.core.util.StrUtil;
-import cn.hutool.crypto.asymmetric.KeyType;
-import cn.hutool.crypto.asymmetric.RSA;
-import cn.hutool.crypto.symmetric.SymmetricAlgorithm;
-import cn.hutool.crypto.symmetric.SymmetricCrypto;
 import lombok.extern.slf4j.Slf4j;
+import org.junit.Test;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.security.KeyManagementException;
+import java.security.NoSuchAlgorithmException;
+import java.security.PrivateKey;
+import java.security.PublicKey;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /**
  * @author liugang
@@ -200,19 +198,26 @@ public class MyTest {
         int r20 = 0;
         int r60 = 0;
         int r80 = 0;
+        boolean isMatch = true;
         for (int i = 0; i < 1000; i++) {
 
-            int random = RandomUtil.randomInt(0, 145);
+            int random = RandomUtil.randomInt(0, 100, true, true);
             if (random >= 0 && random < 5) {
                 r20++;
+                isMatch = false;
             }
-            if (random >= 20 && random < 80) {
+            if (random >= 5 && random < 85) {
                 r60++;
+                isMatch = false;
             }
-            if (random >= 80 && random <= 160) {
+            if (random >= 85 && random <= 100) {
                 r80++;
+                isMatch = false;
             }
+            if (isMatch) {
 
+                log.info("没有匹配到{}", random);
+            }
         }
         log.info("{}", r20);
         log.info("{}", r60);
@@ -249,5 +254,12 @@ public class MyTest {
             log.info("set:{}", set);
         } while (set.size() < 3);
 
+    }
+
+    @Test
+    public void test21() {
+        for (int i = 0; i < 100; i++) {
+            log.info("{}", RandomUtil.randomLong(1000000000, 9999999999L, true, true));
+        }
     }
 }

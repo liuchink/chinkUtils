@@ -1,5 +1,6 @@
 package com.liuchink.chinkutils.random;
 
+import cn.hutool.core.convert.Convert;
 import org.junit.Test;
 
 import lombok.extern.slf4j.Slf4j;
@@ -13,13 +14,13 @@ public class ChinkIdGenerateUtilsTest {
 
     @Test
     public void test1() {
-        final String serialCodeByBase62 = ChinkIdGenerateUtils.toSerialCodeByBase62(51501485457670144L, true);
+        final String serialCodeByBase62 = ChinkIdGenerateUtils.toSerialCodeByBase62(368987666989686785L, true);
         System.out.println(serialCodeByBase62);
     }
 
     @Test
     public void test2() {
-        final String generateFfCode = ChinkIdGenerateUtils.generateFfCode(51501485457670144L);
+        final String generateFfCode = ChinkIdGenerateUtils.generateFfCode(368987666989686785L);
         System.out.println(generateFfCode);
     }
 
@@ -33,7 +34,7 @@ public class ChinkIdGenerateUtilsTest {
     public void test4() {
         //phbplfkzfybv
         //phbplfkzfyby
-        final String toSerialCodeByConverPosition = ChinkIdGenerateUtils.toSerialCodeByConverPosition(707469675887788035L, 8);
+        final String toSerialCodeByConverPosition = Convert.toStr(ChinkIdGenerateUtils.toSerialCodeByBase10(ChinkIdGenerateUtils.toSerialCodeByConverPosition(368987666989686785L, 10)));
         System.out.println(toSerialCodeByConverPosition);
     }
     @Test
