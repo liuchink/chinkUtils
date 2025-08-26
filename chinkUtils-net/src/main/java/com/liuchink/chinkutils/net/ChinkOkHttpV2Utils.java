@@ -13,6 +13,7 @@ import javax.net.ssl.*;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.lang.Object;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.Proxy;
@@ -110,7 +111,7 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2022/11/21 16:50
      */
-    public HttpResponse doHttpGet(String url, Map<String, Objects> params, boolean isByte)
+    public HttpResponse doHttpGet(String url, Map<String, Object> params, boolean isByte)
         throws NoSuchAlgorithmException, IOException, KeyManagementException {
         Response response = sendGetRequest(url, params, null);
         return parseResponse(response, isByte);
@@ -126,7 +127,7 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2022/11/21 16:50
      */
-    public HttpResponse doHttpGet(String url, Map<String, Objects> params, Map<String, String> header, boolean isByte)
+    public HttpResponse doHttpGet(String url, Map<String, Object> params, Map<String, String> header, boolean isByte)
         throws NoSuchAlgorithmException, IOException, KeyManagementException {
         Response response = sendGetRequest(url, params, header);
         return parseResponse(response, isByte);
@@ -145,13 +146,13 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    private Response sendGetRequest(String url, Map<String, Objects> params, Map<String, String> header)
+    private Response sendGetRequest(String url, Map<String, Object> params, Map<String, String> header)
         throws NoSuchAlgorithmException, KeyManagementException, IOException {
         StringBuilder urlStr = new StringBuilder();
         final OkHttpClient client = getOkHttpClient();
         if (params != null) {
             urlStr.append(url).append("?");
-            for (Map.Entry<String, Objects> entry : params.entrySet()) {
+            for (Map.Entry<String, Object> entry : params.entrySet()) {
                 urlStr.append(entry.getKey()).append("=").append(entry.getValue()).append("&");
             }
             url = StringUtils.substring(urlStr.toString(), 0, urlStr.toString().length() - 1);
@@ -195,7 +196,7 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public HttpResponse doHttpPost(String url, Map<String, Objects> params, boolean isByte)
+    public HttpResponse doHttpPost(String url, Map<String, Object> params, boolean isByte)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
         Response response = sendPostRequest(url, params, null);
         return parseResponse(response, isByte);
@@ -212,7 +213,7 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public HttpResponse doHttpPost(String url, Map<String, Objects> params, Map<String, String> header, boolean isByte)
+    public HttpResponse doHttpPost(String url, Map<String, Object> params, Map<String, String> header, boolean isByte)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
         Response response = sendPostRequest(url, params, header);
         return parseResponse(response, isByte);
@@ -231,12 +232,12 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public Response sendPostRequest(String url, Map<String, Objects> postBody, Map<String, String> header)
+    public Response sendPostRequest(String url, Map<String, Object> postBody, Map<String, String> header)
         throws NoSuchAlgorithmException, KeyManagementException, IOException {
         final OkHttpClient client = getOkHttpClient();
         FormBody.Builder builder = new FormBody.Builder();
         if (postBody != null) {
-            for (Map.Entry<String, Objects> entry : postBody.entrySet()) {
+            for (Map.Entry<String, Object> entry : postBody.entrySet()) {
                 if (entry.getValue() != null) {
                     builder.add(entry.getKey(), Convert.toStr(entry.getValue()));
                 }
@@ -415,7 +416,7 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public HttpResponse doHttpDelete(String url, Map<String, Objects> params, boolean isByte)
+    public HttpResponse doHttpDelete(String url, Map<String, Object> params, boolean isByte)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
         Response response = sendDeleteRequest(url, params, null);
         return parseResponse(response, isByte);
@@ -432,7 +433,7 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public HttpResponse doHttpDelete(String url, Map<String, Objects> params, Map<String, String> header,
+    public HttpResponse doHttpDelete(String url, Map<String, Object> params, Map<String, String> header,
         boolean isByte) throws IOException, KeyManagementException, NoSuchAlgorithmException {
         Response response = sendDeleteRequest(url, params, header);
         return parseResponse(response, isByte);
@@ -450,12 +451,12 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public Response sendDeleteRequest(String url, Map<String, Objects> postBody, Map<String, String> header)
+    public Response sendDeleteRequest(String url, Map<String, Object> postBody, Map<String, String> header)
         throws NoSuchAlgorithmException, KeyManagementException, IOException {
         final OkHttpClient client = getOkHttpClient();
         FormBody.Builder builder = new FormBody.Builder();
         if (postBody != null) {
-            for (Map.Entry<String, Objects> entry : postBody.entrySet()) {
+            for (Map.Entry<String, Object> entry : postBody.entrySet()) {
                 if (entry.getValue() != null) {
                     builder.add(entry.getKey(), Convert.toStr(entry.getValue()));
                 }
@@ -579,7 +580,7 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public HttpResponse doHttpPut(String url, Map<String, Objects> params, boolean isByte)
+    public HttpResponse doHttpPut(String url, Map<String, Object> params, boolean isByte)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
         Response response = sendPutRequest(url, params, null);
         return parseResponse(response, isByte);
@@ -596,7 +597,7 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public HttpResponse doHttpPut(String url, Map<String, Objects> params, Map<String, String> header, boolean isByte)
+    public HttpResponse doHttpPut(String url, Map<String, Object> params, Map<String, String> header, boolean isByte)
         throws IOException, KeyManagementException, NoSuchAlgorithmException {
         Response response = sendPutRequest(url, params, header);
         return parseResponse(response, isByte);
@@ -614,12 +615,12 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public Response sendPutRequest(String url, Map<String, Objects> postBody, Map<String, String> header)
+    public Response sendPutRequest(String url, Map<String, Object> postBody, Map<String, String> header)
         throws NoSuchAlgorithmException, KeyManagementException, IOException {
         final OkHttpClient client = getOkHttpClient();
         FormBody.Builder builder = new FormBody.Builder();
         if (postBody != null) {
-            for (Map.Entry<String, Objects> entry : postBody.entrySet()) {
+            for (Map.Entry<String, Object> entry : postBody.entrySet()) {
                 if (entry.getValue() != null) {
                     builder.add(entry.getKey(), Convert.toStr(entry.getValue()));
                 }
