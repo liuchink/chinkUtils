@@ -36,9 +36,9 @@ public class ChinkHttpMediaType {
 	public static final MediaType APPLICATION_OCTET_STREAM = MediaType
 			.parse("application/octet-stream; charset=utf-8");
 	public static final MediaType APPLICATION_X_WWW_FORM_URLENCODED = MediaType
-			.parse("application/x-www-form-urlencoded");
+			.parse("application/x-www-form-urlencoded; charset=utf-8");
 
 	private ChinkHttpMediaType() {
-		
+
 	}
 }
