@@ -1,6 +1,7 @@
 ## v0.0.17（2025-06-04）
 
-* 【优化】优化http请求map参数类型
+* 【优化】优化ChinkOkHttpV2Utils请求map参数类型
+* 【优化】优化ChinkOkHttpV2Utils设置超时参数不生效问题
 
 ## v0.0.16（2025-02-10）
 

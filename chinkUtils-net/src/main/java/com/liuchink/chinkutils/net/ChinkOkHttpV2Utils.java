@@ -38,7 +38,7 @@ public class ChinkOkHttpV2Utils {
     private int callTimeout = 120000;
     private int readTimeout = 60000;
     private int writeTimeout = 60000;
-    private static OkHttpClient okHttpClient;
+    private OkHttpClient okHttpClient;
     private HttpProxy httpProxy;
 
     public ChinkOkHttpV2Utils() {}
@@ -433,8 +433,8 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public HttpResponse doHttpDelete(String url, Map<String, Object> params, Map<String, String> header,
-        boolean isByte) throws IOException, KeyManagementException, NoSuchAlgorithmException {
+    public HttpResponse doHttpDelete(String url, Map<String, Object> params, Map<String, String> header, boolean isByte)
+        throws IOException, KeyManagementException, NoSuchAlgorithmException {
         Response response = sendDeleteRequest(url, params, header);
         return parseResponse(response, isByte);
     }
