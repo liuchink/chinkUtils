@@ -38,7 +38,7 @@ public class ChinkOkHttpV2Utils {
     private int callTimeout = 120000;
     private int readTimeout = 60000;
     private int writeTimeout = 60000;
-    private OkHttpClient okHttpClient;
+    private volatile OkHttpClient okHttpClient;
     private HttpProxy httpProxy;
 
     public ChinkOkHttpV2Utils() {}
@@ -353,7 +353,7 @@ public class ChinkOkHttpV2Utils {
             }
         }
         postBody = StringUtils.defaultString(postBody, null);
-        Request request = requestBuild.url(url).post(RequestBody.create(mediaType, postBody)).build();
+        Request request = requestBuild.url(url).post(RequestBody.create(postBody, mediaType)).build();
         return client.newCall(request).execute();
     }
 
@@ -383,7 +383,7 @@ public class ChinkOkHttpV2Utils {
             }
         }
         postBody = StringUtils.defaultString(postBody, "");
-        Request request = requestBuild.url(url).post(RequestBody.create(mediaType, postBody)).build();
+        Request request = requestBuild.url(url).post(RequestBody.create(postBody, mediaType)).build();
         return client.newCall(request).execute();
     }
 
@@ -547,7 +547,7 @@ public class ChinkOkHttpV2Utils {
             }
         }
         postBody = StringUtils.defaultString(postBody, "");
-        Request request = requestBuild.url(url).delete(RequestBody.create(mediaType, postBody)).build();
+        Request request = requestBuild.url(url).delete(RequestBody.create(postBody, mediaType)).build();
         return client.newCall(request).execute();
     }
 
@@ -714,7 +714,7 @@ public class ChinkOkHttpV2Utils {
             }
         }
         postBody = StringUtils.defaultString(postBody, "");
-        Request request = requestBuild.url(url).put(RequestBody.create(mediaType, postBody)).build();
+        Request request = requestBuild.url(url).put(RequestBody.create(postBody, mediaType)).build();
         return client.newCall(request).execute();
     }
 
@@ -891,7 +891,7 @@ public class ChinkOkHttpV2Utils {
     }
 
     public static X509TrustManager getX509TrustManager() throws NoSuchAlgorithmException, KeyStoreException {
-        X509TrustManager trustManager = null;
+        X509TrustManager trustManager;
         TrustManagerFactory trustManagerFactory =
             TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());
         trustManagerFactory.init((KeyStore)null);
