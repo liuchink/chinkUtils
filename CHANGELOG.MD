@@ -1,7 +1,9 @@
 ## v0.0.17（2025-06-04）
 
-* 【优化】优化ChinkOkHttpV2Utils请求map参数类型
+* 【新增】新增ChinkOkHttpV2Utils文件上传
 * 【优化】优化ChinkOkHttpV2Utils设置超时参数不生效问题
+* 【优化】优化ChinkOkHttpV2Utils请求map参数类型
+* 【优化】优化微信支付工具类
 
 ## v0.0.16（2025-02-10）
 

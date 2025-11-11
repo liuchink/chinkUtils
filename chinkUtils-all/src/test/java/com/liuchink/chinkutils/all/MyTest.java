@@ -1,5 +1,6 @@
 package com.liuchink.chinkutils.all;
 
+import cn.hutool.core.codec.Base64;
 import cn.hutool.core.img.ImgUtil;
 import cn.hutool.core.thread.ThreadUtil;
 import cn.hutool.core.util.IdUtil;
@@ -38,6 +39,7 @@ import java.util.*;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.stream.Collectors;
 
 /**
  * @author liugang
@@ -262,5 +264,20 @@ public class MyTest {
 
     @Test
     public void test22() {
+        List<Integer> numbers = Arrays.asList(3, 2, 2, 3, 7, 3, 5);
+        final List<Integer> collect = numbers.stream().map(num -> {
+            int i = num + 1;
+            i = i + 100;
+            return i;
+        }).collect(Collectors.toList());
+        log.info("{}", collect);
+    }
+
+    @Test
+    public void test23() throws NoSuchAlgorithmException, IOException, KeyManagementException {
+        String url = "http://10.64.9.17:48097/farmland-quality/file/2025/11/03/微信图片_20251103102643_27_280_20251103102903A001.jpg";
+        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
+        final HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(url, true);
+        log.info("xxxxx:{}", Base64.encode(httpResponse.getResult().getBodyByte()));
     }
 }

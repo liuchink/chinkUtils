@@ -720,6 +720,147 @@ public class ChinkOkHttpV2Utils {
 
     // ----------------------------------------------------------------------------------------
     /**
+     *
+     * 文件上传
+     *
+     * @param url url
+     * @param file file
+     * @param additionalParams additionalParams
+     * @param header header
+     * @param fileFieldName fileFieldName
+     * @return okhttp3.Response
+     * @author liugang
+     * @since 2025/11/11 9:17
+     */
+    public HttpResponse uploadFile(String url, File file, String fileFieldName,
+        java.util.Map<String, String> additionalParams, Map<String, String> header, boolean isByte)
+        throws IOException, NoSuchAlgorithmException, KeyManagementException {
+        return uploadFile(url, file, fileFieldName, file.getName(), additionalParams, header, isByte);
+    }
+
+    /**
+     *
+     * 文件上传
+     *
+     * @param url url
+     * @param file file
+     * @param additionalParams additionalParams
+     * @param header header
+     * @param fileFieldName fileFieldName
+     * @return okhttp3.Response
+     * @author liugang
+     * @since 2025/11/11 9:17
+     */
+    public HttpResponse uploadFile(String url, File file, String fileFieldName, String fileName,
+        java.util.Map<String, String> additionalParams, Map<String, String> header, boolean isByte)
+        throws IOException, NoSuchAlgorithmException, KeyManagementException {
+        OkHttpClient client = getOkHttpClient();
+        // 构建Multipart请求体
+        MultipartBody.Builder builder = new MultipartBody.Builder().setType(MultipartBody.FORM).addFormDataPart(
+            fileFieldName, fileName, RequestBody.create(file, ChinkHttpMediaType.APPLICATION_OCTET_STREAM));
+        // 添加额外的表单参数
+        if (additionalParams != null) {
+            for (java.util.Map.Entry<String, String> entry : additionalParams.entrySet()) {
+                builder.addFormDataPart(entry.getKey(), entry.getValue());
+            }
+        }
+        RequestBody requestBody = builder.build();
+        Request.Builder requestBuild = new Request.Builder();
+        if (header != null) {
+            for (Map.Entry<String, String> stringEntry : header.entrySet()) {
+                requestBuild.addHeader(stringEntry.getKey(), stringEntry.getValue());
+            }
+        }
+        // 构建请求
+        Request request = requestBuild.url(url).post(requestBody).addHeader("User-Agent", "OkHttp File Upload").build();
+        // 执行请求
+        return parseResponse(client.newCall(request).execute(), isByte);
+    }
+
+    /**
+     *
+     * 文件上传
+     *
+     * @param url url
+     * @param file file
+     * @param additionalParams additionalParams
+     * @param header header
+     * @param fileFieldName fileFieldName
+     * @return okhttp3.Response
+     * @author liugang
+     * @since 2025/11/11 9:17
+     */
+    public HttpResponse uploadFile(String url, File[] file, String fileFieldName, String fileName,
+        java.util.Map<String, String> additionalParams, Map<String, String> header, boolean isByte)
+        throws IOException, NoSuchAlgorithmException, KeyManagementException {
+        OkHttpClient client = getOkHttpClient();
+        // 构建Multipart请求体
+        MultipartBody.Builder builder = new MultipartBody.Builder().setType(MultipartBody.FORM);
+        for (File fileTemp : file) {
+            builder.addFormDataPart(fileFieldName, fileName,
+                RequestBody.create(fileTemp, ChinkHttpMediaType.APPLICATION_OCTET_STREAM));
+        }
+        // 添加额外的表单参数
+        if (additionalParams != null) {
+            for (java.util.Map.Entry<String, String> entry : additionalParams.entrySet()) {
+                builder.addFormDataPart(entry.getKey(), entry.getValue());
+            }
+        }
+        RequestBody requestBody = builder.build();
+        Request.Builder requestBuild = new Request.Builder();
+        if (header != null) {
+            for (Map.Entry<String, String> stringEntry : header.entrySet()) {
+                requestBuild.addHeader(stringEntry.getKey(), stringEntry.getValue());
+            }
+        }
+        // 构建请求
+        Request request = requestBuild.url(url).post(requestBody).addHeader("User-Agent", "OkHttp File Upload").build();
+        // 执行请求
+        return parseResponse(client.newCall(request).execute(), isByte);
+    }
+
+    /**
+     *
+     * 文件上传
+     *
+     * @param url url
+     * @param fileData fileData
+     * @param additionalParams additionalParams
+     * @param fileName fileName
+     * @param header header
+     * @param fileFieldName fileFieldName
+     * @return okhttp3.Response
+     * @author liugang
+     * @since 2025/11/11 9:17
+     */
+    public HttpResponse uploadFileByteArray(String url, byte[] fileData, String fileFieldName, String fileName,
+        java.util.Map<String, String> additionalParams, Map<String, String> header, boolean isByte)
+        throws IOException, NoSuchAlgorithmException, KeyManagementException {
+        OkHttpClient client = getOkHttpClient();
+        // 构建Multipart请求体
+        MultipartBody.Builder builder = new MultipartBody.Builder().setType(MultipartBody.FORM).addFormDataPart(
+            fileFieldName, fileName, RequestBody.create(fileData, ChinkHttpMediaType.APPLICATION_OCTET_STREAM));
+        // 添加额外的表单参数
+        if (additionalParams != null) {
+            for (java.util.Map.Entry<String, String> entry : additionalParams.entrySet()) {
+                builder.addFormDataPart(entry.getKey(), entry.getValue());
+            }
+        }
+        RequestBody requestBody = builder.build();
+        Request.Builder requestBuild = new Request.Builder();
+        if (header != null) {
+            for (Map.Entry<String, String> stringEntry : header.entrySet()) {
+                requestBuild.addHeader(stringEntry.getKey(), stringEntry.getValue());
+            }
+        }
+        // 构建请求
+        Request request = requestBuild.url(url).post(requestBody).addHeader("User-Agent", "OkHttp File Upload").build();
+        // 执行请求
+        return parseResponse(client.newCall(request).execute(), isByte);
+    }
+
+    // ----------------------------------------------------------------------------------------
+    /**
      * 请求结果
      *
      * @param response response
@@ -831,7 +972,7 @@ public class ChinkOkHttpV2Utils {
         // 指定读取证书格式为PKCS12
         KeyStore keyStore = KeyStore.getInstance("PKCS12");
         // 读取本机存放的PKCS12证书文件
-        FileInputStream instream = new FileInputStream(new File(credentialPath));
+        FileInputStream instream = new FileInputStream(credentialPath);
         // 指定PKCS12的密码(商户ID)
         keyStore.load(instream, password.toCharArray());
         SSLContext sslcontext = SSLContexts.custom().loadKeyMaterial(keyStore, password.toCharArray()).build();

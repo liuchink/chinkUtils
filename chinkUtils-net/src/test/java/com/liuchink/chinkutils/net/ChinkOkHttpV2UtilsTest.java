@@ -1,0 +1,30 @@
+package com.liuchink.chinkutils.net;
+
+import com.google.common.collect.Maps;
+import com.liuchink.chinkutils.net.bean.HttpResponse;
+import lombok.extern.slf4j.Slf4j;
+import org.junit.Test;
+
+import java.io.File;
+import java.io.IOException;
+import java.security.KeyManagementException;
+import java.security.NoSuchAlgorithmException;
+import java.util.Map;
+
+/**
+ * @author liugang
+ * @since 2025/11/11 8:58
+ */
+@Slf4j
+public class ChinkOkHttpV2UtilsTest {
+    @Test
+    public void test1() throws IOException, NoSuchAlgorithmException, KeyManagementException {
+        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
+        String url = "http://10.64.1.45:7101/v1/files/upload";
+        File file = new File("E:\\迅雷下载\\log.mp3");
+        Map<String, String> headMap = Maps.newHashMap();
+        headMap.put("Authorization", "Bearer app-gPmfjtEDn861hAopm1jdR1jg");
+        final HttpResponse httpResponse = chinkOkHttpV2Utils.uploadFile(url, file, "file", null, headMap, false);
+        log.info("httpResponse: {}", httpResponse.getResult().getBody());
+    }
+}
