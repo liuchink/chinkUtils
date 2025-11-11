@@ -833,7 +833,7 @@ public class ChinkOkHttpV2Utils {
      * @author liugang
      * @since 2025/11/11 9:17
      */
-    public HttpResponse uploadFileByteArray(String url, byte[] fileData, String fileFieldName, String fileName,
+    public HttpResponse uploadFileByte(String url, byte[] fileData, String fileFieldName, String fileName,
         java.util.Map<String, String> additionalParams, Map<String, String> header, boolean isByte)
         throws IOException, NoSuchAlgorithmException, KeyManagementException {
         OkHttpClient client = getOkHttpClient();
