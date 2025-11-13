@@ -34,6 +34,7 @@
         <module>chinkUtils-tianditu</module>
         <module>chinkUtils-sms</module>
         <module>chinkUtils-wechat-pay-v3</module>
+        <module>chinkUtils-dify</module>
     </modules>
 
     <properties>

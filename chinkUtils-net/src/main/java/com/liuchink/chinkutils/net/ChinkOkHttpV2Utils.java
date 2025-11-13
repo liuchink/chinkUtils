@@ -938,6 +938,38 @@ public class ChinkOkHttpV2Utils {
         return okHttpClient;
     }
 
+    /**
+     * 初始化一个OkHttpClient对象
+     *
+     * @return okhttp3.OkHttpClient
+     * @author liugang
+     * @since 2020/10/27 16:08
+     */
+    public OkHttpClient getNewOkHttpClient()
+        throws NoSuchAlgorithmException, KeyManagementException, UnknownHostException {
+        OkHttpClient newOkHttpClient;
+        if (httpProxy == null) {
+            TrustAllManager trustAllManager = new TrustAllManager();
+            newOkHttpClient =
+                new OkHttpClient().newBuilder().connectionPool(new ConnectionPool(20, 5L, TimeUnit.MINUTES))
+                    .connectTimeout(connTimeout, TimeUnit.MILLISECONDS).callTimeout(callTimeout, TimeUnit.MILLISECONDS)
+                    .readTimeout(readTimeout, TimeUnit.MILLISECONDS).writeTimeout(writeTimeout, TimeUnit.MILLISECONDS)
+                    .sslSocketFactory(createTrustAllSslFactory(trustAllManager), trustAllManager)
+                    .hostnameVerifier(createTrustAllHostnameVerifier()).retryOnConnectionFailure(true).build();
+        } else {
+            InetAddress inetAddress = InetAddress.getByName(httpProxy.getHostName());
+            TrustAllManager trustAllManager = new TrustAllManager();
+            newOkHttpClient = new OkHttpClient().newBuilder()
+                .proxy(new Proxy(Proxy.Type.HTTP, new InetSocketAddress(inetAddress, httpProxy.getPort())))
+                .connectionPool(new ConnectionPool(20, 5L, TimeUnit.MINUTES))
+                .connectTimeout(connTimeout, TimeUnit.MILLISECONDS).callTimeout(callTimeout, TimeUnit.MILLISECONDS)
+                .readTimeout(readTimeout, TimeUnit.MILLISECONDS).writeTimeout(writeTimeout, TimeUnit.MILLISECONDS)
+                .sslSocketFactory(createTrustAllSslFactory(trustAllManager), trustAllManager)
+                .hostnameVerifier(createTrustAllHostnameVerifier()).retryOnConnectionFailure(true).build();
+        }
+        return newOkHttpClient;
+    }
+
     private SSLSocketFactory createTrustAllSslFactory(TrustAllManager trustAllManager)
         throws NoSuchAlgorithmException, KeyManagementException {
         SSLSocketFactory ssfFactory;

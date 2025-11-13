@@ -30,6 +30,7 @@ import org.junit.Test;
 
 import java.io.File;
 import java.io.IOException;
+import java.net.UnknownHostException;
 import java.nio.charset.StandardCharsets;
 import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
@@ -275,9 +276,22 @@ public class MyTest {
 
     @Test
     public void test23() throws NoSuchAlgorithmException, IOException, KeyManagementException {
-        String url = "http://10.64.9.17:48097/farmland-quality/file/2025/11/03/微信图片_20251103102643_27_280_20251103102903A001.jpg";
+        String url =
+            "http://10.64.9.17:48097/farmland-quality/file/2025/11/03/微信图片_20251103102643_27_280_20251103102903A001.jpg";
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         final HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(url, true);
         log.info("xxxxx:{}", Base64.encode(httpResponse.getResult().getBodyByte()));
+    }
+
+    @Test
+    public void test24() throws UnknownHostException, NoSuchAlgorithmException, KeyManagementException {
+        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
+        log.info("chinkOkHttpV2Utils:{}", chinkOkHttpV2Utils);
+        log.info("chinkOkHttpV2Utils:{}", chinkOkHttpV2Utils.getOkHttpClient());
+        log.info("chinkOkHttpV2Utils:{}", chinkOkHttpV2Utils.getNewOkHttpClient());
+        ChinkOkHttpV2Utils chinkOkHttpV2Utils1 = new ChinkOkHttpV2Utils();
+        log.info("chinkOkHttpV2Utils1:{}", chinkOkHttpV2Utils1);
+        log.info("chinkOkHttpV2Utils1:{}", chinkOkHttpV2Utils.getOkHttpClient());
+        log.info("chinkOkHttpV2Utils1:{}", chinkOkHttpV2Utils.getNewOkHttpClient());
     }
 }
