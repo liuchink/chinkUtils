@@ -38,7 +38,10 @@ public class ChinkOkHttpV2Utils {
     private int callTimeout = 120000;
     private int readTimeout = 60000;
     private int writeTimeout = 60000;
+    private final int maxIdleConnections = 32;
+    private final long keepAliveDuration = 5 * 60L;
     private volatile OkHttpClient okHttpClient;
+    private volatile OkHttpClient okHttpClientSsl;
     private HttpProxy httpProxy;
 
     public ChinkOkHttpV2Utils() {}
@@ -906,7 +909,7 @@ public class ChinkOkHttpV2Utils {
                     if (okHttpClient == null) {
                         TrustAllManager trustAllManager = new TrustAllManager();
                         okHttpClient = new OkHttpClient().newBuilder()
-                            .connectionPool(new ConnectionPool(20, 5L, TimeUnit.MINUTES))
+                            .connectionPool(new ConnectionPool(maxIdleConnections, keepAliveDuration, TimeUnit.SECONDS))
                             .connectTimeout(connTimeout, TimeUnit.MILLISECONDS)
                             .callTimeout(callTimeout, TimeUnit.MILLISECONDS)
                             .readTimeout(readTimeout, TimeUnit.MILLISECONDS)
@@ -924,7 +927,7 @@ public class ChinkOkHttpV2Utils {
                         TrustAllManager trustAllManager = new TrustAllManager();
                         okHttpClient = new OkHttpClient().newBuilder()
                             .proxy(new Proxy(Proxy.Type.HTTP, new InetSocketAddress(inetAddress, httpProxy.getPort())))
-                            .connectionPool(new ConnectionPool(20, 5L, TimeUnit.MINUTES))
+                            .connectionPool(new ConnectionPool(maxIdleConnections, keepAliveDuration, TimeUnit.SECONDS))
                             .connectTimeout(connTimeout, TimeUnit.MILLISECONDS)
                             .callTimeout(callTimeout, TimeUnit.MILLISECONDS)
                             .readTimeout(readTimeout, TimeUnit.MILLISECONDS)
@@ -950,18 +953,18 @@ public class ChinkOkHttpV2Utils {
         OkHttpClient newOkHttpClient;
         if (httpProxy == null) {
             TrustAllManager trustAllManager = new TrustAllManager();
-            newOkHttpClient =
-                new OkHttpClient().newBuilder().connectionPool(new ConnectionPool(20, 5L, TimeUnit.MINUTES))
-                    .connectTimeout(connTimeout, TimeUnit.MILLISECONDS).callTimeout(callTimeout, TimeUnit.MILLISECONDS)
-                    .readTimeout(readTimeout, TimeUnit.MILLISECONDS).writeTimeout(writeTimeout, TimeUnit.MILLISECONDS)
-                    .sslSocketFactory(createTrustAllSslFactory(trustAllManager), trustAllManager)
-                    .hostnameVerifier(createTrustAllHostnameVerifier()).retryOnConnectionFailure(true).build();
+            newOkHttpClient = new OkHttpClient().newBuilder()
+                .connectionPool(new ConnectionPool(maxIdleConnections, keepAliveDuration, TimeUnit.SECONDS))
+                .connectTimeout(connTimeout, TimeUnit.MILLISECONDS).callTimeout(callTimeout, TimeUnit.MILLISECONDS)
+                .readTimeout(readTimeout, TimeUnit.MILLISECONDS).writeTimeout(writeTimeout, TimeUnit.MILLISECONDS)
+                .sslSocketFactory(createTrustAllSslFactory(trustAllManager), trustAllManager)
+                .hostnameVerifier(createTrustAllHostnameVerifier()).retryOnConnectionFailure(true).build();
         } else {
             InetAddress inetAddress = InetAddress.getByName(httpProxy.getHostName());
             TrustAllManager trustAllManager = new TrustAllManager();
             newOkHttpClient = new OkHttpClient().newBuilder()
                 .proxy(new Proxy(Proxy.Type.HTTP, new InetSocketAddress(inetAddress, httpProxy.getPort())))
-                .connectionPool(new ConnectionPool(20, 5L, TimeUnit.MINUTES))
+                .connectionPool(new ConnectionPool(maxIdleConnections, keepAliveDuration, TimeUnit.SECONDS))
                 .connectTimeout(connTimeout, TimeUnit.MILLISECONDS).callTimeout(callTimeout, TimeUnit.MILLISECONDS)
                 .readTimeout(readTimeout, TimeUnit.MILLISECONDS).writeTimeout(writeTimeout, TimeUnit.MILLISECONDS)
                 .sslSocketFactory(createTrustAllSslFactory(trustAllManager), trustAllManager)
@@ -1031,36 +1034,57 @@ public class ChinkOkHttpV2Utils {
      * @return okhttp3.OkHttpClient
      * @author liugang
      * @since 2020/10/27 16:08 2019/4/27 14:02
-     * @deprecated
      */
     private OkHttpClient initOkHttpClientWithSsl(int connTimeout, String credentialPath, String password,
         HttpProxy httpProxy) throws CertificateException, UnrecoverableKeyException, NoSuchAlgorithmException,
         KeyStoreException, KeyManagementException, IOException {
-        if (httpProxy != null) {
-            InetAddress inetAddress = InetAddress.getByName(httpProxy.getHostName());
-            return new OkHttpClient().newBuilder()
-                .proxy(new Proxy(Proxy.Type.HTTP, new InetSocketAddress(inetAddress, httpProxy.getPort())))
-                .connectTimeout(connTimeout, TimeUnit.MILLISECONDS).callTimeout(callTimeout, TimeUnit.MILLISECONDS)
-                .readTimeout(readTimeout, TimeUnit.MILLISECONDS).writeTimeout(writeTimeout, TimeUnit.MILLISECONDS)
-                .sslSocketFactory(Objects.requireNonNull(getSocketFactory(credentialPath, password)))
-                .retryOnConnectionFailure(true)
-                // 此处将hostnameVerifier
-                // 验证关闭掉,会使SSL的安全性降低,如果想要使用这个验证,请不要使用私签证书,注释掉下面这段代码,运行体验一下
-                .hostnameVerifier((hostname, session) -> true).connectTimeout(connTimeout, TimeUnit.MILLISECONDS)
-                .writeTimeout(writeTimeout, TimeUnit.MILLISECONDS).readTimeout(readTimeout, TimeUnit.MILLISECONDS)
-                .build();
+        if (httpProxy == null) {
+            if (okHttpClientSsl == null) {
+                synchronized (ChinkOkHttpV2Utils.class) {
+                    if (okHttpClientSsl == null) {
+                        okHttpClientSsl = new OkHttpClient().newBuilder()
+                            .connectionPool(new ConnectionPool(maxIdleConnections, keepAliveDuration, TimeUnit.SECONDS))
+                            .connectTimeout(connTimeout, TimeUnit.MILLISECONDS)
+                            .readTimeout(readTimeout, TimeUnit.MILLISECONDS)
+                            .callTimeout(callTimeout, TimeUnit.MILLISECONDS)
+                            .writeTimeout(writeTimeout, TimeUnit.MILLISECONDS)
+                            .sslSocketFactory(Objects.requireNonNull(getSocketFactory(credentialPath, password)),
+                                getX509TrustManager())
+                            .retryOnConnectionFailure(true)
+                            // 此处将hostnameVerifier
+                            // 验证关闭掉,会使SSL的安全性降低,如果想要使用这个验证,请不要使用私签证书,注释掉下面这段代码,运行体验一下
+                            .hostnameVerifier((hostname, session) -> true).connectTimeout(connTimeout, TimeUnit.SECONDS)
+                            .writeTimeout(writeTimeout, TimeUnit.SECONDS).readTimeout(readTimeout, TimeUnit.SECONDS)
+                            .build();
+                    }
+                }
+            }
         } else {
-            return new OkHttpClient().newBuilder().connectTimeout(connTimeout, TimeUnit.MILLISECONDS)
-                .readTimeout(readTimeout, TimeUnit.MILLISECONDS).callTimeout(callTimeout, TimeUnit.MILLISECONDS)
-                .writeTimeout(writeTimeout, TimeUnit.MILLISECONDS)
-                .sslSocketFactory(Objects.requireNonNull(getSocketFactory(credentialPath, password)),
-                    getX509TrustManager())
-                .retryOnConnectionFailure(true)
-                // 此处将hostnameVerifier
-                // 验证关闭掉,会使SSL的安全性降低,如果想要使用这个验证,请不要使用私签证书,注释掉下面这段代码,运行体验一下
-                .hostnameVerifier((hostname, session) -> true).connectTimeout(connTimeout, TimeUnit.SECONDS)
-                .writeTimeout(writeTimeout, TimeUnit.SECONDS).readTimeout(readTimeout, TimeUnit.SECONDS).build();
+            if (okHttpClientSsl == null) {
+                synchronized (ChinkOkHttpV2Utils.class) {
+                    if (okHttpClientSsl == null) {
+                        InetAddress inetAddress = InetAddress.getByName(httpProxy.getHostName());
+                        okHttpClientSsl = new OkHttpClient().newBuilder()
+                            .proxy(new Proxy(Proxy.Type.HTTP, new InetSocketAddress(inetAddress, httpProxy.getPort())))
+                            .connectionPool(new ConnectionPool(maxIdleConnections, keepAliveDuration, TimeUnit.SECONDS))
+                            .connectTimeout(connTimeout, TimeUnit.MILLISECONDS)
+                            .callTimeout(callTimeout, TimeUnit.MILLISECONDS)
+                            .readTimeout(readTimeout, TimeUnit.MILLISECONDS)
+                            .writeTimeout(writeTimeout, TimeUnit.MILLISECONDS)
+                            .sslSocketFactory(Objects.requireNonNull(getSocketFactory(credentialPath, password)),
+                                getX509TrustManager())
+                            .retryOnConnectionFailure(true)
+                            // 此处将hostnameVerifier
+                            // 验证关闭掉,会使SSL的安全性降低,如果想要使用这个验证,请不要使用私签证书,注释掉下面这段代码,运行体验一下
+                            .hostnameVerifier((hostname, session) -> true)
+                            .connectTimeout(connTimeout, TimeUnit.MILLISECONDS)
+                            .writeTimeout(writeTimeout, TimeUnit.MILLISECONDS)
+                            .readTimeout(readTimeout, TimeUnit.MILLISECONDS).build();
+                    }
+                }
+            }
         }
+        return okHttpClientSsl;
     }
 
     public static X509TrustManager getX509TrustManager() throws NoSuchAlgorithmException, KeyStoreException {
