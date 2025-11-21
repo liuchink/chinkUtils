@@ -27,15 +27,14 @@ public class ChinkOkHttpV2UtilsTest {
         final HttpResponse httpResponse = chinkOkHttpV2Utils.uploadFile(url, file, "file", null, headMap, false);
         log.info("httpResponse: {}", httpResponse.getResult().getBody());
     }
+
     @Test
     public void test2() throws IOException, NoSuchAlgorithmException, KeyManagementException {
         ChinkOkHttpV2Utils chinkOkHttpV2Utils1 = new ChinkOkHttpV2Utils();
-        log.info("chinkOkHttpV2Utils1:{}",chinkOkHttpV2Utils1.getOkHttpClient());
-        log.info("chinkOkHttpV2Utils1:{}",chinkOkHttpV2Utils1.getOkHttpClient().connectTimeoutMillis());
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils2 = new ChinkOkHttpV2Utils(60000, 10000, 10000, 10000, null);
-        log.info("chinkOkHttpV2Utils2:{}",chinkOkHttpV2Utils2.getOkHttpClient());
-        log.info("chinkOkHttpV2Utils2:{}",chinkOkHttpV2Utils2.getOkHttpClient().connectTimeoutMillis());
-        log.info("chinkOkHttpV2Utils1:{}",chinkOkHttpV2Utils1.getOkHttpClient());
-        log.info("chinkOkHttpV2Utils1:{}",chinkOkHttpV2Utils1.getOkHttpClient().connectTimeoutMillis());
+        log.info("chinkOkHttpV2Utils1:{}", chinkOkHttpV2Utils1.getOkHttpClient());
+        log.info("chinkOkHttpV2Utils1:{}", chinkOkHttpV2Utils1.getOkHttpClient().callTimeoutMillis());
+        ChinkOkHttpV2Utils chinkOkHttpV2Utils2 = new ChinkOkHttpV2Utils(60000, 10000, 10000, null);
+        log.info("chinkOkHttpV2Utils2:{}", chinkOkHttpV2Utils2.getOkHttpClient());
+        log.info("chinkOkHttpV2Utils2:{}", chinkOkHttpV2Utils2.getOkHttpClient().callTimeoutMillis());
     }
 }

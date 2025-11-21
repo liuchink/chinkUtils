@@ -35,11 +35,12 @@ import java.util.concurrent.TimeUnit;
 @Slf4j
 public class ChinkOkHttpV2Utils {
     private int connTimeout = 10000;
-    private int callTimeout = 120000;
-    private int readTimeout = 60000;
-    private int writeTimeout = 60000;
-    private final int maxIdleConnections = 32;
-    private final long keepAliveDuration = 5 * 60L;
+    private int readTimeout = 120000;
+    private int writeTimeout = 120000;
+    private static final int CALL_TIMEOUT_OFFSET = 10000;
+    private int callTimeout = connTimeout + readTimeout + writeTimeout + CALL_TIMEOUT_OFFSET;
+    private static final int MAX_IDLE_CONNECTIONS = 32;
+    private static final long KEEP_ALIVE_DURATION = 5 * 60L;
     private volatile OkHttpClient okHttpClient;
     private volatile OkHttpClient okHttpClientSsl;
     private HttpProxy httpProxy;
@@ -54,34 +55,37 @@ public class ChinkOkHttpV2Utils {
 
     public ChinkOkHttpV2Utils(int connTimeout, HttpProxy httpProxy) {
         this.connTimeout = connTimeout;
+        callTimeout = connTimeout + readTimeout + writeTimeout + CALL_TIMEOUT_OFFSET;
         if (httpProxy != null) {
             this.httpProxy = httpProxy;
         }
     }
 
-    public ChinkOkHttpV2Utils(int connTimeout, int callTimeout, HttpProxy httpProxy) {
+    public ChinkOkHttpV2Utils(int connTimeout, int readTimeout, HttpProxy httpProxy) {
         this.connTimeout = connTimeout;
-        this.callTimeout = callTimeout;
-        if (httpProxy != null) {
-            this.httpProxy = httpProxy;
-        }
-    }
-
-    public ChinkOkHttpV2Utils(int connTimeout, int callTimeout, int readTimeout, HttpProxy httpProxy) {
-        this.connTimeout = connTimeout;
-        this.callTimeout = callTimeout;
         this.readTimeout = readTimeout;
+        callTimeout = connTimeout + readTimeout + writeTimeout + CALL_TIMEOUT_OFFSET;
         if (httpProxy != null) {
             this.httpProxy = httpProxy;
         }
     }
 
-    public ChinkOkHttpV2Utils(int connTimeout, int callTimeout, int readTimeout, int writeTimeout,
-        HttpProxy httpProxy) {
+    public ChinkOkHttpV2Utils(int connTimeout, int readTimeout, int writeTimeout, HttpProxy httpProxy) {
         this.connTimeout = connTimeout;
-        this.callTimeout = callTimeout;
         this.readTimeout = readTimeout;
         this.writeTimeout = writeTimeout;
+        callTimeout = connTimeout + readTimeout + writeTimeout + CALL_TIMEOUT_OFFSET;
+        if (httpProxy != null) {
+            this.httpProxy = httpProxy;
+        }
+    }
+
+    public ChinkOkHttpV2Utils(int connTimeout, int readTimeout, int writeTimeout, int callTimeout,
+        HttpProxy httpProxy) {
+        this.connTimeout = connTimeout;
+        this.readTimeout = readTimeout;
+        this.writeTimeout = writeTimeout;
+        this.callTimeout = callTimeout;
         if (httpProxy != null) {
             this.httpProxy = httpProxy;
         }
@@ -903,13 +907,14 @@ public class ChinkOkHttpV2Utils {
      */
     public OkHttpClient getOkHttpClient()
         throws NoSuchAlgorithmException, KeyManagementException, UnknownHostException {
+        TrustAllManager trustAllManager = new TrustAllManager();
         if (httpProxy == null) {
             if (okHttpClient == null) {
                 synchronized (ChinkOkHttpV2Utils.class) {
                     if (okHttpClient == null) {
-                        TrustAllManager trustAllManager = new TrustAllManager();
                         okHttpClient = new OkHttpClient().newBuilder()
-                            .connectionPool(new ConnectionPool(maxIdleConnections, keepAliveDuration, TimeUnit.SECONDS))
+                            .connectionPool(
+                                new ConnectionPool(MAX_IDLE_CONNECTIONS, KEEP_ALIVE_DURATION, TimeUnit.SECONDS))
                             .connectTimeout(connTimeout, TimeUnit.MILLISECONDS)
                             .callTimeout(callTimeout, TimeUnit.MILLISECONDS)
                             .readTimeout(readTimeout, TimeUnit.MILLISECONDS)
@@ -924,10 +929,10 @@ public class ChinkOkHttpV2Utils {
             if (okHttpClient == null) {
                 synchronized (ChinkOkHttpV2Utils.class) {
                     if (okHttpClient == null) {
-                        TrustAllManager trustAllManager = new TrustAllManager();
                         okHttpClient = new OkHttpClient().newBuilder()
                             .proxy(new Proxy(Proxy.Type.HTTP, new InetSocketAddress(inetAddress, httpProxy.getPort())))
-                            .connectionPool(new ConnectionPool(maxIdleConnections, keepAliveDuration, TimeUnit.SECONDS))
+                            .connectionPool(
+                                new ConnectionPool(MAX_IDLE_CONNECTIONS, KEEP_ALIVE_DURATION, TimeUnit.SECONDS))
                             .connectTimeout(connTimeout, TimeUnit.MILLISECONDS)
                             .callTimeout(callTimeout, TimeUnit.MILLISECONDS)
                             .readTimeout(readTimeout, TimeUnit.MILLISECONDS)
@@ -950,21 +955,20 @@ public class ChinkOkHttpV2Utils {
      */
     public OkHttpClient getNewOkHttpClient()
         throws NoSuchAlgorithmException, KeyManagementException, UnknownHostException {
+        TrustAllManager trustAllManager = new TrustAllManager();
         OkHttpClient newOkHttpClient;
         if (httpProxy == null) {
-            TrustAllManager trustAllManager = new TrustAllManager();
             newOkHttpClient = new OkHttpClient().newBuilder()
-                .connectionPool(new ConnectionPool(maxIdleConnections, keepAliveDuration, TimeUnit.SECONDS))
+                .connectionPool(new ConnectionPool(MAX_IDLE_CONNECTIONS, KEEP_ALIVE_DURATION, TimeUnit.SECONDS))
                 .connectTimeout(connTimeout, TimeUnit.MILLISECONDS).callTimeout(callTimeout, TimeUnit.MILLISECONDS)
                 .readTimeout(readTimeout, TimeUnit.MILLISECONDS).writeTimeout(writeTimeout, TimeUnit.MILLISECONDS)
                 .sslSocketFactory(createTrustAllSslFactory(trustAllManager), trustAllManager)
                 .hostnameVerifier(createTrustAllHostnameVerifier()).retryOnConnectionFailure(true).build();
         } else {
             InetAddress inetAddress = InetAddress.getByName(httpProxy.getHostName());
-            TrustAllManager trustAllManager = new TrustAllManager();
             newOkHttpClient = new OkHttpClient().newBuilder()
                 .proxy(new Proxy(Proxy.Type.HTTP, new InetSocketAddress(inetAddress, httpProxy.getPort())))
-                .connectionPool(new ConnectionPool(maxIdleConnections, keepAliveDuration, TimeUnit.SECONDS))
+                .connectionPool(new ConnectionPool(MAX_IDLE_CONNECTIONS, KEEP_ALIVE_DURATION, TimeUnit.SECONDS))
                 .connectTimeout(connTimeout, TimeUnit.MILLISECONDS).callTimeout(callTimeout, TimeUnit.MILLISECONDS)
                 .readTimeout(readTimeout, TimeUnit.MILLISECONDS).writeTimeout(writeTimeout, TimeUnit.MILLISECONDS)
                 .sslSocketFactory(createTrustAllSslFactory(trustAllManager), trustAllManager)
@@ -1043,7 +1047,8 @@ public class ChinkOkHttpV2Utils {
                 synchronized (ChinkOkHttpV2Utils.class) {
                     if (okHttpClientSsl == null) {
                         okHttpClientSsl = new OkHttpClient().newBuilder()
-                            .connectionPool(new ConnectionPool(maxIdleConnections, keepAliveDuration, TimeUnit.SECONDS))
+                            .connectionPool(
+                                new ConnectionPool(MAX_IDLE_CONNECTIONS, KEEP_ALIVE_DURATION, TimeUnit.SECONDS))
                             .connectTimeout(connTimeout, TimeUnit.MILLISECONDS)
                             .readTimeout(readTimeout, TimeUnit.MILLISECONDS)
                             .callTimeout(callTimeout, TimeUnit.MILLISECONDS)
@@ -1066,7 +1071,8 @@ public class ChinkOkHttpV2Utils {
                         InetAddress inetAddress = InetAddress.getByName(httpProxy.getHostName());
                         okHttpClientSsl = new OkHttpClient().newBuilder()
                             .proxy(new Proxy(Proxy.Type.HTTP, new InetSocketAddress(inetAddress, httpProxy.getPort())))
-                            .connectionPool(new ConnectionPool(maxIdleConnections, keepAliveDuration, TimeUnit.SECONDS))
+                            .connectionPool(
+                                new ConnectionPool(MAX_IDLE_CONNECTIONS, KEEP_ALIVE_DURATION, TimeUnit.SECONDS))
                             .connectTimeout(connTimeout, TimeUnit.MILLISECONDS)
                             .callTimeout(callTimeout, TimeUnit.MILLISECONDS)
                             .readTimeout(readTimeout, TimeUnit.MILLISECONDS)
