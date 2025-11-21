@@ -1,12 +1,7 @@
 package com.liuchink.chinkutils.baidu;
 
-import java.io.IOException;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
-import java.util.Map;
-
-import org.apache.commons.lang3.StringUtils;
-
+import cn.hutool.core.convert.Convert;
+import cn.hutool.core.text.CharSequenceUtil;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.TypeReference;
 import com.liuchink.chinkutils.baidu.bean.ip.IpReq;
@@ -14,10 +9,13 @@ import com.liuchink.chinkutils.baidu.bean.ip.IpResp;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.net.ChinkOkHttpV2Utils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
-
-import cn.hutool.core.convert.Convert;
-import cn.hutool.core.text.CharSequenceUtil;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
+
+import java.io.IOException;
+import java.security.KeyManagementException;
+import java.security.NoSuchAlgorithmException;
+import java.util.Map;
 
 /**
  * @author liugang
@@ -25,6 +23,7 @@ import lombok.extern.slf4j.Slf4j;
  */
 @Slf4j
 public class ChinkBaiDuMapIpUtils {
+    private static final ChinkOkHttpV2Utils CHINK_OKHTTP_V2_UTILS = new ChinkOkHttpV2Utils();
 
     private ChinkBaiDuMapIpUtils() {
 
@@ -48,8 +47,7 @@ public class ChinkBaiDuMapIpUtils {
         }
         String postUrl = CharSequenceUtil.removeSuffix(url, "&");
         log.debug("chinkUtils-baiduMap-ip-req：{}", postUrl);
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
-        HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(postUrl, false);
+        HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpGet(postUrl, false);
         IpResp ipResp = new IpResp();
         log.debug("chinkUtils-baiduMap-ip-resp：{}", httpResponse.getResult().getBody());
         if (httpResponse.getStatus().getCode() == 200) {

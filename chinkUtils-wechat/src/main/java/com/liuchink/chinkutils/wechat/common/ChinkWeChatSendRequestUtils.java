@@ -1,18 +1,17 @@
 package com.liuchink.chinkutils.wechat.common;
 
-import java.io.IOException;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
-
+import cn.hutool.core.text.CharSequenceUtil;
 import com.alibaba.fastjson2.JSON;
 import com.liuchink.chinkutils.net.ChinkOkHttpV2Utils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
 import com.liuchink.chinkutils.wechat.common.bean.ErrorInfo;
 import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
 import com.liuchink.chinkutils.wechat.common.bean.WeChatConstant;
-
-import cn.hutool.core.text.CharSequenceUtil;
 import lombok.extern.slf4j.Slf4j;
+
+import java.io.IOException;
+import java.security.KeyManagementException;
+import java.security.NoSuchAlgorithmException;
 
 /**
  * 微信发送请求
@@ -22,6 +21,7 @@ import lombok.extern.slf4j.Slf4j;
  */
 @Slf4j
 public class ChinkWeChatSendRequestUtils {
+    private static final ChinkOkHttpV2Utils CHINK_OKHTTP_V2_UTILS = new ChinkOkHttpV2Utils();
 
     private ChinkWeChatSendRequestUtils() {
 
@@ -47,8 +47,7 @@ public class ChinkWeChatSendRequestUtils {
         String methodName) throws NoSuchAlgorithmException, IOException, KeyManagementException, IllegalAccessException,
         InstantiationException {
         log.debug("{}-req：{},{}", methodName, url, postValue);
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
-        HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpPost(url, postValue, false);
+        HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpPost(url, postValue, false);
         log.debug("{}-resp：{}，code：{}", methodName, httpResponse.getResult().getBody(),
             httpResponse.getStatus().getCode());
         return parseResult(resultClass, httpResponse.getResult().getBody());
@@ -73,8 +72,7 @@ public class ChinkWeChatSendRequestUtils {
         throws NoSuchAlgorithmException, IOException, KeyManagementException, IllegalAccessException,
         InstantiationException {
         log.debug("{}-req：{}", methodName, url);
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
-        HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(url, false);
+        HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpGet(url, false);
         log.debug("{}-resp：{},code：{}", methodName, httpResponse.getResult().getBody(),
             httpResponse.getStatus().getCode());
         return parseResult(resultClass, httpResponse.getResult().getBody());

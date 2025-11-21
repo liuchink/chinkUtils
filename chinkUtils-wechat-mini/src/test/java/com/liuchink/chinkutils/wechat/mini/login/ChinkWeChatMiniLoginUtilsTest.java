@@ -1,14 +1,13 @@
 package com.liuchink.chinkutils.wechat.mini.login;
 
-import java.io.IOException;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
-
+import com.liuchink.chinkutils.wechat.mini.login.bean.WeChatMiniJsCode2SessionResp;
+import lombok.extern.slf4j.Slf4j;
 import org.junit.Test;
 
-import com.liuchink.chinkutils.wechat.mini.login.bean.WeChatMiniJsCode2SessionResp;
-
-import lombok.extern.slf4j.Slf4j;
+import java.io.IOException;
+import java.lang.reflect.InvocationTargetException;
+import java.security.KeyManagementException;
+import java.security.NoSuchAlgorithmException;
 
 /**
  * @author 刘钢
@@ -17,14 +16,11 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class ChinkWeChatMiniLoginUtilsTest {
 
-	@Test
-	public void createJsCode2Session() throws IOException,
-			NoSuchAlgorithmException, KeyManagementException,
-			InstantiationException, IllegalAccessException {
-		final WeChatMiniJsCode2SessionResp createJsCode2Session = ChinkWeChatMiniLoginUtils
-				.createJsCode2Session("wxf05609b47cecc533",
-						"28cfcd9b32208d662ce2cf29df4db0ae",
-						"0310wVFa1byOkE0jwsGa1pshPZ10wVF3");
-		log.info("createJsCode2Session:{}", createJsCode2Session);
-	}
+    @Test
+    public void createJsCode2Session() throws IOException, NoSuchAlgorithmException, KeyManagementException,
+        InstantiationException, IllegalAccessException, InvocationTargetException, NoSuchMethodException {
+        final WeChatMiniJsCode2SessionResp createJsCode2Session = ChinkWeChatMiniLoginUtils.createJsCode2Session(
+            "wxf05609b47cecc533", "28cfcd9b32208d662ce2cf29df4db0ae", "0310wVFa1byOkE0jwsGa1pshPZ10wVF3");
+        log.info("createJsCode2Session:{}", createJsCode2Session);
+    }
 }

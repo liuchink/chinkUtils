@@ -6,6 +6,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.junit.Test;
 
 import java.io.IOException;
+import java.lang.reflect.InvocationTargetException;
 import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
 
@@ -18,7 +19,7 @@ public class ChinkWeChatMiniUserUtilsTest {
 
     @Test
     public void getPluginOpenPid() throws IOException, NoSuchAlgorithmException, KeyManagementException,
-        InstantiationException, IllegalAccessException {
+        InstantiationException, IllegalAccessException, InvocationTargetException, NoSuchMethodException {
         String accessToken = ChinkWeChatMiniAccessTokenUtilsTest.accessToken;
         final WeChatMiniGetPluginOpenPidResp weChatMiniGetPluginOpenPidResp =
             ChinkWeChatMiniUserUtils.getPluginOpenPid(accessToken, "123");

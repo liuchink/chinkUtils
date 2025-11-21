@@ -1,14 +1,14 @@
 package com.liuchink.chinkutils.wechat.mini.login;
 
+import com.liuchink.chinkutils.wechat.mini.common.ChinkWeChatMiniSendRequestUtils;
+import com.liuchink.chinkutils.wechat.mini.login.bean.WeChatMiniJsCode2SessionResp;
+import lombok.extern.slf4j.Slf4j;
+
 import java.io.IOException;
+import java.lang.reflect.InvocationTargetException;
 import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
 import java.util.Date;
-
-import com.liuchink.chinkutils.wechat.mini.common.ChinkWeChatMiniSendRequestUtils;
-import com.liuchink.chinkutils.wechat.mini.login.bean.WeChatMiniJsCode2SessionResp;
-
-import lombok.extern.slf4j.Slf4j;
 
 /**
  * 登录凭证校验
@@ -38,7 +38,7 @@ public class ChinkWeChatMiniLoginUtils {
      */
     public static WeChatMiniJsCode2SessionResp createJsCode2Session(String appId, String appSecret, String code)
         throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        IllegalAccessException, InvocationTargetException, NoSuchMethodException {
         String url = "https://api.weixin.qq.com/sns/jscode2session?appid=" + appId + "&secret=" + appSecret
             + "&js_code=" + code + "&grant_type=authorization_code";
         WeChatMiniJsCode2SessionResp weChatMiniJsCode2SessionResp = ChinkWeChatMiniSendRequestUtils

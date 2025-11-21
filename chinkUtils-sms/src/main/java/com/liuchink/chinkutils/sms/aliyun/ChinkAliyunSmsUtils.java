@@ -1,7 +1,5 @@
 package com.liuchink.chinkutils.sms.aliyun;
 
-import java.util.Map;
-
 import com.alibaba.fastjson2.JSON;
 import com.google.common.collect.Maps;
 import com.liuchink.chinkutils.net.ChinkHttpMediaType;
@@ -12,8 +10,9 @@ import com.liuchink.chinkutils.sms.aliyun.bean.req.AliyunSmsSendReq;
 import com.liuchink.chinkutils.sms.aliyun.bean.resp.AliyunQuerySendDetailsResp;
 import com.liuchink.chinkutils.sms.aliyun.bean.resp.AliyunSendSmsResp;
 import com.liuchink.chinkutils.sms.aliyun.util.AliyunSmsOpenApiUtils;
-
 import lombok.extern.slf4j.Slf4j;
+
+import java.util.Map;
 
 /**
  * 阿里云短信
@@ -24,6 +23,8 @@ import lombok.extern.slf4j.Slf4j;
 @Deprecated
 @Slf4j
 public class ChinkAliyunSmsUtils {
+    private static final ChinkOkHttpV2Utils CHINK_OKHTTP_V2_UTILS = new ChinkOkHttpV2Utils();
+
     public ChinkAliyunSmsUtils(String accessKeyId, String accessKeySecret) {
         this.accessKeyId = accessKeyId;
         this.accessKeySecret = accessKeySecret;
@@ -49,8 +50,7 @@ public class ChinkAliyunSmsUtils {
         String url = AliyunSmsOpenApiUtils.genRequestUrl("SendSms", paramMap, accessKeyId, accessKeySecret);
         log.debug("aliyun-sendSms-requestUrl：{}", url);
         log.debug("aliyun-sendSms-requestBody：{}", body);
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
-        final HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpPost(url, body, headMap,
+        final HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpPost(url, body, headMap,
             ChinkHttpMediaType.APPLICATION_X_WWW_FORM_URLENCODED, false);
         String respStr = httpResponse.getResult().getBody();
         log.info("aliyun-sendSms-httpResponse:{}", respStr);
@@ -78,8 +78,7 @@ public class ChinkAliyunSmsUtils {
         String url = AliyunSmsOpenApiUtils.genRequestUrl("QuerySendDetails", paramMap, accessKeyId, accessKeySecret);
         log.debug("aliyun-querySendDetails-requestUrl：{}", url);
         log.debug("aliyun-querySendDetails-requestBody：{}", body);
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
-        final HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpPost(url, body, headMap,
+        final HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpPost(url, body, headMap,
             ChinkHttpMediaType.APPLICATION_X_WWW_FORM_URLENCODED, false);
         String respStr = httpResponse.getResult().getBody();
         log.info("aliyun-querySendDetails-httpResponse:{}", respStr);

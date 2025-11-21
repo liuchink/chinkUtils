@@ -1,15 +1,7 @@
 package com.liuchink.chinkutils.wechat.material;
 
-import java.io.*;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.concurrent.TimeUnit;
-
-import org.apache.commons.lang3.StringUtils;
-
+import cn.hutool.core.io.IoUtil;
+import cn.hutool.core.text.CharSequenceUtil;
 import com.alibaba.fastjson2.JSON;
 import com.google.common.collect.Maps;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
@@ -24,11 +16,18 @@ import com.liuchink.chinkutils.wechat.material.bean.WeChatMaterialList;
 import com.liuchink.chinkutils.wechat.material.bean.WeChatMaterialType;
 import com.liuchink.chinkutils.wechat.material.bean.WeChatUpdateMaterialMpNews;
 import com.liuchink.chinkutils.wechat.material.result.*;
-
-import cn.hutool.core.io.IoUtil;
-import cn.hutool.core.text.CharSequenceUtil;
 import lombok.extern.slf4j.Slf4j;
 import okhttp3.*;
+import org.apache.commons.lang3.StringUtils;
+
+import java.io.*;
+import java.nio.file.Files;
+import java.security.KeyManagementException;
+import java.security.NoSuchAlgorithmException;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.concurrent.TimeUnit;
 
 /**
  * 微信素材
@@ -59,7 +58,6 @@ public class ChinkWeChatMaterialUtils {
 
     public static WeChatMaterialTempResp uploadMaterialTemp(String accessToken, WeChatMaterialType weChatMaterialType,
         File file) throws InstantiationException, IllegalAccessException, IOException {
-        WeChatMaterialResp weiXinMaterialResult = new WeChatMaterialResp();
         String url = "https://api.weixin.qq.com/cgi-bin/media/upload?access_token=" + accessToken + "&type="
             + weChatMaterialType;
         log.debug("chinkUtils-wechat-material-uploadMaterialTemp-req：{}", url);
@@ -136,14 +134,14 @@ public class ChinkWeChatMaterialUtils {
             String url =
                 "https://api.weixin.qq.com/cgi-bin/media/get?access_token=" + accessToken + "&media_id=" + mediaId;
             weChatMaterialMediaFile = download(url, weChatMaterialType, "");
-            if (WeChatConstant.SUCCESS_STRING_0.equals(weChatMaterialMediaFile.getErrorInfo().getErrCode())) {
-                if (isWrite && !"video".equals(weChatMaterialType.name())) {
-                    OutputStream outputStream = new FileOutputStream(file);
-                    IoUtil.copy(weChatMaterialMediaFile.getFileStream(), outputStream);
-                    IoUtil.close(outputStream);
-                    IoUtil.close(weChatMaterialMediaFile.getFileStream());
-                }
+            if (WeChatConstant.SUCCESS_STRING_0.equals(weChatMaterialMediaFile.getErrorInfo().getErrCode()) && isWrite
+                && !"video".equals(weChatMaterialType.name())) {
+                OutputStream outputStream = Files.newOutputStream(file.toPath());
+                IoUtil.copy(weChatMaterialMediaFile.getFileStream(), outputStream);
+                IoUtil.close(outputStream);
+                IoUtil.close(weChatMaterialMediaFile.getFileStream());
             }
+
         }
 
         return weChatMaterialMediaFile;
@@ -250,14 +248,14 @@ public class ChinkWeChatMaterialUtils {
         dataMap.put("media_id", mediaId);
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(dataMap);
         WeChatMaterialMediaFile weChatMaterialMediaFile = download(url, weChatMaterialType, postValue);
-        if (WeChatConstant.SUCCESS_STRING_0.equals(weChatMaterialMediaFile.getErrorInfo().getErrCode())) {
-            if (isWrite && !"video".equals(weChatMaterialType.name()) && !"mpnews".equals(weChatMaterialType.name())) {
-                OutputStream outputStream = new FileOutputStream(file);
-                IoUtil.copy(weChatMaterialMediaFile.getFileStream(), outputStream);
-                IoUtil.close(outputStream);
-                IoUtil.close(weChatMaterialMediaFile.getFileStream());
-            }
+        if (WeChatConstant.SUCCESS_STRING_0.equals(weChatMaterialMediaFile.getErrorInfo().getErrCode()) && isWrite
+            && !"video".equals(weChatMaterialType.name()) && !"mpnews".equals(weChatMaterialType.name())) {
+            OutputStream outputStream = Files.newOutputStream(file.toPath());
+            IoUtil.copy(weChatMaterialMediaFile.getFileStream(), outputStream);
+            IoUtil.close(outputStream);
+            IoUtil.close(weChatMaterialMediaFile.getFileStream());
         }
+
         return weChatMaterialMediaFile;
     }
 
@@ -369,53 +367,57 @@ public class ChinkWeChatMaterialUtils {
             .writeTimeout(TIMEOUT, TimeUnit.SECONDS).readTimeout(TIMEOUT, TimeUnit.SECONDS).build();
         Request request;
         if (StringUtils.isNotBlank(params)) {
-            RequestBody body = RequestBody.create(ChinkHttpMediaType.APPLICATION_X_WWW_FORM_URLENCODED, params);
+            RequestBody body = RequestBody.create(params, ChinkHttpMediaType.APPLICATION_X_WWW_FORM_URLENCODED);
             request = new Request.Builder().url(url).post(body).build();
         } else {
             request = new Request.Builder().url(url).get().build();
         }
         WeChatMaterialMediaFile weChatMaterialMediaFile = new WeChatMaterialMediaFile();
         ErrorInfo errorInfo = new ErrorInfo();
-        Response response = httpClient.newCall(request).execute();
-        if (!response.isSuccessful()) {
-            throw new RuntimeException("请求错误： " + response);
-        }
-        ResponseBody body = response.body();
-        if (body == null) {
-            errorInfo.setErrCode("-1");
-            errorInfo.setErrMsg("返回内容为空");
-            weChatMaterialMediaFile.setErrorInfo(errorInfo);
-            return weChatMaterialMediaFile;
-        }
-        MediaType mediaType = body.contentType();
-        // 图文或视频下载
-        if ("video".equals(weChatMaterialType.name()) || "mpnews".equals(weChatMaterialType.name())) {
-            String bodyStr = body.string();
-            errorInfo = JSON.parseObject(bodyStr, ErrorInfo.class);
-            if (WeChatConstant.SUCCESS_STRING_0.equals(errorInfo.getErrCode())) {
-                weChatMaterialMediaFile = JSON.parseObject(bodyStr, WeChatMaterialMediaFile.class);
+        try (Response response = httpClient.newCall(request).execute();) {
+            if (!response.isSuccessful()) {
+                throw new RuntimeException("请求错误： " + response);
+            }
+            ResponseBody body = response.body();
+            if (body == null) {
+                errorInfo.setErrCode("-1");
+                errorInfo.setErrMsg("返回内容为空");
+                weChatMaterialMediaFile.setErrorInfo(errorInfo);
+                return weChatMaterialMediaFile;
+            }
+            MediaType mediaType = body.contentType();
+            // 图文或视频下载
+            if ("video".equals(weChatMaterialType.name()) || "mpnews".equals(weChatMaterialType.name())) {
+                String bodyStr = body.string();
+                errorInfo = JSON.parseObject(bodyStr, ErrorInfo.class);
+                if (WeChatConstant.SUCCESS_STRING_0.equals(errorInfo.getErrCode())) {
+                    weChatMaterialMediaFile = JSON.parseObject(bodyStr, WeChatMaterialMediaFile.class);
+                } else {
+                    errorInfo.setErrMsg(CharSequenceUtil.blankToDefault(
+                        ChinkWeChatErrorCodeUtils.ERROR_MAP.get(errorInfo.getErrCode()), errorInfo.getErrMsg()));
+                }
             } else {
-                errorInfo.setErrMsg(CharSequenceUtil.blankToDefault(
-                    ChinkWeChatErrorCodeUtils.ERROR_MAP.get(errorInfo.getErrCode()), errorInfo.getErrMsg()));
+                BufferedInputStream bis = new BufferedInputStream(body.byteStream());
+                String ds = response.header("Content-disposition");
+                if (StringUtils.isNotBlank(ds)) {
+                    String fullName =
+                        Objects.requireNonNull(ds).substring(ds.indexOf("filename=\"") + 10, ds.length() - 1);
+                    String relName = fullName.substring(0, fullName.lastIndexOf("."));
+                    String suffix = fullName.substring(relName.length() + 1);
+                    weChatMaterialMediaFile.setFullName(fullName);
+                    weChatMaterialMediaFile.setFileName(relName);
+                    weChatMaterialMediaFile.setSuffix(suffix);
+                }
+                weChatMaterialMediaFile.setContentLength(body.contentLength() + "");
+                if (mediaType != null) {
+                    weChatMaterialMediaFile.setContentType(mediaType.type());
+                }
+                weChatMaterialMediaFile.setFileStream(bis);
             }
-        } else {
-            BufferedInputStream bis = new BufferedInputStream(body.byteStream());
-            String ds = response.header("Content-disposition");
-            if (StringUtils.isNotBlank(ds)) {
-                String fullName = Objects.requireNonNull(ds).substring(ds.indexOf("filename=\"") + 10, ds.length() - 1);
-                String relName = fullName.substring(0, fullName.lastIndexOf("."));
-                String suffix = fullName.substring(relName.length() + 1);
-                weChatMaterialMediaFile.setFullName(fullName);
-                weChatMaterialMediaFile.setFileName(relName);
-                weChatMaterialMediaFile.setSuffix(suffix);
-            }
-            weChatMaterialMediaFile.setContentLength(body.contentLength() + "");
-            if (mediaType != null) {
-                weChatMaterialMediaFile.setContentType(mediaType.type());
-            }
-            weChatMaterialMediaFile.setFileStream(bis);
+            weChatMaterialMediaFile.setErrorInfo(errorInfo);
+        } catch (IOException exception) {
+            throw new IOException(exception);
         }
-        weChatMaterialMediaFile.setErrorInfo(errorInfo);
         return weChatMaterialMediaFile;
     }
 
@@ -430,7 +432,7 @@ public class ChinkWeChatMaterialUtils {
      * @since 2020/12/28 9:43
      */
     private static String upload(String url, File file, String params) throws IOException {
-        RequestBody fileBody = RequestBody.create(MediaType.parse("application/octet-stream"), file);
+        RequestBody fileBody = RequestBody.create(file, MediaType.parse("application/octet-stream"));
         MultipartBody.Builder builder =
             new MultipartBody.Builder().setType(MultipartBody.FORM).addFormDataPart("media", file.getName(), fileBody);
         if (StringUtils.isNotBlank(params)) {
@@ -452,10 +454,13 @@ public class ChinkWeChatMaterialUtils {
     private static String exec(Request request) throws IOException {
         OkHttpClient httpClient = OK_HTTP_CLIENT.newBuilder().connectTimeout(TIMEOUT, TimeUnit.SECONDS)
             .writeTimeout(TIMEOUT, TimeUnit.SECONDS).readTimeout(TIMEOUT, TimeUnit.SECONDS).build();
-        Response response = httpClient.newCall(request).execute();
-        if (!response.isSuccessful()) {
-            throw new RuntimeException("请求错误：" + response);
+        try (Response response = httpClient.newCall(request).execute();) {
+            if (!response.isSuccessful()) {
+                throw new RuntimeException("请求错误：" + response);
+            }
+            return Objects.requireNonNull(response.body()).string();
+        } catch (IOException exception) {
+            throw new IOException(exception);
         }
-        return Objects.requireNonNull(response.body()).string();
     }
 }

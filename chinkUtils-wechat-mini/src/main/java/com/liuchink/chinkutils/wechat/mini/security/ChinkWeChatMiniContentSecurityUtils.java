@@ -1,5 +1,15 @@
 package com.liuchink.chinkutils.wechat.mini.security;
 
+import cn.hutool.core.io.IoUtil;
+import cn.hutool.core.util.IdUtil;
+import com.alibaba.fastjson2.JSON;
+import com.google.common.collect.Maps;
+import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
+import com.liuchink.chinkutils.net.ChinkOkHttpV2Utils;
+import com.liuchink.chinkutils.net.bean.HttpResponse;
+import com.liuchink.chinkutils.wechat.common.bean.ErrorInfo;
+import okhttp3.*;
+
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
@@ -8,18 +18,6 @@ import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
 import java.util.Map;
 import java.util.Objects;
-import java.util.concurrent.TimeUnit;
-
-import com.alibaba.fastjson2.JSON;
-import com.google.common.collect.Maps;
-import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
-import com.liuchink.chinkutils.net.ChinkOkHttpV2Utils;
-import com.liuchink.chinkutils.net.bean.HttpResponse;
-import com.liuchink.chinkutils.wechat.common.bean.ErrorInfo;
-
-import cn.hutool.core.io.IoUtil;
-import cn.hutool.core.util.IdUtil;
-import okhttp3.*;
 
 /**
  * 小程序内容安全检查
@@ -28,8 +26,11 @@ import okhttp3.*;
  * @since 2019/9/11 9:56
  */
 public class ChinkWeChatMiniContentSecurityUtils {
-    private static final int TIMEOUT = 30000;
-    private static final OkHttpClient OK_HTTP_CLIENT = new OkHttpClient();
+    private static final ChinkOkHttpV2Utils CHINK_OKHTTP_V2_UTILS = new ChinkOkHttpV2Utils();
+
+    private ChinkWeChatMiniContentSecurityUtils() {
+
+    }
 
     /**
      * 图片检查
@@ -82,9 +83,8 @@ public class ChinkWeChatMiniContentSecurityUtils {
         String url = "https://api.weixin.qq.com/wxa/msg_sec_check?access_token=" + accessToken;
         Map<String, String> map = Maps.newHashMap();
         map.put("content", content);
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         HttpResponse httpResponse =
-            chinkOkHttpV2Utils.doHttpPost(url, ChinkFastJson2Utils.toJsonStringByNoNull(map), false);
+            CHINK_OKHTTP_V2_UTILS.doHttpPost(url, ChinkFastJson2Utils.toJsonStringByNoNull(map), false);
         return JSON.parseObject(httpResponse.getResult().getBody(), ErrorInfo.class);
     }
 
@@ -99,7 +99,7 @@ public class ChinkWeChatMiniContentSecurityUtils {
      */
     private static String upload(String url, InputStream inputStream) {
         RequestBody fileBody =
-            RequestBody.create(MediaType.parse("application/octet-stream"), IoUtil.readBytes(inputStream));
+            RequestBody.create(IoUtil.readBytes(inputStream), MediaType.parse("application/octet-stream"));
         MultipartBody.Builder builder = new MultipartBody.Builder().setType(MultipartBody.FORM).addFormDataPart("media",
             IdUtil.fastSimpleUUID(), fileBody);
         RequestBody requestBody = builder.build();
@@ -116,15 +116,12 @@ public class ChinkWeChatMiniContentSecurityUtils {
      * @since 2020/10/27 16:08
      */
     private static String exec(Request request) {
-        OkHttpClient httpClient = OK_HTTP_CLIENT.newBuilder().connectTimeout(TIMEOUT, TimeUnit.SECONDS)
-            .writeTimeout(TIMEOUT, TimeUnit.SECONDS).readTimeout(TIMEOUT, TimeUnit.SECONDS).build();
-        try {
-            Response response = httpClient.newCall(request).execute();
+        try (Response response = CHINK_OKHTTP_V2_UTILS.getOkHttpClient().newCall(request).execute()) {
             if (!response.isSuccessful()) {
                 throw new RuntimeException("请求错误：" + response);
             }
             return Objects.requireNonNull(response.body()).string();
-        } catch (IOException e) {
+        } catch (IOException | NoSuchAlgorithmException | KeyManagementException e) {
             throw new RuntimeException(e);
         }
     }

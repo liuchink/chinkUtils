@@ -1,19 +1,6 @@
 package com.liuchink.chinkutils.wechat.pay.orderquery;
 
-import java.io.IOException;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
-import java.util.List;
-
-import javax.xml.parsers.ParserConfigurationException;
-
-import org.apache.commons.lang3.StringUtils;
-import org.dom4j.Document;
-import org.dom4j.DocumentException;
-import org.dom4j.DocumentHelper;
-import org.dom4j.Element;
-import org.xml.sax.SAXException;
-
+import cn.hutool.core.convert.Convert;
 import com.google.common.collect.Lists;
 import com.liuchink.chinkutils.date.ChinkDateValueUtils;
 import com.liuchink.chinkutils.net.ChinkOkHttpV2Utils;
@@ -23,9 +10,19 @@ import com.liuchink.chinkutils.wechat.pay.orderquery.bean.WeChatOrderQuery;
 import com.liuchink.chinkutils.wechat.pay.orderquery.bean.WeChatOrderQueryResp;
 import com.liuchink.chinkutils.wechat.security.ChinkWeChatSingnatureUtils;
 import com.liuchink.chinkutils.xml.ChinkXmlUtils;
-
-import cn.hutool.core.convert.Convert;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
+import org.dom4j.Document;
+import org.dom4j.DocumentException;
+import org.dom4j.DocumentHelper;
+import org.dom4j.Element;
+import org.xml.sax.SAXException;
+
+import javax.xml.parsers.ParserConfigurationException;
+import java.io.IOException;
+import java.security.KeyManagementException;
+import java.security.NoSuchAlgorithmException;
+import java.util.List;
 
 /**
  * 微信支付JSAPI-订单查询工具类
@@ -35,6 +32,7 @@ import lombok.extern.slf4j.Slf4j;
  */
 @Slf4j
 public final class ChinkWeChatJsApiOrderQueryUtils {
+    private static final ChinkOkHttpV2Utils CHINK_OKHTTP_V2_UTILS = new ChinkOkHttpV2Utils();
 
     private ChinkWeChatJsApiOrderQueryUtils() {}
 
@@ -65,9 +63,8 @@ public final class ChinkWeChatJsApiOrderQueryUtils {
         }
         String orderQueryXml = ChinkXmlUtils.beanToXml(weChatOrderQuery);
         log.debug("chinkUtils-wechatPay-query-resp：{}", orderQueryXml);
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         HttpResponse httpResponse =
-            chinkOkHttpV2Utils.doHttpPost("https://api.mch.weixin.qq.com/pay/orderquery", orderQueryXml, false);
+            CHINK_OKHTTP_V2_UTILS.doHttpPost("https://api.mch.weixin.qq.com/pay/orderquery", orderQueryXml, false);
         log.debug("chinkUtils-wechatPay-query-resp：{}", httpResponse.getResult().getBody());
         // 解析返回结果
         WeChatOrderQueryResp weChatOrderQueryResp =

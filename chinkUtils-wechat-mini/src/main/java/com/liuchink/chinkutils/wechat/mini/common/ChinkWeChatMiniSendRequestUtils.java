@@ -1,9 +1,6 @@
 package com.liuchink.chinkutils.wechat.mini.common;
 
-import java.io.IOException;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
-
+import cn.hutool.core.text.CharSequenceUtil;
 import com.alibaba.fastjson2.JSON;
 import com.liuchink.chinkutils.net.ChinkOkHttpV2Utils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
@@ -11,9 +8,12 @@ import com.liuchink.chinkutils.wechat.common.ChinkWeChatErrorCodeUtils;
 import com.liuchink.chinkutils.wechat.common.bean.ErrorInfo;
 import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
 import com.liuchink.chinkutils.wechat.common.bean.WeChatConstant;
-
-import cn.hutool.core.text.CharSequenceUtil;
 import lombok.extern.slf4j.Slf4j;
+
+import java.io.IOException;
+import java.lang.reflect.InvocationTargetException;
+import java.security.KeyManagementException;
+import java.security.NoSuchAlgorithmException;
 
 /**
  * 微信发送请求
@@ -23,6 +23,8 @@ import lombok.extern.slf4j.Slf4j;
  */
 @Slf4j
 public class ChinkWeChatMiniSendRequestUtils {
+    private static final ChinkOkHttpV2Utils CHINK_OKHTTP_V2_UTILS = new ChinkOkHttpV2Utils();
+
     private ChinkWeChatMiniSendRequestUtils() {
 
     }
@@ -45,10 +47,9 @@ public class ChinkWeChatMiniSendRequestUtils {
      */
     public static <T extends WeChatCommonResp> T sendPostRequest(Class<T> resultClass, String url, String postValue,
         String methodName) throws NoSuchAlgorithmException, IOException, KeyManagementException, IllegalAccessException,
-        InstantiationException {
+        InstantiationException, InvocationTargetException, NoSuchMethodException {
         log.debug("{}->-req：{},{}", methodName, url, postValue);
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
-        HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpPost(url, postValue, false);
+        HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpPost(url, postValue, false);
         log.debug("{}->-resp：{}，code：{}", methodName, httpResponse.getResult().getBody(),
             httpResponse.getStatus().getCode());
         return parseResult(resultClass, httpResponse.getResult().getBody());
@@ -71,10 +72,9 @@ public class ChinkWeChatMiniSendRequestUtils {
      */
     public static <T extends WeChatCommonResp> T sendGetRequest(Class<T> resultClass, String url, String methodName)
         throws NoSuchAlgorithmException, IOException, KeyManagementException, IllegalAccessException,
-        InstantiationException {
+        InstantiationException, InvocationTargetException, NoSuchMethodException {
         log.debug("{}->-req：{}", methodName, url);
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
-        HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(url, false);
+        HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpGet(url, false);
         log.debug("{}->-resp：{},code：{}", methodName, httpResponse.getResult().getBody(),
             httpResponse.getStatus().getCode());
         return parseResult(resultClass, httpResponse.getResult().getBody());
@@ -92,8 +92,8 @@ public class ChinkWeChatMiniSendRequestUtils {
      * @since 2020/10/27 16:08
      */
     public static <T extends WeChatCommonResp> T parseResult(Class<T> resultClass, String resultStr)
-        throws IllegalAccessException, InstantiationException {
-        T result = resultClass.newInstance();
+        throws IllegalAccessException, InstantiationException, NoSuchMethodException, InvocationTargetException {
+        T result = resultClass.getConstructor().newInstance();
         ErrorInfo errorInfo = JSON.parseObject(resultStr, ErrorInfo.class);
         if (WeChatConstant.SUCCESS_STRING_0.equals(errorInfo.getErrCode())) {
             result = JSON.parseObject(resultStr, resultClass);

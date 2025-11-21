@@ -1,14 +1,7 @@
 package com.liuchink.chinkutils.wechat.pay.unifiedorder;
 
-import java.io.IOException;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
-
-import javax.xml.parsers.ParserConfigurationException;
-
-import org.apache.commons.lang3.StringUtils;
-import org.xml.sax.SAXException;
-
+import cn.hutool.core.convert.Convert;
+import cn.hutool.core.util.RandomUtil;
 import com.liuchink.chinkutils.date.ChinkDateValueUtils;
 import com.liuchink.chinkutils.net.ChinkOkHttpV2Utils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
@@ -18,10 +11,14 @@ import com.liuchink.chinkutils.wechat.pay.unifiedorder.bean.WeChatUnifiedorderRe
 import com.liuchink.chinkutils.wechat.pay.unifiedorder.bean.WeChatUnifiedorderResp;
 import com.liuchink.chinkutils.wechat.security.ChinkWeChatSingnatureUtils;
 import com.liuchink.chinkutils.xml.ChinkXmlUtils;
-
-import cn.hutool.core.convert.Convert;
-import cn.hutool.core.util.RandomUtil;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
+import org.xml.sax.SAXException;
+
+import javax.xml.parsers.ParserConfigurationException;
+import java.io.IOException;
+import java.security.KeyManagementException;
+import java.security.NoSuchAlgorithmException;
 
 /**
  * 微信-jsapi-统一下单
@@ -31,6 +28,7 @@ import lombok.extern.slf4j.Slf4j;
  */
 @Slf4j
 public final class ChinkWeChatJsApiUnifiedorderUtils {
+    private static final ChinkOkHttpV2Utils CHINK_OKHTTP_V2_UTILS = new ChinkOkHttpV2Utils();
 
     private ChinkWeChatJsApiUnifiedorderUtils() {
 
@@ -65,9 +63,8 @@ public final class ChinkWeChatJsApiUnifiedorderUtils {
         }
         String unifiedorderXml = ChinkXmlUtils.beanToXml(weChatUnifiedorderReq);
         log.debug("chinkUtils-wechatPay-unifiedorder-req：{}", unifiedorderXml);
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         HttpResponse httpResponse =
-            chinkOkHttpV2Utils.doHttpPost("https://api.mch.weixin.qq.com/pay/unifiedorder", unifiedorderXml, false);
+            CHINK_OKHTTP_V2_UTILS.doHttpPost("https://api.mch.weixin.qq.com/pay/unifiedorder", unifiedorderXml, false);
         log.debug("chinkUtils-wechatPay-unifiedorder-resp：{}", httpResponse.getResult().getBody());
         WeChatUnifiedorderResp weChatUnifiedorderResp =
             ChinkXmlUtils.xmlToBean(httpResponse.getResult().getBody(), WeChatUnifiedorderResp.class);

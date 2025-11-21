@@ -1,16 +1,16 @@
 package com.liuchink.chinkutils.wechat.mini.user;
 
-import java.io.IOException;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
-import java.util.Map;
-
 import com.google.common.collect.Maps;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.wechat.mini.common.ChinkWeChatMiniSendRequestUtils;
 import com.liuchink.chinkutils.wechat.mini.user.bean.*;
-
 import lombok.extern.slf4j.Slf4j;
+
+import java.io.IOException;
+import java.lang.reflect.InvocationTargetException;
+import java.security.KeyManagementException;
+import java.security.NoSuchAlgorithmException;
+import java.util.Map;
 
 /**
  * 用户
@@ -36,7 +36,7 @@ public class ChinkWeChatMiniUserUtils {
      */
     public static WeChatMiniGetPluginOpenPidResp getPluginOpenPid(String accessToken, String code)
         throws NoSuchAlgorithmException, IOException, KeyManagementException, IllegalAccessException,
-        InstantiationException {
+        InstantiationException, InvocationTargetException, NoSuchMethodException {
         String url = "https://api.weixin.qq.com/wxa/getpluginopenpid?access_token=" + accessToken;
         Map<String, String> map = Maps.newHashMap();
         map.put("code", code);
@@ -57,7 +57,7 @@ public class ChinkWeChatMiniUserUtils {
      */
     public static WeChatMiniCheckEncryptedDataResp checkEncryptedData(String accessToken, String encryptedMsgHash)
         throws NoSuchAlgorithmException, IOException, KeyManagementException, IllegalAccessException,
-        InstantiationException {
+        InstantiationException, InvocationTargetException, NoSuchMethodException {
         String url = "https://api.weixin.qq.com/wxa/business/checkencryptedmsg?access_token=" + accessToken;
         return ChinkWeChatMiniSendRequestUtils.sendPostRequest(WeChatMiniCheckEncryptedDataResp.class, url,
             encryptedMsgHash, "chinkUtils-wechatMini-checkEncryptedData");
@@ -76,7 +76,7 @@ public class ChinkWeChatMiniUserUtils {
      */
     public static WeChatMiniGetPaidUnionIdResp getPaidUnionId(String accessToken, String openid)
         throws NoSuchAlgorithmException, IOException, KeyManagementException, IllegalAccessException,
-        InstantiationException {
+        InstantiationException, InvocationTargetException, NoSuchMethodException {
         String url = "https://api.weixin.qq.com/wxa/getpaidunionid?access_token=" + accessToken + "&openid=" + openid;
         return ChinkWeChatMiniSendRequestUtils.sendGetRequest(WeChatMiniGetPaidUnionIdResp.class, url,
             "chinkUtils-wechatMini-getPaidUnionId");
@@ -92,9 +92,10 @@ public class ChinkWeChatMiniUserUtils {
      * @author liugang
      * @since 2022/12/5 10:21
      */
-    public static WeChatMiniGetUserEncryptKeyResp getUserEncryptKey(
-        WeChatMiniGetUserEncryptKey weChatMiniGetUserEncryptKey) throws NoSuchAlgorithmException, IOException,
-        KeyManagementException, IllegalAccessException, InstantiationException {
+    public static WeChatMiniGetUserEncryptKeyResp
+        getUserEncryptKey(WeChatMiniGetUserEncryptKey weChatMiniGetUserEncryptKey)
+            throws NoSuchAlgorithmException, IOException, KeyManagementException, IllegalAccessException,
+            InstantiationException, InvocationTargetException, NoSuchMethodException {
         String url = "https://api.weixin.qq.com/wxa/business/getuserencryptkey?access_token="
             + weChatMiniGetUserEncryptKey.getAccessToken();
         String body = ChinkFastJson2Utils.toJsonString(weChatMiniGetUserEncryptKey);
@@ -114,7 +115,7 @@ public class ChinkWeChatMiniUserUtils {
      */
     public static WeChatMiniGetUserPhoneNumberResp getUserPhoneNumber(String accessToken, String code)
         throws NoSuchAlgorithmException, IOException, KeyManagementException, IllegalAccessException,
-        InstantiationException {
+        InstantiationException, InvocationTargetException, NoSuchMethodException {
         String url = "https://api.weixin.qq.com/wxa/business/getuserphonenumber?access_token=" + accessToken;
         Map<String, String> map = Maps.newHashMap();
         map.put("code", code);

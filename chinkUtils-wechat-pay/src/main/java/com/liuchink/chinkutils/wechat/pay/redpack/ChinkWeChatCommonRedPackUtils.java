@@ -1,17 +1,5 @@
 package com.liuchink.chinkutils.wechat.pay.redpack;
 
-import java.io.IOException;
-import java.security.KeyManagementException;
-import java.security.KeyStoreException;
-import java.security.NoSuchAlgorithmException;
-import java.security.UnrecoverableKeyException;
-import java.security.cert.CertificateException;
-
-import javax.xml.parsers.ParserConfigurationException;
-
-import org.apache.commons.lang3.StringUtils;
-import org.xml.sax.SAXException;
-
 import com.liuchink.chinkutils.net.ChinkOkHttpV2Utils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
 import com.liuchink.chinkutils.wechat.pay.redpack.bean.WeChatCommonRedPack;
@@ -20,8 +8,17 @@ import com.liuchink.chinkutils.wechat.pay.redpack.bean.WeChatFindRedPack;
 import com.liuchink.chinkutils.wechat.pay.redpack.bean.WeChatFindRedPackResult;
 import com.liuchink.chinkutils.wechat.security.ChinkWeChatSingnatureUtils;
 import com.liuchink.chinkutils.xml.ChinkXmlUtils;
-
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
+import org.xml.sax.SAXException;
+
+import javax.xml.parsers.ParserConfigurationException;
+import java.io.IOException;
+import java.security.KeyManagementException;
+import java.security.KeyStoreException;
+import java.security.NoSuchAlgorithmException;
+import java.security.UnrecoverableKeyException;
+import java.security.cert.CertificateException;
 
 /**
  * 微信红包工具类
@@ -31,6 +28,8 @@ import lombok.extern.slf4j.Slf4j;
  */
 @Slf4j
 public final class ChinkWeChatCommonRedPackUtils {
+    private static final ChinkOkHttpV2Utils CHINK_OKHTTP_V2_UTILS = new ChinkOkHttpV2Utils();
+
     private ChinkWeChatCommonRedPackUtils() {
 
     }
@@ -65,9 +64,8 @@ public final class ChinkWeChatCommonRedPackUtils {
         }
         String commonRedPackXml = ChinkXmlUtils.beanToXml(weChatCommonRedPack);
         log.debug("chinkUtils-wechatPay-sendCommonRedPack-req：{}", commonRedPackXml);
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         HttpResponse httpResponse =
-            chinkOkHttpV2Utils.doHttpPostWithSsl("https://api.mch.weixin.qq.com/mmpaymkttransfers/sendredpack",
+            CHINK_OKHTTP_V2_UTILS.doHttpPostWithSsl("https://api.mch.weixin.qq.com/mmpaymkttransfers/sendredpack",
                 commonRedPackXml, credentialPath, mchId, false);
         log.debug("chinkUtils-wechatPay-sendCommonRedPack-resp：{}", httpResponse.getResult().getBody());
         return ChinkXmlUtils.xmlToBean(httpResponse.getResult().getBody(), WeChatCommonRedPackResp.class);
@@ -102,9 +100,8 @@ public final class ChinkWeChatCommonRedPackUtils {
         }
         String commonRedPackXml = ChinkXmlUtils.beanToXml(weChatFindRedPack);
         log.debug("chinkUtils-wechatPay-findRedPack-req：{}", commonRedPackXml);
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         HttpResponse httpResponse =
-            chinkOkHttpV2Utils.doHttpPostWithSsl("https://api.mch.weixin.qq.com/mmpaymkttransfers/gethbinfo",
+            CHINK_OKHTTP_V2_UTILS.doHttpPostWithSsl("https://api.mch.weixin.qq.com/mmpaymkttransfers/gethbinfo",
                 commonRedPackXml, credentialPath, mchId, false);
         log.debug("chinkUtils-wechatPay-findRedPack-resp：{}", httpResponse.getResult().getBody());
         return ChinkXmlUtils.xmlToBean(httpResponse.getResult().getBody(), WeChatFindRedPackResult.class);

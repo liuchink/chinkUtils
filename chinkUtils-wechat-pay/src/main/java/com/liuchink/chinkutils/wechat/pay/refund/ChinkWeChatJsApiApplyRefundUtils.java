@@ -1,15 +1,16 @@
 package com.liuchink.chinkutils.wechat.pay.refund;
 
-import java.io.IOException;
-import java.security.KeyManagementException;
-import java.security.KeyStoreException;
-import java.security.NoSuchAlgorithmException;
-import java.security.UnrecoverableKeyException;
-import java.security.cert.CertificateException;
-import java.util.List;
-
-import javax.xml.parsers.ParserConfigurationException;
-
+import cn.hutool.core.convert.Convert;
+import com.google.common.collect.Lists;
+import com.liuchink.chinkutils.date.ChinkDateValueUtils;
+import com.liuchink.chinkutils.net.ChinkOkHttpV2Utils;
+import com.liuchink.chinkutils.net.bean.HttpResponse;
+import com.liuchink.chinkutils.wechat.common.bean.WeChatConstant;
+import com.liuchink.chinkutils.wechat.pay.refund.bean.WeChatApplyRefund;
+import com.liuchink.chinkutils.wechat.pay.refund.bean.WeChatApplyRefundResp;
+import com.liuchink.chinkutils.wechat.security.ChinkWeChatSingnatureUtils;
+import com.liuchink.chinkutils.xml.ChinkXmlUtils;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.dom4j.Document;
 import org.dom4j.DocumentException;
@@ -17,18 +18,14 @@ import org.dom4j.DocumentHelper;
 import org.dom4j.Element;
 import org.xml.sax.SAXException;
 
-import com.google.common.collect.Lists;
-import com.liuchink.chinkutils.date.ChinkDateValueUtils;
-import com.liuchink.chinkutils.net.ChinkOkHttpUtils;
-import com.liuchink.chinkutils.net.bean.HttpResponse;
-import com.liuchink.chinkutils.wechat.common.bean.WeChatConstant;
-import com.liuchink.chinkutils.wechat.pay.refund.bean.WeChatApplyRefund;
-import com.liuchink.chinkutils.wechat.pay.refund.bean.WeChatApplyRefundResp;
-import com.liuchink.chinkutils.wechat.security.ChinkWeChatSingnatureUtils;
-import com.liuchink.chinkutils.xml.ChinkXmlUtils;
-
-import cn.hutool.core.convert.Convert;
-import lombok.extern.slf4j.Slf4j;
+import javax.xml.parsers.ParserConfigurationException;
+import java.io.IOException;
+import java.security.KeyManagementException;
+import java.security.KeyStoreException;
+import java.security.NoSuchAlgorithmException;
+import java.security.UnrecoverableKeyException;
+import java.security.cert.CertificateException;
+import java.util.List;
 
 /**
  * 微信支付-申请退款工具类
@@ -38,6 +35,7 @@ import lombok.extern.slf4j.Slf4j;
  */
 @Slf4j
 public final class ChinkWeChatJsApiApplyRefundUtils {
+    private static final ChinkOkHttpV2Utils CHINK_OKHTTP_V2_UTILS = new ChinkOkHttpV2Utils();
 
     private ChinkWeChatJsApiApplyRefundUtils() {}
 
@@ -71,33 +69,33 @@ public final class ChinkWeChatJsApiApplyRefundUtils {
         }
         String applyRefundXml = ChinkXmlUtils.beanToXml(weChatApplyRefund);
         log.debug("chinkUtils-wechatPay-applyRefund-req：{}", applyRefundXml);
-        HttpResponse httpResponse = ChinkOkHttpUtils.doHttpPostWithSsl(
-            "https://api.mch.weixin.qq.com/secapi/pay/refund", applyRefundXml, credentialPath, mchId);
+        HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpPostWithSsl(
+            "https://api.mch.weixin.qq.com/secapi/pay/refund", applyRefundXml, credentialPath, mchId, false);
         log.debug("chinkUtils-wechatPay-applyRefund-resp：{}", httpResponse.getResult().getBody());
         WeChatApplyRefundResp weChatApplyRefundResp =
             ChinkXmlUtils.xmlToBean(httpResponse.getResult().getBody(), WeChatApplyRefundResp.class);
         if (WeChatConstant.SUCCESS_STRING.equals(weChatApplyRefundResp.getReturnCode())
-            && WeChatConstant.SUCCESS_STRING.equals(weChatApplyRefundResp.getResultCode())) {
-            if (weChatApplyRefundResp.getCouponRefundCount() != null
-                && weChatApplyRefundResp.getCouponRefundCount() > 0) {
-                List<String> listCouponType = Lists.newArrayList();
-                List<String> listCouponId = Lists.newArrayList();
-                List<Integer> listCouponFee = Lists.newArrayList();
-                Document document = DocumentHelper.parseText(httpResponse.getResult().getBody());
-                Element root = document.getRootElement();
-                for (int i = 0; i < weChatApplyRefundResp.getCouponRefundCount(); i++) {
-                    Element couponType = root.element("coupon_refund_type_" + i);
-                    Element couponId = root.element("coupon_refund_id_" + i);
-                    Element couponFee = root.element("coupon_refund_fee_" + i);
-                    listCouponType.add(couponType.getStringValue());
-                    listCouponId.add(couponId.getStringValue());
-                    listCouponFee.add(Convert.toInt(couponFee.getStringValue()));
-                }
-                weChatApplyRefundResp.setListCouponType(listCouponType);
-                weChatApplyRefundResp.setListCouponRefundFee(listCouponFee);
-                weChatApplyRefundResp.setListCouponRefundId(listCouponId);
+            && WeChatConstant.SUCCESS_STRING.equals(weChatApplyRefundResp.getResultCode())
+            && weChatApplyRefundResp.getCouponRefundCount() != null
+            && weChatApplyRefundResp.getCouponRefundCount() > 0) {
+            List<String> listCouponType = Lists.newArrayList();
+            List<String> listCouponId = Lists.newArrayList();
+            List<Integer> listCouponFee = Lists.newArrayList();
+            Document document = DocumentHelper.parseText(httpResponse.getResult().getBody());
+            Element root = document.getRootElement();
+            for (int i = 0; i < weChatApplyRefundResp.getCouponRefundCount(); i++) {
+                Element couponType = root.element("coupon_refund_type_" + i);
+                Element couponId = root.element("coupon_refund_id_" + i);
+                Element couponFee = root.element("coupon_refund_fee_" + i);
+                listCouponType.add(couponType.getStringValue());
+                listCouponId.add(couponId.getStringValue());
+                listCouponFee.add(Convert.toInt(couponFee.getStringValue()));
             }
+            weChatApplyRefundResp.setListCouponType(listCouponType);
+            weChatApplyRefundResp.setListCouponRefundFee(listCouponFee);
+            weChatApplyRefundResp.setListCouponRefundId(listCouponId);
         }
+
         return weChatApplyRefundResp;
     }
 }

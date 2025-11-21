@@ -1,13 +1,6 @@
 package com.liuchink.chinkutils.wechat.mini.qrcode;
 
-import java.io.File;
-import java.io.IOException;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
-import java.util.Map;
-
-import org.bouncycastle.util.encoders.Base64;
-
+import cn.hutool.core.img.ImgUtil;
 import com.alibaba.fastjson2.JSON;
 import com.google.common.collect.Maps;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
@@ -16,9 +9,14 @@ import com.liuchink.chinkutils.net.bean.HttpResponse;
 import com.liuchink.chinkutils.wechat.common.bean.ErrorInfo;
 import com.liuchink.chinkutils.wechat.common.bean.WeChatConstant;
 import com.liuchink.chinkutils.wechat.mini.qrcode.bean.*;
-
-import cn.hutool.core.img.ImgUtil;
 import lombok.extern.slf4j.Slf4j;
+import org.bouncycastle.util.encoders.Base64;
+
+import java.io.File;
+import java.io.IOException;
+import java.security.KeyManagementException;
+import java.security.NoSuchAlgorithmException;
+import java.util.Map;
 
 /**
  * 小程序二维码
@@ -28,6 +26,7 @@ import lombok.extern.slf4j.Slf4j;
  */
 @Slf4j
 public class ChinkWeChatMiniQrCodeUtils {
+    private static final ChinkOkHttpV2Utils CHINK_OKHTTP_V2_UTILS = new ChinkOkHttpV2Utils();
 
     private ChinkWeChatMiniQrCodeUtils() {
 
@@ -74,8 +73,7 @@ public class ChinkWeChatMiniQrCodeUtils {
         }
         String postValue = ChinkFastJson2Utils.toJsonString(weChatMiniGetQrCodeReq);
         log.debug("chinkUtils-wechatMini-getQrCode-req：{}", postValue);
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
-        HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpPost(url, postValue, true);
+        HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpPost(url, postValue, true);
         String resultStr = new String(httpResponse.getResult().getBodyByte());
         WeChatMiniGetQrCodeResp weChatMiniGetQrCodeResp = new WeChatMiniGetQrCodeResp();
         try {
@@ -142,8 +140,7 @@ public class ChinkWeChatMiniQrCodeUtils {
         }
         String postValue = ChinkFastJson2Utils.toJsonString(weChatMiniGetUnlimitedQrCodeReq);
         log.debug("chinkUtils-wechatMini-getUnlimitedQrCode-req：{}", postValue);
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
-        HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpPost(url, postValue, true);
+        HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpPost(url, postValue, true);
         String resultStr = new String(httpResponse.getResult().getBodyByte());
         WeChatMiniGetUnlimitedQrCodeResp weChatMiniGetUnlimitedQrCodeResp = new WeChatMiniGetUnlimitedQrCodeResp();
         try {
@@ -203,8 +200,7 @@ public class ChinkWeChatMiniQrCodeUtils {
         String url = "https://api.weixin.qq.com/cgi-bin/wxaapp/createwxaqrcode?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatMiniCreateQrCodeReq);
         log.debug("chinkUtils-wechatMini-createQrCode-req：{}", postValue);
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
-        HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpPost(url, postValue, true);
+        HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpPost(url, postValue, true);
         String resultStr = new String(httpResponse.getResult().getBodyByte());
         WeChatMiniCreateQrCodeResp weChatMiniCreateQrCodeResp = new WeChatMiniCreateQrCodeResp();
         try {

@@ -20,6 +20,12 @@ import java.util.Map;
  */
 @Slf4j
 public class ChinkDifyUtils {
+    private static final String AUTHORIZATION_PREFIX = "Bearer ";
+    private static final ChinkOkHttpV2Utils CHINK_OKHTTP_V2_UTILS = new ChinkOkHttpV2Utils();
+
+    private ChinkDifyUtils() {
+
+    }
 
     /**
      *
@@ -35,13 +41,12 @@ public class ChinkDifyUtils {
      */
     public static FileUploadResp uploadFile(String url, String apiKey, FileUploadReq fileUploadReq)
         throws IOException, NoSuchAlgorithmException, KeyManagementException {
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         Map<String, String> headerMap = Maps.newHashMap();
-        headerMap.put(HttpHeaders.AUTHORIZATION, "Bearer " + apiKey);
+        headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
         Map<String, String> reqMap = Maps.newHashMap();
         reqMap.put("user", fileUploadReq.getUser());
         final HttpResponse httpResponse =
-            chinkOkHttpV2Utils.uploadFileByte(url, FileUtil.readBytes(fileUploadReq.getFile()), "file",
+            CHINK_OKHTTP_V2_UTILS.uploadFileByte(url, FileUtil.readBytes(fileUploadReq.getFile()), "file",
                 fileUploadReq.getFile().getName(), reqMap, headerMap, false);
         log.debug("dify-uploadFile-resp:{}", httpResponse.getResult().getBody());
         return JSON.parseObject(httpResponse.getResult().getBody(), FileUploadResp.class);
@@ -49,10 +54,9 @@ public class ChinkDifyUtils {
 
     public static void filePreview(String url, String apiKey)
         throws IOException, NoSuchAlgorithmException, KeyManagementException {
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         Map<String, String> headerMap = Maps.newHashMap();
-        headerMap.put(HttpHeaders.AUTHORIZATION, "Bearer " + apiKey);
-        final HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(url, null, headerMap, false);
+        headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
+        final HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpGet(url, null, headerMap, false);
         log.debug("dify-filePreview-resp:{}", httpResponse.getResult().getBody());
     }
 
@@ -70,12 +74,12 @@ public class ChinkDifyUtils {
      */
     public static StopMessageResp stopMessage(String url, String apiKey, StopMessageReq stopMessageReq)
         throws IOException, NoSuchAlgorithmException, KeyManagementException {
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
+        log.info("chinkOkHttpV2Utils:{}", CHINK_OKHTTP_V2_UTILS);
         Map<String, String> headerMap = Maps.newHashMap();
-        headerMap.put(HttpHeaders.AUTHORIZATION, "Bearer " + apiKey);
+        headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
         String reqBody = JSON.toJSONString(stopMessageReq);
         log.debug("dify-stopMessage-req:{}", reqBody);
-        final HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpPost(url, reqBody, headerMap, false);
+        final HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpPost(url, reqBody, headerMap, false);
         log.debug("dify-stopMessage-resp:{}", httpResponse.getResult().getBody());
         return JSON.parseObject(httpResponse.getResult().getBody(), StopMessageResp.class);
     }
@@ -94,12 +98,11 @@ public class ChinkDifyUtils {
      */
     public static FeedbacksResp feedbacks(String url, String apiKey, FeedbacksReq feedbacksReq)
         throws IOException, NoSuchAlgorithmException, KeyManagementException {
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         Map<String, String> headerMap = Maps.newHashMap();
-        headerMap.put(HttpHeaders.AUTHORIZATION, "Bearer " + apiKey);
+        headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
         String reqBody = JSON.toJSONString(feedbacksReq);
         log.debug("dify-feedbacks-req:{}", reqBody);
-        final HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpPost(url, reqBody, headerMap, false);
+        final HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpPost(url, reqBody, headerMap, false);
         log.debug("dify-feedbacks-resp:{}", httpResponse.getResult().getBody());
         return JSON.parseObject(httpResponse.getResult().getBody(), FeedbacksResp.class);
     }
@@ -117,11 +120,10 @@ public class ChinkDifyUtils {
      */
     public static AppFeedbacksResp appFeedbacks(String url, String apiKey)
         throws IOException, NoSuchAlgorithmException, KeyManagementException {
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         Map<String, String> headerMap = Maps.newHashMap();
-        headerMap.put(HttpHeaders.AUTHORIZATION, "Bearer " + apiKey);
+        headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
         log.debug("dify-appFeedbacks-req:{}", url);
-        final HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(url, null, headerMap, false);
+        final HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpGet(url, null, headerMap, false);
         log.debug("dify-appFeedbacks-resp:{}", httpResponse.getResult().getBody());
         return JSON.parseObject(httpResponse.getResult().getBody(), AppFeedbacksResp.class);
     }
@@ -139,11 +141,10 @@ public class ChinkDifyUtils {
      */
     public static SuggestedResp suggested(String url, String apiKey)
         throws IOException, NoSuchAlgorithmException, KeyManagementException {
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         Map<String, String> headerMap = Maps.newHashMap();
-        headerMap.put(HttpHeaders.AUTHORIZATION, "Bearer " + apiKey);
+        headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
         log.debug("dify-suggested-req:{}", url);
-        final HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(url, null, headerMap, false);
+        final HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpGet(url, null, headerMap, false);
         log.debug("dify-suggested-resp:{}", httpResponse.getResult().getBody());
         return JSON.parseObject(httpResponse.getResult().getBody(), SuggestedResp.class);
     }
@@ -161,11 +162,10 @@ public class ChinkDifyUtils {
      */
     public static HistoryMessageResp historyMessage(String url, String apiKey)
         throws IOException, NoSuchAlgorithmException, KeyManagementException {
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         Map<String, String> headerMap = Maps.newHashMap();
-        headerMap.put(HttpHeaders.AUTHORIZATION, "Bearer " + apiKey);
+        headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
         log.debug("dify-historyMessage-req:{}", url);
-        final HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(url, null, headerMap, false);
+        final HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpGet(url, null, headerMap, false);
         log.debug("dify-historyMessage-resp:{}", httpResponse.getResult().getBody());
         return JSON.parseObject(httpResponse.getResult().getBody(), HistoryMessageResp.class);
     }
@@ -183,11 +183,10 @@ public class ChinkDifyUtils {
      */
     public static ConversationsResp conversations(String url, String apiKey)
         throws IOException, NoSuchAlgorithmException, KeyManagementException {
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         Map<String, String> headerMap = Maps.newHashMap();
-        headerMap.put(HttpHeaders.AUTHORIZATION, "Bearer " + apiKey);
+        headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
         log.debug("dify-conversations-req:{}", url);
-        final HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(url, null, headerMap, false);
+        final HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpGet(url, null, headerMap, false);
         log.debug("dify-conversations-resp:{}", httpResponse.getResult().getBody());
         return JSON.parseObject(httpResponse.getResult().getBody(), ConversationsResp.class);
     }
@@ -206,12 +205,11 @@ public class ChinkDifyUtils {
      */
     public static Integer deleteConversations(String url, String apiKey, DeleteConversationsReq deleteConversationsReq)
         throws IOException, NoSuchAlgorithmException, KeyManagementException {
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         Map<String, String> headerMap = Maps.newHashMap();
-        headerMap.put(HttpHeaders.AUTHORIZATION, "Bearer " + apiKey);
+        headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
         String reqBody = JSON.toJSONString(deleteConversationsReq);
         log.debug("dify-deleteConversations-req:{}", reqBody);
-        final HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpDelete(url, reqBody, headerMap, false);
+        final HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpDelete(url, reqBody, headerMap, false);
         log.debug("dify-deleteConversations-resp:{}", httpResponse);
         return httpResponse.getStatus().getCode();
     }
@@ -231,12 +229,11 @@ public class ChinkDifyUtils {
     public static ConversationsNameResp nameConversations(String url, String apiKey,
         ConversationsNameReq conversationsNameReq)
         throws IOException, NoSuchAlgorithmException, KeyManagementException {
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         Map<String, String> headerMap = Maps.newHashMap();
-        headerMap.put(HttpHeaders.AUTHORIZATION, "Bearer " + apiKey);
+        headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
         String reqBody = JSON.toJSONString(conversationsNameReq);
         log.debug("dify-nameConversations-req:{}", reqBody);
-        final HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpPost(url, reqBody, headerMap, false);
+        final HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpPost(url, reqBody, headerMap, false);
         log.debug("dify-nameConversations-resp:{}", httpResponse.getResult().getBody());
         return JSON.parseObject(httpResponse.getResult().getBody(), ConversationsNameResp.class);
     }
@@ -254,11 +251,10 @@ public class ChinkDifyUtils {
      */
     public static ConversationsVariablesResp variablesConversations(String url, String apiKey)
         throws IOException, NoSuchAlgorithmException, KeyManagementException {
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         Map<String, String> headerMap = Maps.newHashMap();
-        headerMap.put(HttpHeaders.AUTHORIZATION, "Bearer " + apiKey);
+        headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
         log.debug("dify-variablesConversations-req:{}", url);
-        final HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(url, null, headerMap, false);
+        final HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpGet(url, null, headerMap, false);
         log.debug("dify-variablesConversations-resp:{}", httpResponse.getResult().getBody());
         return JSON.parseObject(httpResponse.getResult().getBody(), ConversationsVariablesResp.class);
     }
@@ -277,12 +273,11 @@ public class ChinkDifyUtils {
     public static ConversationsUpdateVariablesResp updateVariablesConversations(String url, String apiKey,
         ConversationsUpdateVariablesReq conversationsUpdateVariablesReq)
         throws IOException, NoSuchAlgorithmException, KeyManagementException {
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         Map<String, String> headerMap = Maps.newHashMap();
-        headerMap.put(HttpHeaders.AUTHORIZATION, "Bearer " + apiKey);
+        headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
         String reqBody = JSON.toJSONString(conversationsUpdateVariablesReq);
         log.debug("dify-updateVariablesConversations-req:{}", reqBody);
-        final HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpPut(url, reqBody, headerMap, false);
+        final HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpPut(url, reqBody, headerMap, false);
         log.debug("dify-updateVariablesConversations-resp:{}", httpResponse.getResult().getBody());
         return JSON.parseObject(httpResponse.getResult().getBody(), ConversationsUpdateVariablesResp.class);
     }
@@ -300,13 +295,12 @@ public class ChinkDifyUtils {
      */
     public static AudioToTextResp audioToText(String url, String apiKey, AudioToTextReq audioToTextReq)
         throws IOException, NoSuchAlgorithmException, KeyManagementException {
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         Map<String, String> headerMap = Maps.newHashMap();
-        headerMap.put(HttpHeaders.AUTHORIZATION, "Bearer " + apiKey);
+        headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
         Map<String, String> reqMap = Maps.newHashMap();
         reqMap.put("user", audioToTextReq.getUser());
         final HttpResponse httpResponse =
-            chinkOkHttpV2Utils.uploadFileByte(url, FileUtil.readBytes(audioToTextReq.getFile()), "file",
+            CHINK_OKHTTP_V2_UTILS.uploadFileByte(url, FileUtil.readBytes(audioToTextReq.getFile()), "file",
                 audioToTextReq.getFile().getName(), reqMap, headerMap, false);
         log.debug("dify-audioToText-resp:{}", httpResponse.getResult().getBody());
         return JSON.parseObject(httpResponse.getResult().getBody(), AudioToTextResp.class);
@@ -314,40 +308,36 @@ public class ChinkDifyUtils {
 
     public static InfoResp info(String url, String apiKey)
         throws IOException, NoSuchAlgorithmException, KeyManagementException {
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         Map<String, String> headerMap = Maps.newHashMap();
-        headerMap.put(HttpHeaders.AUTHORIZATION, "Bearer " + apiKey);
-        final HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(url, null, headerMap, false);
+        headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
+        final HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpGet(url, null, headerMap, false);
         log.debug("dify-info-resp:{}", httpResponse.getResult().getBody());
         return JSON.parseObject(httpResponse.getResult().getBody(), InfoResp.class);
     }
 
     public static ParametersResp parameters(String url, String apiKey)
         throws IOException, NoSuchAlgorithmException, KeyManagementException {
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         Map<String, String> headerMap = Maps.newHashMap();
-        headerMap.put(HttpHeaders.AUTHORIZATION, "Bearer " + apiKey);
-        final HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(url, null, headerMap, false);
+        headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
+        final HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpGet(url, null, headerMap, false);
         log.debug("dify-parameters-resp:{}", httpResponse.getResult().getBody());
         return JSON.parseObject(httpResponse.getResult().getBody(), ParametersResp.class);
     }
 
     public static MateResp meta(String url, String apiKey)
         throws IOException, NoSuchAlgorithmException, KeyManagementException {
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         Map<String, String> headerMap = Maps.newHashMap();
-        headerMap.put(HttpHeaders.AUTHORIZATION, "Bearer " + apiKey);
-        final HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(url, null, headerMap, false);
+        headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
+        final HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpGet(url, null, headerMap, false);
         log.debug("dify-meta-resp:{}", httpResponse.getResult().getBody());
         return JSON.parseObject(httpResponse.getResult().getBody(), MateResp.class);
     }
 
     public static SiteResp site(String url, String apiKey)
         throws IOException, NoSuchAlgorithmException, KeyManagementException {
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         Map<String, String> headerMap = Maps.newHashMap();
-        headerMap.put(HttpHeaders.AUTHORIZATION, "Bearer " + apiKey);
-        final HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(url, null, headerMap, false);
+        headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
+        final HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpGet(url, null, headerMap, false);
         log.debug("dify-site-resp:{}", httpResponse.getResult().getBody());
         return JSON.parseObject(httpResponse.getResult().getBody(), SiteResp.class);
     }

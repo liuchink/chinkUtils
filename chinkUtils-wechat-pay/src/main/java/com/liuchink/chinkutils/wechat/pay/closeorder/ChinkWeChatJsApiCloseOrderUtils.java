@@ -1,14 +1,5 @@
 package com.liuchink.chinkutils.wechat.pay.closeorder;
 
-import java.io.IOException;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
-
-import javax.xml.parsers.ParserConfigurationException;
-
-import org.apache.commons.lang3.StringUtils;
-import org.xml.sax.SAXException;
-
 import com.liuchink.chinkutils.date.ChinkDateValueUtils;
 import com.liuchink.chinkutils.net.ChinkOkHttpV2Utils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
@@ -16,8 +7,14 @@ import com.liuchink.chinkutils.wechat.pay.closeorder.bean.WeChatCloseOrder;
 import com.liuchink.chinkutils.wechat.pay.closeorder.bean.WeChatCloseOrderResp;
 import com.liuchink.chinkutils.wechat.security.ChinkWeChatSingnatureUtils;
 import com.liuchink.chinkutils.xml.ChinkXmlUtils;
-
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
+import org.xml.sax.SAXException;
+
+import javax.xml.parsers.ParserConfigurationException;
+import java.io.IOException;
+import java.security.KeyManagementException;
+import java.security.NoSuchAlgorithmException;
 
 /**
  * 微信支付-关闭订单工具类
@@ -27,6 +24,7 @@ import lombok.extern.slf4j.Slf4j;
  */
 @Slf4j
 public final class ChinkWeChatJsApiCloseOrderUtils {
+    private static final ChinkOkHttpV2Utils CHINK_OKHTTP_V2_UTILS = new ChinkOkHttpV2Utils();
 
     private ChinkWeChatJsApiCloseOrderUtils() {}
 
@@ -57,9 +55,8 @@ public final class ChinkWeChatJsApiCloseOrderUtils {
         String closeOrderXml = ChinkXmlUtils.beanToXml(weChatCloseOrder);
         log.debug("chinkUtils-wechatPay-closeOrder-resp：{}", closeOrderXml);
         // 发起请求
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         HttpResponse httpResponse =
-            chinkOkHttpV2Utils.doHttpPost("https://api.mch.weixin.qq.com/pay/closeorder", closeOrderXml, false);
+            CHINK_OKHTTP_V2_UTILS.doHttpPost("https://api.mch.weixin.qq.com/pay/closeorder", closeOrderXml, false);
         log.debug("chinkUtils-wechatPay-closeOrder-resp：" + httpResponse.getResult().getBody());
         return ChinkXmlUtils.xmlToBean(httpResponse.getResult().getBody(), WeChatCloseOrderResp.class);
     }
