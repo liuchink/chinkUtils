@@ -1,9 +1,9 @@
 package com.liuchink.chinkutils.alipay;
 
+import cn.hutool.core.text.CharSequenceUtil;
 import com.alibaba.fastjson2.JSONObject;
 import com.alipay.api.AlipayApiException;
 import com.alipay.api.AlipayClient;
-import com.alipay.api.AlipayConfig;
 import com.alipay.api.DefaultAlipayClient;
 import com.alipay.api.domain.AlipayTradeAppPayModel;
 import com.alipay.api.domain.AlipayTradeQueryModel;
@@ -16,14 +16,13 @@ import com.alipay.api.response.AlipayTradeQueryResponse;
 import com.liuchink.chinkutils.alipay.bean.AliPayConfigReq;
 import com.liuchink.chinkutils.alipay.bean.AliPayTradeCloseReq;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
-
-import cn.hutool.core.text.CharSequenceUtil;
 import lombok.extern.slf4j.Slf4j;
 
 /**
  * @author : liugang
  * @since 2022/5/30 14:23
  */
+@Deprecated
 @Slf4j
 public class ChinkAliPayAppUtils {
 
@@ -38,10 +37,11 @@ public class ChinkAliPayAppUtils {
      * @author liugang
      * @since 2025/3/5 8:39
      */
+    @Deprecated
     public AlipayTradeAppPayResponse alipayTradeAppPay(AliPayConfigReq alipayConfigReq,
         AlipayTradeAppPayRequest alipayTradeAppPayRequest, AlipayTradeAppPayModel alipayTradeAppPayModel)
         throws AlipayApiException {
-        AlipayClient alipayClient = new DefaultAlipayClient(getAlipayConfig(alipayConfigReq));
+        AlipayClient alipayClient = new DefaultAlipayClient(ChinkAliPayBaseUtils.getAlipayConfig(alipayConfigReq));
         alipayTradeAppPayRequest.setBizModel(alipayTradeAppPayModel);
         log.debug("alipay-app-alipayTradeAppPay-req:{}", ChinkFastJson2Utils.toJsonString(alipayTradeAppPayModel));
         AlipayTradeAppPayResponse alipayTradeAppPayResponse = alipayClient.sdkExecute(alipayTradeAppPayRequest);
@@ -58,10 +58,11 @@ public class ChinkAliPayAppUtils {
      * @author liugang
      * @since 2025/3/5 8:51
      */
+    @Deprecated
     public AlipayTradeCloseResponse alipayTradeClose(AliPayConfigReq alipayConfigReq,
         AlipayTradeCloseRequest alipayTradeCloseRequest, AliPayTradeCloseReq alipayTradeCloseReq)
         throws AlipayApiException {
-        AlipayClient alipayClient = new DefaultAlipayClient(getAlipayConfig(alipayConfigReq));
+        AlipayClient alipayClient = new DefaultAlipayClient(ChinkAliPayBaseUtils.getAlipayConfig(alipayConfigReq));
         JSONObject bizContent = new JSONObject();
         if (CharSequenceUtil.isNotBlank(alipayTradeCloseReq.getTradeNo())) {
             bizContent.put("trade_no", alipayTradeCloseReq.getTradeNo());
@@ -86,26 +87,15 @@ public class ChinkAliPayAppUtils {
      * @author liugang
      * @since 2025/3/5 8:55
      */
+    @Deprecated
     public AlipayTradeQueryResponse alipayTradeQuery(AliPayConfigReq alipayConfigReq,
         AlipayTradeQueryRequest alipayTradeQueryRequest, AlipayTradeQueryModel alipayTradeQueryModel)
         throws AlipayApiException {
-        AlipayClient alipayClient = new DefaultAlipayClient(getAlipayConfig(alipayConfigReq));
+        AlipayClient alipayClient = new DefaultAlipayClient(ChinkAliPayBaseUtils.getAlipayConfig(alipayConfigReq));
         alipayTradeQueryRequest.setBizModel(alipayTradeQueryModel);
         log.debug("alipay-app-alipayTradeQuery-req:{}", ChinkFastJson2Utils.toJsonString(alipayTradeQueryModel));
         AlipayTradeQueryResponse alipayTradeQueryResponse = alipayClient.execute(alipayTradeQueryRequest);
         log.debug("alipay-app-alipayTradeQuery-resp:{}", ChinkFastJson2Utils.toJsonString(alipayTradeQueryResponse));
         return alipayTradeQueryResponse;
-    }
-
-    private AlipayConfig getAlipayConfig(AliPayConfigReq alipayConfigReq) {
-        AlipayConfig alipayConfig = new AlipayConfig();
-        alipayConfig.setServerUrl("https://openapi.alipay.com/gateway.do");
-        alipayConfig.setAppId(alipayConfigReq.getPayAppId());
-        alipayConfig.setPrivateKey(alipayConfigReq.getPayPrivateKey());
-        alipayConfig.setFormat("json");
-        alipayConfig.setAlipayPublicKey(alipayConfigReq.getPayPublicKey());
-        alipayConfig.setCharset("UTF-8");
-        alipayConfig.setSignType("RSA2");
-        return alipayConfig;
     }
 }

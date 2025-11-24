@@ -13,6 +13,7 @@ import lombok.extern.slf4j.Slf4j;
  * @author : liugang
  * @since 2022/5/30 14:23
  */
+@Deprecated
 @Slf4j
 public class ChinkAliPayTokenUtils {
 
@@ -31,6 +32,7 @@ public class ChinkAliPayTokenUtils {
      * @author liugang
      * @since 2022/5/31 10:18
      */
+    @Deprecated
     public static AlipaySystemOauthTokenResponse getOauthToken(AliPayConfigReq alipayConfigReq, String code)
         throws AlipayApiException {
         AlipayClient alipayClient =

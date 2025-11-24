@@ -1,5 +1,6 @@
 ## v0.0.17（2025-06-04）
 
+* 【新增】新增支付宝工具类V2版本
 * 【优化】优化部分模块使用ChinkOkHttpV2Utils方式
 * 【新增】新增dify相关Api调用
 * 【优化】优化ChinkOkHttpV2Utils支持获取新client
