@@ -10,7 +10,7 @@
     </parent>
 
     <artifactId>chinkUtils-sms</artifactId>
-
+    <name>chinkUtils-sms</name>
     <dependencies>
         <dependency>
             <groupId>com.github.liuchink.chinkutils</groupId>

@@ -10,7 +10,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <artifactId>chinkUtils-xml</artifactId>
-
+    <name>chinkUtils-xml</name>
     <dependencies>
         <dependency>
             <groupId>org.dom4j</groupId>

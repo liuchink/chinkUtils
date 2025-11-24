@@ -10,7 +10,7 @@
     </parent>
 
     <artifactId>chinkUtils-dify</artifactId>
-
+    <name>chinkUtils-dify</name>
     <dependencies>
         <dependency>
             <groupId>com.github.liuchink.chinkutils</groupId>

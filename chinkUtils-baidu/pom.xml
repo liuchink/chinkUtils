@@ -10,7 +10,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <artifactId>chinkUtils-baidu</artifactId>
-
+    <name>chinkUtils-baidu</name>
     <dependencies>
         <dependency>
             <groupId>com.github.liuchink.chinkutils</groupId>

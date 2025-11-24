@@ -10,7 +10,7 @@
     </parent>
 
     <artifactId>chinkUtils-tianditu</artifactId>
-
+    <name>chinkUtils-tianditu</name>
     <dependencies>
         <dependency>
             <groupId>com.github.liuchink.chinkutils</groupId>
