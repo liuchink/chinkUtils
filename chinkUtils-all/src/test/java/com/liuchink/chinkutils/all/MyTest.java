@@ -6,6 +6,7 @@ import cn.hutool.core.thread.ThreadUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.RandomUtil;
 import cn.hutool.core.util.StrUtil;
+import cn.hutool.crypto.SmUtil;
 import cn.hutool.crypto.asymmetric.KeyType;
 import cn.hutool.crypto.asymmetric.RSA;
 import cn.hutool.crypto.symmetric.SymmetricAlgorithm;
@@ -293,5 +294,12 @@ public class MyTest {
         log.info("chinkOkHttpV2Utils1:{}", chinkOkHttpV2Utils1);
         log.info("chinkOkHttpV2Utils1:{}", chinkOkHttpV2Utils.getOkHttpClient());
         log.info("chinkOkHttpV2Utils1:{}", chinkOkHttpV2Utils.getNewOkHttpClient());
+    }
+
+    @Test
+    public void test25() {
+        final String s = SmUtil.sm4("1234567890123456".getBytes(StandardCharsets.UTF_8)).encryptHex("BDkfBwbtnCSPcWmj");
+        log.info("s:{}", s);
+        log.info("s:{}", "1234567890123456".getBytes(StandardCharsets.UTF_8));
     }
 }
