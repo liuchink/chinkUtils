@@ -20,8 +20,7 @@ public class ChinkAliyunSmsUtilsTest {
 
     @Test
     public void sendSms() throws Exception {
-        ChinkAliyunClient chinkAliyunClient =
-            new ChinkAliyunClient("LTAIAJ0wARDUabpF", "DDzaapOHurADeguaNc3xRTxyGqCdHf");
+        ChinkAliyunClient chinkAliyunClient = new ChinkAliyunClient();
         SendSmsRequest sendSmsRequest = new SendSmsRequest();
         sendSmsRequest.setPhoneNumbers("18646006388");
         sendSmsRequest.setSignName("万山科技");
@@ -29,8 +28,9 @@ public class ChinkAliyunSmsUtilsTest {
         Map<String, String> map = Maps.newHashMap();
         map.put("code", RandomUtil.randomNumbers(6));
         sendSmsRequest.setTemplateParam(ChinkFastJson2Utils.toJsonString(map));
-        final SendSmsResponse sendSmsResponse =
-            ChinkAliyunSmsUtils.sendSms(chinkAliyunClient.getDysmsapi20170525Client(), sendSmsRequest);
+        final SendSmsResponse sendSmsResponse = ChinkAliyunSmsUtils.sendSms(
+            chinkAliyunClient.getDysmsapi20170525Client("LTAIAJ0wARDUabpF", "DDzaapOHurADeguaNc3xRTxyGqCdHf"),
+            sendSmsRequest);
         log.debug("aliyun-sendSms-resp：{}", ChinkFastJson2Utils.toJsonString(sendSmsResponse));
     }
 
