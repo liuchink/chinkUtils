@@ -1,25 +1,27 @@
 package com.liuchink.chinkutils.aliyun.dysms;
 
-import java.util.Map;
-
+import cn.hutool.core.util.RandomUtil;
+import com.aliyun.dysmsapi20170525.models.SendSmsRequest;
+import com.aliyun.dysmsapi20170525.models.SendSmsResponse;
+import com.google.common.collect.Maps;
+import com.liuchink.chinkutils.aliyun.ChinkAliyunClient;
+import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
+import lombok.extern.slf4j.Slf4j;
 import org.junit.Test;
 
-import com.aliyun.dysmsapi20170525.models.SendSmsRequest;
-import com.google.common.collect.Maps;
-import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
-
-import cn.hutool.core.util.RandomUtil;
+import java.util.Map;
 
 /**
  * @author liugang
  * @since 2024/12/3 13:57
  */
+@Slf4j
 public class ChinkAliyunSmsUtilsTest {
 
     @Test
     public void sendSms() throws Exception {
-        ChinkAliyunSmsUtils chinkAliyunSmsUtils =
-            new ChinkAliyunSmsUtils("LTAIAJ0wARDUabpF", "DDzaapOHurADeguaNc3xRTxyGqCdHf");
+        ChinkAliyunClient chinkAliyunClient =
+            new ChinkAliyunClient("LTAIAJ0wARDUabpF", "DDzaapOHurADeguaNc3xRTxyGqCdHf");
         SendSmsRequest sendSmsRequest = new SendSmsRequest();
         sendSmsRequest.setPhoneNumbers("18646006388");
         sendSmsRequest.setSignName("万山科技");
@@ -27,7 +29,9 @@ public class ChinkAliyunSmsUtilsTest {
         Map<String, String> map = Maps.newHashMap();
         map.put("code", RandomUtil.randomNumbers(6));
         sendSmsRequest.setTemplateParam(ChinkFastJson2Utils.toJsonString(map));
-        chinkAliyunSmsUtils.sendSms(sendSmsRequest);
+        final SendSmsResponse sendSmsResponse =
+            ChinkAliyunSmsUtils.sendSms(chinkAliyunClient.getDysmsapi20170525Client(), sendSmsRequest);
+        log.debug("aliyun-sendSms-resp：{}", ChinkFastJson2Utils.toJsonString(sendSmsResponse));
     }
 
     @Test

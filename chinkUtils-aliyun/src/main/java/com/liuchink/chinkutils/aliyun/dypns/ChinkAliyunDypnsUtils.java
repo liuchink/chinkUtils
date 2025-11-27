@@ -1,11 +1,11 @@
 package com.liuchink.chinkutils.aliyun.dypns;
 
+import com.aliyun.dypnsapi20170525.Client;
 import com.aliyun.dypnsapi20170525.models.GetMobileRequest;
 import com.aliyun.dypnsapi20170525.models.GetMobileResponse;
 import com.aliyun.dypnsapi20170525.models.VerifyMobileRequest;
 import com.aliyun.dypnsapi20170525.models.VerifyMobileResponse;
 import com.aliyun.teautil.models.RuntimeOptions;
-import com.liuchink.chinkutils.aliyun.AliyunClient;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 
 import lombok.extern.slf4j.Slf4j;
@@ -18,13 +18,10 @@ import lombok.extern.slf4j.Slf4j;
  */
 @Slf4j
 public class ChinkAliyunDypnsUtils {
-    public ChinkAliyunDypnsUtils(String accessKeyId, String accessKeySecret) {
-        this.accessKeyId = accessKeyId;
-        this.accessKeySecret = accessKeySecret;
-    }
 
-    private final String accessKeyId;
-    private final String accessKeySecret;
+    private ChinkAliyunDypnsUtils() {
+
+    }
 
     /**
      *
@@ -37,12 +34,10 @@ public class ChinkAliyunDypnsUtils {
      * @author liugang
      * @since 2023/7/6 16:23
      */
-    public GetMobileResponse getMobile(GetMobileRequest getMobileRequest, RuntimeOptions runtimeOptions)
-        throws Exception {
-        AliyunClient aliyunClient = new AliyunClient(accessKeyId, accessKeySecret);
+    public static GetMobileResponse getMobile(Client client, GetMobileRequest getMobileRequest,
+        RuntimeOptions runtimeOptions) throws Exception {
         log.debug("aliyun-getMobile-req：{}", ChinkFastJson2Utils.toJsonString(getMobileRequest));
-        GetMobileResponse getMobileResponse =
-            aliyunClient.getDypnsapi20170525Client().getMobileWithOptions(getMobileRequest, runtimeOptions);
+        GetMobileResponse getMobileResponse = client.getMobileWithOptions(getMobileRequest, runtimeOptions);
         log.debug("aliyun-getMobile-resp：{}", ChinkFastJson2Utils.toJsonString(getMobileResponse));
         return getMobileResponse;
     }
@@ -58,12 +53,10 @@ public class ChinkAliyunDypnsUtils {
      * @author liugang
      * @since 2023/7/6 16:23
      */
-    public VerifyMobileResponse verifyMobile(VerifyMobileRequest verifyMobileRequest, RuntimeOptions runtimeOptions)
-        throws Exception {
-        AliyunClient aliyunClient = new AliyunClient(accessKeyId, accessKeySecret);
+    public static VerifyMobileResponse verifyMobile(Client client, VerifyMobileRequest verifyMobileRequest,
+        RuntimeOptions runtimeOptions) throws Exception {
         log.debug("aliyun-verifyMobile-req：{}", ChinkFastJson2Utils.toJsonString(verifyMobileRequest));
-        VerifyMobileResponse verifyMobileResponse =
-            aliyunClient.getDypnsapi20170525Client().verifyMobileWithOptions(verifyMobileRequest, runtimeOptions);
+        VerifyMobileResponse verifyMobileResponse = client.verifyMobileWithOptions(verifyMobileRequest, runtimeOptions);
         log.debug("aliyun-verifyMobile-resp：{}", ChinkFastJson2Utils.toJsonString(verifyMobileResponse));
         return verifyMobileResponse;
     }

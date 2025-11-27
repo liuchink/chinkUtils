@@ -4,8 +4,8 @@ package com.liuchink.chinkutils.aliyun;
  * @author liugang
  * @since 2023/7/6 17:00
  */
-public class AliyunClient {
-    public AliyunClient(String accessKeyId, String accessKeySecret) {
+public class ChinkAliyunClient {
+    public ChinkAliyunClient(String accessKeyId, String accessKeySecret) {
         this.accessKeyId = accessKeyId;
         this.accessKeySecret = accessKeySecret;
     }

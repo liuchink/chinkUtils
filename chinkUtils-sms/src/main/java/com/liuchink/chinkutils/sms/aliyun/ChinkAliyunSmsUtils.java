@@ -42,6 +42,7 @@ public class ChinkAliyunSmsUtils {
      * @author liugang
      * @since 2024/9/25 10:45
      */
+    @Deprecated
     public AliyunSendSmsResp sendSms(AliyunSmsSendReq aliyunSmsSendReq) throws Exception {
         Map<String, String> paramMap = AliyunSmsOpenApiUtils.genSendSms(aliyunSmsSendReq);
         String body = AliyunSmsOpenApiUtils.genBody(AliyunSmsOpenApiUtils.genSendSms(aliyunSmsSendReq));
@@ -69,6 +70,7 @@ public class ChinkAliyunSmsUtils {
      * @author liugang
      * @since 2024/9/25 10:45
      */
+    @Deprecated
     public AliyunQuerySendDetailsResp querySendDetails(AliyunQuerySendDetailsReq aliyunQuerySendDetailsReq)
         throws Exception {
         Map<String, String> paramMap = AliyunSmsOpenApiUtils.genQuerySendDetails(aliyunQuerySendDetailsReq);
