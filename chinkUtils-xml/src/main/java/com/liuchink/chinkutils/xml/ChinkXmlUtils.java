@@ -1,24 +1,5 @@
 package com.liuchink.chinkutils.xml;
 
-import java.io.*;
-import java.nio.charset.StandardCharsets;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.TreeMap;
-
-import javax.xml.parsers.DocumentBuilder;
-import javax.xml.parsers.DocumentBuilderFactory;
-import javax.xml.parsers.ParserConfigurationException;
-
-import org.apache.commons.lang3.StringUtils;
-import org.dom4j.Document;
-import org.dom4j.DocumentException;
-import org.dom4j.DocumentHelper;
-import org.dom4j.Element;
-import org.w3c.dom.Node;
-import org.w3c.dom.NodeList;
-import org.xml.sax.SAXException;
-
 import com.thoughtworks.xstream.XStream;
 import com.thoughtworks.xstream.core.util.QuickWriter;
 import com.thoughtworks.xstream.io.HierarchicalStreamWriter;
@@ -28,6 +9,24 @@ import com.thoughtworks.xstream.io.xml.PrettyPrintWriter;
 import com.thoughtworks.xstream.io.xml.XppDriver;
 import com.thoughtworks.xstream.mapper.MapperWrapper;
 import com.thoughtworks.xstream.security.AnyTypePermission;
+import org.apache.commons.lang3.StringUtils;
+import org.dom4j.Document;
+import org.dom4j.DocumentException;
+import org.dom4j.DocumentHelper;
+import org.dom4j.Element;
+import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
+import org.xml.sax.SAXException;
+
+import javax.xml.XMLConstants;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.TreeMap;
 
 /**
  * xml工具类
@@ -55,7 +54,12 @@ public class ChinkXmlUtils {
     public static Map<String, String> simpleXmlToMap(String xml)
         throws ParserConfigurationException, IOException, SAXException {
         Map<String, String> data = new TreeMap<>();
-        DocumentBuilderFactory documentBuilderFactory = DocumentBuilderFactory.newInstance();
+        DocumentBuilderFactory documentBuilderFactory = DocumentBuilderFactory
+            .newInstance(DocumentBuilderFactory.class.getName(), DocumentBuilderFactory.class.getClassLoader());
+        documentBuilderFactory.setFeature("http://xml.org/sax/features/external-general-entities", false);
+        documentBuilderFactory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+        documentBuilderFactory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+        documentBuilderFactory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
         DocumentBuilder documentBuilder = documentBuilderFactory.newDocumentBuilder();
         InputStream stream = new ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8));
         org.w3c.dom.Document doc = documentBuilder.parse(stream);
@@ -94,8 +98,8 @@ public class ChinkXmlUtils {
         if (StringUtils.isNotBlank(sb.toString())) {
             Document doc = DocumentHelper.parseText(sb.toString());
             Element root = doc.getRootElement();
-            for (Iterator iterator = root.elementIterator(); iterator.hasNext();) {
-                Element e = (Element)iterator.next();
+            for (Iterator<Element> iterator = root.elementIterator(); iterator.hasNext();) {
+                Element e = iterator.next();
                 params.put(e.getName(), e.getText());
             }
         }
@@ -138,13 +142,6 @@ public class ChinkXmlUtils {
             @Override
             public HierarchicalStreamWriter createWriter(Writer out) {
                 return new PrettyPrintWriter(out) {
-                    boolean cdata = true;
-
-                    @Override
-                    public void startNode(String name, Class clazz) {
-                        super.startNode(name, clazz);
-                    }
-
                     @Override
                     public String encodeNode(String name) {
                         return name;
@@ -152,13 +149,9 @@ public class ChinkXmlUtils {
 
                     @Override
                     protected void writeText(QuickWriter writer, String text) {
-                        if (cdata) {
-                            writer.write("<![CDATA[");
-                            writer.write(text);
-                            writer.write("]]>");
-                        } else {
-                            writer.write(text);
-                        }
+                        writer.write("<![CDATA[");
+                        writer.write(text);
+                        writer.write("]]>");
                     }
                 };
             }
@@ -213,7 +206,6 @@ public class ChinkXmlUtils {
             @Override
             protected MapperWrapper wrapMapper(MapperWrapper next) {
                 return new MapperWrapper(next) {
-                    @SuppressWarnings("rawtypes")
                     @Override
                     public boolean shouldSerializeMember(Class definedIn, String fieldName) {
                         if (definedIn == Object.class) {
@@ -226,7 +218,7 @@ public class ChinkXmlUtils {
         };
 
         // 设置默认的安全校验
-        XStream.setupDefaultSecurity(xStream);
+        // XStream.setupDefaultSecurity(xStream);
         // 使用本地的类加载器
         xStream.setClassLoader(ChinkXmlUtils.class.getClassLoader());
         // 允许所有的类进行转换
