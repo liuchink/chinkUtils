@@ -1,15 +1,6 @@
 package com.liuchink.chinkutils.qr.code;
 
-import java.awt.*;
-import java.awt.geom.AffineTransform;
-import java.awt.image.AffineTransformOp;
-import java.awt.image.BufferedImage;
-import java.io.File;
-import java.io.IOException;
-import java.util.Map;
-
-import javax.imageio.ImageIO;
-
+import cn.hutool.core.convert.Convert;
 import com.google.common.collect.Maps;
 import com.google.zxing.BarcodeFormat;
 import com.google.zxing.EncodeHintType;
@@ -17,9 +8,16 @@ import com.google.zxing.MultiFormatWriter;
 import com.google.zxing.WriterException;
 import com.google.zxing.common.BitMatrix;
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
-
-import cn.hutool.core.convert.Convert;
 import lombok.extern.slf4j.Slf4j;
+
+import javax.imageio.ImageIO;
+import java.awt.*;
+import java.awt.geom.AffineTransform;
+import java.awt.image.AffineTransformOp;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+import java.util.Map;
 
 /**
  * 二维码
@@ -35,18 +33,10 @@ public class ChinkQrCodeColorUtils {
     private static final int FRAME_WIDTH = 2;
     private static final String PIC_FORMAT = "png";
 
-    public static void main(String[] args) {
-        // 依次为内容,宽,长,logo图标路径,储存路径
-        ChinkQrCodeColorUtils.encode("c://xyz.png", "c://logo.png", "https://www.baidu.com/", 500, 500);
-    }
-
-    public static void encode(String filePath, String logoPath, String content, int width, int height) {
-        try {
-            // 生成图片文件
-            ImageIO.write(genBarcode(content, width, height, filePath), PIC_FORMAT, new File(logoPath));
-        } catch (IOException | WriterException e) {
-            throw new RuntimeException(e);
-        }
+    public static void encode(String filePath, String logoPath, String content, int width, int height)
+        throws IOException, WriterException {
+        // 生成图片文件
+        ImageIO.write(genBarcode(content, width, height, filePath), PIC_FORMAT, new File(logoPath));
     }
 
     /**

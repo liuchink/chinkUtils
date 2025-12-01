@@ -9,6 +9,10 @@ import lombok.Data;
 @Data
 public class ChinkHashUtils {
 
+    private ChinkHashUtils() {
+
+    }
+
     public static int getHashCode(Object object) {
         return object.getClass().hashCode();
     }

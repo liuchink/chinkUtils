@@ -7,13 +7,13 @@ import com.liuchink.chinkutils.net.bean.TrustAllManager;
 import lombok.extern.slf4j.Slf4j;
 import okhttp3.*;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.http.HttpHeaders;
 import org.apache.http.ssl.SSLContexts;
 
 import javax.net.ssl.*;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
-import java.lang.Object;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.Proxy;
@@ -44,6 +44,7 @@ public class ChinkOkHttpV2Utils {
     private volatile OkHttpClient okHttpClient;
     private volatile OkHttpClient okHttpClientSsl;
     private HttpProxy httpProxy;
+    private static final String USER_AGENT_UPLOAD = "chinkUtils File Upload";
 
     public ChinkOkHttpV2Utils() {}
 
@@ -779,7 +780,8 @@ public class ChinkOkHttpV2Utils {
             }
         }
         // 构建请求
-        Request request = requestBuild.url(url).post(requestBody).addHeader("User-Agent", "OkHttp File Upload").build();
+        Request request =
+            requestBuild.url(url).post(requestBody).addHeader(HttpHeaders.USER_AGENT, USER_AGENT_UPLOAD).build();
         // 执行请求
         return parseResponse(client.newCall(request).execute(), isByte);
     }
@@ -821,7 +823,8 @@ public class ChinkOkHttpV2Utils {
             }
         }
         // 构建请求
-        Request request = requestBuild.url(url).post(requestBody).addHeader("User-Agent", "OkHttp File Upload").build();
+        Request request =
+            requestBuild.url(url).post(requestBody).addHeader(HttpHeaders.USER_AGENT, USER_AGENT_UPLOAD).build();
         // 执行请求
         return parseResponse(client.newCall(request).execute(), isByte);
     }
@@ -861,7 +864,8 @@ public class ChinkOkHttpV2Utils {
             }
         }
         // 构建请求
-        Request request = requestBuild.url(url).post(requestBody).addHeader("User-Agent", "OkHttp File Upload").build();
+        Request request =
+            requestBuild.url(url).post(requestBody).addHeader(HttpHeaders.USER_AGENT, USER_AGENT_UPLOAD).build();
         // 执行请求
         return parseResponse(client.newCall(request).execute(), isByte);
     }

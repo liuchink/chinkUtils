@@ -28,7 +28,7 @@ import java.util.Map;
 public class ChinkBaiDuMapWeatherUtils {
     private static final ChinkOkHttpV2Utils CHINK_OKHTTP_V2_UTILS = new ChinkOkHttpV2Utils();
 
-    public ChinkBaiDuMapWeatherUtils() {
+    private ChinkBaiDuMapWeatherUtils() {
 
     }
 

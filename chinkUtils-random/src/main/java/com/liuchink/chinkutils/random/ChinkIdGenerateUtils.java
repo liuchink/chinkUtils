@@ -21,6 +21,10 @@ public final class ChinkIdGenerateUtils {
     public static final List<String> ELE = new ImmutableList.Builder<String>().add("a", "b", "c", "d", "e", "f", "g",
         "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z").build();
 
+    private ChinkIdGenerateUtils() {
+
+    }
+
     /**
      * 根据ID生成指定位数字符串
      *

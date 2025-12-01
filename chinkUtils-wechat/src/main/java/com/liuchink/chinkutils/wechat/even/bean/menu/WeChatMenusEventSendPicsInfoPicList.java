@@ -14,12 +14,12 @@ import lombok.Data;
  * @since 2017/5/28 22:51
  */
 @Data
-public class weChatMenusEventSendPicsInfoPicList {
+public class WeChatMenusEventSendPicsInfoPicList {
 
-	public weChatMenusEventSendPicsInfoPicList() {
-		this.item = Lists.newArrayList();
-	}
+    public WeChatMenusEventSendPicsInfoPicList() {
+        this.item = Lists.newArrayList();
+    }
 
-	@XStreamImplicit(itemFieldName = "item")
-	private List<WeChatMenusEventSendPicsInfoPicListItem> item;
+    @XStreamImplicit(itemFieldName = "item")
+    private List<WeChatMenusEventSendPicsInfoPicListItem> item;
 }

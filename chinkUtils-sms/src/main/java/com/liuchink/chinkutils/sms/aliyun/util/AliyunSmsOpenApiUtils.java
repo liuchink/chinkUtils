@@ -1,5 +1,6 @@
 package com.liuchink.chinkutils.sms.aliyun.util;
 
+import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
@@ -28,6 +29,10 @@ public class AliyunSmsOpenApiUtils {
     private static final String HOST = "https://dysmsapi.aliyuncs.com";
     private static final String VERSION = "2017-05-25";
     private static final String REGIONID = "cn-hangzhou";
+
+    private AliyunSmsOpenApiUtils() {
+
+    }
 
     /**
      *
@@ -127,7 +132,7 @@ public class AliyunSmsOpenApiUtils {
     /**
      * url编码
      */
-    private static String specialUrlEncode(String value) throws Exception {
+    private static String specialUrlEncode(String value) throws UnsupportedEncodingException {
         return URLEncoder.encode(value, StandardCharsets.UTF_8.name()).replace("+", "%20").replace("*", "%2A")
             .replace("%7E", "~");
     }

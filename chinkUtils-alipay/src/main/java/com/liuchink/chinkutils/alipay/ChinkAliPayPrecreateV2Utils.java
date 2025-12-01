@@ -1,9 +1,9 @@
 package com.liuchink.chinkutils.alipay;
 
+import cn.hutool.core.text.CharSequenceUtil;
 import com.alibaba.fastjson2.JSONObject;
 import com.alipay.api.AlipayApiException;
 import com.alipay.api.AlipayClient;
-import com.alipay.api.AlipayConfig;
 import com.alipay.api.domain.AlipayTradePrecreateModel;
 import com.alipay.api.domain.AlipayTradeQueryModel;
 import com.alipay.api.request.AlipayTradeCloseRequest;
@@ -12,11 +12,8 @@ import com.alipay.api.request.AlipayTradeQueryRequest;
 import com.alipay.api.response.AlipayTradeCloseResponse;
 import com.alipay.api.response.AlipayTradePrecreateResponse;
 import com.alipay.api.response.AlipayTradeQueryResponse;
-import com.liuchink.chinkutils.alipay.bean.AliPayConfigReq;
 import com.liuchink.chinkutils.alipay.bean.AliPayTradeCloseReq;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
-
-import cn.hutool.core.text.CharSequenceUtil;
 import lombok.extern.slf4j.Slf4j;
 
 /**
@@ -93,17 +90,5 @@ public class ChinkAliPayPrecreateV2Utils {
         log.debug("alipay-precreate-alipayTradeQuery-resp:{}",
             ChinkFastJson2Utils.toJsonString(alipayTradeQueryResponse));
         return alipayTradeQueryResponse;
-    }
-
-    private AlipayConfig getAlipayConfig(AliPayConfigReq aliPayConfigReq) {
-        AlipayConfig alipayConfig = new AlipayConfig();
-        alipayConfig.setServerUrl("https://openapi.alipay.com/gateway.do");
-        alipayConfig.setAppId(aliPayConfigReq.getPayAppId());
-        alipayConfig.setPrivateKey(aliPayConfigReq.getPayPrivateKey());
-        alipayConfig.setFormat("json");
-        alipayConfig.setAlipayPublicKey(aliPayConfigReq.getPayPublicKey());
-        alipayConfig.setCharset("UTF-8");
-        alipayConfig.setSignType("RSA2");
-        return alipayConfig;
     }
 }

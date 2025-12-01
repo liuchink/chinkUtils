@@ -70,27 +70,26 @@ public final class ChinkWeChatJsApiOrderQueryUtils {
         WeChatOrderQueryResp weChatOrderQueryResp =
             ChinkXmlUtils.xmlToBean(httpResponse.getResult().getBody(), WeChatOrderQueryResp.class);
         if (WeChatConstant.SUCCESS_STRING.equals(weChatOrderQueryResp.getReturnCode())
-            && WeChatConstant.SUCCESS_STRING.equals(weChatOrderQueryResp.getResultCode())) {
-            // 判断是否有代金券
-            if (weChatOrderQueryResp.getCouponCount() != null && weChatOrderQueryResp.getCouponCount() > 0) {
-                List<String> listCouponType = Lists.newArrayList();
-                List<String> listCouponId = Lists.newArrayList();
-                List<Integer> listCouponFee = Lists.newArrayList();
-                Document document = DocumentHelper.parseText(httpResponse.getResult().getBody());
-                Element root = document.getRootElement();
-                for (int i = 0; i < weChatOrderQueryResp.getCouponCount(); i++) {
-                    Element couponType = root.element("coupon_type_" + i);
-                    Element couponId = root.element("coupon_id_" + i);
-                    Element couponFee = root.element("coupon_fee_" + i);
-                    listCouponType.add(couponType.getStringValue());
-                    listCouponId.add(couponId.getStringValue());
-                    listCouponFee.add(Convert.toInt(couponFee.getStringValue()));
-                }
-                weChatOrderQueryResp.setListCouponType(listCouponType);
-                weChatOrderQueryResp.setListCouponId(listCouponId);
-                weChatOrderQueryResp.setListCouponFee(listCouponFee);
+            && WeChatConstant.SUCCESS_STRING.equals(weChatOrderQueryResp.getResultCode())
+            && weChatOrderQueryResp.getCouponCount() != null && weChatOrderQueryResp.getCouponCount() > 0) {
+            List<String> listCouponType = Lists.newArrayList();
+            List<String> listCouponId = Lists.newArrayList();
+            List<Integer> listCouponFee = Lists.newArrayList();
+            Document document = DocumentHelper.parseText(httpResponse.getResult().getBody());
+            Element root = document.getRootElement();
+            for (int i = 0; i < weChatOrderQueryResp.getCouponCount(); i++) {
+                Element couponType = root.element("coupon_type_" + i);
+                Element couponId = root.element("coupon_id_" + i);
+                Element couponFee = root.element("coupon_fee_" + i);
+                listCouponType.add(couponType.getStringValue());
+                listCouponId.add(couponId.getStringValue());
+                listCouponFee.add(Convert.toInt(couponFee.getStringValue()));
             }
+            weChatOrderQueryResp.setListCouponType(listCouponType);
+            weChatOrderQueryResp.setListCouponId(listCouponId);
+            weChatOrderQueryResp.setListCouponFee(listCouponFee);
         }
+
         return weChatOrderQueryResp;
     }
 

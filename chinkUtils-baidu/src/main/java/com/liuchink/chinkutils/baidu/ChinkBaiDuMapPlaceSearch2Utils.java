@@ -25,6 +25,7 @@ import java.util.Map;
 @Slf4j
 public class ChinkBaiDuMapPlaceSearch2Utils {
     private static final ChinkOkHttpV2Utils CHINK_OKHTTP_V2_UTILS = new ChinkOkHttpV2Utils();
+    private static final String DEFAULT_ERROR_MESSAGE = "请求失败";
 
     private ChinkBaiDuMapPlaceSearch2Utils() {
 
@@ -62,7 +63,7 @@ public class ChinkBaiDuMapPlaceSearch2Utils {
 
         } else {
             placeSearchBaseResp.setStatus(httpResponse.getStatus().getCode());
-            placeSearchBaseResp.setMessage("网络请求错误");
+            placeSearchBaseResp.setMessage(DEFAULT_ERROR_MESSAGE);
         }
         return placeSearchBaseResp;
     }
@@ -99,7 +100,7 @@ public class ChinkBaiDuMapPlaceSearch2Utils {
             }
         } else {
             placeSearchBaseResp.setStatus(httpResponse.getStatus().getCode());
-            placeSearchBaseResp.setMessage("网络请求错误");
+            placeSearchBaseResp.setMessage(DEFAULT_ERROR_MESSAGE);
         }
         return placeSearchBaseResp;
     }
@@ -136,7 +137,7 @@ public class ChinkBaiDuMapPlaceSearch2Utils {
             }
         } else {
             placeSearchBaseResp.setStatus(httpResponse.getStatus().getCode());
-            placeSearchBaseResp.setMessage("网络请求错误");
+            placeSearchBaseResp.setMessage(DEFAULT_ERROR_MESSAGE);
         }
         return placeSearchBaseResp;
     }

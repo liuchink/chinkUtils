@@ -174,10 +174,10 @@ public final class ChinkWeChatTagUtils {
      */
 
     public static WeChatBatchUnMakeTagResp unBatchTagUserInfo(String accessToken,
-        WeChatBatchUnMakeTagReq WeChatBatchUnMakeTagReq) throws IOException, NoSuchAlgorithmException,
+        WeChatBatchUnMakeTagReq weChatBatchUnMakeTagReq) throws IOException, NoSuchAlgorithmException,
         KeyManagementException, InstantiationException, IllegalAccessException {
         String url = "https://api.weixin.qq.com/cgi-bin/tags/members/batchuntagging?access_token=" + accessToken;
-        String postValue = ChinkFastJson2Utils.toJsonString(WeChatBatchUnMakeTagReq);
+        String postValue = ChinkFastJson2Utils.toJsonString(weChatBatchUnMakeTagReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatBatchUnMakeTagResp.class, url, postValue,
             "chinkUtils-tag-unBatchTagUserInfo");
     }
