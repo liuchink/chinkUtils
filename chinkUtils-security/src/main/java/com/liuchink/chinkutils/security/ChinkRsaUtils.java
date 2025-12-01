@@ -1,5 +1,11 @@
 package com.liuchink.chinkutils.security;
 
+import cn.hutool.core.codec.Base64;
+
+import javax.crypto.BadPaddingException;
+import javax.crypto.Cipher;
+import javax.crypto.IllegalBlockSizeException;
+import javax.crypto.NoSuchPaddingException;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.security.*;
@@ -10,13 +16,6 @@ import java.security.spec.PKCS8EncodedKeySpec;
 import java.security.spec.X509EncodedKeySpec;
 import java.util.HashMap;
 import java.util.Map;
-
-import javax.crypto.BadPaddingException;
-import javax.crypto.Cipher;
-import javax.crypto.IllegalBlockSizeException;
-import javax.crypto.NoSuchPaddingException;
-
-import cn.hutool.core.codec.Base64;
 
 /**
  * RSA工具类
@@ -70,6 +69,7 @@ public class ChinkRsaUtils {
 	 * @author liugang
 	 * @since 2019/4/29 15:20
 	 */
+	@Deprecated
 	public static Map<String, String> genKeyPair()
 			throws NoSuchAlgorithmException {
 		KeyPairGenerator keyPairGen = KeyPairGenerator
@@ -98,6 +98,7 @@ public class ChinkRsaUtils {
 	 * @author liugang
 	 * @since 2019/4/29 15:21
 	 */
+	@Deprecated
 	public static String sign(byte[] data, String privateKey)
 			throws NoSuchAlgorithmException, InvalidKeySpecException,
 			InvalidKeyException, SignatureException {
@@ -124,6 +125,7 @@ public class ChinkRsaUtils {
 	 * @author liugang
 	 * @since 2019/4/29 15:22
 	 */
+	@Deprecated
 	public static boolean verify(byte[] data, String publicKey, String sign)
 			throws NoSuchAlgorithmException, InvalidKeySpecException,
 			InvalidKeyException, SignatureException {
@@ -148,6 +150,7 @@ public class ChinkRsaUtils {
 	 * @author liugang
 	 * @since 2019/4/29 15:22
 	 */
+	@Deprecated
 	public static byte[] decryptByPrivateKey(byte[] encryptedData,
 			String privateKey)
 			throws NoSuchAlgorithmException, InvalidKeySpecException,
@@ -193,6 +196,7 @@ public class ChinkRsaUtils {
 	 * @author liugang
 	 * @since 2019/4/29 15:23
 	 */
+	@Deprecated
 	public static byte[] decryptByPublicKey(byte[] encryptedData,
 			String publicKey)
 			throws NoSuchAlgorithmException, InvalidKeySpecException,
@@ -238,6 +242,7 @@ public class ChinkRsaUtils {
 	 * @author liugang
 	 * @since 2019/4/29 15:23
 	 */
+	@Deprecated
 	public static byte[] encryptByPublicKey(byte[] data, String publicKey)
 			throws NoSuchAlgorithmException, InvalidKeySpecException,
 			NoSuchPaddingException, BadPaddingException,
@@ -281,6 +286,7 @@ public class ChinkRsaUtils {
 	 * @author liugang
 	 * @since 2019/4/29 15:23
 	 */
+	@Deprecated
 	public static byte[] encryptByPrivateKey(byte[] data, String privateKey)
 			throws NoSuchAlgorithmException, InvalidKeySpecException,
 			NoSuchPaddingException, InvalidKeyException, BadPaddingException,
@@ -321,6 +327,7 @@ public class ChinkRsaUtils {
 	 * @author liugang
 	 * @since 2019/4/29 15:24
 	 */
+	@Deprecated
 	public static String getPrivateKey(Map<String, Object> keyMap) {
 		Key key = (Key) keyMap.get(PRIVATE_KEY);
 		return Base64.encode(key.getEncoded());
@@ -335,6 +342,7 @@ public class ChinkRsaUtils {
 	 * @author liugang
 	 * @since 2019/4/29 15:24
 	 */
+	@Deprecated
 	public static String getPublicKey(Map<String, Object> keyMap) {
 		Key key = (Key) keyMap.get(PUBLIC_KEY);
 		return Base64.encode(key.getEncoded());
