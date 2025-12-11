@@ -1,7 +1,7 @@
 package com.liuchink.chinkutils.random;
 
+import cn.hutool.core.util.RandomUtil;
 import com.github.rxyor.common.util.lang2.RadixUtil;
-import org.apache.commons.lang3.RandomUtils;
 
 import java.time.LocalDate;
 
@@ -73,7 +73,7 @@ public class VerifySaleCode {
      *
      */
     private static String genRandomCode() {
-        final int random = RandomUtils.nextInt(0, MAX_RANDOM_INT);
+        final int random = RandomUtil.randomInt(0, MAX_RANDOM_INT);
         String randomCode = INSTANCE.convert2String(random);
         StringBuilder sb = new StringBuilder();
         // 不足5位，补齐5位
