@@ -54,8 +54,7 @@ public class ChinkXmlUtils {
     public static Map<String, String> simpleXmlToMap(String xml)
         throws ParserConfigurationException, IOException, SAXException {
         Map<String, String> data = new TreeMap<>();
-        DocumentBuilderFactory documentBuilderFactory = DocumentBuilderFactory
-            .newInstance(DocumentBuilderFactory.class.getName(), DocumentBuilderFactory.class.getClassLoader());
+        DocumentBuilderFactory documentBuilderFactory = DocumentBuilderFactory.newInstance();
         documentBuilderFactory.setFeature("http://xml.org/sax/features/external-general-entities", false);
         documentBuilderFactory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
         documentBuilderFactory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
