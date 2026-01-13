@@ -302,4 +302,11 @@ public class MyTest {
         log.info("s:{}", s);
         log.info("s:{}", "1234567890123456".getBytes(StandardCharsets.UTF_8));
     }
+
+    @Test
+    public void test26() {
+        final String s = SmUtil.sm4("FV3mpVuAXXxhKPxA".getBytes(StandardCharsets.UTF_8))
+            .decryptStr("770EF0B9B7745CAEEBBE300CB8766FEE");
+        log.info("s:{}", s);
+    }
 }

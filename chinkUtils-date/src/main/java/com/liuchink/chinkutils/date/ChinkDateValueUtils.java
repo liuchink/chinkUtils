@@ -1,17 +1,15 @@
 package com.liuchink.chinkutils.date;
 
+import cn.hutool.core.convert.Convert;
+import lombok.extern.slf4j.Slf4j;
+import org.joda.time.DateTime;
+import org.joda.time.LocalDateTime;
+import org.joda.time.format.DateTimeFormat;
+
 import java.util.Calendar;
 import java.util.Date;
 import java.util.GregorianCalendar;
 import java.util.Objects;
-
-import org.joda.time.DateTime;
-import org.joda.time.LocalDateTime;
-import org.joda.time.format.DateTimeFormat;
-import org.joda.time.format.DateTimeFormatter;
-
-import cn.hutool.core.convert.Convert;
-import lombok.extern.slf4j.Slf4j;
 
 /**
  * 日期时间工具类-获取日期时间值
@@ -48,8 +46,7 @@ public class ChinkDateValueUtils {
      * @since 2020/12/11 9:56
      */
     public static int getYear(String date, String dateFormat) {
-        DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
-        return new DateTime(dateTimeFormatter.parseDateTime(date)).getYear();
+        return new DateTime(DateTimeFormat.forPattern(dateFormat).parseDateTime(date)).getYear();
     }
 
     /**
@@ -97,8 +94,7 @@ public class ChinkDateValueUtils {
      * @since 2020/12/11 9:56
      */
     public static int getMonthOfYear(String date, String dateFormat) {
-        DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
-        return new DateTime(dateTimeFormatter.parseDateTime(date)).getMonthOfYear();
+        return new DateTime(DateTimeFormat.forPattern(dateFormat).parseDateTime(date)).getMonthOfYear();
     }
 
     /**
@@ -146,8 +142,7 @@ public class ChinkDateValueUtils {
      * @since 2020/12/11 9:56
      */
     public static int getWeekOfYear(String date, String dateFormat) {
-        DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
-        return new DateTime(dateTimeFormatter.parseDateTime(date)).getWeekOfWeekyear();
+        return new DateTime(DateTimeFormat.forPattern(dateFormat).parseDateTime(date)).getWeekOfWeekyear();
     }
 
     /**
@@ -195,8 +190,7 @@ public class ChinkDateValueUtils {
      * @since 2020/12/11 9:56
      */
     public static int getDayOfYear(String date, String dateFormat) {
-        DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
-        return new DateTime(dateTimeFormatter.parseDateTime(date)).getDayOfYear();
+        return new DateTime(DateTimeFormat.forPattern(dateFormat).parseDateTime(date)).getDayOfYear();
     }
 
     /**
@@ -311,8 +305,7 @@ public class ChinkDateValueUtils {
      * @since 2020/12/11 9:56
      */
     public static int getDayOfMonth(String date, String dateFormat) {
-        DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
-        return new DateTime(dateTimeFormatter.parseDateTime(date)).getDayOfMonth();
+        return new DateTime(DateTimeFormat.forPattern(dateFormat).parseDateTime(date)).getDayOfMonth();
     }
 
     /**
@@ -361,8 +354,7 @@ public class ChinkDateValueUtils {
      * @since 2020/12/11 9:56
      */
     public static int getDayOfWeek(String date, String dateFormat) {
-        DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
-        return new DateTime(dateTimeFormatter.parseDateTime(date)).getDayOfWeek();
+        return new DateTime(DateTimeFormat.forPattern(dateFormat).parseDateTime(date)).getDayOfWeek();
 
     }
 
@@ -400,8 +392,7 @@ public class ChinkDateValueUtils {
      * @since 2020/12/11 9:56
      */
     public static int getHourOfDay(String date, String dateFormat) {
-        DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
-        return new DateTime(dateTimeFormatter.parseDateTime(date)).getHourOfDay();
+        return new DateTime(DateTimeFormat.forPattern(dateFormat).parseDateTime(date)).getHourOfDay();
     }
 
     /**
@@ -449,8 +440,7 @@ public class ChinkDateValueUtils {
      * @since 2020/12/11 9:56
      */
     public static int getMinuteOfDay(String date, String dateFormat) {
-        DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
-        return new DateTime(dateTimeFormatter.parseDateTime(date)).getMinuteOfHour();
+        return new DateTime(DateTimeFormat.forPattern(dateFormat).parseDateTime(date)).getMinuteOfHour();
 
     }
 
@@ -499,8 +489,7 @@ public class ChinkDateValueUtils {
      * @since 2020/12/11 9:56
      */
     public static int getSecondOfDay(String date, String dateFormat) {
-        DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
-        return new DateTime(dateTimeFormatter.parseDateTime(date)).getSecondOfMinute();
+        return new DateTime(DateTimeFormat.forPattern(dateFormat).parseDateTime(date)).getSecondOfMinute();
 
     }
 
@@ -562,9 +551,7 @@ public class ChinkDateValueUtils {
      * @since 2020/12/11 9:56
      */
     public static int getDayOfYearMaxVaule(String date, String dateFormat) {
-        DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
-        DateTime dateTime = new DateTime(dateTimeFormatter.parseDateTime(date));
-        return dateTime.dayOfYear().getMaximumValue();
+        return new DateTime(DateTimeFormat.forPattern(dateFormat).parseDateTime(date)).dayOfYear().getMaximumValue();
     }
 
     /**
@@ -612,9 +599,7 @@ public class ChinkDateValueUtils {
      * @since 2020/12/11 9:56
      */
     public static int getDayOfMonthMaxVaule(String date, String dateFormat) {
-        DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
-        DateTime dateTime = new DateTime(dateTimeFormatter.parseDateTime(date));
-        return dateTime.dayOfMonth().getMaximumValue();
+        return new DateTime(DateTimeFormat.forPattern(dateFormat).parseDateTime(date)).dayOfMonth().getMaximumValue();
     }
 
     /**
@@ -662,9 +647,7 @@ public class ChinkDateValueUtils {
      * @since 2020/12/11 9:56
      */
     public static int getDayOfWeekMaxVaule(String date, String dateFormat) {
-        DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
-        DateTime dateTime = new DateTime(dateTimeFormatter.parseDateTime(date));
-        return dateTime.dayOfWeek().getMaximumValue();
+        return new DateTime(DateTimeFormat.forPattern(dateFormat).parseDateTime(date)).dayOfWeek().getMaximumValue();
 
     }
 
@@ -741,8 +724,7 @@ public class ChinkDateValueUtils {
      * @since 2020/12/11 9:56
      */
     public static long getTimeStampByMilliSecond(String date, String dateFormat) {
-        DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
-        return new DateTime(dateTimeFormatter.parseDateTime(date)).getMillis();
+        return new DateTime(DateTimeFormat.forPattern(dateFormat).parseDateTime(date)).getMillis();
     }
 
     /**
@@ -790,8 +772,7 @@ public class ChinkDateValueUtils {
      * @since 2020/12/11 9:56
      */
     public static long getTimeStampBySecond(String date, String dateFormat) {
-        DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
-        return new DateTime(dateTimeFormatter.parseDateTime(date)).getMillis() / 1000;
+        return new DateTime(DateTimeFormat.forPattern(dateFormat).parseDateTime(date)).getMillis() / 1000;
     }
 
     /**
@@ -815,8 +796,7 @@ public class ChinkDateValueUtils {
      * @since 2020/12/11 9:56
      */
     public static DateTime getStartDayOfYear(Date date) {
-        DateTime dateTime = new DateTime(date);
-        return dateTime.dayOfYear().withMinimumValue().millisOfDay().withMinimumValue();
+        return new DateTime(date).dayOfYear().withMinimumValue().millisOfDay().withMinimumValue();
 
     }
 
@@ -830,9 +810,8 @@ public class ChinkDateValueUtils {
      * @since 2020/12/11 9:56
      */
     public static DateTime getStartDayOfYear(String date, String dateFormat) {
-        DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
-        return new DateTime(dateTimeFormatter.parseDateTime(date)).dayOfYear().withMinimumValue().millisOfDay()
-            .withMinimumValue();
+        return new DateTime(DateTimeFormat.forPattern(dateFormat).parseDateTime(date)).dayOfYear().withMinimumValue()
+            .millisOfDay().withMinimumValue();
     }
 
     /**
@@ -867,8 +846,7 @@ public class ChinkDateValueUtils {
      * @since 2020/12/11 9:56
      */
     public static DateTime getStartDayOfMonth(Date date) {
-        DateTime dateTime = new DateTime(date);
-        return dateTime.dayOfMonth().withMinimumValue().millisOfDay().withMinimumValue();
+        return new DateTime(date).dayOfMonth().withMinimumValue().millisOfDay().withMinimumValue();
 
     }
 
@@ -882,9 +860,8 @@ public class ChinkDateValueUtils {
      * @since 2020/12/11 9:56
      */
     public static DateTime getStartDayOfMonth(String date, String dateFormat) {
-        DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
-        return new DateTime(dateTimeFormatter.parseDateTime(date)).dayOfMonth().withMinimumValue().millisOfDay()
-            .withMinimumValue();
+        return new DateTime(DateTimeFormat.forPattern(dateFormat).parseDateTime(date)).dayOfMonth().withMinimumValue()
+            .millisOfDay().withMinimumValue();
     }
 
     /**
@@ -915,8 +892,7 @@ public class ChinkDateValueUtils {
     }
 
     public static DateTime getStartDayOfQuarter(Date date) {
-        DateTime dateTime = new DateTime(date);
-        int month = dateTime.getMonthOfYear();
+        int month = new DateTime(date).getMonthOfYear();
         if (month >= 1 && month <= 3) {
             return getStartDayOfYear();
         } else if (month >= 4 && month <= 6) {
@@ -930,9 +906,7 @@ public class ChinkDateValueUtils {
     }
 
     public static DateTime getStartDayOfQuarter(String date, String dateFormat) {
-        DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
-        final DateTime dateTime = new DateTime(dateTimeFormatter.parseDateTime(date));
-        final int month = dateTime.getMonthOfYear();
+        final int month = new DateTime(DateTimeFormat.forPattern(dateFormat).parseDateTime(date)).getMonthOfYear();
         if (month >= 1 && month <= 3) {
             return getStartDayOfYear();
         } else if (month >= 4 && month <= 6) {
@@ -958,8 +932,7 @@ public class ChinkDateValueUtils {
      * @since 2020/12/11 9:56
      */
     public static DateTime getStartDayOfWeek(Date date) {
-        DateTime dateTime = new DateTime(date);
-        return dateTime.dayOfWeek().withMinimumValue().millisOfDay().withMinimumValue();
+        return new DateTime(date).dayOfWeek().withMinimumValue().millisOfDay().withMinimumValue();
     }
 
     /**
@@ -972,9 +945,8 @@ public class ChinkDateValueUtils {
      * @since 2020/12/11 9:56
      */
     public static DateTime getStartDayOfWeek(String date, String dateFormat) {
-        DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
-        return new DateTime(dateTimeFormatter.parseDateTime(date)).dayOfWeek().withMinimumValue().millisOfDay()
-            .withMinimumValue();
+        return new DateTime(DateTimeFormat.forPattern(dateFormat).parseDateTime(date)).dayOfWeek().withMinimumValue()
+            .millisOfDay().withMinimumValue();
 
     }
 
@@ -1010,8 +982,7 @@ public class ChinkDateValueUtils {
      * @since 2020/12/11 9:56
      */
     public static DateTime getStartTimeOfDay(Date date) {
-        DateTime dateTime = new DateTime(date);
-        return dateTime.withTimeAtStartOfDay();
+        return new DateTime(date).withTimeAtStartOfDay();
     }
 
     /**
@@ -1035,8 +1006,7 @@ public class ChinkDateValueUtils {
      * @since 2020/12/11 9:56
      */
     public static DateTime getStartTimeOfDay(String date, String dateFormat) {
-        DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
-        return new DateTime(dateTimeFormatter.parseDateTime(date)).withTimeAtStartOfDay();
+        return new DateTime(DateTimeFormat.forPattern(dateFormat).parseDateTime(date)).withTimeAtStartOfDay();
 
     }
 
@@ -1061,8 +1031,7 @@ public class ChinkDateValueUtils {
      * @since 2020/12/11 9:56
      */
     public static DateTime getEndDayOfYear(Date date) {
-        DateTime dateTime = new DateTime(date);
-        return dateTime.dayOfYear().withMaximumValue().millisOfDay().withMaximumValue();
+        return new DateTime(date).dayOfYear().withMaximumValue().millisOfDay().withMaximumValue();
     }
 
     /**
@@ -1075,9 +1044,8 @@ public class ChinkDateValueUtils {
      * @since 2020/12/11 9:56
      */
     public static DateTime getEndDayOfYear(String date, String dateFormat) {
-        DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
-        return new DateTime(dateTimeFormatter.parseDateTime(date)).dayOfYear().withMaximumValue().millisOfDay()
-            .withMaximumValue();
+        return new DateTime(DateTimeFormat.forPattern(dateFormat).parseDateTime(date)).dayOfYear().withMaximumValue()
+            .millisOfDay().withMaximumValue();
     }
 
     /**
@@ -1112,8 +1080,7 @@ public class ChinkDateValueUtils {
      * @since 2020/12/11 9:56
      */
     public static DateTime getEndDayOfMonth(Date date) {
-        DateTime dateTime = new DateTime(date);
-        return dateTime.dayOfMonth().withMaximumValue().millisOfDay().withMaximumValue();
+        return new DateTime(date).dayOfMonth().withMaximumValue().millisOfDay().withMaximumValue();
     }
 
     /**
@@ -1126,9 +1093,8 @@ public class ChinkDateValueUtils {
      * @since 2020/12/11 9:56
      */
     public static DateTime getEndDayOfMonth(String date, String dateFormat) {
-        DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
-        return new DateTime(dateTimeFormatter.parseDateTime(date)).dayOfMonth().withMaximumValue().millisOfDay()
-            .withMaximumValue();
+        return new DateTime(DateTimeFormat.forPattern(dateFormat).parseDateTime(date)).dayOfMonth().withMaximumValue()
+            .millisOfDay().withMaximumValue();
     }
 
     /**
@@ -1163,8 +1129,7 @@ public class ChinkDateValueUtils {
      * @since 2020/12/11 9:56
      */
     public static DateTime getEndDayOfWeek(Date date) {
-        DateTime dateTime = new DateTime(date);
-        return dateTime.dayOfWeek().withMaximumValue().millisOfDay().withMaximumValue();
+        return new DateTime(date).dayOfWeek().withMaximumValue().millisOfDay().withMaximumValue();
     }
 
     /**
@@ -1177,9 +1142,8 @@ public class ChinkDateValueUtils {
      * @since 2020/12/11 9:56
      */
     public static DateTime getEndDayOfWeek(String date, String dateFormat) {
-        DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
-        return new DateTime(dateTimeFormatter.parseDateTime(date)).dayOfWeek().withMaximumValue().millisOfDay()
-            .withMaximumValue();
+        return new DateTime(DateTimeFormat.forPattern(dateFormat).parseDateTime(date)).dayOfWeek().withMaximumValue()
+            .millisOfDay().withMaximumValue();
 
     }
 
@@ -1203,8 +1167,7 @@ public class ChinkDateValueUtils {
      * @since 2020/12/11 9:56
      */
     public static DateTime getEndTimeOfDay(Date date) {
-        DateTime dateTime = new DateTime(date);
-        return dateTime.millisOfDay().withMaximumValue();
+        return new DateTime(date).millisOfDay().withMaximumValue();
     }
 
     /**
@@ -1217,8 +1180,7 @@ public class ChinkDateValueUtils {
      * @since 2020/12/11 9:56
      */
     public static DateTime getEndTimeOfDay(String date, String dateFormat) {
-        DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
-        return new DateTime(dateTimeFormatter.parseDateTime(date)).millisOfDay().withMaximumValue();
+        return new DateTime(DateTimeFormat.forPattern(dateFormat).parseDateTime(date)).millisOfDay().withMaximumValue();
 
     }
 
@@ -1250,8 +1212,7 @@ public class ChinkDateValueUtils {
     }
 
     public static DateTime getEndDayOfQuarter(Date date) {
-        DateTime dateTime = new DateTime(date);
-        int month = dateTime.getMonthOfYear();
+        int month = new DateTime(date).getMonthOfYear();
         if (month >= 1 && month <= 3) {
             return getEndDayOfYear().plusMonths(-9);
         } else if (month >= 4 && month <= 6) {
@@ -1265,8 +1226,7 @@ public class ChinkDateValueUtils {
     }
 
     public static DateTime getEndDayOfQuarter(String date, String dateFormat) {
-        DateTimeFormatter dateTimeFormatter = DateTimeFormat.forPattern(dateFormat);
-        final DateTime dateTime = new DateTime(dateTimeFormatter.parseDateTime(date));
+        final DateTime dateTime = new DateTime(DateTimeFormat.forPattern(dateFormat).parseDateTime(date));
         final int month = dateTime.getMonthOfYear();
         if (month >= 1 && month <= 3) {
             return getEndDayOfYear().plusMonths(-9);
