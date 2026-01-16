@@ -6,6 +6,7 @@ import org.joda.time.DateTime;
 import org.joda.time.LocalDateTime;
 import org.joda.time.format.DateTimeFormat;
 
+import java.time.ZoneId;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.GregorianCalendar;
@@ -34,6 +35,18 @@ public class ChinkDateValueUtils {
      */
     public static int getYear(Date date) {
         return new DateTime(date).getYear();
+    }
+
+    /**
+     * 获取给定日期的年份
+     *
+     * @param localDateTime localDateTime1
+     * @return int 年份
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
+    public static int getYear(java.time.LocalDateTime localDateTime) {
+        return new DateTime(localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()).getYear();
     }
 
     /**
@@ -87,6 +100,18 @@ public class ChinkDateValueUtils {
     /**
      * 获取给定日期的月份
      *
+     * @param localDateTime localDateTime1
+     * @return int 月份
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
+    public static int getMonthOfYear(java.time.LocalDateTime localDateTime) {
+        return new DateTime(localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()).getMonthOfYear();
+    }
+
+    /**
+     * 获取给定日期的月份
+     *
      * @param date date
      * @param dateFormat 日期格式
      * @return int 月份
@@ -130,6 +155,19 @@ public class ChinkDateValueUtils {
      */
     public static int getWeekOfYear(Date date) {
         return new DateTime(date).getWeekOfWeekyear();
+    }
+
+    /**
+     * 获取给定日期是所在当年的第几周
+     *
+     * @param localDateTime localDateTime1
+     * @return int 周数
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
+    public static int getWeekOfYear(java.time.LocalDateTime localDateTime) {
+        return new DateTime(localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli())
+            .getWeekOfWeekyear();
     }
 
     /**
@@ -183,6 +221,18 @@ public class ChinkDateValueUtils {
     /**
      * 获取给定日期是当年的第几天
      *
+     * @param localDateTime localDateTime1
+     * @return int 天数
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
+    public static int getDayOfYear(java.time.LocalDateTime localDateTime) {
+        return new DateTime(localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()).getDayOfYear();
+    }
+
+    /**
+     * 获取给定日期是当年的第几天
+     *
      * @param date date
      * @param dateFormat 日期格式
      * @return int 天数
@@ -229,6 +279,20 @@ public class ChinkDateValueUtils {
         calendar.setTime(date);
         return calendar.get(Calendar.WEEK_OF_MONTH);
 
+    }
+
+    /**
+     * 获取给定日期在当月是第几周
+     *
+     * @param localDateTime localDateTime1
+     * @return int 周数
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
+    public static int getWeekOfMonth(java.time.LocalDateTime localDateTime) {
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(new Date(localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()));
+        return calendar.get(Calendar.WEEK_OF_MONTH);
     }
 
     /**
@@ -298,6 +362,18 @@ public class ChinkDateValueUtils {
     /**
      * 获取给定日期在当月是第几天
      *
+     * @param localDateTime localDateTime1
+     * @return int 天数
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
+    public static int getDayOfMonth(java.time.LocalDateTime localDateTime) {
+        return new DateTime(localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()).getDayOfMonth();
+    }
+
+    /**
+     * 获取给定日期在当月是第几天
+     *
      * @param date date
      * @param dateFormat 日期格式
      * @return int 天数
@@ -347,6 +423,18 @@ public class ChinkDateValueUtils {
     /**
      * 获取给定日期是星期几
      *
+     * @param localDateTime localDateTime1
+     * @return int 星期几
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
+    public static int getDayOfWeek(java.time.LocalDateTime localDateTime) {
+        return new DateTime(localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()).getDayOfWeek();
+    }
+
+    /**
+     * 获取给定日期是星期几
+     *
      * @param date date
      * @param dateFormat 日期格式
      * @return int 星期几
@@ -380,6 +468,18 @@ public class ChinkDateValueUtils {
      */
     public static int getHourOfDay(Date date) {
         return new DateTime(date).getHourOfDay();
+    }
+
+    /**
+     * 获取给定日期的小时
+     *
+     * @param localDateTime localDateTime1
+     * @return int 小时
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
+    public static int getHourOfDay(java.time.LocalDateTime localDateTime) {
+        return new DateTime(localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()).getHourOfDay();
     }
 
     /**
@@ -433,6 +533,18 @@ public class ChinkDateValueUtils {
     /**
      * 获取给定日期的分钟
      *
+     * @param localDateTime localDateTime1
+     * @return int 分钟数
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
+    public static int getMinuteOfDay(java.time.LocalDateTime localDateTime) {
+        return new DateTime(localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()).getMinuteOfHour();
+    }
+
+    /**
+     * 获取给定日期的分钟
+     *
      * @param date date
      * @param dateFormat 日期格式
      * @return int 分钟数
@@ -477,6 +589,19 @@ public class ChinkDateValueUtils {
      */
     public static int getSecondOfDay(Date date) {
         return new DateTime(date).getSecondOfMinute();
+    }
+
+    /**
+     * 获取给定日期的秒数
+     *
+     * @param localDateTime localDateTime1
+     * @return int 秒数
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
+    public static int getSecondOfDay(java.time.LocalDateTime localDateTime) {
+        return new DateTime(localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli())
+            .getSecondOfMinute();
     }
 
     /**
@@ -544,6 +669,19 @@ public class ChinkDateValueUtils {
     /**
      * 获取给定日期一年多有多少天
      *
+     * @param localDateTime localDateTime1
+     * @return int 天数
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
+    public static int getDayOfYearMaxVaule(java.time.LocalDateTime localDateTime) {
+        return new DateTime(localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()).dayOfYear()
+            .getMaximumValue();
+    }
+
+    /**
+     * 获取给定日期一年多有多少天
+     *
      * @param date date
      * @param dateFormat 日期格式
      * @return int 天数
@@ -587,6 +725,19 @@ public class ChinkDateValueUtils {
      */
     public static int getDayOfMonthMaxVaule(Date date) {
         return new DateTime(date).dayOfMonth().getMaximumValue();
+    }
+
+    /**
+     * 获取给定日期一月多有多少天
+     *
+     * @param localDateTime localDateTime1
+     * @return int 天数
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
+    public static int getDayOfMonthMaxVaule(java.time.LocalDateTime localDateTime) {
+        return new DateTime(localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()).dayOfMonth()
+            .getMaximumValue();
     }
 
     /**
@@ -640,6 +791,19 @@ public class ChinkDateValueUtils {
     /**
      * 获取给定日期一周多有多少天
      *
+     * @param localDateTime localDateTime1
+     * @return int 天数
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
+    public static int getDayOfWeekMaxVaule(java.time.LocalDateTime localDateTime) {
+        return new DateTime(localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()).dayOfWeek()
+            .getMaximumValue();
+    }
+
+    /**
+     * 获取给定日期一周多有多少天
+     *
      * @param date date
      * @param dateFormat 日期格式
      * @return int 天数
@@ -671,6 +835,13 @@ public class ChinkDateValueUtils {
      * @since 2020/12/11 9:56
      */
 
+    /**
+     * 获取当前日期时间
+     *
+     * @return DateTime 当前日期时间
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
     public static DateTime getNowDateTime() {
         return new DateTime();
     }
@@ -712,6 +883,18 @@ public class ChinkDateValueUtils {
      */
     public static long getTimeStampByMilliSecond(Date date) {
         return new DateTime(date).getMillis();
+    }
+
+    /**
+     * 获取给定日期的时间戳-毫秒
+     *
+     * @param localDateTime localDateTime1
+     * @return int 时间戳
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
+    public static long getTimeStampByMilliSecond(java.time.LocalDateTime localDateTime) {
+        return new DateTime(localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()).getMillis();
     }
 
     /**
@@ -765,6 +948,18 @@ public class ChinkDateValueUtils {
     /**
      * 获取给定日期的时间戳
      *
+     * @param localDateTime localDateTime1
+     * @return long 时间戳
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
+    public static long getTimeStampBySecond(java.time.LocalDateTime localDateTime) {
+        return new DateTime(localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()).getMillis() / 1000;
+    }
+
+    /**
+     * 获取给定日期的时间戳
+     *
      * @param date date
      * @param dateFormat 日期时间
      * @return long 时间戳
@@ -798,6 +993,19 @@ public class ChinkDateValueUtils {
     public static DateTime getStartDayOfYear(Date date) {
         return new DateTime(date).dayOfYear().withMinimumValue().millisOfDay().withMinimumValue();
 
+    }
+
+    /**
+     * 返回给定日期的年份第一天
+     *
+     * @param localDateTime localDateTime1
+     * @return java.util.Date 日期
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
+    public static DateTime getStartDayOfYear(java.time.LocalDateTime localDateTime) {
+        return new DateTime(localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()).dayOfYear()
+            .withMinimumValue().millisOfDay().withMinimumValue();
     }
 
     /**
@@ -853,6 +1061,19 @@ public class ChinkDateValueUtils {
     /**
      * 返回给定日期的年份第一天
      *
+     * @param localDateTime localDateTime1
+     * @return java.util.Date 日期
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
+    public static DateTime getStartDayOfMonth(java.time.LocalDateTime localDateTime) {
+        return new DateTime(localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()).dayOfMonth()
+            .withMinimumValue().millisOfDay().withMinimumValue();
+    }
+
+    /**
+     * 返回给定日期的年份第一天
+     *
      * @param date date
      * @param dateFormat 日期格式
      * @return java.util.Date 日期
@@ -887,10 +1108,25 @@ public class ChinkDateValueUtils {
         return getStartDayOfMonth(new Date());
     }
 
+    /**
+     * 返回给定日期的季度第一天
+     *
+     * @return DateTime 日期
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
     public static DateTime getStartDayOfQuarter() {
         return getStartDayOfQuarter(new Date());
     }
 
+    /**
+     * 返回给定日期的季度第一天
+     *
+     * @param date date
+     * @return DateTime 日期
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
     public static DateTime getStartDayOfQuarter(Date date) {
         int month = new DateTime(date).getMonthOfYear();
         if (month >= 1 && month <= 3) {
@@ -905,6 +1141,38 @@ public class ChinkDateValueUtils {
         return getNowDateTime().toDateTime();
     }
 
+    /**
+     * 返回给定日期的季度第一天
+     *
+     * @param localDateTime localDateTime
+     * @return DateTime 日期
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
+    public static DateTime getStartDayOfQuarter(java.time.LocalDateTime localDateTime) {
+        int month =
+            new DateTime(localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()).getMonthOfYear();
+        if (month >= 1 && month <= 3) {
+            return getStartDayOfYear();
+        } else if (month >= 4 && month <= 6) {
+            return getStartDayOfYear().plusMonths(3);
+        } else if (month >= 7 && month <= 9) {
+            return getStartDayOfYear().plusMonths(6);
+        } else if (month >= 10 && month <= 12) {
+            return getStartDayOfYear().plusMonths(9);
+        }
+        return getNowDateTime().toDateTime();
+    }
+
+    /**
+     * 返回给定日期的季度第一天
+     *
+     * @param date date
+     * @param dateFormat 日期格式
+     * @return DateTime 日期
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
     public static DateTime getStartDayOfQuarter(String date, String dateFormat) {
         final int month = new DateTime(DateTimeFormat.forPattern(dateFormat).parseDateTime(date)).getMonthOfYear();
         if (month >= 1 && month <= 3) {
@@ -919,6 +1187,14 @@ public class ChinkDateValueUtils {
         return getNowDateTime().toDateTime();
     }
 
+    /**
+     * 返回给定日期的季度第一天
+     *
+     * @param date date
+     * @return DateTime 日期
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
     public static DateTime getStartDayOfQuarter(String date) {
         return getStartDayOfQuarter(date, ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS);
     }
@@ -933,6 +1209,19 @@ public class ChinkDateValueUtils {
      */
     public static DateTime getStartDayOfWeek(Date date) {
         return new DateTime(date).dayOfWeek().withMinimumValue().millisOfDay().withMinimumValue();
+    }
+
+    /**
+     * 返回给定日期的星期第一天
+     *
+     * @param localDateTime localDateTime1
+     * @return java.util.Date 日期
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
+    public static DateTime getStartDayOfWeek(java.time.LocalDateTime localDateTime) {
+        return new DateTime(localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()).dayOfWeek()
+            .withMinimumValue().millisOfDay().withMinimumValue();
     }
 
     /**
@@ -988,6 +1277,19 @@ public class ChinkDateValueUtils {
     /**
      * 返回给定日期的00:00:00时间
      *
+     * @param localDateTime localDateTime1
+     * @return java.util.Date 日期
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
+    public static DateTime getStartTimeOfDay(java.time.LocalDateTime localDateTime) {
+        return new DateTime(localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli())
+            .withTimeAtStartOfDay();
+    }
+
+    /**
+     * 返回给定日期的00:00:00时间
+     *
      * @return java.util.Date 日期
      * @author liugang
      * @since 2020/12/11 9:56
@@ -1037,6 +1339,19 @@ public class ChinkDateValueUtils {
     /**
      * 返回给定日期的年份最后一天
      *
+     * @param localDateTime localDateTime1
+     * @return java.util.Date 日期
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
+    public static DateTime getEndDayOfYear(java.time.LocalDateTime localDateTime) {
+        return new DateTime(localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()).dayOfYear()
+            .withMaximumValue().millisOfDay().withMaximumValue();
+    }
+
+    /**
+     * 返回给定日期的年份最后一天
+     *
      * @param date date
      * @param dateFormat 日期格式
      * @return java.util.Date 日期
@@ -1081,6 +1396,19 @@ public class ChinkDateValueUtils {
      */
     public static DateTime getEndDayOfMonth(Date date) {
         return new DateTime(date).dayOfMonth().withMaximumValue().millisOfDay().withMaximumValue();
+    }
+
+    /**
+     * 返回给定日期的年份最后一天
+     *
+     * @param localDateTime localDateTime1
+     * @return java.util.Date 日期
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
+    public static DateTime getEndDayOfMonth(java.time.LocalDateTime localDateTime) {
+        return new DateTime(localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()).dayOfMonth()
+            .withMaximumValue().millisOfDay().withMaximumValue();
     }
 
     /**
@@ -1135,6 +1463,19 @@ public class ChinkDateValueUtils {
     /**
      * 返回给定日期的本周最后一天
      *
+     * @param localDateTime localDateTime1
+     * @return java.util.Date 日期时间
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
+    public static DateTime getEndDayOfWeek(java.time.LocalDateTime localDateTime) {
+        return new DateTime(localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()).dayOfWeek()
+            .withMaximumValue().millisOfDay().withMaximumValue();
+    }
+
+    /**
+     * 返回给定日期的本周最后一天
+     *
      * @param date date
      * @param dateFormat 日期格式
      * @return java.util.Date 日期时间
@@ -1168,6 +1509,19 @@ public class ChinkDateValueUtils {
      */
     public static DateTime getEndTimeOfDay(Date date) {
         return new DateTime(date).millisOfDay().withMaximumValue();
+    }
+
+    /**
+     * 返回给定日期的当天最后一天
+     *
+     * @param localDateTime localDateTime1
+     * @return java.util.Date 日期时间
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
+    public static DateTime getEndTimeOfDay(java.time.LocalDateTime localDateTime) {
+        return new DateTime(localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()).millisOfDay()
+            .withMaximumValue();
     }
 
     /**
@@ -1207,10 +1561,27 @@ public class ChinkDateValueUtils {
         return getEndTimeOfDay(new Date());
     }
 
+    /**
+     * 返回给定日期的季度最后一天
+     *
+     * @return DateTime 日期
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
     public static DateTime getEndDayOfQuarter() {
         return getEndDayOfQuarter(new Date());
     }
 
+    /**
+     *
+     * 返回给定日期的季度最后一天
+     *
+     * @param date date
+     *
+     * @return org.joda.time.DateTime
+     * @author liugang
+     * @since 2026/1/16 16:32
+     */
     public static DateTime getEndDayOfQuarter(Date date) {
         int month = new DateTime(date).getMonthOfYear();
         if (month >= 1 && month <= 3) {
@@ -1225,6 +1596,38 @@ public class ChinkDateValueUtils {
         return getNowDateTime().toDateTime();
     }
 
+    /**
+     * 返回给定日期的季度最后一天
+     *
+     * @param localDateTime localDateTime
+     * @return DateTime 日期
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
+    public static DateTime getEndDayOfQuarter(java.time.LocalDateTime localDateTime) {
+        int month =
+            new DateTime(localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()).getMonthOfYear();
+        if (month >= 1 && month <= 3) {
+            return getEndDayOfYear().plusMonths(-9);
+        } else if (month >= 4 && month <= 6) {
+            return getEndDayOfYear().plusMonths(-6);
+        } else if (month >= 7 && month <= 9) {
+            return getEndDayOfYear().plusMonths(-7);
+        } else if (month >= 10 && month <= 12) {
+            return getEndDayOfYear();
+        }
+        return getNowDateTime().toDateTime();
+    }
+
+    /**
+     * 返回给定日期的季度最后一天
+     *
+     * @param date date
+     * @param dateFormat 日期格式
+     * @return DateTime 日期
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
     public static DateTime getEndDayOfQuarter(String date, String dateFormat) {
         final DateTime dateTime = new DateTime(DateTimeFormat.forPattern(dateFormat).parseDateTime(date));
         final int month = dateTime.getMonthOfYear();
@@ -1240,6 +1643,14 @@ public class ChinkDateValueUtils {
         return getNowDateTime().toDateTime();
     }
 
+    /**
+     * 返回给定日期的季度最后一天
+     *
+     * @param date date
+     * @return DateTime 日期
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
     public static DateTime getEndDayOfQuarter(String date) {
         return getEndDayOfQuarter(date, ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS);
     }
