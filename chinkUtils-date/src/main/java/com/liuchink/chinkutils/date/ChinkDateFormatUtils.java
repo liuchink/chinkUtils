@@ -1,13 +1,15 @@
 package com.liuchink.chinkutils.date;
 
-import java.util.Date;
-
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.time.StopWatch;
 import org.joda.time.DateTime;
 import org.joda.time.Seconds;
 import org.joda.time.format.DateTimeFormat;
 
-import lombok.extern.slf4j.Slf4j;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.Date;
 
 /**
  * 日期格式化工具类
@@ -46,7 +48,7 @@ public class ChinkDateFormatUtils {
     /**
      * 将给定的日期类型转换成字符串类型
      *
-     * @param date 日期
+     * @param date date
      * @return java.lang.String 转换后的日期
      * @author liugang
      * @since 2020/12/11 9:56
@@ -58,7 +60,7 @@ public class ChinkDateFormatUtils {
     /**
      * 将给定的日期类型转换成字符串类型
      *
-     * @param date 日期
+     * @param date date
      * @return java.lang.String 转换后的日期
      * @author liugang
      * @since 2020/12/11 9:56
@@ -70,13 +72,121 @@ public class ChinkDateFormatUtils {
     /**
      * 将给定的日期类型转换成字符串类型
      *
-     * @param date 日期
+     * @param date date
      * @return java.lang.String 转换后的日期
      * @author liugang
      * @since 2020/12/11 9:56
      */
     public static DateTime toDateTime(String date, String dateFormat) {
         return DateTime.parse(date, DateTimeFormat.forPattern(dateFormat));
+    }
+
+    /**
+     * 将给定的日期类型转换成字符串类型
+     *
+     * @param localDateTime localDateTime
+     * @return java.lang.String 转换后的日期
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
+    public static DateTime toDateTime(LocalDateTime localDateTime) {
+        return new DateTime(localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli());
+    }
+
+    /**
+     * 将给定的日期类型转换成字符串类型
+     *
+     * @param localDateTime localDateTime
+     * @return java.lang.String 转换后的日期
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
+    public static Date toDate(LocalDateTime localDateTime) {
+        return Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant());
+    }
+
+    /**
+     *
+     * 转换
+     *
+     * @param dateTime dateTime
+     *
+     * @return java.time.LocalDateTime
+     * @author liugang
+     * @since 2026/1/15 13:43
+     */
+    public static LocalDateTime toLocalDateTime(DateTime dateTime) {
+        return LocalDateTime.ofInstant(java.time.Instant.ofEpochMilli(dateTime.getMillis()), ZoneId.systemDefault());
+    }
+
+    /**
+     *
+     * 转换
+     *
+     * @param date date
+     *
+     * @return java.time.LocalDateTime
+     * @author liugang
+     * @since 2026/1/15 13:43
+     */
+    public static LocalDateTime toLocalDateTime(Date date) {
+        return date.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+    }
+
+    /**
+     *
+     * 转换
+     *
+     * @param date date
+     *
+     * @return java.time.LocalDateTime
+     * @author liugang
+     * @since 2026/1/15 13:43
+     */
+    public static LocalDateTime toLocalDateTime(String date, String dateFormat) {
+        return LocalDateTime.parse(date, DateTimeFormatter.ofPattern(dateFormat));
+    }
+
+    /**
+     *
+     * 转换
+     *
+     * @param date date
+     *
+     * @return java.time.LocalDateTime
+     * @author liugang
+     * @since 2026/1/15 13:43
+     */
+    public static LocalDateTime toLocalDateTime(String date) {
+        return LocalDateTime.parse(date);
+    }
+
+    /**
+     *
+     * LocalDateTime格式化
+     *
+     * @param localDateTime localDateTime
+     *
+     * @return java.time.LocalDateTime
+     * @author liugang
+     * @since 2026/1/15 13:43
+     */
+    public static String formateLocalDateTime(LocalDateTime localDateTime) {
+        return DateTimeFormatter.ofPattern(DATEFORMAT_YYYY_MM_DD_HH_MM_SS).format(localDateTime);
+    }
+
+    /**
+     *
+     * LocalDateTime格式化
+     *
+     * @param localDateTime localDateTime
+     *
+     * @return java.time.LocalDateTime
+     * @author liugang
+     * @since 2026/1/15 13:43
+     */
+    public static String formateLocalDateTime(LocalDateTime localDateTime, String dateFormat) {
+        return DateTimeFormatter.ofPattern(dateFormat).format(localDateTime);
     }
 
     /**

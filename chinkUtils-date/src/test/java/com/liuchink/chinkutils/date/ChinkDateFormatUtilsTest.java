@@ -7,6 +7,8 @@ import org.junit.Test;
 
 import lombok.extern.slf4j.Slf4j;
 
+import java.time.LocalDateTime;
+
 /**
  * @author liugang
  * @since 2024/11/22 14:22
@@ -24,5 +26,31 @@ public class ChinkDateFormatUtilsTest {
     public void test2() {
         String str = "2025-06-04 12:00:00";
         System.out.println(ChinkDateFormatUtils.toDateTime(str).toDate());
+    }
+
+    @Test
+    public void test3() {
+        System.out.println(ChinkDateFormatUtils.toLocalDateTime(new DateTime()));
+    }
+
+    @Test
+    public void test4() {
+        System.out.println(ChinkDateFormatUtils.toDateTime(LocalDateTime.now()).plusDays(1)
+            .toString(ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS));
+    }
+
+    @Test
+    public void test5() {
+        System.out.println(ChinkDateOperationUtils.addDays(ChinkDateFormatUtils.toDate(LocalDateTime.now()), 1)
+            .toString(ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS));
+    }
+
+    @Test
+    public void test6() {
+        String str = "2025-06-04 12:00:00";
+        // String str = "2026-01-15T13:45:30";
+        System.out.println(
+            ChinkDateFormatUtils.toLocalDateTime(str, ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS).format(
+                java.time.format.DateTimeFormatter.ofPattern(ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS)));
     }
 }
