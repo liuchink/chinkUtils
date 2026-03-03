@@ -363,4 +363,21 @@ public class MyTest {
         System.out.println("encryptBase64: " + encrypted);
         System.out.println("Decrypted: " + decrypted);
     }
+
+    @Test
+    public void test29() {
+        String str1 = StrUtil.fillBefore("1", '0', 3);
+        log.info("str1:{}", str1);
+        String str2 = StrUtil.fillBefore("10", '0', 3);
+        log.info("str2:{}", str2);
+        String str3 = StrUtil.fillBefore("100", '0', 3);
+        log.info("str3:{}", str3);
+        String str4 = StrUtil.fillBefore("1000", '0', 3);
+        log.info("str4:{}", str4);
+    }
+    @Test
+    public void test30() {
+        int str1 = StrUtil.lastIndexOf("820_ChtlxmhszYyASvU-AAOSZipyOPI713.jpg", ".","820_ChtlxmhszYyASvU-AAOSZipyOPI713.jpg".length(),true);
+        log.info("str1:{}", str1);
+    }
 }
