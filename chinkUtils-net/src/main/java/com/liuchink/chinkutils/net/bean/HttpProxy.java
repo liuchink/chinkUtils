@@ -10,6 +10,8 @@ import lombok.Data;
 public class HttpProxy {
     private String hostName;
     private Integer port;
+    private String userName;
+    private String password;
 
     public HttpProxy() {
         this.hostName = "127.0.0.1";

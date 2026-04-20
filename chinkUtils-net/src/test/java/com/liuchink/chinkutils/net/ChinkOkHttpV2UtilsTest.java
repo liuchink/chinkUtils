@@ -37,4 +37,20 @@ public class ChinkOkHttpV2UtilsTest {
         log.info("chinkOkHttpV2Utils2:{}", chinkOkHttpV2Utils2.getOkHttpClient());
         log.info("chinkOkHttpV2Utils2:{}", chinkOkHttpV2Utils2.getOkHttpClient().callTimeoutMillis());
     }
+
+    @Test
+    public void test3() throws IOException, NoSuchAlgorithmException, KeyManagementException {
+        ChinkOkHttpV2Utils chinkOkHttpV2Utils1 = new ChinkOkHttpV2Utils();
+        for (int i = 0; i < 10; i++) {
+            log.info("chinkOkHttpV2Utils1:{}", chinkOkHttpV2Utils1.getOkHttpClient());
+        }
+    }
+
+    @Test
+    public void test4() throws IOException, NoSuchAlgorithmException, KeyManagementException {
+        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
+        String url = "http://www.baidu.com";
+        final HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(url, false);
+        log.info("httpResponse: {}", httpResponse.getResult().getBody());
+    }
 }

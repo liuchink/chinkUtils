@@ -1,5 +1,15 @@
 package com.liuchink.chinkutils.net;
 
+import com.liuchink.chinkutils.net.bean.HttpProxy;
+import com.liuchink.chinkutils.net.bean.HttpResponse;
+import com.liuchink.chinkutils.net.bean.TrustAllManager;
+import com.liuchink.chinkutils.string.ChinkStringUtils;
+import lombok.extern.slf4j.Slf4j;
+import okhttp3.*;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.http.ssl.SSLContexts;
+
+import javax.net.ssl.*;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -13,18 +23,6 @@ import java.util.Arrays;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
-
-import javax.net.ssl.*;
-
-import org.apache.commons.lang3.StringUtils;
-import org.apache.http.ssl.SSLContexts;
-
-import com.liuchink.chinkutils.net.bean.HttpProxy;
-import com.liuchink.chinkutils.net.bean.HttpResponse;
-import com.liuchink.chinkutils.net.bean.TrustAllManager;
-
-import lombok.extern.slf4j.Slf4j;
-import okhttp3.*;
 
 /**
  * http请求工具类
@@ -864,7 +862,7 @@ public class ChinkOkHttpUtils {
                 requestBuild.addHeader(stringEntry.getKey(), stringEntry.getValue());
             }
         }
-        postBody = StringUtils.defaultString(postBody, "");
+        postBody = ChinkStringUtils.blankToDefault(postBody, "");
         Request request = requestBuild.url(url).post(RequestBody.create(mediaType, postBody)).build();
         return client.newCall(request).execute();
     }
@@ -894,7 +892,7 @@ public class ChinkOkHttpUtils {
                 requestBuild.addHeader(stringEntry.getKey(), stringEntry.getValue());
             }
         }
-        postBody = StringUtils.defaultString(postBody, "");
+        postBody = ChinkStringUtils.blankToDefault(postBody, "");
         Request request = requestBuild.url(url).post(RequestBody.create(mediaType, postBody)).build();
         return client.newCall(request).execute();
     }
@@ -1129,7 +1127,7 @@ public class ChinkOkHttpUtils {
                 requestBuild.addHeader(stringEntry.getKey(), stringEntry.getValue());
             }
         }
-        postBody = StringUtils.defaultString(postBody, "");
+        postBody = ChinkStringUtils.blankToDefault(postBody, "");
         Request request = requestBuild.url(url).post(RequestBody.create(mediaType, postBody)).build();
         return client.newCall(request).execute();
     }
@@ -1160,7 +1158,7 @@ public class ChinkOkHttpUtils {
                 requestBuild.addHeader(stringEntry.getKey(), stringEntry.getValue());
             }
         }
-        postBody = StringUtils.defaultString(postBody, "");
+        postBody = ChinkStringUtils.blankToDefault(postBody, "");
         Request request = requestBuild.url(url).post(RequestBody.create(mediaType, postBody)).build();
         return client.newCall(request).execute();
     }
@@ -1616,7 +1614,7 @@ public class ChinkOkHttpUtils {
                 requestBuild.addHeader(stringEntry.getKey(), stringEntry.getValue());
             }
         }
-        postBody = StringUtils.defaultString(postBody, "");
+        postBody = ChinkStringUtils.blankToDefault(postBody, "");
         Request request = requestBuild.url(url).delete(RequestBody.create(mediaType, postBody)).build();
         return client.newCall(request).execute();
     }
@@ -1804,7 +1802,7 @@ public class ChinkOkHttpUtils {
                 requestBuild.addHeader(stringEntry.getKey(), stringEntry.getValue());
             }
         }
-        postBody = StringUtils.defaultString(postBody, "");
+        postBody = ChinkStringUtils.blankToDefault(postBody, "");
         Request request = requestBuild.url(url).delete(RequestBody.create(mediaType, postBody)).build();
         return client.newCall(request).execute();
     }
@@ -2260,7 +2258,7 @@ public class ChinkOkHttpUtils {
                 requestBuild.addHeader(stringEntry.getKey(), stringEntry.getValue());
             }
         }
-        postBody = StringUtils.defaultString(postBody, "");
+        postBody = ChinkStringUtils.blankToDefault(postBody, "");
         Request request = requestBuild.url(url).put(RequestBody.create(mediaType, postBody)).build();
         return client.newCall(request).execute();
     }
@@ -2448,7 +2446,7 @@ public class ChinkOkHttpUtils {
                 requestBuild.addHeader(stringEntry.getKey(), stringEntry.getValue());
             }
         }
-        postBody = StringUtils.defaultString(postBody, "");
+        postBody = ChinkStringUtils.blankToDefault(postBody, "");
         Request request = requestBuild.url(url).put(RequestBody.create(mediaType, postBody)).build();
         return client.newCall(request).execute();
     }
