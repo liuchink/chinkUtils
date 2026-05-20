@@ -20,6 +20,7 @@
 ### 🐛 Bug 修复
 
 - ChinkOkHttpV2Utils类极端情况下资源不释放问题
+- ChinkFastJson2Utils优化Long类型丢失精度问题
 
 ---
 

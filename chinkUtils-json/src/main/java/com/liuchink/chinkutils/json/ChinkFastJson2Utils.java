@@ -40,7 +40,8 @@ public class ChinkFastJson2Utils {
     public static String toJsonString(Object obj) {
         return JSON.toJSONString(obj, JSONWriter.Feature.WriteNullBooleanAsFalse,
             JSONWriter.Feature.WriteNullStringAsEmpty, JSONWriter.Feature.WriteNullListAsEmpty,
-            JSONWriter.Feature.WriteMapNullValue, JSONWriter.Feature.WriteNullNumberAsZero);
+            JSONWriter.Feature.WriteMapNullValue, JSONWriter.Feature.WriteLongAsString,
+            JSONWriter.Feature.WriteNullNumberAsZero);
     }
 
     /**
@@ -81,7 +82,8 @@ public class ChinkFastJson2Utils {
     public static String toJsonStringByFilter(Object obj, Filter filter) {
         return JSON.toJSONString(obj, filter, JSONWriter.Feature.WriteNullBooleanAsFalse,
             JSONWriter.Feature.WriteNullStringAsEmpty, JSONWriter.Feature.WriteNullListAsEmpty,
-            JSONWriter.Feature.WriteMapNullValue, JSONWriter.Feature.WriteNullNumberAsZero);
+            JSONWriter.Feature.WriteMapNullValue, JSONWriter.Feature.WriteLongAsString,
+            JSONWriter.Feature.WriteNullNumberAsZero);
     }
 
     /**
