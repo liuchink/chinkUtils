@@ -174,7 +174,7 @@ public class ChinkOkHttpV2Utils {
                 requestBuilder.addHeader(stringEntry.getKey(), stringEntry.getValue());
             }
         }
-        Request request = requestBuilder.url(url).build();
+        Request request = requestBuilder.url(urlBuilder.build()).build();
         return client.newCall(request).execute();
     }
 

@@ -321,44 +321,44 @@ public class MyTest {
 
     @Test
     public void test28() {
-        String publicKey = "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqYpY5aUxXRLySClHp8/R\n" +
-                "vzdqq6Qj6oGLoX385WGfEOluEvrHn0aeLJsGHGjPBP6xNOMuHWvARmduRml+qU/r\n" +
-                "jLYA4eSLXxMv4wy5rbX8+BJ1AB4PqG01eaQVccWXGdGy4mlbG0fC71+1JVzzj2i3\n" +
-                "X8Pu3/yVYrw8mZMRsSZyj7cPAvVTFnwnnhba6RTTVYnvNODn3cSkuJ8OKCV/RrOk\n" +
-                "ru/QoG6h7drJ0KA6O6W1XumxHt1343M4xEl85rBtfUflBSC4gNTP7S/gp6obJNig\n" +
-                "7/ELah9AsPRzNaIxs2OfQxADlS4g3v3HyrxQP2jtsp7txTDMme716bGjJo+dogMV\n" +
-                "dQIDAQAB";
-        String privateKey = "MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCpiljlpTFdEvJI\n" +
-                "KUenz9G/N2qrpCPqgYuhffzlYZ8Q6W4S+sefRp4smwYcaM8E/rE04y4da8BGZ25G\n" +
-                "aX6pT+uMtgDh5ItfEy/jDLmttfz4EnUAHg+obTV5pBVxxZcZ0bLiaVsbR8LvX7Ul\n" +
-                "XPOPaLdfw+7f/JVivDyZkxGxJnKPtw8C9VMWfCeeFtrpFNNVie804OfdxKS4nw4o\n" +
-                "JX9Gs6Su79CgbqHt2snQoDo7pbVe6bEe3XfjczjESXzmsG19R+UFILiA1M/tL+Cn\n" +
-                "qhsk2KDv8QtqH0Cw9HM1ojGzY59DEAOVLiDe/cfKvFA/aO2ynu3FMMyZ7vXpsaMm\n" +
-                "j52iAxV1AgMBAAECggEAITNoiUA6VIG7VIpQ7/nwl0Og7g/swKWx1GQ5vCnL3qH3\n" +
-                "3luh7/0CSLXrEnEr6Ux/I15Bz50kQCVNIRjTpxBxjlKuBY6eBHZbcFkzm2MCMQpc\n" +
-                "QzOf2VnZmQKa+Ha7SmEYaOI85zC8aegSL0juoWzeTDCwfMiX8IfwThrQ4iInWSEs\n" +
-                "Y1B6BQchJX2F/ke+MSbb1qQc0y7Od9S6eIiHPHDPmh6JvHenZlBXwfYVmMOIJ8wf\n" +
-                "69JJNvbPIvKdE1UqY2nEGZrAPtBTQbCP5WeJSK1z6JRX5lSmNfuhoAdHTR4NteUs\n" +
-                "W57AhnhLwD4z19x1AvgebFPZCZ+6IEZLpM2WdHuQwQKBgQDceQ53R7Nrb+0nVMuj\n" +
-                "DYdwD6BEwyNlSqlzBQLd9BmLk3onVJBos41Bjj6XP4ynqN3AwLyBOodfKQhdUSSj\n" +
-                "/kmpncyLNiRtgPza9MEjJlVULh8apTIpgF14es+KgfzmQyW37d7TsSzH233SwaK/\n" +
-                "Q6/SBt5PUxKbgw59V+Ijn32YjQKBgQDE3DnPxQbtKGegl/Yeq5B1s1sjLYwH9s/c\n" +
-                "OBl/wKD1gNPaoA5/e1XUK+yYrNiGzYnj14/jXbh26dnB6f80wnNpGEghxWRD50ao\n" +
-                "jAZRJzCq6AiV9PzMS8z2v0XhY/W56xKpyaLqnchWnRA2Hp7yuTG0ITbQyRl5zCjB\n" +
-                "If3gvE66iQKBgQDGEIsKZYOuNTMcbnUy2mieJ6uXmqclzFlGV24n768zUR4gTzwc\n" +
-                "k5GHHz7jqde2l2IAVCYFAouy1a4KB2efXEbY9kZXmiBHr+V43wDTjxCBO5391gKm\n" +
-                "fgd6wPnKONT2F8S+5BeWnkjYkzsKJ6MJqMk/KaR2Ju9Efgx6VoV180Zl0QKBgAFG\n" +
-                "0FUpmO7myS1Abwcp46jvvdKPlA3lKtnpvziV3jVZXYZYbV+kRB05H7KpxEmzgYZp\n" +
-                "unQmAnE6+P+J7e7AqBDxaF5XslvCXzHunofeMjGZiZy3VwBYKX8cJG7ewBQxkxBo\n" +
-                "z1aoKUlugVFoh21ZiBn78SgPdcvVaBpAhy3y6qvJAoGAZxu1R1k4UeehPSg3Ofct\n" +
-                "s57kHjbHGm0q5qTsrfdm4U7D0B/zeunJBDexArlg2ZN7Q0/YdJaAAjAnXuOgPwGh\n" +
-                "t73lBOQSIUWARAnRdX9CAVbd+eESZSZCegwyr+Yvfe+6fRoOvKUDg0iPKiE30fHc\n" +
-                "FjYWdUrMZ93hBPGPmQBkmTE=";
+        String publicKey = "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqYpY5aUxXRLySClHp8/R\n"
+            + "vzdqq6Qj6oGLoX385WGfEOluEvrHn0aeLJsGHGjPBP6xNOMuHWvARmduRml+qU/r\n"
+            + "jLYA4eSLXxMv4wy5rbX8+BJ1AB4PqG01eaQVccWXGdGy4mlbG0fC71+1JVzzj2i3\n"
+            + "X8Pu3/yVYrw8mZMRsSZyj7cPAvVTFnwnnhba6RTTVYnvNODn3cSkuJ8OKCV/RrOk\n"
+            + "ru/QoG6h7drJ0KA6O6W1XumxHt1343M4xEl85rBtfUflBSC4gNTP7S/gp6obJNig\n"
+            + "7/ELah9AsPRzNaIxs2OfQxADlS4g3v3HyrxQP2jtsp7txTDMme716bGjJo+dogMV\n" + "dQIDAQAB";
+        String privateKey = "MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCpiljlpTFdEvJI\n"
+            + "KUenz9G/N2qrpCPqgYuhffzlYZ8Q6W4S+sefRp4smwYcaM8E/rE04y4da8BGZ25G\n"
+            + "aX6pT+uMtgDh5ItfEy/jDLmttfz4EnUAHg+obTV5pBVxxZcZ0bLiaVsbR8LvX7Ul\n"
+            + "XPOPaLdfw+7f/JVivDyZkxGxJnKPtw8C9VMWfCeeFtrpFNNVie804OfdxKS4nw4o\n"
+            + "JX9Gs6Su79CgbqHt2snQoDo7pbVe6bEe3XfjczjESXzmsG19R+UFILiA1M/tL+Cn\n"
+            + "qhsk2KDv8QtqH0Cw9HM1ojGzY59DEAOVLiDe/cfKvFA/aO2ynu3FMMyZ7vXpsaMm\n"
+            + "j52iAxV1AgMBAAECggEAITNoiUA6VIG7VIpQ7/nwl0Og7g/swKWx1GQ5vCnL3qH3\n"
+            + "3luh7/0CSLXrEnEr6Ux/I15Bz50kQCVNIRjTpxBxjlKuBY6eBHZbcFkzm2MCMQpc\n"
+            + "QzOf2VnZmQKa+Ha7SmEYaOI85zC8aegSL0juoWzeTDCwfMiX8IfwThrQ4iInWSEs\n"
+            + "Y1B6BQchJX2F/ke+MSbb1qQc0y7Od9S6eIiHPHDPmh6JvHenZlBXwfYVmMOIJ8wf\n"
+            + "69JJNvbPIvKdE1UqY2nEGZrAPtBTQbCP5WeJSK1z6JRX5lSmNfuhoAdHTR4NteUs\n"
+            + "W57AhnhLwD4z19x1AvgebFPZCZ+6IEZLpM2WdHuQwQKBgQDceQ53R7Nrb+0nVMuj\n"
+            + "DYdwD6BEwyNlSqlzBQLd9BmLk3onVJBos41Bjj6XP4ynqN3AwLyBOodfKQhdUSSj\n"
+            + "/kmpncyLNiRtgPza9MEjJlVULh8apTIpgF14es+KgfzmQyW37d7TsSzH233SwaK/\n"
+            + "Q6/SBt5PUxKbgw59V+Ijn32YjQKBgQDE3DnPxQbtKGegl/Yeq5B1s1sjLYwH9s/c\n"
+            + "OBl/wKD1gNPaoA5/e1XUK+yYrNiGzYnj14/jXbh26dnB6f80wnNpGEghxWRD50ao\n"
+            + "jAZRJzCq6AiV9PzMS8z2v0XhY/W56xKpyaLqnchWnRA2Hp7yuTG0ITbQyRl5zCjB\n"
+            + "If3gvE66iQKBgQDGEIsKZYOuNTMcbnUy2mieJ6uXmqclzFlGV24n768zUR4gTzwc\n"
+            + "k5GHHz7jqde2l2IAVCYFAouy1a4KB2efXEbY9kZXmiBHr+V43wDTjxCBO5391gKm\n"
+            + "fgd6wPnKONT2F8S+5BeWnkjYkzsKJ6MJqMk/KaR2Ju9Efgx6VoV180Zl0QKBgAFG\n"
+            + "0FUpmO7myS1Abwcp46jvvdKPlA3lKtnpvziV3jVZXYZYbV+kRB05H7KpxEmzgYZp\n"
+            + "unQmAnE6+P+J7e7AqBDxaF5XslvCXzHunofeMjGZiZy3VwBYKX8cJG7ewBQxkxBo\n"
+            + "z1aoKUlugVFoh21ZiBn78SgPdcvVaBpAhy3y6qvJAoGAZxu1R1k4UeehPSg3Ofct\n"
+            + "s57kHjbHGm0q5qTsrfdm4U7D0B/zeunJBDexArlg2ZN7Q0/YdJaAAjAnXuOgPwGh\n"
+            + "t73lBOQSIUWARAnRdX9CAVbd+eESZSZCegwyr+Yvfe+6fRoOvKUDg0iPKiE30fHc\n" + "FjYWdUrMZ93hBPGPmQBkmTE=";
         RSA rsa = SecureUtil.rsa(privateKey, publicKey);
 
         String data = "test";
         String encrypted = rsa.encryptBase64(data, KeyType.PublicKey);
-        String decrypted = rsa.decryptStr("MVxE7K7qwMBScQEZpvwrZvgVBHGmUVecHAgzsWLXx91jCO2rORRjy5Ntr5kFv02i67VQZM5XmCHdKO8yR2qwroP0UdVZ3g+GTu24tAXXdZLrBvQBaUzChP0dTxG2gb7PLSz+wuvE+UJvlkiDNpHUJJh7DumE9jds/QbWWedfbaejHC8JJTlQonMt7NExD59j80yf4f//ewomd8V2Vkv+KOwZX0/ZFSXy3lCODh9u4DPNiUm0hk1awFPR017kZICqNlx31OLp7raSanQTAYdgNBJ4a0nCe/1K49UkliuGkVPs6Dp6s+YnRIZ/L/kfAoKho805L5dr2vRBRmk6G+QXLA==", KeyType.PrivateKey);
+        String decrypted = rsa.decryptStr(
+            "MVxE7K7qwMBScQEZpvwrZvgVBHGmUVecHAgzsWLXx91jCO2rORRjy5Ntr5kFv02i67VQZM5XmCHdKO8yR2qwroP0UdVZ3g+GTu24tAXXdZLrBvQBaUzChP0dTxG2gb7PLSz+wuvE+UJvlkiDNpHUJJh7DumE9jds/QbWWedfbaejHC8JJTlQonMt7NExD59j80yf4f//ewomd8V2Vkv+KOwZX0/ZFSXy3lCODh9u4DPNiUm0hk1awFPR017kZICqNlx31OLp7raSanQTAYdgNBJ4a0nCe/1K49UkliuGkVPs6Dp6s+YnRIZ/L/kfAoKho805L5dr2vRBRmk6G+QXLA==",
+            KeyType.PrivateKey);
 
         System.out.println("encryptBase64: " + encrypted);
         System.out.println("Decrypted: " + decrypted);
@@ -375,9 +375,18 @@ public class MyTest {
         String str4 = StrUtil.fillBefore("1000", '0', 3);
         log.info("str4:{}", str4);
     }
+
     @Test
     public void test30() {
-        int str1 = StrUtil.lastIndexOf("820_ChtlxmhszYyASvU-AAOSZipyOPI713.jpg", ".","820_ChtlxmhszYyASvU-AAOSZipyOPI713.jpg".length(),true);
+        int str1 = StrUtil.lastIndexOf("820_ChtlxmhszYyASvU-AAOSZipyOPI713.jpg", ".",
+            "820_ChtlxmhszYyASvU-AAOSZipyOPI713.jpg".length(), true);
         log.info("str1:{}", str1);
+    }
+
+    @Test
+    public void test31() {
+        final String encrypt =
+            SmUtil.sm4("hljlt!*$@$*!2026".getBytes(StandardCharsets.UTF_8)).encryptHex("2054032728888238082");
+        log.info("{}", encrypt);
     }
 }
