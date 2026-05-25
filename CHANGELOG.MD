@@ -16,6 +16,7 @@
 ### ⚡ 性能优化
 
 - ChinkOkHttpV2Utils类优化get参数编码
+- ChinkFastJson2Utils优化自定义属性
 
 ### 🐛 Bug 修复
 

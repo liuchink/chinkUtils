@@ -1,5 +1,6 @@
 package com.liuchink.chinkutils.json;
 
+import cn.hutool.core.util.ArrayUtil;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONWriter;
 import com.alibaba.fastjson2.filter.Filter;
@@ -17,6 +18,11 @@ public class ChinkFastJson2Utils {
 
     private ChinkFastJson2Utils() {}
 
+    private static final JSONWriter.Feature[] DEFAULT_FEATURES =
+        {JSONWriter.Feature.WriteNullBooleanAsFalse, JSONWriter.Feature.WriteNullStringAsEmpty,
+            JSONWriter.Feature.WriteNullListAsEmpty, JSONWriter.Feature.WriteMapNullValue,
+            JSONWriter.Feature.WriteLongAsString, JSONWriter.Feature.WriteNullNumberAsZero};
+
     /**
      * json转字符串
      *
@@ -26,7 +32,7 @@ public class ChinkFastJson2Utils {
      * @since 2020/10/27 16:08
      */
     public static String toJsonString(Object obj, JSONWriter.Feature... features) {
-        return JSON.toJSONString(obj, features);
+        return JSON.toJSONString(obj, ArrayUtil.addAll(DEFAULT_FEATURES, features));
     }
 
     /**
@@ -38,10 +44,7 @@ public class ChinkFastJson2Utils {
      * @since 2020/10/27 16:08
      */
     public static String toJsonString(Object obj) {
-        return JSON.toJSONString(obj, JSONWriter.Feature.WriteNullBooleanAsFalse,
-            JSONWriter.Feature.WriteNullStringAsEmpty, JSONWriter.Feature.WriteNullListAsEmpty,
-            JSONWriter.Feature.WriteMapNullValue, JSONWriter.Feature.WriteLongAsString,
-            JSONWriter.Feature.WriteNullNumberAsZero);
+        return JSON.toJSONString(obj, DEFAULT_FEATURES);
     }
 
     /**
@@ -67,7 +70,7 @@ public class ChinkFastJson2Utils {
      * @since 2020/10/27 16:08
      */
     public static String toJsonStringByFilter(Object obj, Filter filter, JSONWriter.Feature... features) {
-        return JSON.toJSONString(obj, filter, features);
+        return JSON.toJSONString(obj, filter, ArrayUtil.addAll(DEFAULT_FEATURES, features));
     }
 
     /**
@@ -80,10 +83,7 @@ public class ChinkFastJson2Utils {
      * @since 2020/10/27 16:08
      */
     public static String toJsonStringByFilter(Object obj, Filter filter) {
-        return JSON.toJSONString(obj, filter, JSONWriter.Feature.WriteNullBooleanAsFalse,
-            JSONWriter.Feature.WriteNullStringAsEmpty, JSONWriter.Feature.WriteNullListAsEmpty,
-            JSONWriter.Feature.WriteMapNullValue, JSONWriter.Feature.WriteLongAsString,
-            JSONWriter.Feature.WriteNullNumberAsZero);
+        return JSON.toJSONString(obj, filter, DEFAULT_FEATURES);
     }
 
     /**
