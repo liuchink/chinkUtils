@@ -3,6 +3,7 @@ package com.liuchink.chinkutils.all;
 import cn.hutool.core.codec.Base64;
 import cn.hutool.core.img.ImgUtil;
 import cn.hutool.core.thread.ThreadUtil;
+import cn.hutool.core.util.HexUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.RandomUtil;
 import cn.hutool.core.util.StrUtil;
@@ -10,6 +11,7 @@ import cn.hutool.crypto.SecureUtil;
 import cn.hutool.crypto.SmUtil;
 import cn.hutool.crypto.asymmetric.KeyType;
 import cn.hutool.crypto.asymmetric.RSA;
+import cn.hutool.crypto.symmetric.AES;
 import cn.hutool.crypto.symmetric.SymmetricAlgorithm;
 import cn.hutool.crypto.symmetric.SymmetricCrypto;
 import com.alibaba.fastjson2.JSON;
@@ -388,5 +390,25 @@ public class MyTest {
         final String encrypt =
             SmUtil.sm4("hljlt!*$@$*!2026".getBytes(StandardCharsets.UTF_8)).encryptHex("2054032728888238082");
         log.info("{}", encrypt);
+    }
+
+    @Test
+    public void test32() {
+        final RSA rsa = SecureUtil.rsa();
+        final String publicKeyBase64 = "-----BEGIN PUBLIC KEY-----\n"
+            + rsa.getPublicKeyBase64().replaceAll("(.{64})", "$1\n") + "\n-----END PUBLIC KEY-----";
+        final String privateKeyBase64 = "-----BEGIN PRIVATE KEY-----\n"
+            + rsa.getPrivateKeyBase64().replaceAll("(.{64})", "$1\n") + "\n-----END PRIVATE KEY-----";
+        log.info("{}", publicKeyBase64);
+        log.info("{}", privateKeyBase64);
+    }
+    @Test
+    public void test33() {
+        byte[] aesKey = SecureUtil.generateKey("AES", 128).getEncoded();
+        AES aes = SecureUtil.aes(aesKey);
+        String keyBase64 = Base64.encode(aesKey);
+        String keyHex = HexUtil.encodeHexStr(aesKey);
+        log.info("{}", keyBase64);
+        log.info("{}", keyHex);
     }
 }

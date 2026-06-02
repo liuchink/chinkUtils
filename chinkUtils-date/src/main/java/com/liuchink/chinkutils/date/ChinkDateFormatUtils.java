@@ -77,6 +77,18 @@ public class ChinkDateFormatUtils {
      * @author liugang
      * @since 2020/12/11 9:56
      */
+    public static DateTime toDateTime(Long date) {
+        return new DateTime(date);
+    }
+
+    /**
+     * 将给定的日期类型转换成字符串类型
+     *
+     * @param date date
+     * @return java.lang.String 转换后的日期
+     * @author liugang
+     * @since 2020/12/11 9:56
+     */
     public static DateTime toDateTime(String date, String dateFormat) {
         return DateTime.parse(date, DateTimeFormat.forPattern(dateFormat));
     }

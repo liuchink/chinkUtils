@@ -53,4 +53,11 @@ public class ChinkDateFormatUtilsTest {
             ChinkDateFormatUtils.toLocalDateTime(str, ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS).format(
                 java.time.format.DateTimeFormatter.ofPattern(ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS)));
     }
+
+    @Test
+    public void test7() {
+        long str = System.currentTimeMillis();
+        // String str = "2026-01-15T13:45:30";
+        System.out.println(ChinkDateFormatUtils.toDateTime(str).toString(ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS));
+    }
 }
