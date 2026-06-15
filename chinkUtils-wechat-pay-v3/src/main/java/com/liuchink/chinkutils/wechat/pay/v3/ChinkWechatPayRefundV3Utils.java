@@ -8,8 +8,9 @@ import com.wechat.pay.java.service.refund.RefundService;
 import com.wechat.pay.java.service.refund.model.CreateRequest;
 import com.wechat.pay.java.service.refund.model.QueryByOutRefundNoRequest;
 import com.wechat.pay.java.service.refund.model.Refund;
-
 import lombok.extern.slf4j.Slf4j;
+
+import java.util.function.Supplier;
 
 /**
  * @author liugang
@@ -19,60 +20,57 @@ import lombok.extern.slf4j.Slf4j;
 public class ChinkWechatPayRefundV3Utils {
 
     /**
-     *
      * 退款申请
      *
-     * @param config config
-     * @param createRequest createRequest
-     *
-     * @return com.liuchink.chinkutils.wechat.pay.v3.bean.WechatV3Resp<com.wechat.pay.java.service.refund.model.Refund>
+     * @param config 微信支付配置
+     * @param createRequest 退款创建请求参数
+     * @return 统一响应体
      * @author liugang
      * @since 2025/1/13 17:19
      */
-    public WechatPayV3Resp<Refund> refundCreate(Config config, CreateRequest createRequest) {
-        WechatPayV3Resp<Refund> resp = new WechatPayV3Resp<>();
+    public static WechatPayV3Resp<Refund> refundCreate(Config config, CreateRequest createRequest) {
         RefundService refundService = new RefundService.Builder().config(config).build();
-        try {
-            log.debug("wechat-refundCreate-req:{}", ChinkFastJson2Utils.toJsonString(createRequest));
-            final Refund refund = refundService.create(createRequest);
-            resp.setResult(refund);
-            log.debug("wechat-refundCreate-resp:{}", ChinkFastJson2Utils.toJsonString(refund));
-        } catch (ServiceException exception) {
-            log.debug("wechat-refundCreate-resp:{}", exception.getMessage());
-            resp.setErrorCode(exception.getErrorCode());
-            resp.setErrorMessage(exception.getErrorMessage());
-            resp.setHttpStatusCode(exception.getHttpStatusCode());
-            resp.setResponseBody(exception.getResponseBody());
-        }
-        return resp;
+        return executeTemplate(createRequest, "refundCreate", () -> refundService.create(createRequest));
     }
 
     /**
-     *
      * 退款查询
      *
-     * @param config config
-     * @param queryByOutRefundNoRequest createRequest
-     *
-     * @return com.liuchink.chinkutils.wechat.pay.v3.bean.WechatV3Resp<com.wechat.pay.java.service.refund.model.Refund>
+     * @param config 微信支付配置
+     * @param queryByOutRefundNoRequest 外部退款单号查询请求参数
+     * @return 统一响应体
      * @author liugang
      * @since 2025/1/13 17:19
      */
-    public WechatPayV3Resp<Refund> queryByOutRefundNo(Config config,
+    public static WechatPayV3Resp<Refund> queryByOutRefundNo(Config config,
         QueryByOutRefundNoRequest queryByOutRefundNoRequest) {
-        WechatPayV3Resp<Refund> resp = new WechatPayV3Resp<>();
         RefundService refundService = new RefundService.Builder().config(config).build();
+        return executeTemplate(queryByOutRefundNoRequest, "queryByOutRefundNo",
+            () -> refundService.queryByOutRefundNo(queryByOutRefundNoRequest));
+    }
+
+    /**
+     * 通用执行模板方法 统一处理日志打印、业务执行、异常捕获和响应封装
+     *
+     * @param request 请求参数对象
+     * @param logPrefix 日志前缀标识
+     * @param bizFunc 业务执行函数
+     * @param <T> 响应数据类型
+     * @return 统一封装的响应体
+     */
+    private static <T> WechatPayV3Resp<T> executeTemplate(Object request, String logPrefix, Supplier<T> bizFunc) {
+        WechatPayV3Resp<T> resp = new WechatPayV3Resp<>();
         try {
-            log.debug("wechat-queryByOutRefundNo-req:{}", ChinkFastJson2Utils.toJsonString(queryByOutRefundNoRequest));
-            final Refund refund = refundService.queryByOutRefundNo(queryByOutRefundNoRequest);
-            resp.setResult(refund);
-            log.debug("wechat-queryByOutRefundNo-resp:{}", ChinkFastJson2Utils.toJsonString(refund));
-        } catch (ServiceException exception) {
-            log.debug("wechat-queryByOutRefundNo-resp:{}", exception.getMessage());
-            resp.setErrorCode(exception.getErrorCode());
-            resp.setErrorMessage(exception.getErrorMessage());
-            resp.setHttpStatusCode(exception.getHttpStatusCode());
-            resp.setResponseBody(exception.getResponseBody());
+            log.debug("wechat-{}-req:{}", logPrefix, ChinkFastJson2Utils.toJsonString(request));
+            T result = bizFunc.get();
+            resp.setResult(result);
+            log.debug("wechat-{}-resp:{}", logPrefix, ChinkFastJson2Utils.toJsonString(result));
+        } catch (ServiceException e) {
+            log.debug("wechat-{}-resp error:{}", logPrefix, e.getMessage());
+            resp.setErrorCode(e.getErrorCode());
+            resp.setErrorMessage(e.getErrorMessage());
+            resp.setHttpStatusCode(e.getHttpStatusCode());
+            resp.setResponseBody(e.getResponseBody());
         }
         return resp;
     }
