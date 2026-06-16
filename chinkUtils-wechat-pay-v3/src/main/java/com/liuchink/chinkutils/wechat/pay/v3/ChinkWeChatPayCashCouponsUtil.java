@@ -16,6 +16,10 @@ import java.util.function.Supplier;
  */
 @Slf4j
 public class ChinkWeChatPayCashCouponsUtil {
+    private ChinkWeChatPayCashCouponsUtil() {
+
+    }
+
     /**
      *
      * 查询代金券消息通知地址
@@ -71,7 +75,7 @@ public class ChinkWeChatPayCashCouponsUtil {
 
     /**
      *
-     * 创建代金券批次
+     * 发放指定批次的代金券
      *
      * @param config config
      * @param sendCouponRequest setCallbackRequest
