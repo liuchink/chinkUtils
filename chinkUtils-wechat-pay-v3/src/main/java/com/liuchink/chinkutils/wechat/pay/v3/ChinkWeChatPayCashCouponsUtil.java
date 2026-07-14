@@ -117,7 +117,7 @@ public class ChinkWeChatPayCashCouponsUtil {
     public static WechatPayV3Resp<CreateCouponStockResponse> createCouponStock(Config config,
         CreateCouponStockRequest createCouponStockRequest) {
         CashCouponsService cashCouponsService = new CashCouponsService.Builder().config(config).build();
-        return executeTemplate(cashCouponsService, "createCouponStock",
+        return executeTemplate(createCouponStockRequest, "createCouponStock",
             () -> cashCouponsService.createCouponStock(createCouponStockRequest));
     }
 
@@ -133,7 +133,7 @@ public class ChinkWeChatPayCashCouponsUtil {
     public static WechatPayV3Resp<AvailableMerchantCollection> listAvailableMerchants(Config config,
         ListAvailableMerchantsRequest listAvailableMerchantsRequest) {
         CashCouponsService cashCouponsService = new CashCouponsService.Builder().config(config).build();
-        return executeTemplate(cashCouponsService, "listAvailableMerchants",
+        return executeTemplate(listAvailableMerchantsRequest, "listAvailableMerchants",
             () -> cashCouponsService.listAvailableMerchants(listAvailableMerchantsRequest));
     }
 
@@ -149,7 +149,7 @@ public class ChinkWeChatPayCashCouponsUtil {
     public static WechatPayV3Resp<AvailableSingleitemCollection> listAvailableSingleitems(Config config,
         ListAvailableSingleitemsRequest listAvailableSingleitemsRequest) {
         CashCouponsService cashCouponsService = new CashCouponsService.Builder().config(config).build();
-        return executeTemplate(cashCouponsService, "listAvailableSingleitems",
+        return executeTemplate(listAvailableSingleitemsRequest, "listAvailableSingleitems",
             () -> cashCouponsService.listAvailableSingleitems(listAvailableSingleitemsRequest));
     }
 
@@ -164,8 +164,7 @@ public class ChinkWeChatPayCashCouponsUtil {
      */
     public static WechatPayV3Resp<StockCollection> listStocks(Config config, ListStocksRequest listStocksRequest) {
         CashCouponsService cashCouponsService = new CashCouponsService.Builder().config(config).build();
-        return executeTemplate(cashCouponsService, "listStocks",
-            () -> cashCouponsService.listStocks(listStocksRequest));
+        return executeTemplate(listStocksRequest, "listStocks", () -> cashCouponsService.listStocks(listStocksRequest));
     }
 
     /**
@@ -179,8 +178,7 @@ public class ChinkWeChatPayCashCouponsUtil {
      */
     public static WechatPayV3Resp<PauseStockResponse> pauseStock(Config config, PauseStockRequest pauseStockRequest) {
         CashCouponsService cashCouponsService = new CashCouponsService.Builder().config(config).build();
-        return executeTemplate(cashCouponsService, "pauseStock",
-            () -> cashCouponsService.pauseStock(pauseStockRequest));
+        return executeTemplate(pauseStockRequest, "pauseStock", () -> cashCouponsService.pauseStock(pauseStockRequest));
     }
 
     /**
@@ -194,8 +192,7 @@ public class ChinkWeChatPayCashCouponsUtil {
      */
     public static WechatPayV3Resp<Stock> queryStock(Config config, QueryStockRequest queryStockRequest) {
         CashCouponsService cashCouponsService = new CashCouponsService.Builder().config(config).build();
-        return executeTemplate(cashCouponsService, "queryStock",
-            () -> cashCouponsService.queryStock(queryStockRequest));
+        return executeTemplate(queryStockRequest, "queryStock", () -> cashCouponsService.queryStock(queryStockRequest));
     }
 
     /**
@@ -209,8 +206,7 @@ public class ChinkWeChatPayCashCouponsUtil {
      */
     public static WechatPayV3Resp<RefundFlowResponse> refundFlow(Config config, RefundFlowRequest refundFlowRequest) {
         CashCouponsService cashCouponsService = new CashCouponsService.Builder().config(config).build();
-        return executeTemplate(cashCouponsService, "refundFlow",
-            () -> cashCouponsService.refundFlow(refundFlowRequest));
+        return executeTemplate(refundFlowRequest, "refundFlow", () -> cashCouponsService.refundFlow(refundFlowRequest));
     }
 
     /**
@@ -225,7 +221,7 @@ public class ChinkWeChatPayCashCouponsUtil {
     public static WechatPayV3Resp<RestartStockResponse> restartStock(Config config,
         RestartStockRequest restartStockRequest) {
         CashCouponsService cashCouponsService = new CashCouponsService.Builder().config(config).build();
-        return executeTemplate(cashCouponsService, "restartStock",
+        return executeTemplate(restartStockRequest, "restartStock",
             () -> cashCouponsService.restartStock(restartStockRequest));
     }
 
@@ -240,8 +236,7 @@ public class ChinkWeChatPayCashCouponsUtil {
      */
     public static WechatPayV3Resp<StartStockResponse> startStock(Config config, StartStockRequest startStockRequest) {
         CashCouponsService cashCouponsService = new CashCouponsService.Builder().config(config).build();
-        return executeTemplate(cashCouponsService, "startStock",
-            () -> cashCouponsService.startStock(startStockRequest));
+        return executeTemplate(startStockRequest, "startStock", () -> cashCouponsService.startStock(startStockRequest));
     }
 
     /**
@@ -255,7 +250,7 @@ public class ChinkWeChatPayCashCouponsUtil {
      */
     public static WechatPayV3Resp<StopStockResponse> stopStock(Config config, StopStockRequest stopStockRequest) {
         CashCouponsService cashCouponsService = new CashCouponsService.Builder().config(config).build();
-        return executeTemplate(cashCouponsService, "stopStock", () -> cashCouponsService.stopStock(stopStockRequest));
+        return executeTemplate(stopStockRequest, "stopStock", () -> cashCouponsService.stopStock(stopStockRequest));
     }
 
     /**
@@ -269,7 +264,7 @@ public class ChinkWeChatPayCashCouponsUtil {
      */
     public static WechatPayV3Resp<UseFlowResponse> useFlow(Config config, UseFlowRequest useFlowRequest) {
         CashCouponsService cashCouponsService = new CashCouponsService.Builder().config(config).build();
-        return executeTemplate(cashCouponsService, "useFlow", () -> cashCouponsService.useFlow(useFlowRequest));
+        return executeTemplate(useFlowRequest, "useFlow", () -> cashCouponsService.useFlow(useFlowRequest));
     }
 
     private static <T> WechatPayV3Resp<T> executeTemplate(Object request, String logPrefix, Supplier<T> bizFunc) {
