@@ -3,10 +3,12 @@ package com.liuchink.chinkutils.all;
 import cn.hutool.core.codec.Base64;
 import cn.hutool.core.img.ImgUtil;
 import cn.hutool.core.thread.ThreadUtil;
-import cn.hutool.core.util.HexUtil;
+import cn.hutool.core.util.CharsetUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.RandomUtil;
 import cn.hutool.core.util.StrUtil;
+import cn.hutool.crypto.Mode;
+import cn.hutool.crypto.Padding;
 import cn.hutool.crypto.SecureUtil;
 import cn.hutool.crypto.SmUtil;
 import cn.hutool.crypto.asymmetric.KeyType;
@@ -402,13 +404,23 @@ public class MyTest {
         log.info("{}", publicKeyBase64);
         log.info("{}", privateKeyBase64);
     }
+
     @Test
     public void test33() {
-        byte[] aesKey = SecureUtil.generateKey("AES", 128).getEncoded();
-        AES aes = SecureUtil.aes(aesKey);
-        String keyBase64 = Base64.encode(aesKey);
-        String keyHex = HexUtil.encodeHexStr(aesKey);
-        log.info("{}", keyBase64);
-        log.info("{}", keyHex);
+        // 自定义16位密钥（AES128）、16位向量
+        String keyStr = "1234567890123456";
+        String ivStr = "6543210987654321";
+
+        // 创建AES，指定密钥和IV
+        AES aes = new AES(Mode.CBC, Padding.PKCS5Padding, keyStr.getBytes(CharsetUtil.CHARSET_UTF_8),
+            ivStr.getBytes(CharsetUtil.CHARSET_UTF_8));
+
+        String text = "hutool aes cbc 加密测试";
+        // 加密
+        String encrypt = aes.encryptBase64(text);
+        System.out.println("加密：" + encrypt);
+        // 解密
+        String origin = aes.decryptStr(encrypt);
+        System.out.println("解密：" + origin);
     }
 }

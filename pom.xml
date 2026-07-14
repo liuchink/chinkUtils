@@ -17,7 +17,6 @@
         <module>chinkUtils-date</module>
         <module>chinkUtils-json</module>
         <module>chinkUtils-map</module>
-        <module>chinkUtils-mobile</module>
         <module>chinkUtils-random</module>
         <module>chinkUtils-string</module>
         <module>chinkUtils-wechat</module>
