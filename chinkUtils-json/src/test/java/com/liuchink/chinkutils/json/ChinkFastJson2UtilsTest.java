@@ -1,13 +1,12 @@
 package com.liuchink.chinkutils.json;
 
+import lombok.Data;
+import lombok.extern.slf4j.Slf4j;
+import org.junit.Test;
+
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
-
-import org.junit.Test;
-
-import lombok.Data;
-import lombok.extern.slf4j.Slf4j;
 
 /**
  * @author liugang
@@ -31,7 +30,7 @@ public class ChinkFastJson2UtilsTest {
     class My {
         private String a;
         private Integer b;
-        private Date c;
+        private Date c = new Date();
         private Boolean d;
         private Map<String, String> e;
         private List<String> f;

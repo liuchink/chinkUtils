@@ -23,6 +23,7 @@
 
 ### 🐛 Bug 修复
 
+- ChinkFastJson2Utils优化日期序列化格式问题
 - ChinkOkHttpV2Utils类极端情况下资源不释放问题
 - ChinkFastJson2Utils优化Long类型丢失精度问题
 - ChinkOkHttpV2Utils类get请求丢失传参问题
