@@ -51,7 +51,7 @@ public class ChinkWeChatPayCashCouponsUtil {
     public static WechatPayV3Resp<SetCallbackResponse> setCallback(Config config,
         SetCallbackRequest setCallbackRequest) {
         CashCouponsService cashCouponsService = new CashCouponsService.Builder().config(config).build();
-        return executeTemplate(setCallbackRequest, "queryCallback",
+        return executeTemplate(setCallbackRequest, "setCallback",
             () -> cashCouponsService.setCallback(setCallbackRequest));
     }
 
