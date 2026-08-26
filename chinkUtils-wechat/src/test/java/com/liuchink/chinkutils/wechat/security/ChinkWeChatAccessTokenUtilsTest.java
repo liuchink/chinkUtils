@@ -1,14 +1,12 @@
 package com.liuchink.chinkutils.wechat.security;
 
+import com.liuchink.chinkutils.wechat.security.bean.WeChatAccessTokenResp;
+import lombok.extern.slf4j.Slf4j;
+import org.junit.Test;
+
 import java.io.IOException;
 import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
-
-import org.junit.Test;
-
-import com.liuchink.chinkutils.wechat.security.bean.WeChatAccessTokenResp;
-
-import lombok.extern.slf4j.Slf4j;
 
 /**
  * @author 刘钢
@@ -17,7 +15,7 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class ChinkWeChatAccessTokenUtilsTest {
     public static final String accessToken =
-        "87_3gPP3N0-8YytlZj0UBpKDFgnZ1l2PkbobDdPspXkNOD3RpIxPTk0oGVmgV9aEsrAeCCpYLR1xcp6ihiofO0sSmjUi3mo42UHKGpiyPVvKLZiq238fRytcDfw5bwSSNbAFADDY";
+        "107_fMc8FVBnwn_ls8d3RA9Wk3uRmEY2YYaEKG5Kxmz9zjqIiq2DMPNyuur5fFUZBfiUwwDh6NhGIZLVYgkM9ADc-zHVELOmNncquNtuQdUKgzIM3eqfkPgDOAyGVjcZZMhAIAJJW";
 
     @Test
     public void createAccessToken() throws IOException, NoSuchAlgorithmException, KeyManagementException,

@@ -12,7 +12,7 @@ import lombok.Data;
  * @since 2018/1/3 10:48
  */
 @Data
-public class WeChatMenuMatchrule  {
+public class WeChatCreateMenuMatchrule  {
 	@JSONField(name = "tag_id")
 	private String tagId;
 	@JSONField(name = "sex")

@@ -17,10 +17,10 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class WeChatMenuResp extends WeChatCommonResp {
+public class WeChatCurrentSelfMenuResp extends WeChatCommonResp {
 
 	@JSONField(name = "is_menu_open")
 	private Integer isMenuOpen;
 	@JSONField(name = "selfmenu_info")
-	private WeChatMenuSelfMenuInfoResp weChatMenuSelfMenuInfoResp;
+	private WeChatCurrentSelfMenuSelfMenuInfoResp weChatCurrentSelfMenuSelfMenuInfoResp;
 }

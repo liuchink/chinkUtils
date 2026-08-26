@@ -6,11 +6,13 @@ import com.alibaba.fastjson2.annotation.JSONField;
 import lombok.Data;
 
 /**
+ * 二级菜单
+ *
  * @author liugang
- * @since 2021/11/29 14:04
+ * @since 2018/1/7 21:45
  */
 @Data
-public class WeChatMenuButtonResp {
+public class WeChatTestMenuSubButtonResp {
 	@JSONField(name = "type")
 	private String type;
 	@JSONField(name = "name")
@@ -19,8 +21,12 @@ public class WeChatMenuButtonResp {
 	private String url;
 	@JSONField(name = "key")
 	private String key;
-	@JSONField(name = "value")
-	private String value;
-	@JSONField(name = "sub_button")
-	private WeChatMenuSubButtonResp weChatMenuSubButtonResp;
+	@JSONField(name = "media_id")
+	private String mediaId;
+	@JSONField(name = "appid")
+	private String appId;
+	@JSONField(name = "pagepath")
+	private String pagePath;
+	@JSONField(name = "article_id")
+	private String articleId;
 }
