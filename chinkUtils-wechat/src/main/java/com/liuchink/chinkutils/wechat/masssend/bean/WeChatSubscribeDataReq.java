@@ -7,10 +7,10 @@ import lombok.Data;
 
 /**
  * @author liugang
- * @since 2018/12/4 13:56
+ * @since 2018/1/4 13:51
  */
 @Data
-public class WeChatMassWxCard  {
-	@JSONField(name = "card_id")
-	private String cardId;
+public class WeChatSubscribeDataReq {
+	@JSONField(name = "content")
+	private WeChatSubscribeDataContentReq weChatSubscribeDataContentReq;
 }

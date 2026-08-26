@@ -7,10 +7,10 @@ import lombok.Data;
 
 /**
  * @author liugang
- * @since 2018/1/4 13:51
+ * @since 2018/12/4 13:56
  */
 @Data
-public class WeChatMassText  {
-	@JSONField(name = "content")
-	private String content;
+public class WeChatMassMpNewsReq  {
+	@JSONField(name = "media_id")
+	private String mediaId;
 }

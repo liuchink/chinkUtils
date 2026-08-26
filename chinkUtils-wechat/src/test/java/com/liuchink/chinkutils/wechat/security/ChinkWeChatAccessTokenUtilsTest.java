@@ -15,7 +15,7 @@ import java.security.NoSuchAlgorithmException;
 @Slf4j
 public class ChinkWeChatAccessTokenUtilsTest {
     public static final String accessToken =
-        "107_fMc8FVBnwn_ls8d3RA9Wk3uRmEY2YYaEKG5Kxmz9zjqIiq2DMPNyuur5fFUZBfiUwwDh6NhGIZLVYgkM9ADc-zHVELOmNncquNtuQdUKgzIM3eqfkPgDOAyGVjcZZMhAIAJJW";
+        "107_AZTxgv8lUDb3Gms29ceksw6kBOpjj5M1OwIXu22fL8OeSU4ZMXU4g4sjht1yhtYznFmjBTAVgKQAQ8CxgBFyanUhTYa0VtccSLu44pjpnk4LRLWwPfF4wr-WSZIFCOfACANKW";
 
     @Test
     public void createAccessToken() throws IOException, NoSuchAlgorithmException, KeyManagementException,

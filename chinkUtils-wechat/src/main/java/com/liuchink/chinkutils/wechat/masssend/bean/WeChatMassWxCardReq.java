@@ -10,7 +10,7 @@ import lombok.Data;
  * @since 2018/12/4 13:56
  */
 @Data
-public class WeChatMassVoice  {
-	@JSONField(name = "media_id")
-	private String mediaId;
+public class WeChatMassWxCardReq {
+	@JSONField(name = "card_id")
+	private String cardId;
 }
