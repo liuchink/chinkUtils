@@ -83,8 +83,8 @@ public final class ChinkWeChatCustomerServiceUtils {
             conn.setConnectTimeout(30000);
             conn.setReadTimeout(30000);
 
-            // 设置 multipart/form-data 请求头
-            conn.setRequestProperty("Content-Type", "multipart/form-data; boundary=" + BOUNDARY);
+            // 设置 multipart/form-datacube 请求头
+            conn.setRequestProperty("Content-Type", "multipart/form-datacube; boundary=" + BOUNDARY);
             conn.setRequestProperty("Connection", "Keep-Alive");
 
             // 构建请求体
@@ -498,7 +498,7 @@ public final class ChinkWeChatCustomerServiceUtils {
         outputStream.writeBytes("--" + BOUNDARY + "\r\n");
         // 写入 Content-Disposition
         outputStream.writeBytes(
-            "Content-Disposition: form-data; name=\"" + fieldName + "\"; filename=\"" + fileName + "\"\r\n");
+            "Content-Disposition: form-datacube; name=\"" + fieldName + "\"; filename=\"" + fileName + "\"\r\n");
         // 写入 Content-Type（根据文件扩展名简单判断）
         String contentType = getContentType(fileName);
         outputStream.writeBytes("Content-Type: " + contentType + "\r\n");
