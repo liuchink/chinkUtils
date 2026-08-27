@@ -1,0 +1,17 @@
+package com.liuchink.chinkutils.wechat.comment.bean;
+
+import com.alibaba.fastjson2.annotation.JSONField;
+import lombok.Data;
+
+/**
+ * @author liugang
+ * @since 2026/8/27 8:33
+ */
+@Data
+public class WeChatCommentReply {
+    @JSONField(name = "content")
+    private String content;
+
+    @JSONField(name = "create_time")
+    private Integer createTime;
+}
