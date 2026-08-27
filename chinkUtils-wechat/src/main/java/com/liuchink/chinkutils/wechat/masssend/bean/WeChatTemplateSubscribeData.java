@@ -1,16 +1,14 @@
 package com.liuchink.chinkutils.wechat.masssend.bean;
 
-
 import com.alibaba.fastjson2.annotation.JSONField;
-
 import lombok.Data;
 
 /**
  * @author liugang
- * @since 2018/12/4 13:56
+ * @since 2026/8/27 8:33
  */
 @Data
-public class WeChatMassMpNewsReq  {
-	@JSONField(name = "media_id")
-	private String mediaId;
+public class WeChatTemplateSubscribeData {
+    @JSONField(name = "content")
+    private WeChatTemplateSubscribeContent content;
 }

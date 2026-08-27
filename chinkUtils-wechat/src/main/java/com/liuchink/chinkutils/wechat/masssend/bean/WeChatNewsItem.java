@@ -1,14 +1,14 @@
 package com.liuchink.chinkutils.wechat.masssend.bean;
 
-import com.alibaba.fastjson.annotation.JSONField;
+import com.alibaba.fastjson2.annotation.JSONField;
 import lombok.Data;
 
 /**
- * 图文消息文章
+ * @author liugang
+ * @since 2026/8/27 8:33
  */
 @Data
-public class WeChatNewsArticleResp {
-
+public class WeChatNewsItem {
     @JSONField(name = "title")
     private String title;
 
@@ -19,7 +19,7 @@ public class WeChatNewsArticleResp {
     private String author;
 
     @JSONField(name = "show_cover")
-    private Integer showCover;
+    private Integer showCover; // 0-不显示 1-显示
 
     @JSONField(name = "cover_url")
     private String coverUrl;
