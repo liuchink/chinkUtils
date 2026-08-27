@@ -17,8 +17,8 @@ import java.security.NoSuchAlgorithmException;
  * @since 2026/8/27 8:31
  */
 @Slf4j
-public class ChinkWeChatWorkUtils {
-    private ChinkWeChatWorkUtils() {}
+public class ChinkWeChatMiniWorkUtils {
+    private ChinkWeChatMiniWorkUtils() {}
 
     /**
      * 查询小程序的微信客服绑定情况
