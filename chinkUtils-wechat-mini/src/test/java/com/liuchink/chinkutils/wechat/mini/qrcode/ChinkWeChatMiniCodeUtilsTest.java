@@ -6,8 +6,6 @@ import java.security.NoSuchAlgorithmException;
 
 import org.junit.Test;
 
-import com.liuchink.chinkutils.wechat.mini.qrcode.bean.WeChatMiniGetUnlimitedQrCodeReq;
-import com.liuchink.chinkutils.wechat.mini.qrcode.bean.WeChatMiniGetUnlimitedQrCodeResp;
 import com.liuchink.chinkutils.wechat.mini.security.ChinkWeChatMiniAccessTokenUtilsTest;
 
 import lombok.extern.slf4j.Slf4j;
