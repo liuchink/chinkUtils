@@ -1,16 +1,14 @@
 package com.liuchink.chinkutils.wechat.fans.bean.tag;
 
-
 import com.alibaba.fastjson2.annotation.JSONField;
-
 import lombok.Data;
 
 /**
- * @author 刘钢
- * @since 2022/12/5 15:30
+ * @author liugang
+ * @since 2026/8/27 8:33
  */
 @Data
-public class WeChatDeleteTagId {
-	@JSONField(name = "id")
-	private String id;
+public class WeChatGetTagIdListReq {
+    @JSONField(name = "openid")
+    private String openId;
 }

@@ -1,25 +1,29 @@
 package com.liuchink.chinkutils.wechat.fans.bean.tag;
 
-
 import com.alibaba.fastjson2.annotation.JSONField;
 import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
-
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
 
 /**
- * @author 刘钢
- * @since 2022/12/5 15:30
+ * @author liugang
+ * @since 2026/8/27 8:33
  */
-@EqualsAndHashCode(callSuper = true)
 @Data
+@EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
 public class WeChatCreateTagResp extends WeChatCommonResp {
-	@JSONField(name = "tag")
-	private WeChatCreateTagIdResp tag;
 
-	public WeChatCreateTagResp() {
-		this.tag = new WeChatCreateTagIdResp();
-	}
+    @JSONField(name = "tag")
+    private WeChatCreateTagRespTag tag;
+
+    @Data
+    public static class WeChatCreateTagRespTag {
+        @JSONField(name = "id")
+        private Integer id;
+
+        @JSONField(name = "name")
+        private String name;
+    }
 }
