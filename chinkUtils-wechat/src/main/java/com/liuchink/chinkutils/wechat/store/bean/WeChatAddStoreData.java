@@ -1,0 +1,14 @@
+package com.liuchink.chinkutils.wechat.store.bean;
+
+import com.alibaba.fastjson2.annotation.JSONField;
+import lombok.Data;
+
+/**
+ * @author liugang
+ * @since 2026/8/27 8:33
+ */
+@Data
+public class WeChatAddStoreData {
+    @JSONField(name = "audit_id")
+    private Long auditId; // 审核id
+}
