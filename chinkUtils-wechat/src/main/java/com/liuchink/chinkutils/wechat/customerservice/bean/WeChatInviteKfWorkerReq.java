@@ -1,0 +1,17 @@
+package com.liuchink.chinkutils.wechat.customerservice.bean;
+
+import com.alibaba.fastjson2.annotation.JSONField;
+import lombok.Data;
+
+/**
+ * @author liugang
+ * @since 2026/8/27 8:33
+ */
+@Data
+public class WeChatInviteKfWorkerReq {
+    @JSONField(name = "kf_account")
+    private String kfAccount; // 完整客服账号，格式：账号前缀@公众号微信号
+
+    @JSONField(name = "invite_wx")
+    private String inviteWx; // 接收绑定邀请的客服微信号
+}
