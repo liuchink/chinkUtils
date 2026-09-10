@@ -69,10 +69,9 @@ public class ChinkWeChatMiniQrCodeUtils {
         String url = "https://api.weixin.qq.com/wxa/getwxacode?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGetWxaCodeReq);
 
-        HttpURLConnection conn = null;
+        URL urlObj = new URL(url);
+        HttpURLConnection conn = (HttpURLConnection)urlObj.openConnection();
         try {
-            URL urlObj = new URL(url);
-            conn = (HttpURLConnection)urlObj.openConnection();
             conn.setRequestMethod("POST");
             conn.setDoOutput(true);
             conn.setDoInput(true);
@@ -82,7 +81,7 @@ public class ChinkWeChatMiniQrCodeUtils {
             conn.setRequestProperty("Content-Type", "application/json; charset=UTF-8");
             conn.setRequestProperty("Accept", "application/json");
 
-            // 写入请求体
+            // 写入请求体（try-with-resources 自动关闭流，异常照旧外抛）
             try (OutputStream outputStream = conn.getOutputStream()) {
                 outputStream.write(postValue.getBytes(StandardCharsets.UTF_8));
                 outputStream.flush();
@@ -98,19 +97,20 @@ public class ChinkWeChatMiniQrCodeUtils {
 
             if (contentType != null && contentType.startsWith("image/")) {
                 // 成功：返回图片二进制内容
-                ByteArrayOutputStream baos = new ByteArrayOutputStream();
-                byte[] buffer = new byte[4096];
-                int bytesRead;
-                while ((bytesRead = inputStream.read(buffer)) != -1) {
-                    baos.write(buffer, 0, bytesRead);
+                try (InputStream is = inputStream; ByteArrayOutputStream baos = new ByteArrayOutputStream()) {
+                    byte[] buffer = new byte[4096];
+                    int bytesRead;
+                    while ((bytesRead = is.read(buffer)) != -1) {
+                        baos.write(buffer, 0, bytesRead);
+                    }
+                    resp.setBuffer(baos.toByteArray());
+                    resp.setErrcode(0);
                 }
-                resp.setBuffer(baos.toByteArray());
-                resp.setErrcode(0);
             } else {
                 // 失败：返回JSON错误信息
                 String responseBody;
-                try (BufferedReader reader =
-                    new BufferedReader(new InputStreamReader(inputStream, StandardCharsets.UTF_8))) {
+                try (InputStream is = inputStream;
+                    BufferedReader reader = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8))) {
                     StringBuilder sb = new StringBuilder();
                     String line;
                     while ((line = reader.readLine()) != null) {
@@ -126,11 +126,8 @@ public class ChinkWeChatMiniQrCodeUtils {
 
             log.debug("chinkUtils-miniprogram-getwxacode response code: {}", responseCode);
             return resp;
-
         } finally {
-            if (conn != null) {
-                conn.disconnect();
-            }
+            conn.disconnect();
         }
     }
 
@@ -202,10 +199,9 @@ public class ChinkWeChatMiniQrCodeUtils {
         String url = "https://api.weixin.qq.com/wxa/getwxacodeunlimit?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGetUnlimitedQRCodeReq);
 
-        HttpURLConnection conn = null;
+        URL urlObj = new URL(url);
+        HttpURLConnection conn = (HttpURLConnection)urlObj.openConnection();
         try {
-            URL urlObj = new URL(url);
-            conn = (HttpURLConnection)urlObj.openConnection();
             conn.setRequestMethod("POST");
             conn.setDoOutput(true);
             conn.setDoInput(true);
@@ -231,19 +227,20 @@ public class ChinkWeChatMiniQrCodeUtils {
 
             if (contentType != null && contentType.startsWith("image/")) {
                 // 成功：返回图片二进制内容
-                ByteArrayOutputStream baos = new ByteArrayOutputStream();
-                byte[] buffer = new byte[4096];
-                int bytesRead;
-                while ((bytesRead = inputStream.read(buffer)) != -1) {
-                    baos.write(buffer, 0, bytesRead);
+                try (InputStream is = inputStream; ByteArrayOutputStream baos = new ByteArrayOutputStream()) {
+                    byte[] buffer = new byte[4096];
+                    int bytesRead;
+                    while ((bytesRead = is.read(buffer)) != -1) {
+                        baos.write(buffer, 0, bytesRead);
+                    }
+                    resp.setBuffer(baos.toByteArray());
+                    resp.setErrcode(0);
                 }
-                resp.setBuffer(baos.toByteArray());
-                resp.setErrcode(0);
             } else {
                 // 失败：返回JSON错误信息
                 String responseBody;
-                try (BufferedReader reader =
-                    new BufferedReader(new InputStreamReader(inputStream, StandardCharsets.UTF_8))) {
+                try (InputStream is = inputStream;
+                    BufferedReader reader = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8))) {
                     StringBuilder sb = new StringBuilder();
                     String line;
                     while ((line = reader.readLine()) != null) {
@@ -258,11 +255,8 @@ public class ChinkWeChatMiniQrCodeUtils {
 
             log.debug("chinkUtils-miniprogram-getunlimitedqrcode response code: {}", responseCode);
             return resp;
-
         } finally {
-            if (conn != null) {
-                conn.disconnect();
-            }
+            conn.disconnect();
         }
     }
 
@@ -335,10 +329,9 @@ public class ChinkWeChatMiniQrCodeUtils {
         String url = "https://api.weixin.qq.com/cgi-bin/wxaapp/createwxaqrcode?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatCreateQRCodeReq);
 
-        HttpURLConnection conn = null;
+        URL urlObj = new URL(url);
+        HttpURLConnection conn = (HttpURLConnection)urlObj.openConnection();
         try {
-            URL urlObj = new URL(url);
-            conn = (HttpURLConnection)urlObj.openConnection();
             conn.setRequestMethod("POST");
             conn.setDoOutput(true);
             conn.setDoInput(true);
@@ -364,19 +357,20 @@ public class ChinkWeChatMiniQrCodeUtils {
 
             if (contentType != null && contentType.startsWith("image/")) {
                 // 成功：返回图片二进制内容
-                ByteArrayOutputStream baos = new ByteArrayOutputStream();
-                byte[] buffer = new byte[4096];
-                int bytesRead;
-                while ((bytesRead = inputStream.read(buffer)) != -1) {
-                    baos.write(buffer, 0, bytesRead);
+                try (InputStream is = inputStream; ByteArrayOutputStream baos = new ByteArrayOutputStream()) {
+                    byte[] buffer = new byte[4096];
+                    int bytesRead;
+                    while ((bytesRead = is.read(buffer)) != -1) {
+                        baos.write(buffer, 0, bytesRead);
+                    }
+                    resp.setBuffer(baos.toByteArray());
+                    resp.setErrcode(0);
                 }
-                resp.setBuffer(baos.toByteArray());
-                resp.setErrcode(0);
             } else {
                 // 失败：返回JSON错误信息
                 String responseBody;
-                try (BufferedReader reader =
-                    new BufferedReader(new InputStreamReader(inputStream, StandardCharsets.UTF_8))) {
+                try (InputStream is = inputStream;
+                    BufferedReader reader = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8))) {
                     StringBuilder sb = new StringBuilder();
                     String line;
                     while ((line = reader.readLine()) != null) {
@@ -391,11 +385,8 @@ public class ChinkWeChatMiniQrCodeUtils {
 
             log.debug("chinkUtils-miniprogram-createqrcode response code: {}", responseCode);
             return resp;
-
         } finally {
-            if (conn != null) {
-                conn.disconnect();
-            }
+            conn.disconnect();
         }
     }
 
