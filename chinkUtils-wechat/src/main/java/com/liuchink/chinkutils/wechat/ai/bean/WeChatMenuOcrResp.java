@@ -1,7 +1,7 @@
 package com.liuchink.chinkutils.wechat.ai.bean;
 
+import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.annotation.JSONField;
-import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.wechat.common.bean.WeChatCommonResp;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -28,6 +28,6 @@ public class WeChatMenuOcrResp extends WeChatCommonResp {
         if (content == null || content.isEmpty()) {
             return null;
         }
-        return ChinkFastJson2Utils.parseObject(content, WeChatMenuOcrContent.class);
+        return JSON.parseObject(content, WeChatMenuOcrContent.class);
     }
 }
