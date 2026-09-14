@@ -29,11 +29,6 @@
         </dependency>
         <dependency>
             <groupId>com.github.liuchink.chinkutils</groupId>
-            <artifactId>chinkUtils-mobile</artifactId>
-            <version>${project.parent.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>com.github.liuchink.chinkutils</groupId>
             <artifactId>chinkUtils-net</artifactId>
             <version>${project.parent.version}</version>
         </dependency>
