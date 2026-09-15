@@ -3,8 +3,8 @@ package com.liuchink.chinkutils.wechat.pay.v3;
 import com.liuchink.chinkutils.wechat.pay.v3.bean.WechatPayV3Resp;
 import com.wechat.pay.java.core.Config;
 import com.wechat.pay.java.core.RSAPublicKeyConfig;
-import com.wechat.pay.java.service.cashcoupons.model.Callback;
-import com.wechat.pay.java.service.cashcoupons.model.QueryCallbackRequest;
+import com.wechat.pay.java.service.cashcoupons.model.QueryStockRequest;
+import com.wechat.pay.java.service.cashcoupons.model.Stock;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.Test;
 
@@ -25,11 +25,12 @@ public class ChinkWeChatPayCashCouponsUtilTest {
         .publicKeyFromPath(publicKeyPath).build();
 
     @Test
-    public void queryCallback() {
-        QueryCallbackRequest queryCallbackRequest = new QueryCallbackRequest();
-        queryCallbackRequest.setMchid("1114786443");
-        final WechatPayV3Resp<Callback> callbackWechatPayV3Resp =
-            ChinkWeChatPayCashCouponsUtil.queryCallback(config, queryCallbackRequest);
-        log.debug("{}", callbackWechatPayV3Resp);
+    public void queryStock() {
+        QueryStockRequest queryStockRequest = new QueryStockRequest();
+        queryStockRequest.setStockId("22947752");
+        queryStockRequest.setStockCreatorMchid("1114786443");
+        final WechatPayV3Resp<Stock> stockWechatPayV3Resp =
+            ChinkWeChatPayCashCouponsUtil.queryStock(config, queryStockRequest);
+        log.debug("{}", stockWechatPayV3Resp);
     }
 }
