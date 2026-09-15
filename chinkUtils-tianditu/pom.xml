@@ -6,7 +6,7 @@
     <parent>
         <groupId>com.github.liuchink.chinkutils</groupId>
         <artifactId>chinkUtils</artifactId>
-        <version>0.0.19.RELEASE</version>
+        <version>0.0.20-SNAPSHOT</version>
     </parent>
 
     <artifactId>chinkUtils-tianditu</artifactId>
