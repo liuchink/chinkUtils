@@ -29,7 +29,6 @@ import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.net.ChinkOkHttpV2Utils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
 import com.liuchink.chinkutils.random.ChinkIdGenerateUtils;
-import com.liuchink.chinkutils.string.ChinkHashUtils;
 import com.wechat.pay.java.core.util.PemUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.Test;
@@ -139,11 +138,6 @@ public class MyTest {
     public void test9() {
         final String s = ChinkIdGenerateUtils.generateFfCode(115135068049113088L);
         System.out.println("----------------" + s);
-    }
-
-    @Test
-    public void test10() {
-        System.out.println(ChinkHashUtils.getCrc("你好你好你好你好你好你好你好你好你好你好你好你好你好你好".getBytes(StandardCharsets.UTF_8)));
     }
 
     @Test

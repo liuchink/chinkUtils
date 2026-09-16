@@ -57,19 +57,9 @@
             <artifactId>chinkUtils-wechat-mini</artifactId>
             <version>${project.parent.version}</version>
         </dependency>
-        <!--        <dependency>-->
-        <!--            <groupId>com.github.liuchink.chinkutils</groupId>-->
-        <!--            <artifactId>chinkUtils-wechat-pay</artifactId>-->
-        <!--            <version>${project.parent.version}</version>-->
-        <!--        </dependency>-->
         <dependency>
             <groupId>com.github.liuchink.chinkutils</groupId>
             <artifactId>chinkUtils-system</artifactId>
-            <version>${project.parent.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>com.github.liuchink.chinkutils</groupId>
-            <artifactId>chinkUtils-security</artifactId>
             <version>${project.parent.version}</version>
         </dependency>
         <dependency>
