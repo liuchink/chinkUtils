@@ -36,8 +36,7 @@ public final class ChinkWeChatTagUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatUserTagGetResp getTagFans(String accessToken, WeChatUserTagGetReq weChatUserTagGetReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+            throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/user/tag/get?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatUserTagGetReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatUserTagGetResp.class, url, postValue,
@@ -57,8 +56,7 @@ public final class ChinkWeChatTagUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatGetTagsResp getTags(String accessToken) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatGetTagsResp getTags(String accessToken) throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/tags/get?access_token=" + accessToken;
         return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatGetTagsResp.class, url, "chinkUtils-user-tag-gettags");
     }
@@ -78,8 +76,7 @@ public final class ChinkWeChatTagUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCreateTagResp createTag(String accessToken, WeChatCreateTagReq weChatCreateTagReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+            throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/tags/create?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatCreateTagReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCreateTagResp.class, url, postValue,
@@ -101,8 +98,7 @@ public final class ChinkWeChatTagUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp updateTag(String accessToken, WeChatUpdateTagReq weChatUpdateTagReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+            throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/tags/update?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatUpdateTagReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCommonResp.class, url, postValue,
@@ -124,8 +120,7 @@ public final class ChinkWeChatTagUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp deleteTag(String accessToken, WeChatDeleteTagReq weChatDeleteTagReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+            throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/tags/delete?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatDeleteTagReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCommonResp.class, url, postValue,
@@ -147,8 +142,7 @@ public final class ChinkWeChatTagUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp batchUntagging(String accessToken, WeChatBatchUntaggingReq weChatBatchUntaggingReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+            throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/tags/members/batchuntagging?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatBatchUntaggingReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCommonResp.class, url, postValue,
@@ -170,8 +164,7 @@ public final class ChinkWeChatTagUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp batchTagging(String accessToken, WeChatBatchTaggingReq weChatBatchTaggingReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+            throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/tags/members/batchtagging?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatBatchTaggingReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCommonResp.class, url, postValue,
@@ -193,8 +186,7 @@ public final class ChinkWeChatTagUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGetTagIdListResp getTagIdList(String accessToken, WeChatGetTagIdListReq weChatGetTagIdListReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+            throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/tags/getidlist?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGetTagIdListReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGetTagIdListResp.class, url, postValue,

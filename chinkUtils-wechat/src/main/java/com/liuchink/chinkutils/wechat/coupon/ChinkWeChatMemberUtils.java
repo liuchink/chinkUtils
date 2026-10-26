@@ -1,10 +1,5 @@
 package com.liuchink.chinkutils.wechat.coupon;
 
-import java.io.IOException;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
-import java.util.Map;
-
 import com.google.common.collect.Maps;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
@@ -18,8 +13,9 @@ import com.liuchink.chinkutils.wechat.coupon.bean.member.recommend.MemberRecomme
 import com.liuchink.chinkutils.wechat.coupon.result.MemberInfoResp;
 import com.liuchink.chinkutils.wechat.coupon.result.MemberPayCouponResp;
 import com.liuchink.chinkutils.wechat.coupon.result.MemberResp;
-
 import lombok.extern.slf4j.Slf4j;
+
+import java.util.Map;
 
 /**
  * 微信会员卡
@@ -43,8 +39,7 @@ public class ChinkWeChatMemberUtils {
      * @author liugang
      * @since 2018/7/17 20:23
      */
-    public static MemberResp createMember(String accessToken, MemberCard memberCard) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static MemberResp createMember(String accessToken, MemberCard memberCard) throws Exception {
         String url = "https://api.weixin.qq.com/card/create?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(memberCard);
         return ChinkWeChatSendRequestUtils.sendPostRequest(MemberResp.class, url, postValue,
@@ -60,8 +55,7 @@ public class ChinkWeChatMemberUtils {
      * @author liugang
      * @since 2019/7/1 21:49
      */
-    public static ErrorInfo activateMember(String accessToken, ActivateMember activateMember) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static ErrorInfo activateMember(String accessToken, ActivateMember activateMember) throws Exception {
         String url = "https://api.weixin.qq.com/card/membercard/activate?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(activateMember);
         return ChinkWeChatSendRequestUtils
@@ -79,8 +73,7 @@ public class ChinkWeChatMemberUtils {
      * @since 2018/7/31 13:40
      */
     public static ErrorInfo setCreateMemberField(String accessToken,
-        ActivateMemberOpenCardField activateMemberOpenCardField) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        ActivateMemberOpenCardField activateMemberOpenCardField) throws Exception {
         String url = "https://api.weixin.qq.com/card/membercard/activateuserform/set?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(activateMemberOpenCardField);
         return ChinkWeChatSendRequestUtils
@@ -98,8 +91,7 @@ public class ChinkWeChatMemberUtils {
      * @author liugang
      * @since 2019/7/2 9:58
      */
-    public static MemberInfoResp getMemberInfo(String accessToken, String cardId, String code) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static MemberInfoResp getMemberInfo(String accessToken, String cardId, String code) throws Exception {
         String url = "https://api.weixin.qq.com/card/membercard/userinfo/get?access_token=" + accessToken;
         Map<String, String> map = Maps.newHashMap();
         map.put("card_id", cardId);
@@ -119,8 +111,7 @@ public class ChinkWeChatMemberUtils {
      * @author liugang
      * @since 2018/8/13 9:54
      */
-    public static MemberResp updateMemer(String accessToken, String cardId, MemberCard memberCard) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static MemberResp updateMemer(String accessToken, String cardId, MemberCard memberCard) throws Exception {
         Map<String, Object> map = Maps.newHashMap();
         String url = "https://api.weixin.qq.com/card/update?access_token=" + accessToken;
         map.put("card_id", cardId);
@@ -139,8 +130,7 @@ public class ChinkWeChatMemberUtils {
      * @author liugang
      * @since 2019/7/2 10:22
      */
-    public static ErrorInfo setRecommend(String accessToken, MemberRecommend memberRecommend) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static ErrorInfo setRecommend(String accessToken, MemberRecommend memberRecommend) throws Exception {
         String url = "https://api.weixin.qq.com/card/update?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(memberRecommend);
         return ChinkWeChatSendRequestUtils
@@ -158,8 +148,7 @@ public class ChinkWeChatMemberUtils {
      * @since 2019/7/2 10:38
      */
     public static MemberPayCouponResp setPayCoupon(String accessToken, MemberPayCoupon memberPayCoupon)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+            throws Exception {
         String url = "https://api.weixin.qq.com/card/paygiftcard/add?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(memberPayCoupon);
         return ChinkWeChatSendRequestUtils.sendPostRequest(MemberPayCouponResp.class, url, postValue,
@@ -175,8 +164,7 @@ public class ChinkWeChatMemberUtils {
      * @author liugang
      * @since 2019/7/2 11:50
      */
-    public static ErrorInfo deletePayCoupon(String accessToken, String ruleId) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static ErrorInfo deletePayCoupon(String accessToken, String ruleId) throws Exception {
         String url = "https://api.weixin.qq.com/card/paygiftcard/delete?access_token=" + accessToken;
         Map<String, String> map = Maps.newHashMap();
         map.put("rule_id", ruleId);
@@ -195,8 +183,7 @@ public class ChinkWeChatMemberUtils {
      * @author liugang
      * @since 2018/8/1 13:46
      */
-    public static MemberResp decrypt(String accessToken, String decryptStr) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static MemberResp decrypt(String accessToken, String decryptStr) throws Exception {
         String url = "https://api.weixin.qq.com/card/code/decrypt?access_token=" + accessToken;
         Map<String, String> map = Maps.newHashMap();
         map.put("encrypt_code", decryptStr);
@@ -216,8 +203,7 @@ public class ChinkWeChatMemberUtils {
      * @since 2018/7/18 14:58
      */
     public static MemberResp getAppletCreateParams(String accessToken, String cardId, String outerStr)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+            throws Exception {
         String url = "https://api.weixin.qq.com/card/membercard/activate/geturl?access_token=" + accessToken;
         Map<String, String> map = Maps.newHashMap();
         map.put("card_id", cardId);

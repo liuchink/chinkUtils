@@ -31,8 +31,7 @@ public class ChinkWeChatMiniUniformMessageUtils {
      */
     public WeChatMiniSendUniformMessageResp sendUniformMessage(String accessToken,
         WeChatMiniSendUniformMessageReq weChatMiniSendUniformMessageReq)
-        throws NoSuchAlgorithmException, IOException, KeyManagementException, IllegalAccessException,
-        InstantiationException, InvocationTargetException, NoSuchMethodException {
+        throws Exception, InvocationTargetException, NoSuchMethodException {
         String url =
             "https://api.weixin.qq.com/cgi-bin/message/wxopen/template/uniform_send?access_token=" + accessToken;
         return ChinkWeChatMiniSendRequestUtils.sendPostRequest(WeChatMiniSendUniformMessageResp.class, url,
@@ -50,8 +49,7 @@ public class ChinkWeChatMiniUniformMessageUtils {
      * @since 2021/12/28 13:07
      */
     public WeChatSendMessageResp sendMessage(String accessToken, WeChatSendMessageReq weChatMiniSendReq)
-        throws NoSuchAlgorithmException, IOException, KeyManagementException, IllegalAccessException,
-        InstantiationException, InvocationTargetException, NoSuchMethodException {
+        throws Exception, InvocationTargetException, NoSuchMethodException {
         String url = "https://api.weixin.qq.com/cgi-bin/message/subscribe/send?access_token=" + accessToken;
         return ChinkWeChatMiniSendRequestUtils.sendPostRequest(WeChatSendMessageResp.class, url,
             ChinkFastJson2Utils.toJsonString(weChatMiniSendReq), "chinkUtils-wechatMini-sendMessage");

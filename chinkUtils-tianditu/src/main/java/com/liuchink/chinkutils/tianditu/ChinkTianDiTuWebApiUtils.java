@@ -9,9 +9,6 @@ import com.liuchink.chinkutils.net.bean.HttpResponse;
 import com.liuchink.chinkutils.tianditu.bean.GeoCoderRequest;
 import com.liuchink.chinkutils.tianditu.bean.GeoCoderResponse;
 
-import java.io.IOException;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
 import java.util.Map;
 
 /**
@@ -23,8 +20,7 @@ public class ChinkTianDiTuWebApiUtils {
 
     private ChinkTianDiTuWebApiUtils() {}
 
-    public static GeoCoderResponse geocoder(GeoCoderRequest geoCoderRequest)
-        throws NoSuchAlgorithmException, IOException, KeyManagementException {
+    public static GeoCoderResponse geocoder(GeoCoderRequest geoCoderRequest) throws Exception {
         Map<String, String> keyWordMap = Maps.newHashMap();
         keyWordMap.put("keyWord", geoCoderRequest.getKeyWord());
         String ds = ChinkFastJson2Utils.toJsonString(keyWordMap);

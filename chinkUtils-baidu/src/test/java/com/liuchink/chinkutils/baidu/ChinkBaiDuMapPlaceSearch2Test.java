@@ -1,15 +1,9 @@
 package com.liuchink.chinkutils.baidu;
 
-import java.io.IOException;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
-
-import org.junit.Test;
-
 import com.liuchink.chinkutils.baidu.bean.placesearch.*;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
-
 import lombok.extern.slf4j.Slf4j;
+import org.junit.Test;
 
 /**
  * @author liugang
@@ -19,8 +13,7 @@ import lombok.extern.slf4j.Slf4j;
 public class ChinkBaiDuMapPlaceSearch2Test {
 
 	@Test
-	public void placeSearchRegion() throws NoSuchAlgorithmException,
-			IOException, KeyManagementException {
+	public void placeSearchRegion() throws Exception {
 		PlaceSearchRegionReq placeSearchRegionReq = new PlaceSearchRegionReq();
 		placeSearchRegionReq.setQuery("ATM机");
 		placeSearchRegionReq.setTag("银行");
@@ -33,8 +26,7 @@ public class ChinkBaiDuMapPlaceSearch2Test {
 	}
 
 	@Test
-	public void placeSearchRadius() throws NoSuchAlgorithmException,
-			IOException, KeyManagementException {
+	public void placeSearchRadius() throws Exception {
 		PlaceSearchRadiusReq placeSearchRadiusReq = new PlaceSearchRadiusReq();
 		placeSearchRadiusReq.setQuery("ATM机");
 		placeSearchRadiusReq.setLocation("39.915,116.404");
@@ -47,8 +39,7 @@ public class ChinkBaiDuMapPlaceSearch2Test {
 	}
 
 	@Test
-	public void placeSearchDetail() throws NoSuchAlgorithmException,
-			IOException, KeyManagementException {
+	public void placeSearchDetail() throws Exception {
 		PlaceSearchDetailReq placeSearchDetailReq = new PlaceSearchDetailReq();
 		placeSearchDetailReq.setUid("08f1f1f5a23b39ca88db73e6");
 		placeSearchDetailReq.setAk("0XGtTj444pQ1PN5lRqvH77Ui");

@@ -8,9 +8,6 @@ import com.liuchink.chinkutils.wechat.menu.bean.*;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 
-import java.io.IOException;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
 import java.util.List;
 import java.util.Map;
 
@@ -35,8 +32,7 @@ public final class ChinkWeChatMenuUtils {
      * @since 2020/12/28 9:43
      */
     public static WeChatCommonResp create(String accessToken,
-        List<WeChatCreateMenuButtonReq> listWeChatCreateMenuButtonReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        List<WeChatCreateMenuButtonReq> listWeChatCreateMenuButtonReq) throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/menu/create?access_token=" + accessToken;
         Map<String, Object> map = Maps.newHashMap();
         for (WeChatCreateMenuButtonReq weChatCreateMenuButtonReq : listWeChatCreateMenuButtonReq) {
@@ -69,8 +65,7 @@ public final class ChinkWeChatMenuUtils {
      * @since 2020/12/28 9:43
      */
 
-    public static WeChatCurrentSelfMenuResp getCurrentSelfMenuInfo(String accessToken) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatCurrentSelfMenuResp getCurrentSelfMenuInfo(String accessToken) throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/get_current_selfmenu_info?access_token=" + accessToken;
         return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatCurrentSelfMenuResp.class, url,
             "chinkUtils-wechat-menu-getCurrentSelfMenuInfo");
@@ -86,8 +81,7 @@ public final class ChinkWeChatMenuUtils {
      * @author liugang
      * @since 2026/8/26 9:56
      */
-    public static WeChatGetMenuResp getMenu(String accessToken) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatGetMenuResp getMenu(String accessToken) throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/menu/get?access_token=" + accessToken;
         return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatGetMenuResp.class, url,
             "chinkUtils-wechat-menu-getMenu");
@@ -102,8 +96,7 @@ public final class ChinkWeChatMenuUtils {
      * @since 2020/12/28 9:43
      */
 
-    public static WeChatCommonResp deleteMenu(String accessToken) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatCommonResp deleteMenu(String accessToken) throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/menu/delete?access_token=" + accessToken;
         return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatCommonResp.class, url,
             "chinkUtils-wechat-menu-deleteMenu");
@@ -122,8 +115,7 @@ public final class ChinkWeChatMenuUtils {
      */
     public static WeChatCreateIndividualMenuResp createIndividualMenu(String accessToken,
         List<WeChatCreateMenuButtonReq> listWeChatCreateMenuButtonReq,
-        WeChatCreateMenuMatchrule weChatCreateMenuMatchrule) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatCreateMenuMatchrule weChatCreateMenuMatchrule) throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/menu/addconditional?access_token=" + accessToken;
         Map<String, Object> map = Maps.newHashMap();
         map.put("button", listWeChatCreateMenuButtonReq);
@@ -142,8 +134,7 @@ public final class ChinkWeChatMenuUtils {
      * @author liugang
      * @since 2020/12/28 9:43
      */
-    public static WeChatCommonResp deleteIndividualMenu(String accessToken, String menuId) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatCommonResp deleteIndividualMenu(String accessToken, String menuId) throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/menu/delconditional?access_token=" + accessToken;
         Map<String, String> map = Maps.newHashMap();
         map.put("menuid", menuId);
@@ -161,8 +152,7 @@ public final class ChinkWeChatMenuUtils {
      * @author liugang
      * @since 2020/12/28 9:43
      */
-    public static WeChatTestMenuResp testIndividualMenu(String accessToken, String userId) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatTestMenuResp testIndividualMenu(String accessToken, String userId) throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/menu/trymatch?access_token=" + accessToken;
         Map<String, String> map = Maps.newHashMap();
         map.put("user_id", userId);

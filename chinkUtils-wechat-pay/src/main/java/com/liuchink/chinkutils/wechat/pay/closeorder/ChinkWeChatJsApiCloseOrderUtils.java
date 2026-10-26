@@ -42,8 +42,7 @@ public final class ChinkWeChatJsApiCloseOrderUtils {
      * @author liugang
      * @since 2020/12/28 9:43
      */
-    public static WeChatCloseOrderResp closeOrder(WeChatCloseOrder weChatCloseOrder, String key) throws IOException,
-        ParserConfigurationException, SAXException, NoSuchAlgorithmException, KeyManagementException {
+    public static WeChatCloseOrderResp closeOrder(WeChatCloseOrder weChatCloseOrder, String key) throws Exception {
         // 如果客户端程序没有传入 随机字符串，由系统自动添加
         if (StringUtils.isBlank(weChatCloseOrder.getNonceStr())) {
             weChatCloseOrder.setNonceStr(String.valueOf(ChinkDateValueUtils.getTimeStampByMilliSecond()));

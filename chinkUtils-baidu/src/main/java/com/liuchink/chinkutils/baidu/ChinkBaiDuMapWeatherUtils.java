@@ -13,9 +13,6 @@ import com.liuchink.chinkutils.net.bean.HttpResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 
-import java.io.IOException;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
 import java.util.Map;
 
 /**
@@ -41,7 +38,7 @@ public class ChinkBaiDuMapWeatherUtils {
      * @since 2020/10/27 16:41
      */
     public static WeatherResp<WeatherRespResult> weather(WeatherReq weatherReq)
-        throws NoSuchAlgorithmException, IOException, KeyManagementException {
+            throws Exception {
         StringBuilder url = new StringBuilder("https://api.map.baidu.com/weather/v1/?");
         for (Map.Entry<String, Object> stringEntry : JSON.parseObject(ChinkFastJson2Utils.toJsonString(weatherReq))
             .entrySet()) {

@@ -4,16 +4,7 @@ import cn.hutool.core.util.IdUtil;
 import com.liuchink.chinkutils.wechat.pay.orderquery.bean.WeChatOrderQuery;
 import com.liuchink.chinkutils.wechat.pay.orderquery.bean.WeChatOrderQueryResp;
 import lombok.extern.slf4j.Slf4j;
-import org.dom4j.DocumentException;
 import org.junit.Test;
-import org.xml.sax.SAXException;
-
-import javax.xml.parsers.ParserConfigurationException;
-import java.io.IOException;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
-
-import static org.junit.Assert.*;
 
 /**
  * @author liugang
@@ -23,8 +14,7 @@ import static org.junit.Assert.*;
 public class ChinkWeChatJsApiOrderQueryUtilsTest {
 
     @Test
-    public void test1() throws DocumentException, IOException, ParserConfigurationException, NoSuchAlgorithmException,
-        KeyManagementException, SAXException {
+    public void test1() throws Exception {
         WeChatOrderQuery weChatOrderQuery = new WeChatOrderQuery();
         weChatOrderQuery.setAppId("wx33ec159fb28fd872");
         weChatOrderQuery.setMchId("1703918086");

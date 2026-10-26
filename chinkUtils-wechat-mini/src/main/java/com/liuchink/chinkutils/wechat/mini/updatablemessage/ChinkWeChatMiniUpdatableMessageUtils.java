@@ -37,8 +37,7 @@ public class ChinkWeChatMiniUpdatableMessageUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatMiniCreateActivityIdResp createActivityIdByOpenId(String accessToken, String openId)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        throws Exception {
         return createActivityId(accessToken, openId, null);
     }
 
@@ -57,8 +56,7 @@ public class ChinkWeChatMiniUpdatableMessageUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatMiniCreateActivityIdResp createActivityIdByUnionId(String accessToken, String unionId)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        throws Exception {
         return createActivityId(accessToken, null, unionId);
     }
 
@@ -78,8 +76,7 @@ public class ChinkWeChatMiniUpdatableMessageUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatMiniCreateActivityIdResp createActivityId(String accessToken, String openId, String unionId)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        throws Exception {
         StringBuilder url =
             new StringBuilder("https://api.weixin.qq.com/cgi-bin/message/wxopen/activityid/create?access_token=")
                 .append(accessToken);
@@ -110,8 +107,7 @@ public class ChinkWeChatMiniUpdatableMessageUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp setUpdatableMsg(String accessToken,
-        WeChatMiniSetUpdatableMsgReq weChatMiniSetUpdatableMsgReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatMiniSetUpdatableMsgReq weChatMiniSetUpdatableMsgReq) throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/message/wxopen/updatablemsg/send?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatMiniSetUpdatableMsgReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCommonResp.class, url, postValue,
@@ -133,8 +129,7 @@ public class ChinkWeChatMiniUpdatableMessageUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp setChatToolMsg(String accessToken,
-        WeChatMiniSetChatToolMsgReq weChatMiniSetChatToolMsgReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatMiniSetChatToolMsgReq weChatMiniSetChatToolMsgReq) throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/message/wxopen/chattoolmsg/send?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatMiniSetChatToolMsgReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCommonResp.class, url, postValue,

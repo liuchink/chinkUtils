@@ -36,8 +36,7 @@ public class ChinkWeChatMiniSubscribeMessageUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp deleteTemplate(String accessToken,
-        WeChatMiniDeleteTemplateReq weChatMiniDeleteTemplateReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatMiniDeleteTemplateReq weChatMiniDeleteTemplateReq) throws Exception {
         String url = "https://api.weixin.qq.com/wxaapi/newtmpl/deltemplate?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatMiniDeleteTemplateReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCommonResp.class, url, postValue,
@@ -57,8 +56,7 @@ public class ChinkWeChatMiniSubscribeMessageUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatMiniGetCategoryResp getCategory(String accessToken) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatMiniGetCategoryResp getCategory(String accessToken) throws Exception {
         String url = "https://api.weixin.qq.com/wxaapi/newtmpl/getcategory?access_token=" + accessToken;
         return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatMiniGetCategoryResp.class, url,
             "chinkUtils-mini-subscribemessage-getcategory");
@@ -79,8 +77,7 @@ public class ChinkWeChatMiniSubscribeMessageUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatMiniGetPubTemplateKeywordsResp getPubTemplateKeywords(String accessToken, String tid)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        throws Exception {
         WeChatMiniGetPubTemplateKeywordsReq req = new WeChatMiniGetPubTemplateKeywordsReq();
         req.setTid(tid);
         return getPubTemplateKeywords(accessToken, req);
@@ -101,8 +98,7 @@ public class ChinkWeChatMiniSubscribeMessageUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatMiniGetPubTemplateKeywordsResp getPubTemplateKeywords(String accessToken,
-        WeChatMiniGetPubTemplateKeywordsReq weChatMiniGetPubTemplateKeywordsReq) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatMiniGetPubTemplateKeywordsReq weChatMiniGetPubTemplateKeywordsReq) throws Exception {
         String url = "https://api.weixin.qq.com/wxaapi/newtmpl/getpubtemplatekeywords?access_token=" + accessToken
             + "&tid=" + URLEncoder.encode(weChatMiniGetPubTemplateKeywordsReq.getTid(), StandardCharsets.UTF_8.name());
         return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatMiniGetPubTemplateKeywordsResp.class, url,
@@ -124,8 +120,7 @@ public class ChinkWeChatMiniSubscribeMessageUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatMiniGetPubTemplateTitlesResp getPubTemplateTitles(String accessToken, String ids)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        throws Exception {
         return getPubTemplateTitles(accessToken, ids, 0, 10);
     }
 
@@ -146,8 +141,7 @@ public class ChinkWeChatMiniSubscribeMessageUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatMiniGetPubTemplateTitlesResp getPubTemplateTitles(String accessToken, String ids, Integer start,
-        Integer limit) throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        Integer limit) throws Exception {
         WeChatMiniGetPubTemplateTitlesReq req = new WeChatMiniGetPubTemplateTitlesReq();
         req.setIds(ids);
         req.setStart(start);
@@ -170,8 +164,7 @@ public class ChinkWeChatMiniSubscribeMessageUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatMiniGetPubTemplateTitlesResp getPubTemplateTitles(String accessToken,
-        WeChatMiniGetPubTemplateTitlesReq weChatMiniGetPubTemplateTitlesReq) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatMiniGetPubTemplateTitlesReq weChatMiniGetPubTemplateTitlesReq) throws Exception {
         String encodedIds =
             URLEncoder.encode(weChatMiniGetPubTemplateTitlesReq.getIds(), StandardCharsets.UTF_8.name());
         String url = "https://api.weixin.qq.com/wxaapi/newtmpl/getpubtemplatetitles?access_token=" + accessToken
@@ -194,8 +187,7 @@ public class ChinkWeChatMiniSubscribeMessageUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatMiniGetTemplateResp getTemplate(String accessToken) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatMiniGetTemplateResp getTemplate(String accessToken) throws Exception {
         String url = "https://api.weixin.qq.com/wxaapi/newtmpl/gettemplate?access_token=" + accessToken;
         return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatMiniGetTemplateResp.class, url,
             "chinkUtils-mini-subscribemessage-gettemplate");
@@ -218,8 +210,7 @@ public class ChinkWeChatMiniSubscribeMessageUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp sendSubscribeMessage(String accessToken, String toUser, String templateId,
-        Map<String, WeChatMiniSubscribeDataItem> data) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        Map<String, WeChatMiniSubscribeDataItem> data) throws Exception {
         return sendSubscribeMessage(accessToken, toUser, templateId, null, data, "formal", "zh_CN");
     }
 
@@ -241,8 +232,7 @@ public class ChinkWeChatMiniSubscribeMessageUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp sendSubscribeMessage(String accessToken, String toUser, String templateId,
-        String page, Map<String, WeChatMiniSubscribeDataItem> data) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        String page, Map<String, WeChatMiniSubscribeDataItem> data) throws Exception {
         return sendSubscribeMessage(accessToken, toUser, templateId, page, data, "formal", "zh_CN");
     }
 
@@ -267,8 +257,7 @@ public class ChinkWeChatMiniSubscribeMessageUtils {
      */
     public static WeChatCommonResp sendSubscribeMessage(String accessToken, String toUser, String templateId,
         String page, Map<String, WeChatMiniSubscribeDataItem> data, String miniprogramState, String lang)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        throws Exception {
         WeChatMiniSendSubscribeMessageReq req = new WeChatMiniSendSubscribeMessageReq();
         req.setToUser(toUser);
         req.setTemplateId(templateId);
@@ -294,8 +283,7 @@ public class ChinkWeChatMiniSubscribeMessageUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp sendSubscribeMessage(String accessToken,
-        WeChatMiniSendSubscribeMessageReq weChatMiniSendSubscribeMessageReq) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatMiniSendSubscribeMessageReq weChatMiniSendSubscribeMessageReq) throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/message/subscribe/send?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatMiniSendSubscribeMessageReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCommonResp.class, url, postValue,
@@ -317,8 +305,7 @@ public class ChinkWeChatMiniSubscribeMessageUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatMiniAddTemplateResp addTemplate(String accessToken,
-        WeChatMiniAddTemplateReq weChatMiniAddTemplateReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatMiniAddTemplateReq weChatMiniAddTemplateReq) throws Exception {
         String url = "https://api.weixin.qq.com/wxaapi/newtmpl/addtemplate?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatMiniAddTemplateReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMiniAddTemplateResp.class, url, postValue,
@@ -340,8 +327,7 @@ public class ChinkWeChatMiniSubscribeMessageUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp setUserNotify(String accessToken,
-        WeChatMiniSetUserNotifyReq weChatMiniSetUserNotifyReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatMiniSetUserNotifyReq weChatMiniSetUserNotifyReq) throws Exception {
         String url = "https://api.weixin.qq.com/wxa/set_user_notify?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatMiniSetUserNotifyReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCommonResp.class, url, postValue,
@@ -363,8 +349,7 @@ public class ChinkWeChatMiniSubscribeMessageUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp setUserNotifyExt(String accessToken,
-        WeChatMiniSetUserNotifyExtReq weChatMiniSetUserNotifyExtReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatMiniSetUserNotifyExtReq weChatMiniSetUserNotifyExtReq) throws Exception {
         String url = "https://api.weixin.qq.com/wxa/set_user_notifyext?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatMiniSetUserNotifyExtReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCommonResp.class, url, postValue,
@@ -386,8 +371,7 @@ public class ChinkWeChatMiniSubscribeMessageUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatMiniGetUserNotifyResp getUserNotify(String accessToken,
-        WeChatMiniGetUserNotifyReq weChatMiniGetUserNotifyReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatMiniGetUserNotifyReq weChatMiniGetUserNotifyReq) throws Exception {
         String url = "https://api.weixin.qq.com/wxa/get_user_notify?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatMiniGetUserNotifyReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMiniGetUserNotifyResp.class, url, postValue,

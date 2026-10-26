@@ -36,8 +36,7 @@ public final class ChinkWeChatMassSendUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp deleteMassMsg(String accessToken, WeChatDeleteMassMsgReq weChatDeleteMassMsgReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+            throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/message/mass/delete?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatDeleteMassMsgReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCommonResp.class, url, postValue,
@@ -57,8 +56,7 @@ public final class ChinkWeChatMassSendUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatGetSpeedResp getSpeed(String accessToken) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatGetSpeedResp getSpeed(String accessToken) throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/message/mass/speed/get?access_token=" + accessToken;
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGetSpeedResp.class, url, "{}",
             "chinkUtils-mass-speed-get");
@@ -79,8 +77,7 @@ public final class ChinkWeChatMassSendUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGetMassMsgStatusResp getMassMsgStatus(String accessToken,
-        WeChatGetMassMsgStatusReq weChatGetMassMsgStatusReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatGetMassMsgStatusReq weChatGetMassMsgStatusReq) throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/message/mass/get?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGetMassMsgStatusReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGetMassMsgStatusResp.class, url, postValue,
@@ -102,8 +99,7 @@ public final class ChinkWeChatMassSendUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp previewMassMsg(String accessToken, WeChatMassPreviewReq weChatMassPreviewReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+            throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/message/mass/preview?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatMassPreviewReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCommonResp.class, url, postValue,
@@ -125,8 +121,7 @@ public final class ChinkWeChatMassSendUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatMassSendAllResp sendAll(String accessToken, WeChatMassSendAllReq weChatMassSendAllReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+            throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/message/mass/sendall?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatMassSendAllReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMassSendAllResp.class, url, postValue,
@@ -147,8 +142,7 @@ public final class ChinkWeChatMassSendUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatCommonResp setSpeed(String accessToken, WeChatSetSpeedReq weChatSetSpeedReq) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatCommonResp setSpeed(String accessToken, WeChatSetSpeedReq weChatSetSpeedReq) throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/message/mass/speed/set?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatSetSpeedReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCommonResp.class, url, postValue,
@@ -170,8 +164,7 @@ public final class ChinkWeChatMassSendUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp sendTemplateSubscribe(String accessToken,
-        WeChatTemplateSubscribeReq weChatTemplateSubscribeReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatTemplateSubscribeReq weChatTemplateSubscribeReq) throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/message/template/subscribe?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatTemplateSubscribeReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCommonResp.class, url, postValue,
@@ -191,8 +184,7 @@ public final class ChinkWeChatMassSendUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatGetCurrentAutoreplyInfoResp getCurrentAutoreplyInfo(String accessToken) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatGetCurrentAutoreplyInfoResp getCurrentAutoreplyInfo(String accessToken) throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/get_current_autoreply_info?access_token=" + accessToken;
         return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatGetCurrentAutoreplyInfoResp.class, url,
             "chinkUtils-autoreply-get");

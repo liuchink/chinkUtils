@@ -5,10 +5,6 @@ import com.liuchink.chinkutils.wechat.qrcode.bean.WeChatQrResp;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.Test;
 
-import java.io.IOException;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
-
 /**
  * @author liugang
  * @since 2023/2/8 13:26
@@ -18,9 +14,7 @@ public class ChinkWeChatQrUtilsTest {
 	public final static String accessToken = "65_cvUuT4OMQKGSyAA5nk6OrnzjrWN5buHmbH3OWel6FD8-Ezffc0C1Flas0tRFDYUqeKDRWESnZfA7aMAjoxkb_SfV4lGyI-1RvAm7_o83Ewr56Ez2OhX-yMzUdX4CEGgAAAYAC";
 
 	@Test
-	public void getWeChatParamQr() throws IOException, NoSuchAlgorithmException,
-			KeyManagementException, IllegalAccessException,
-			InstantiationException {
+    public void getWeChatParamQr() throws Exception {
 		WeChatQr weChatQr = new WeChatQr();
 		weChatQr.setExpireSeconds(null);
 		weChatQr.setActionName("QR_LIMIT_SCENE");

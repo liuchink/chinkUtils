@@ -78,8 +78,7 @@ public class ChinkWeChatMiniContentSecurityUtils {
      * @author liugang
      * @since 2020/10/27 16:08 2019/9/11 13:16
      */
-    public static ErrorInfo msgSecCheck(String accessToken, String content)
-        throws NoSuchAlgorithmException, IOException, KeyManagementException {
+    public static ErrorInfo msgSecCheck(String accessToken, String content) throws Exception {
         String url = "https://api.weixin.qq.com/wxa/msg_sec_check?access_token=" + accessToken;
         Map<String, String> map = Maps.newHashMap();
         map.put("content", content);

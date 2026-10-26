@@ -42,8 +42,7 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatGetWxaCodeResp getWxaCode(String accessToken, String path) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatGetWxaCodeResp getWxaCode(String accessToken, String path) throws Exception {
         WeChatGetWxaCodeReq req = new WeChatGetWxaCodeReq();
         req.setPath(path);
         return getWxaCode(accessToken, req);
@@ -64,8 +63,7 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGetWxaCodeResp getWxaCode(String accessToken, WeChatGetWxaCodeReq weChatGetWxaCodeReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        throws Exception {
         String url = "https://api.weixin.qq.com/wxa/getwxacode?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGetWxaCodeReq);
 
@@ -146,8 +144,7 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static boolean getWxaCodeAndSave(String accessToken, String path, String filePath) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static boolean getWxaCodeAndSave(String accessToken, String path, String filePath) throws Exception {
         WeChatGetWxaCodeResp resp = getWxaCode(accessToken, path);
         if (resp.isSuccess() && resp.getBuffer() != null) {
             try (FileOutputStream fos = new FileOutputStream(filePath)) {
@@ -172,8 +169,7 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatGetUnlimitedQRCodeResp getUnlimitedQRCode(String accessToken, String scene) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatGetUnlimitedQRCodeResp getUnlimitedQRCode(String accessToken, String scene) throws Exception {
         WeChatGetUnlimitedQRCodeReq req = new WeChatGetUnlimitedQRCodeReq();
         req.setScene(scene);
         return getUnlimitedQRCode(accessToken, req);
@@ -194,8 +190,7 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGetUnlimitedQRCodeResp getUnlimitedQRCode(String accessToken,
-        WeChatGetUnlimitedQRCodeReq weChatGetUnlimitedQRCodeReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatGetUnlimitedQRCodeReq weChatGetUnlimitedQRCodeReq) throws Exception {
         String url = "https://api.weixin.qq.com/wxa/getwxacodeunlimit?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGetUnlimitedQRCodeReq);
 
@@ -276,8 +271,7 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @since 2026/8/27 8:35
      */
     public static boolean getUnlimitedQRCodeAndSave(String accessToken, String scene, String filePath)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        throws Exception {
         WeChatGetUnlimitedQRCodeResp resp = getUnlimitedQRCode(accessToken, scene);
         if (resp.isSuccess() && resp.getBuffer() != null) {
             try (FileOutputStream fos = new FileOutputStream(filePath)) {
@@ -302,8 +296,7 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatCreateQRCodeResp createQRCode(String accessToken, String path) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatCreateQRCodeResp createQRCode(String accessToken, String path) throws Exception {
         WeChatCreateQRCodeReq req = new WeChatCreateQRCodeReq();
         req.setPath(path);
         return createQRCode(accessToken, req);
@@ -324,8 +317,7 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCreateQRCodeResp createQRCode(String accessToken, WeChatCreateQRCodeReq weChatCreateQRCodeReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/wxaapp/createwxaqrcode?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatCreateQRCodeReq);
 
@@ -405,8 +397,7 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static boolean createQRCodeAndSave(String accessToken, String path, String filePath) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static boolean createQRCodeAndSave(String accessToken, String path, String filePath) throws Exception {
         WeChatCreateQRCodeResp resp = createQRCode(accessToken, path);
         if (resp.isSuccess() && resp.getBuffer() != null) {
             try (FileOutputStream fos = new FileOutputStream(filePath)) {
@@ -431,8 +422,7 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatQuerySchemeResp queryScheme(String accessToken, String scheme) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatQuerySchemeResp queryScheme(String accessToken, String scheme) throws Exception {
         WeChatQuerySchemeReq req = new WeChatQuerySchemeReq();
         req.setScheme(scheme);
         req.setQueryType(0);
@@ -452,8 +442,7 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatQuerySchemeResp querySchemeQuota(String accessToken) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatQuerySchemeResp querySchemeQuota(String accessToken) throws Exception {
         WeChatQuerySchemeReq req = new WeChatQuerySchemeReq();
         req.setQueryType(1);
         return queryScheme(accessToken, req);
@@ -474,8 +463,7 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatQuerySchemeResp queryScheme(String accessToken, WeChatQuerySchemeReq weChatQuerySchemeReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        throws Exception {
         String url = "https://api.weixin.qq.com/wxa/queryscheme?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatQuerySchemeReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatQuerySchemeResp.class, url, postValue,
@@ -496,8 +484,7 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatGenerateSchemeResp generateScheme(String accessToken, String path) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatGenerateSchemeResp generateScheme(String accessToken, String path) throws Exception {
         WeChatJumpWxa jumpWxa = new WeChatJumpWxa();
         jumpWxa.setPath(path);
         WeChatGenerateSchemeReq req = new WeChatGenerateSchemeReq();
@@ -522,8 +509,7 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGenerateSchemeResp generateScheme(String accessToken, String path, String query,
-        String envVersion) throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        String envVersion) throws Exception {
         WeChatJumpWxa jumpWxa = new WeChatJumpWxa();
         jumpWxa.setPath(path);
         jumpWxa.setQuery(query);
@@ -548,8 +534,7 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGenerateSchemeResp generateScheme(String accessToken,
-        WeChatGenerateSchemeReq weChatGenerateSchemeReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatGenerateSchemeReq weChatGenerateSchemeReq) throws Exception {
         String url = "https://api.weixin.qq.com/wxa/generatescheme?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGenerateSchemeReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGenerateSchemeResp.class, url, postValue,
@@ -570,8 +555,7 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatGenerateNFCSchemeResp generateNFCScheme(String accessToken, String modelId) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatGenerateNFCSchemeResp generateNFCScheme(String accessToken, String modelId) throws Exception {
         WeChatGenerateNFCSchemeReq req = new WeChatGenerateNFCSchemeReq();
         req.setModelId(modelId);
         return generateNFCScheme(accessToken, req);
@@ -593,8 +577,7 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGenerateNFCSchemeResp generateNFCScheme(String accessToken, String modelId, String sn)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        throws Exception {
         WeChatGenerateNFCSchemeReq req = new WeChatGenerateNFCSchemeReq();
         req.setModelId(modelId);
         req.setSn(sn);
@@ -620,8 +603,7 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGenerateNFCSchemeResp generateNFCScheme(String accessToken, String modelId, String sn,
-        String path, String query, String envVersion) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        String path, String query, String envVersion) throws Exception {
         WeChatJumpWxa jumpWxa = new WeChatJumpWxa();
         jumpWxa.setPath(path);
         jumpWxa.setQuery(query);
@@ -649,8 +631,7 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGenerateNFCSchemeResp generateNFCScheme(String accessToken,
-        WeChatGenerateNFCSchemeReq weChatGenerateNFCSchemeReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatGenerateNFCSchemeReq weChatGenerateNFCSchemeReq) throws Exception {
         String url = "https://api.weixin.qq.com/wxa/generatenfcscheme?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGenerateNFCSchemeReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGenerateNFCSchemeResp.class, url, postValue,
@@ -671,8 +652,7 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatGenerateUrlLinkResp generateUrlLink(String accessToken, String path) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatGenerateUrlLinkResp generateUrlLink(String accessToken, String path) throws Exception {
         WeChatGenerateUrlLinkReq req = new WeChatGenerateUrlLinkReq();
         req.setPath(path);
         return generateUrlLink(accessToken, req);
@@ -695,8 +675,7 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGenerateUrlLinkResp generateUrlLink(String accessToken, String path, String query,
-        String envVersion) throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        String envVersion) throws Exception {
         WeChatGenerateUrlLinkReq req = new WeChatGenerateUrlLinkReq();
         req.setPath(path);
         req.setQuery(query);
@@ -720,8 +699,7 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGenerateUrlLinkResp generateUrlLink(String accessToken, String path, WeChatCloudBase cloudBase)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        throws Exception {
         WeChatGenerateUrlLinkReq req = new WeChatGenerateUrlLinkReq();
         req.setPath(path);
         req.setCloudBase(cloudBase);
@@ -743,8 +721,7 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGenerateUrlLinkResp generateUrlLink(String accessToken,
-        WeChatGenerateUrlLinkReq weChatGenerateUrlLinkReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatGenerateUrlLinkReq weChatGenerateUrlLinkReq) throws Exception {
         String url = "https://api.weixin.qq.com/wxa/generate_urllink?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGenerateUrlLinkReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGenerateUrlLinkResp.class, url, postValue,
@@ -765,8 +742,7 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatQueryUrlLinkResp queryUrlLink(String accessToken, String urlLink) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatQueryUrlLinkResp queryUrlLink(String accessToken, String urlLink) throws Exception {
         WeChatQueryUrlLinkReq req = new WeChatQueryUrlLinkReq();
         req.setUrlLink(urlLink);
         req.setQueryType(0);
@@ -786,8 +762,7 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatQueryUrlLinkResp queryUrlLinkQuota(String accessToken) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatQueryUrlLinkResp queryUrlLinkQuota(String accessToken) throws Exception {
         WeChatQueryUrlLinkReq req = new WeChatQueryUrlLinkReq();
         req.setQueryType(1);
         return queryUrlLink(accessToken, req);
@@ -808,8 +783,7 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatQueryUrlLinkResp queryUrlLink(String accessToken, WeChatQueryUrlLinkReq weChatQueryUrlLinkReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        throws Exception {
         String url = "https://api.weixin.qq.com/wxa/query_urllink?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatQueryUrlLinkReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatQueryUrlLinkResp.class, url, postValue,
@@ -830,8 +804,7 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatGenerateShortLinkResp generateShortLink(String accessToken, String pageUrl) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatGenerateShortLinkResp generateShortLink(String accessToken, String pageUrl) throws Exception {
         WeChatGenerateShortLinkReq req = new WeChatGenerateShortLinkReq();
         req.setPageUrl(pageUrl);
         return generateShortLink(accessToken, req);
@@ -854,8 +827,7 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGenerateShortLinkResp generateShortLink(String accessToken, String pageUrl, String pageTitle,
-        Boolean isPermanent) throws IOException, NoSuchAlgorithmException, KeyManagementException,
-        InstantiationException, IllegalAccessException {
+        Boolean isPermanent) throws Exception {
         WeChatGenerateShortLinkReq req = new WeChatGenerateShortLinkReq();
         req.setPageUrl(pageUrl);
         req.setPageTitle(pageTitle);
@@ -878,8 +850,7 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGenerateShortLinkResp generateShortLink(String accessToken,
-        WeChatGenerateShortLinkReq weChatGenerateShortLinkReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatGenerateShortLinkReq weChatGenerateShortLinkReq) throws Exception {
         String url = "https://api.weixin.qq.com/wxa/genwxashortlink?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGenerateShortLinkReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGenerateShortLinkResp.class, url, postValue,

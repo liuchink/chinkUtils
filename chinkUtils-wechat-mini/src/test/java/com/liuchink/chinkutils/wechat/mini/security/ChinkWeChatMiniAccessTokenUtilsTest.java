@@ -20,8 +20,7 @@ public class ChinkWeChatMiniAccessTokenUtilsTest {
         "91_KyJbRBDney3PPiIf5Q5TG5jNSAXVJX_38-9p1sFrhYB9fmzuUUPVmbkHRF9Kmd9zERq0rqPH3c7pqDJCqJkkiUpGO_djYg8FCX4ROTsuxTEAWFThplI_XsBgOlwLQOcABAXCA";
 
     @Test
-    public void createAccessToken() throws IOException, NoSuchAlgorithmException, KeyManagementException,
-        InstantiationException, IllegalAccessException {
+    public void createAccessToken() throws Exception {
         final WeChatAccessTokenResp accessToken =
             ChinkWeChatMiniAccessTokenUtils.createAccessToken("wxee63086ac09175f2", "ea26a483cee8db968ee12350d3a52470");
         log.info("accessToken:{}", accessToken);

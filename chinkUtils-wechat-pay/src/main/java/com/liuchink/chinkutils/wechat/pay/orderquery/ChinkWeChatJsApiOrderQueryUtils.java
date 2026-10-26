@@ -13,7 +13,6 @@ import com.liuchink.chinkutils.xml.ChinkXmlUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.dom4j.Document;
-import org.dom4j.DocumentException;
 import org.dom4j.DocumentHelper;
 import org.dom4j.Element;
 import org.xml.sax.SAXException;
@@ -50,9 +49,7 @@ public final class ChinkWeChatJsApiOrderQueryUtils {
      * @author liugang
      * @since 2020/12/28 9:43
      */
-    public static WeChatOrderQueryResp query(WeChatOrderQuery weChatOrderQuery, String key)
-        throws IOException, ParserConfigurationException, SAXException, NoSuchAlgorithmException,
-        KeyManagementException, DocumentException {
+    public static WeChatOrderQueryResp query(WeChatOrderQuery weChatOrderQuery, String key) throws Exception {
         // 如果客户端程序没有传入 随机字符串，由系统自动添加
         if (StringUtils.isBlank(weChatOrderQuery.getNonceStr())) {
             weChatOrderQuery.setNonceStr(String.valueOf(ChinkDateValueUtils.getTimeStampByMilliSecond()));

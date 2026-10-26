@@ -12,7 +12,7 @@
 在项目的pom.xml的dependencies中加入以下内容:
 
 #### 预览版
-
+https://central.sonatype.com/repository/maven-snapshots/com/github/liuchink/chinkutils/chinkUtils-all/maven-metadata.xml
 ```xml
 
 <dependency>

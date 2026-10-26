@@ -38,8 +38,7 @@ public class ChinkWeChatImageUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatImgAiCropResp imgAiCropByUrl(String accessToken, String imgUrl) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatImgAiCropResp imgAiCropByUrl(String accessToken, String imgUrl) throws Exception {
         return imgAiCropByUrl(accessToken, imgUrl, null);
     }
 
@@ -59,8 +58,7 @@ public class ChinkWeChatImageUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatImgAiCropResp imgAiCropByUrl(String accessToken, String imgUrl, String ratios)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        throws Exception {
         StringBuilder url =
             new StringBuilder("https://api.weixin.qq.com/cv/img/aicrop?access_token=").append(accessToken);
         if (imgUrl != null && !imgUrl.isEmpty()) {
@@ -84,8 +82,7 @@ public class ChinkWeChatImageUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatImgAiCropResp imgAiCropByFile(String accessToken, String filePath) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatImgAiCropResp imgAiCropByFile(String accessToken, String filePath) throws Exception {
         return imgAiCropByFile(accessToken, new File(filePath), null);
     }
 
@@ -103,8 +100,7 @@ public class ChinkWeChatImageUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatImgAiCropResp imgAiCropByFile(String accessToken, File file) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatImgAiCropResp imgAiCropByFile(String accessToken, File file) throws Exception {
         return imgAiCropByFile(accessToken, file, null);
     }
 
@@ -124,8 +120,7 @@ public class ChinkWeChatImageUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatImgAiCropResp imgAiCropByFile(String accessToken, String filePath, String ratios)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        throws Exception {
         return imgAiCropByFile(accessToken, new File(filePath), ratios);
     }
 
@@ -144,8 +139,7 @@ public class ChinkWeChatImageUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatImgAiCropResp imgAiCropByFile(String accessToken, File file, String ratios) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatImgAiCropResp imgAiCropByFile(String accessToken, File file, String ratios) throws Exception {
         String url = "https://api.weixin.qq.com/cv/img/aicrop?access_token=" + accessToken;
         return uploadMultipartFile(WeChatImgAiCropResp.class, url, "img", file, ratios,
             "chinkUtils-image-aicrop-byfile");
@@ -165,8 +159,7 @@ public class ChinkWeChatImageUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatImgQrCodeResp imgQrCodeByUrl(String accessToken, String imgUrl)
-            throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-            IllegalAccessException {
+            throws Exception {
         String encodedImgUrl = URLEncoder.encode(imgUrl, StandardCharsets.UTF_8.name());
         String url = "https://api.weixin.qq.com/cv/img/qrcode?access_token=" + accessToken
                 + "&img_url=" + encodedImgUrl;

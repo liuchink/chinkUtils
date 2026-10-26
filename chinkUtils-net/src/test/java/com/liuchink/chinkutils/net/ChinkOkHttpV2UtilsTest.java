@@ -18,7 +18,7 @@ import java.util.Map;
 @Slf4j
 public class ChinkOkHttpV2UtilsTest {
     @Test
-    public void test1() throws IOException, NoSuchAlgorithmException, KeyManagementException {
+    public void test1() throws Exception {
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         String url = "http://10.64.1.45:7101/v1/files/upload";
         File file = new File("E:\\迅雷下载\\log.mp3");
@@ -47,7 +47,7 @@ public class ChinkOkHttpV2UtilsTest {
     }
 
     @Test
-    public void test4() throws IOException, NoSuchAlgorithmException, KeyManagementException {
+    public void test4() throws Exception {
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
         String url = "http://www.baidu.com";
         final HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(url, false);

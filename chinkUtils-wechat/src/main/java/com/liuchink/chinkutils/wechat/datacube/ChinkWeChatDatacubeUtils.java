@@ -32,8 +32,7 @@ public class ChinkWeChatDatacubeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGetUserSummaryResp getUserSummary(String accessToken,
-        WeChatGetUserSummaryReq weChatGetUserSummaryReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatGetUserSummaryReq weChatGetUserSummaryReq) throws Exception {
         String url = "https://api.weixin.qq.com/datacube/getusersummary?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGetUserSummaryReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGetUserSummaryResp.class, url, postValue,
@@ -55,8 +54,7 @@ public class ChinkWeChatDatacubeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGetUserCumulateResp getUserCumulate(String accessToken,
-        WeChatGetUserCumulateReq weChatGetUserCumulateReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatGetUserCumulateReq weChatGetUserCumulateReq) throws Exception {
         String url = "https://api.weixin.qq.com/datacube/getusercumulate?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGetUserCumulateReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGetUserCumulateResp.class, url, postValue,
@@ -78,8 +76,7 @@ public class ChinkWeChatDatacubeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGetArticleSummaryResp getArticleSummary(String accessToken,
-        WeChatGetArticleSummaryReq weChatGetArticleSummaryReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatGetArticleSummaryReq weChatGetArticleSummaryReq) throws Exception {
         String url = "https://api.weixin.qq.com/datacube/getarticlesummary?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGetArticleSummaryReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGetArticleSummaryResp.class, url, postValue,
@@ -101,8 +98,7 @@ public class ChinkWeChatDatacubeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGetUserReadHourResp getUserReadHour(String accessToken,
-        WeChatGetUserReadHourReq weChatGetUserReadHourReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatGetUserReadHourReq weChatGetUserReadHourReq) throws Exception {
         String url = "https://api.weixin.qq.com/datacube/getuserreadhour?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGetUserReadHourReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGetUserReadHourResp.class, url, postValue,
@@ -124,8 +120,7 @@ public class ChinkWeChatDatacubeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGetUserShareHourResp getUserShareHour(String accessToken,
-        WeChatGetUserShareHourReq weChatGetUserShareHourReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatGetUserShareHourReq weChatGetUserShareHourReq) throws Exception {
         String url = "https://api.weixin.qq.com/datacube/getusersharehour?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGetUserShareHourReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGetUserShareHourResp.class, url, postValue,
@@ -147,8 +142,7 @@ public class ChinkWeChatDatacubeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGetUserReadResp getUserRead(String accessToken, WeChatGetUserReadReq weChatGetUserReadReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        throws Exception {
         String url = "https://api.weixin.qq.com/datacube/getuserread?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGetUserReadReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGetUserReadResp.class, url, postValue,
@@ -173,8 +167,7 @@ public class ChinkWeChatDatacubeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGetArticleTotalResp getArticleTotal(String accessToken,
-        WeChatGetArticleTotalReq weChatGetArticleTotalReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatGetArticleTotalReq weChatGetArticleTotalReq) throws Exception {
         String url = "https://api.weixin.qq.com/datacube/getarticletotal?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGetArticleTotalReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGetArticleTotalResp.class, url, postValue,
@@ -199,8 +192,7 @@ public class ChinkWeChatDatacubeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGetUserShareResp getUserShare(String accessToken, WeChatGetUserShareReq weChatGetUserShareReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        throws Exception {
         String url = "https://api.weixin.qq.com/datacube/getusershare?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGetUserShareReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGetUserShareResp.class, url, postValue,
@@ -225,8 +217,7 @@ public class ChinkWeChatDatacubeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGetArticleReadResp getArticleRead(String accessToken,
-        WeChatGetArticleReadReq weChatGetArticleReadReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatGetArticleReadReq weChatGetArticleReadReq) throws Exception {
         String url = "https://api.weixin.qq.com/datacube/getarticleread?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGetArticleReadReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGetArticleReadResp.class, url, postValue,
@@ -251,8 +242,7 @@ public class ChinkWeChatDatacubeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGetArticleShareResp getArticleShare(String accessToken,
-        WeChatGetArticleShareReq weChatGetArticleShareReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatGetArticleShareReq weChatGetArticleShareReq) throws Exception {
         String url = "https://api.weixin.qq.com/datacube/getarticleshare?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGetArticleShareReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGetArticleShareResp.class, url, postValue,
@@ -280,8 +270,7 @@ public class ChinkWeChatDatacubeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGetBizSummaryResp getBizSummary(String accessToken,
-        WeChatGetBizSummaryReq weChatGetBizSummaryReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatGetBizSummaryReq weChatGetBizSummaryReq) throws Exception {
         String url = "https://api.weixin.qq.com/datacube/getbizsummary?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGetBizSummaryReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGetBizSummaryResp.class, url, postValue,
@@ -312,8 +301,7 @@ public class ChinkWeChatDatacubeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGetArticleTotalDetailResp getArticleTotalDetail(String accessToken,
-        WeChatGetArticleTotalDetailReq weChatGetArticleTotalDetailReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatGetArticleTotalDetailReq weChatGetArticleTotalDetailReq) throws Exception {
         String url = "https://api.weixin.qq.com/datacube/getarticletotaldetail?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGetArticleTotalDetailReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGetArticleTotalDetailResp.class, url, postValue,
@@ -341,8 +329,7 @@ public class ChinkWeChatDatacubeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGetUpstreamMsgResp getUpstreamMsg(String accessToken,
-        WeChatGetUpstreamMsgReq weChatGetUpstreamMsgReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatGetUpstreamMsgReq weChatGetUpstreamMsgReq) throws Exception {
         String url = "https://api.weixin.qq.com/datacube/getupstreammsg?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGetUpstreamMsgReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGetUpstreamMsgResp.class, url, postValue,
@@ -370,8 +357,7 @@ public class ChinkWeChatDatacubeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGetUpstreamMsgMonthResp getUpstreamMsgMonth(String accessToken,
-        WeChatGetUpstreamMsgMonthReq weChatGetUpstreamMsgMonthReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatGetUpstreamMsgMonthReq weChatGetUpstreamMsgMonthReq) throws Exception {
         String url = "https://api.weixin.qq.com/datacube/getupstreammsgmonth?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGetUpstreamMsgMonthReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGetUpstreamMsgMonthResp.class, url, postValue,
@@ -399,8 +385,7 @@ public class ChinkWeChatDatacubeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGetUpstreamMsgDistWeekResp getUpstreamMsgDistWeek(String accessToken,
-        WeChatGetUpstreamMsgDistWeekReq weChatGetUpstreamMsgDistWeekReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatGetUpstreamMsgDistWeekReq weChatGetUpstreamMsgDistWeekReq) throws Exception {
         String url = "https://api.weixin.qq.com/datacube/getupstreammsgdistweek?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGetUpstreamMsgDistWeekReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGetUpstreamMsgDistWeekResp.class, url, postValue,
@@ -428,8 +413,7 @@ public class ChinkWeChatDatacubeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGetUpstreamMsgDistMonthResp getUpstreamMsgDistMonth(String accessToken,
-        WeChatGetUpstreamMsgDistMonthReq weChatGetUpstreamMsgDistMonthReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatGetUpstreamMsgDistMonthReq weChatGetUpstreamMsgDistMonthReq) throws Exception {
         String url = "https://api.weixin.qq.com/datacube/getupstreammsgdistmonth?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGetUpstreamMsgDistMonthReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGetUpstreamMsgDistMonthResp.class, url, postValue,
@@ -457,8 +441,7 @@ public class ChinkWeChatDatacubeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGetUpstreamMsgHourResp getUpstreamMsgHour(String accessToken,
-        WeChatGetUpstreamMsgHourReq weChatGetUpstreamMsgHourReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatGetUpstreamMsgHourReq weChatGetUpstreamMsgHourReq) throws Exception {
         String url = "https://api.weixin.qq.com/datacube/getupstreammsghour?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGetUpstreamMsgHourReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGetUpstreamMsgHourResp.class, url, postValue,
@@ -486,8 +469,7 @@ public class ChinkWeChatDatacubeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGetUpstreamMsgWeekResp getUpstreamMsgWeek(String accessToken,
-        WeChatGetUpstreamMsgWeekReq weChatGetUpstreamMsgWeekReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatGetUpstreamMsgWeekReq weChatGetUpstreamMsgWeekReq) throws Exception {
         String url = "https://api.weixin.qq.com/datacube/getupstreammsgweek?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGetUpstreamMsgWeekReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGetUpstreamMsgWeekResp.class, url, postValue,
@@ -515,8 +497,7 @@ public class ChinkWeChatDatacubeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGetUpstreamMsgDistResp getUpstreamMsgDist(String accessToken,
-        WeChatGetUpstreamMsgDistReq weChatGetUpstreamMsgDistReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatGetUpstreamMsgDistReq weChatGetUpstreamMsgDistReq) throws Exception {
         String url = "https://api.weixin.qq.com/datacube/getupstreammsgdist?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGetUpstreamMsgDistReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGetUpstreamMsgDistResp.class, url, postValue,
@@ -544,8 +525,7 @@ public class ChinkWeChatDatacubeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGetInterfaceSummaryResp getInterfaceSummary(String accessToken,
-        WeChatGetInterfaceSummaryReq weChatGetInterfaceSummaryReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatGetInterfaceSummaryReq weChatGetInterfaceSummaryReq) throws Exception {
         String url = "https://api.weixin.qq.com/datacube/getinterfacesummary?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGetInterfaceSummaryReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGetInterfaceSummaryResp.class, url, postValue,
@@ -573,8 +553,7 @@ public class ChinkWeChatDatacubeUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGetInterfaceSummaryHourResp getInterfaceSummaryHour(String accessToken,
-        WeChatGetInterfaceSummaryHourReq weChatGetInterfaceSummaryHourReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatGetInterfaceSummaryHourReq weChatGetInterfaceSummaryHourReq) throws Exception {
         String url = "https://api.weixin.qq.com/datacube/getinterfacesummaryhour?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGetInterfaceSummaryHourReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGetInterfaceSummaryHourResp.class, url, postValue,

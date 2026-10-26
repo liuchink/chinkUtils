@@ -1,18 +1,17 @@
 package com.liuchink.chinkutils.wechat.qrcode;
 
-import java.io.IOException;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
-import java.util.Map;
-
 import com.google.common.collect.Maps;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
 import com.liuchink.chinkutils.wechat.qrcode.bean.WeChatQr;
 import com.liuchink.chinkutils.wechat.qrcode.bean.WeChatQrResp;
 import com.liuchink.chinkutils.wechat.qrcode.bean.WeChatShortUrlResp;
-
 import lombok.extern.slf4j.Slf4j;
+
+import java.io.IOException;
+import java.security.KeyManagementException;
+import java.security.NoSuchAlgorithmException;
+import java.util.Map;
 
 /**
  * 微信短连接生成类
@@ -41,8 +40,7 @@ public class ChinkWeChatQrUtils {
      * @author liugang
      * @since 2020/12/28 9:43
      */
-    public static WeChatQrResp getWeChatParamQr(String accessToken, WeChatQr weChatQr) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatQrResp getWeChatParamQr(String accessToken, WeChatQr weChatQr) throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/qrcode/create?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(weChatQr);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatQrResp.class, url, postValue,
@@ -63,8 +61,7 @@ public class ChinkWeChatQrUtils {
      * @author liugang
      * @since 2020/12/28 9:43
      */
-    public static WeChatShortUrlResp getWeChatShortUrl(String accessToken, String url) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatShortUrlResp getWeChatShortUrl(String accessToken, String url) throws Exception {
         String postUrl = "https://api.weixin.qq.com/cgi-bin/shorturl?access_token=" + accessToken;
         Map<String, Object> dateMap = Maps.newHashMap();
         dateMap.put("access_token", accessToken);

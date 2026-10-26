@@ -12,9 +12,6 @@ import com.liuchink.chinkutils.net.bean.HttpResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 
-import java.io.IOException;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
 import java.util.Map;
 
 /**
@@ -37,7 +34,7 @@ public class ChinkBaiDuMapIpUtils {
      * @author liugang
      * @since 2020/10/27 15:49
      */
-    public static IpResp ip(IpReq ipReq) throws NoSuchAlgorithmException, IOException, KeyManagementException {
+    public static IpResp ip(IpReq ipReq) throws Exception {
         StringBuilder url = new StringBuilder("http://api.map.baidu.com/location/ip?");
         for (Map.Entry<String, Object> stringEntry : JSON.parseObject(ChinkFastJson2Utils.toJsonString(ipReq))
             .entrySet()) {

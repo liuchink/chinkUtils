@@ -23,8 +23,7 @@ public class ChinkWeChatMenuUtilsTest {
         "79_By-ONa6JcGpdkjG3Dtu9s1HgkkB7Npn_XkKfj9wSu8ZRGbr4-MQMi9tcKi6JpGkWgj8-FrRdqw7euKNJ9Hh1y_XNbRvu8N1OILxrITOkZjJfyfw7TaDIG1Nuh5kEPHgAIANYQ";
 
     @Test
-    public void createMenu() throws IOException, NoSuchAlgorithmException, KeyManagementException,
-        InstantiationException, IllegalAccessException {
+    public void createMenu() throws Exception {
         List<WeChatCreateMenuButtonReq> listWeChatCreateMenuButtonReq = Lists.newArrayList();
         WeChatCreateMenuButtonReq weChatMenuButton1 = new WeChatCreateMenuButtonReq();
         weChatMenuButton1.setType("click");
@@ -50,16 +49,14 @@ public class ChinkWeChatMenuUtilsTest {
     }
 
     @Test
-    public void getCurrentSelfMenuInfo() throws IOException, NoSuchAlgorithmException, KeyManagementException,
-        InstantiationException, IllegalAccessException {
+    public void getCurrentSelfMenuInfo() throws Exception {
         final WeChatCurrentSelfMenuResp weChatCurrentSelfMenuResp =
             ChinkWeChatMenuUtils.getCurrentSelfMenuInfo(accessToken);
         log.info("weChatCurrentSelfMenuResp->{}", ChinkFastJson2Utils.toJsonString(weChatCurrentSelfMenuResp));
     }
 
     @Test
-    public void getMenu() throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+    public void getMenu() throws Exception {
         final WeChatGetMenuResp weChatGetMenuResp =
             ChinkWeChatMenuUtils.getMenu(ChinkWeChatAccessTokenUtilsTest.accessToken);
         log.info("weChatGetMenuResp->{}", ChinkFastJson2Utils.toJsonString(weChatGetMenuResp));

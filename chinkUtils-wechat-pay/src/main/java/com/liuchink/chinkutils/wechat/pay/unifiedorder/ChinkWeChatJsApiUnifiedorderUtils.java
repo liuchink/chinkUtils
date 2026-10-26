@@ -49,8 +49,7 @@ public final class ChinkWeChatJsApiUnifiedorderUtils {
      * @since 2020/12/28 9:38
      */
     public static WeChatUnifiedorderResp unifiedorder(WeChatUnifiedorderReq weChatUnifiedorderReq, String key)
-        throws ParserConfigurationException, SAXException, IOException, NoSuchAlgorithmException,
-        KeyManagementException {
+        throws Exception {
 
         // 如果客户端程序没有传入 随机字符串，由系统自动添加
         if (StringUtils.isBlank(weChatUnifiedorderReq.getNonceStr())) {

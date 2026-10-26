@@ -16,6 +16,8 @@
 
 ### 🐛 Bug 修复
 
+- 大量修复ChinkOkHttpV2Utils的问题
+
 ---
 
 ## [v0.0.19]

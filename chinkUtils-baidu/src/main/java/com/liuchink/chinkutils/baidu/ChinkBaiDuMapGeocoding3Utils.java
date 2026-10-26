@@ -11,9 +11,6 @@ import com.liuchink.chinkutils.net.bean.HttpResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 
-import java.io.IOException;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
 import java.util.Map;
 
 /**
@@ -38,8 +35,7 @@ public class ChinkBaiDuMapGeocoding3Utils {
      * @author liugang
      * @since 2020/10/27 15:49
      */
-    public static GeocodingResp<GeocodingRespResult> geocoding(GeocodingReq geocodingReq)
-        throws NoSuchAlgorithmException, IOException, KeyManagementException {
+    public static GeocodingResp<GeocodingRespResult> geocoding(GeocodingReq geocodingReq) throws Exception {
         StringBuilder url = new StringBuilder("https://api.map.baidu.com/geocoding/v3/?");
         for (Map.Entry<String, Object> stringEntry : JSON.parseObject(ChinkFastJson2Utils.toJsonString(geocodingReq))
             .entrySet()) {
@@ -74,8 +70,8 @@ public class ChinkBaiDuMapGeocoding3Utils {
      * @author liugang
      * @since 2020/10/27 16:08
      */
-    public static ReverseGeocodingResp<ReverseGeocodingRespResult> reverGeocoding(
-        ReverseGeocodingReq reverseGeocodingReq) throws NoSuchAlgorithmException, IOException, KeyManagementException {
+    public static ReverseGeocodingResp<ReverseGeocodingRespResult>
+        reverGeocoding(ReverseGeocodingReq reverseGeocodingReq) throws Exception {
         StringBuilder url = new StringBuilder("https://api.map.baidu.com/reverse_geocoding/v3/?");
         for (Map.Entry<String, Object> stringEntry : JSON
             .parseObject(ChinkFastJson2Utils.toJsonString(reverseGeocodingReq)).entrySet()) {

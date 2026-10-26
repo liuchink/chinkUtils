@@ -7,10 +7,6 @@ import junit.framework.TestCase;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.Test;
 
-import java.io.IOException;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
-
 /**
  * @author liugang
  * @since 2024/12/27 20:14
@@ -19,8 +15,7 @@ import java.security.NoSuchAlgorithmException;
 public class ChinkWeChatPublishUtilsTest extends TestCase {
 
     @Test
-    public void test1() throws NoSuchAlgorithmException, IOException, KeyManagementException, IllegalAccessException,
-        InstantiationException {
+    public void test1() throws Exception {
         WeChatPublishBatchGeReq weChatPublishBatchGeReq = new WeChatPublishBatchGeReq();
         weChatPublishBatchGeReq.setOffset(0);
         weChatPublishBatchGeReq.setCount(20);

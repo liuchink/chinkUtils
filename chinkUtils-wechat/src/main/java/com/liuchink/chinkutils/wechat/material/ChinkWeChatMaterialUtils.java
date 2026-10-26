@@ -100,8 +100,7 @@ public class ChinkWeChatMaterialUtils {
      * @since 2020/12/28 9:43
      */
     public static WeChatMaterialTempResp uploadMaterialMpNewsForSendMsg(String accessToken,
-        List<WeChatMaterialArticle> listArticle) throws IOException, NoSuchAlgorithmException, KeyManagementException,
-        InstantiationException, IllegalAccessException {
+        List<WeChatMaterialArticle> listArticle) throws Exception {
         Map<String, List<WeChatMaterialArticle>> articlesMap = Maps.newHashMap();
         String url = "https://api.weixin.qq.com/cgi-bin/media/uploadnews?access_token=" + accessToken;
         articlesMap.put("articles", listArticle);
@@ -219,8 +218,7 @@ public class ChinkWeChatMaterialUtils {
      * @since 2020/12/28 9:43
      */
     public static WeChatMaterialResp uploadMaterialMpNews(String accessToken, List<WeChatMaterialArticle> listArticle)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+            throws Exception {
         Map<String, List<WeChatMaterialArticle>> articlesMap = Maps.newHashMap();
         String url = "https://api.weixin.qq.com/cgi-bin/material/add_news?access_token=" + accessToken;
         articlesMap.put("articles", listArticle);
@@ -274,8 +272,7 @@ public class ChinkWeChatMaterialUtils {
      * @since 2020/12/28 9:43
      */
 
-    public static ErrorInfo deleteMaterial(String accessToken, String mediaId) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static ErrorInfo deleteMaterial(String accessToken, String mediaId) throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/material/del_material?access_token=" + accessToken;
         Map<String, String> dataMap = Maps.newHashMap();
         dataMap.put("media_id", mediaId);
@@ -298,8 +295,7 @@ public class ChinkWeChatMaterialUtils {
      * @author liugang
      * @since 2020/12/28 9:43
      */
-    public static WeChatMaterialCountResp getMaterialCount(String accessToken) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatMaterialCountResp getMaterialCount(String accessToken) throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/material/get_materialcount?access_token=" + accessToken;
         return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatMaterialCountResp.class, url,
             "chinkUtils-wechat-material-getMaterialCount");
@@ -320,8 +316,7 @@ public class ChinkWeChatMaterialUtils {
      * @since 2020/12/28 9:43
      */
     public static WeChatMaterialListResp getMaterialList(String accessToken, WeChatMaterialList weChatMaterialList)
-        throws NoSuchAlgorithmException, IOException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+            throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/material/batchget_material?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(weChatMaterialList);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMaterialListResp.class, url, postValue,
@@ -343,8 +338,7 @@ public class ChinkWeChatMaterialUtils {
      * @since 2020/12/28 9:43
      */
     public static ErrorInfo updateMaterialMpNews(String accessToken,
-        WeChatUpdateMaterialMpNews weChatUpdateMaterialMpNews) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatUpdateMaterialMpNews weChatUpdateMaterialMpNews) throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/material/update_news?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(weChatUpdateMaterialMpNews);
         return ChinkWeChatSendRequestUtils

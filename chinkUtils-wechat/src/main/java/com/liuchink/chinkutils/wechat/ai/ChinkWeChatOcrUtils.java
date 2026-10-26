@@ -37,8 +37,7 @@ public class ChinkWeChatOcrUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatMenuOcrResp menuOcrByUrl(String accessToken, String imgUrl) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatMenuOcrResp menuOcrByUrl(String accessToken, String imgUrl) throws Exception {
         String encodedImgUrl = URLEncoder.encode(imgUrl, StandardCharsets.UTF_8.name());
         String url = "https://api.weixin.qq.com/cv/ocr/menu?access_token=" + accessToken + "&img_url=" + encodedImgUrl;
         // GET方式请求，无请求体
@@ -59,8 +58,7 @@ public class ChinkWeChatOcrUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatMenuOcrResp menuOcrByFile(String accessToken, String filePath) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatMenuOcrResp menuOcrByFile(String accessToken, String filePath) throws Exception {
         return menuOcrByFile(accessToken, new File(filePath));
     }
 
@@ -78,8 +76,7 @@ public class ChinkWeChatOcrUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatMenuOcrResp menuOcrByFile(String accessToken, File file) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatMenuOcrResp menuOcrByFile(String accessToken, File file) throws Exception {
         String url = "https://api.weixin.qq.com/cv/ocr/menu?access_token=" + accessToken;
         return uploadMultipartFile(WeChatMenuOcrResp.class, url, "img", file, "chinkUtils-ocr-menu-byfile");
     }
@@ -98,8 +95,7 @@ public class ChinkWeChatOcrUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatCommOcrResp commOcrByUrl(String accessToken, String imgUrl) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatCommOcrResp commOcrByUrl(String accessToken, String imgUrl) throws Exception {
         String encodedImgUrl = URLEncoder.encode(imgUrl, StandardCharsets.UTF_8.name());
         String url = "https://api.weixin.qq.com/cv/ocr/comm?access_token=" + accessToken + "&img_url=" + encodedImgUrl;
         return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatCommOcrResp.class, url, "chinkUtils-ocr-comm-byurl");
@@ -119,8 +115,7 @@ public class ChinkWeChatOcrUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatCommOcrResp commOcrByFile(String accessToken, String filePath) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatCommOcrResp commOcrByFile(String accessToken, String filePath) throws Exception {
         return commOcrByFile(accessToken, new File(filePath));
     }
 
@@ -138,8 +133,7 @@ public class ChinkWeChatOcrUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatCommOcrResp commOcrByFile(String accessToken, File file) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatCommOcrResp commOcrByFile(String accessToken, File file) throws Exception {
         String url = "https://api.weixin.qq.com/cv/ocr/comm?access_token=" + accessToken;
         return uploadMultipartFile(WeChatCommOcrResp.class, url, "img", file, "chinkUtils-ocr-comm-byfile");
     }
@@ -158,8 +152,7 @@ public class ChinkWeChatOcrUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatDrivingOcrResp drivingOcrByUrl(String accessToken, String imgUrl) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatDrivingOcrResp drivingOcrByUrl(String accessToken, String imgUrl) throws Exception {
         String encodedImgUrl = URLEncoder.encode(imgUrl, StandardCharsets.UTF_8.name());
         String url =
             "https://api.weixin.qq.com/cv/ocr/driving?access_token=" + accessToken + "&img_url=" + encodedImgUrl;
@@ -181,8 +174,7 @@ public class ChinkWeChatOcrUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatDrivingOcrResp drivingOcrByFile(String accessToken, String filePath) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatDrivingOcrResp drivingOcrByFile(String accessToken, String filePath) throws Exception {
         return drivingOcrByFile(accessToken, new File(filePath));
     }
 
@@ -200,8 +192,7 @@ public class ChinkWeChatOcrUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatDrivingOcrResp drivingOcrByFile(String accessToken, File file) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatDrivingOcrResp drivingOcrByFile(String accessToken, File file) throws Exception {
         String url = "https://api.weixin.qq.com/cv/ocr/driving?access_token=" + accessToken;
         return uploadMultipartFile(WeChatDrivingOcrResp.class, url, "img", file, "chinkUtils-ocr-driving-byfile");
     }
@@ -220,8 +211,7 @@ public class ChinkWeChatOcrUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatBankcardOcrResp bankcardOcrByUrl(String accessToken, String imgUrl) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatBankcardOcrResp bankcardOcrByUrl(String accessToken, String imgUrl) throws Exception {
         String encodedImgUrl = URLEncoder.encode(imgUrl, StandardCharsets.UTF_8.name());
         String url =
             "https://api.weixin.qq.com/cv/ocr/bankcard?access_token=" + accessToken + "&img_url=" + encodedImgUrl;
@@ -243,8 +233,7 @@ public class ChinkWeChatOcrUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatBankcardOcrResp bankcardOcrByFile(String accessToken, String filePath) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatBankcardOcrResp bankcardOcrByFile(String accessToken, String filePath) throws Exception {
         return bankcardOcrByFile(accessToken, new File(filePath));
     }
 
@@ -262,8 +251,7 @@ public class ChinkWeChatOcrUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatBankcardOcrResp bankcardOcrByFile(String accessToken, File file) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatBankcardOcrResp bankcardOcrByFile(String accessToken, File file) throws Exception {
         String url = "https://api.weixin.qq.com/cv/ocr/bankcard?access_token=" + accessToken;
         return uploadMultipartFile(WeChatBankcardOcrResp.class, url, "img", file, "chinkUtils-ocr-bankcard-byfile");
     }
@@ -282,8 +270,7 @@ public class ChinkWeChatOcrUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatBizLicenseOcrResp bizLicenseOcrByUrl(String accessToken, String imgUrl) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatBizLicenseOcrResp bizLicenseOcrByUrl(String accessToken, String imgUrl) throws Exception {
         String encodedImgUrl = URLEncoder.encode(imgUrl, StandardCharsets.UTF_8.name());
         String url =
             "https://api.weixin.qq.com/cv/ocr/bizlicense?access_token=" + accessToken + "&img_url=" + encodedImgUrl;
@@ -305,8 +292,7 @@ public class ChinkWeChatOcrUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatBizLicenseOcrResp bizLicenseOcrByFile(String accessToken, String filePath) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatBizLicenseOcrResp bizLicenseOcrByFile(String accessToken, String filePath) throws Exception {
         return bizLicenseOcrByFile(accessToken, new File(filePath));
     }
 
@@ -324,8 +310,7 @@ public class ChinkWeChatOcrUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatBizLicenseOcrResp bizLicenseOcrByFile(String accessToken, File file) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatBizLicenseOcrResp bizLicenseOcrByFile(String accessToken, File file) throws Exception {
         String url = "https://api.weixin.qq.com/cv/ocr/bizlicense?access_token=" + accessToken;
         return uploadMultipartFile(WeChatBizLicenseOcrResp.class, url, "img", file, "chinkUtils-ocr-bizlicense-byfile");
     }
@@ -345,8 +330,7 @@ public class ChinkWeChatOcrUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatDrivingLicenseOcrResp drivingLicenseOcrByUrl(String accessToken, String imgUrl)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        throws Exception {
         String encodedImgUrl = URLEncoder.encode(imgUrl, StandardCharsets.UTF_8.name());
         String url =
             "https://api.weixin.qq.com/cv/ocr/drivinglicense?access_token=" + accessToken + "&img_url=" + encodedImgUrl;
@@ -369,8 +353,7 @@ public class ChinkWeChatOcrUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatDrivingLicenseOcrResp drivingLicenseOcrByFile(String accessToken, String filePath)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        throws Exception {
         return drivingLicenseOcrByFile(accessToken, new File(filePath));
     }
 
@@ -388,8 +371,7 @@ public class ChinkWeChatOcrUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatDrivingLicenseOcrResp drivingLicenseOcrByFile(String accessToken, File file) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatDrivingLicenseOcrResp drivingLicenseOcrByFile(String accessToken, File file) throws Exception {
         String url = "https://api.weixin.qq.com/cv/ocr/drivinglicense?access_token=" + accessToken;
         return uploadMultipartFile(WeChatDrivingLicenseOcrResp.class, url, "img", file,
             "chinkUtils-ocr-drivinglicense-byfile");
@@ -409,8 +391,7 @@ public class ChinkWeChatOcrUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatIdcardOcrResp idcardOcrByUrl(String accessToken, String imgUrl) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatIdcardOcrResp idcardOcrByUrl(String accessToken, String imgUrl) throws Exception {
         String encodedImgUrl = URLEncoder.encode(imgUrl, StandardCharsets.UTF_8.name());
         String url =
             "https://api.weixin.qq.com/cv/ocr/idcard?access_token=" + accessToken + "&img_url=" + encodedImgUrl;
@@ -432,8 +413,7 @@ public class ChinkWeChatOcrUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatIdcardOcrResp idcardOcrByFile(String accessToken, String filePath) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatIdcardOcrResp idcardOcrByFile(String accessToken, String filePath) throws Exception {
         return idcardOcrByFile(accessToken, new File(filePath));
     }
 
@@ -451,8 +431,7 @@ public class ChinkWeChatOcrUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatIdcardOcrResp idcardOcrByFile(String accessToken, File file) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatIdcardOcrResp idcardOcrByFile(String accessToken, File file) throws Exception {
         String url = "https://api.weixin.qq.com/cv/ocr/idcard?access_token=" + accessToken;
         return uploadMultipartFile(WeChatIdcardOcrResp.class, url, "img", file, "chinkUtils-ocr-idcard-byfile");
     }

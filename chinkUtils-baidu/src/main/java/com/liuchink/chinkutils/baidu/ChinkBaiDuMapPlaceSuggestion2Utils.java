@@ -13,9 +13,6 @@ import com.liuchink.chinkutils.net.bean.HttpResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 
-import java.io.IOException;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
 import java.util.Map;
 
 /**
@@ -41,7 +38,7 @@ public class ChinkBaiDuMapPlaceSuggestion2Utils {
      * @since 2020/9/21 15:48
      */
     public static PlaceSuggestionResp<PlaceSuggestionRespResult> suggestion(PlaceSuggestionReq placeSuggestionReq)
-        throws NoSuchAlgorithmException, IOException, KeyManagementException {
+        throws Exception {
         StringBuilder url = new StringBuilder("https://api.map.baidu.com/place/v2/suggestion?");
         for (Map.Entry<String, Object> stringEntry : JSON
             .parseObject(ChinkFastJson2Utils.toJsonString(placeSuggestionReq)).entrySet()) {

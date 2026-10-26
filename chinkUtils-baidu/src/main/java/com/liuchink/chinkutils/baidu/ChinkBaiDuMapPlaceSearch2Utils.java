@@ -11,9 +11,6 @@ import com.liuchink.chinkutils.net.bean.HttpResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 
-import java.io.IOException;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
 import java.util.Map;
 
 /**
@@ -40,7 +37,7 @@ public class ChinkBaiDuMapPlaceSearch2Utils {
      * @since 2020/9/21 15:48
      */
     public static PlaceSearchResp<PlaceSearchRespResult> placeSearchRegion(PlaceSearchRegionReq placeSearchRegionReq)
-        throws NoSuchAlgorithmException, IOException, KeyManagementException {
+            throws Exception {
         StringBuilder url = new StringBuilder("https://api.map.baidu.com/place/v2/search?");
         for (Map.Entry<String, Object> stringEntry : JSON
             .parseObject(ChinkFastJson2Utils.toJsonString(placeSearchRegionReq)).entrySet()) {
@@ -77,7 +74,7 @@ public class ChinkBaiDuMapPlaceSearch2Utils {
      * @since 2020/9/21 15:48
      */
     public static PlaceSearchResp<PlaceSearchRespResult> placeSearchRadius(PlaceSearchRadiusReq placeSearchRadiusReq)
-        throws NoSuchAlgorithmException, IOException, KeyManagementException {
+            throws Exception {
         StringBuilder url = new StringBuilder("https://api.map.baidu.com/place/v2/search?");
         for (Map.Entry<String, Object> stringEntry : JSON
             .parseObject(ChinkFastJson2Utils.toJsonString(placeSearchRadiusReq)).entrySet()) {
@@ -114,7 +111,7 @@ public class ChinkBaiDuMapPlaceSearch2Utils {
      * @since 2020/9/21 15:48
      */
     public static PlaceSearchResp<PlaceSearchRespResult> placeSearchDetail(PlaceSearchDetailReq placeSearchDetailReq)
-        throws NoSuchAlgorithmException, IOException, KeyManagementException {
+            throws Exception {
         StringBuilder url = new StringBuilder("https://api.map.baidu.com/place/v2/detail?");
         for (Map.Entry<String, Object> stringEntry : JSON
             .parseObject(ChinkFastJson2Utils.toJsonString(placeSearchDetailReq)).entrySet()) {

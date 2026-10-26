@@ -39,8 +39,7 @@ public class ChinkWeChatAiUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatTranslateContentResp translateContent(String accessToken, String content) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatTranslateContentResp translateContent(String accessToken, String content) throws Exception {
         return translateContent(accessToken, content, "zh_CN", "en_US");
     }
 
@@ -61,8 +60,7 @@ public class ChinkWeChatAiUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatTranslateContentResp translateContent(String accessToken, String content, String lfrom,
-        String lto) throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        String lto) throws Exception {
         // 构建URL（查询参数 access_token, lfrom, lto）
         String encodedLfrom = URLEncoder.encode(lfrom, StandardCharsets.UTF_8.name());
         String encodedLto = URLEncoder.encode(lto, StandardCharsets.UTF_8.name());
@@ -94,8 +92,7 @@ public class ChinkWeChatAiUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp addVoiceToRecoForText(String accessToken, String voiceId, String filePath)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        throws Exception {
         return addVoiceToRecoForText(accessToken, voiceId, "mp3", "zh_CN", new File(filePath));
     }
 
@@ -115,8 +112,7 @@ public class ChinkWeChatAiUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp addVoiceToRecoForText(String accessToken, String voiceId, File file)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        throws Exception {
         return addVoiceToRecoForText(accessToken, voiceId, "mp3", "zh_CN", file);
     }
 
@@ -138,8 +134,7 @@ public class ChinkWeChatAiUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp addVoiceToRecoForText(String accessToken, String voiceId, String format, String lang,
-        String filePath) throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        String filePath) throws Exception {
         return addVoiceToRecoForText(accessToken, voiceId, format, lang, new File(filePath));
     }
 
@@ -161,8 +156,7 @@ public class ChinkWeChatAiUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp addVoiceToRecoForText(String accessToken, String voiceId, String format, String lang,
-        File file) throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        File file) throws Exception {
         // 构建URL（查询参数 access_token, format, voice_id, lang）
         String encodedFormat = URLEncoder.encode(format, StandardCharsets.UTF_8.name());
         String encodedVoiceId = URLEncoder.encode(voiceId, StandardCharsets.UTF_8.name());
@@ -189,8 +183,7 @@ public class ChinkWeChatAiUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatQueryRecoResultForTextResp queryRecoResultForText(String accessToken, String voiceId)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+            throws Exception {
         return queryRecoResultForText(accessToken, voiceId, "zh_CN");
     }
 
@@ -210,8 +203,7 @@ public class ChinkWeChatAiUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatQueryRecoResultForTextResp queryRecoResultForText(String accessToken, String voiceId,
-        String lang) throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        String lang) throws Exception {
         String encodedVoiceId = URLEncoder.encode(voiceId, StandardCharsets.UTF_8.name());
         String encodedLang = URLEncoder.encode(lang, StandardCharsets.UTF_8.name());
         String url = "https://api.weixin.qq.com/cgi-bin/media/voice/queryrecoresultfortext?access_token=" + accessToken

@@ -19,8 +19,7 @@ public class ChinkWeChatTemplateUtilsTest {
         "65__E0snwE9eArrzCLZa-xqZmtp7UInhMxOXtbbo4xXoIfNotzTs6k4Xzp0htOucoUWYn1KgjhSJENyHaADuGggHjSsDYz5vVZYyg8NIEyhkJd0kehVU9rSvVdOugYNSZjAHACHO";
 
     @Test
-    public void sendTemplate() throws IOException, NoSuchAlgorithmException, KeyManagementException,
-        InstantiationException, IllegalAccessException {
+    public void sendTemplate() throws Exception {
         Template template = new Template();
         template.setOpenId("oi2hs5vbsy5xdz-gMQWA9V7DWSI4");
         template.setTemplateId("Iqf1lDPxJ_zEoh90qt5abCudKxr-ZKBg0TgdiKv1sCo");

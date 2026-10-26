@@ -56,7 +56,7 @@ public class ChinkOkHttpUtils {
      * @since 2022/11/21 16:50
      */
     public static HttpResponse doHttpGet(String url, Map<String, String> params, int timeOut,
-        Map<String, String> header) throws NoSuchAlgorithmException, IOException, KeyManagementException {
+        Map<String, String> header) throws Exception {
         Response response = sendGetRequest(url, params, timeOut, header);
         return responseResult(response);
     }
@@ -74,7 +74,7 @@ public class ChinkOkHttpUtils {
      * @since 2022/11/21 16:50
      */
     public static HttpResponse doHttpGet(String url, Map<String, String> params, int timeOut)
-        throws NoSuchAlgorithmException, IOException, KeyManagementException {
+        throws Exception {
         Response response = sendGetRequest(url, params, timeOut, null);
         return responseResult(response);
     }
@@ -91,7 +91,7 @@ public class ChinkOkHttpUtils {
      * @since 2022/11/21 16:50
      */
     public static HttpResponse doHttpGet(String url, Map<String, String> params)
-        throws NoSuchAlgorithmException, IOException, KeyManagementException {
+        throws Exception {
         Response response = sendGetRequest(url, params, CONN_TIMEOUT, null);
         return responseResult(response);
     }
@@ -107,7 +107,7 @@ public class ChinkOkHttpUtils {
      * @since 2022/11/21 16:50
      */
     public static HttpResponse doHttpGet(String url)
-        throws NoSuchAlgorithmException, IOException, KeyManagementException {
+        throws Exception {
         Response response = sendGetRequest(url, null, CONN_TIMEOUT, null);
         return responseResult(response);
     }
@@ -125,7 +125,7 @@ public class ChinkOkHttpUtils {
      * @since 2022/11/21 16:50
      */
     public static HttpResponse doHttpGet(String url, int timeOut, Map<String, String> header)
-        throws NoSuchAlgorithmException, IOException, KeyManagementException {
+        throws Exception {
         Response response = sendGetRequest(url, null, timeOut, header);
         return responseResult(response);
     }
@@ -143,7 +143,7 @@ public class ChinkOkHttpUtils {
      * @since 2022/11/21 16:50
      */
     public static HttpResponse doHttpGet(String url, Map<String, String> params, Map<String, String> header)
-        throws NoSuchAlgorithmException, IOException, KeyManagementException {
+        throws Exception {
         Response response = sendGetRequest(url, params, CONN_TIMEOUT, header);
         return responseResult(response);
     }
@@ -198,7 +198,7 @@ public class ChinkOkHttpUtils {
      */
     public static HttpResponse doHttpGetProxy(String url, Map<String, String> params, int timeOut,
         Map<String, String> header, HttpProxy httpProxy)
-        throws NoSuchAlgorithmException, IOException, KeyManagementException {
+        throws Exception {
         Response response = sendGetRequestProxy(url, params, timeOut, header, httpProxy);
         return responseResult(response);
     }
@@ -216,7 +216,7 @@ public class ChinkOkHttpUtils {
      * @since 2022/11/21 16:50
      */
     public static HttpResponse doHttpGetProxy(String url, Map<String, String> params, int timeOut, HttpProxy httpProxy)
-        throws NoSuchAlgorithmException, IOException, KeyManagementException {
+        throws Exception {
         Response response = sendGetRequestProxy(url, params, timeOut, null, httpProxy);
         return responseResult(response);
     }
@@ -233,7 +233,7 @@ public class ChinkOkHttpUtils {
      * @since 2022/11/21 16:50
      */
     public static HttpResponse doHttpGetProxy(String url, Map<String, String> params, HttpProxy httpProxy)
-        throws NoSuchAlgorithmException, IOException, KeyManagementException {
+        throws Exception {
         Response response = sendGetRequestProxy(url, params, CONN_TIMEOUT, null, httpProxy);
         return responseResult(response);
     }
@@ -249,7 +249,7 @@ public class ChinkOkHttpUtils {
      * @since 2022/11/21 16:50
      */
     public static HttpResponse doHttpGetProxy(String url, HttpProxy httpProxy)
-        throws NoSuchAlgorithmException, IOException, KeyManagementException {
+        throws Exception {
         Response response = sendGetRequestProxy(url, null, CONN_TIMEOUT, null, httpProxy);
         return responseResult(response);
     }
@@ -267,7 +267,7 @@ public class ChinkOkHttpUtils {
      * @since 2022/11/21 16:50
      */
     public static HttpResponse doHttpGetProxy(String url, int timeOut, Map<String, String> header, HttpProxy httpProxy)
-        throws NoSuchAlgorithmException, IOException, KeyManagementException {
+        throws Exception {
         Response response = sendGetRequestProxy(url, null, timeOut, header, httpProxy);
         return responseResult(response);
     }
@@ -285,7 +285,7 @@ public class ChinkOkHttpUtils {
      * @since 2022/11/21 16:50
      */
     public static HttpResponse doHttpGetProxy(String url, Map<String, String> params, Map<String, String> header,
-        HttpProxy httpProxy) throws NoSuchAlgorithmException, IOException, KeyManagementException {
+        HttpProxy httpProxy) throws Exception {
         Response response = sendGetRequestProxy(url, params, CONN_TIMEOUT, header, httpProxy);
         return responseResult(response);
     }

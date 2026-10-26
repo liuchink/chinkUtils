@@ -1,12 +1,5 @@
 package com.liuchink.chinkutils.wechat.template;
 
-import java.io.IOException;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
 import com.google.common.collect.Maps;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.wechat.common.ChinkWeChatSendRequestUtils;
@@ -17,8 +10,11 @@ import com.liuchink.chinkutils.wechat.template.bean.send.Template;
 import com.liuchink.chinkutils.wechat.template.result.SendTemplateResp;
 import com.liuchink.chinkutils.wechat.template.result.TemplateIdResp;
 import com.liuchink.chinkutils.wechat.template.result.TemplateListResp;
-
 import lombok.extern.slf4j.Slf4j;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * 微信模板消息类
@@ -43,8 +39,7 @@ public final class ChinkWeChatTemplateUtils {
      * @since 2020/12/28 9:43
      */
     public static TemplateIdResp getTemplateId(String accessToken, String templateIdShort)
-        throws NoSuchAlgorithmException, IOException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+            throws Exception {
         Map<String, Object> map = Maps.newHashMap();
         String url = "https://api.weixin.qq.com/cgi-bin/template/api_add_template?access_token=" + accessToken;
         map.put("template_id_short", templateIdShort);
@@ -61,8 +56,7 @@ public final class ChinkWeChatTemplateUtils {
      * @author liugang
      * @since 2020/12/28 9:43
      */
-    public static TemplateListResp getTemplateList(String accessToken) throws NoSuchAlgorithmException, IOException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+    public static TemplateListResp getTemplateList(String accessToken) throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/template/get_all_private_template?access_token=" + accessToken;
         return ChinkWeChatSendRequestUtils.sendGetRequest(TemplateListResp.class, url,
             "chinkUtils-wechat-template-getTemplateList");
@@ -76,8 +70,7 @@ public final class ChinkWeChatTemplateUtils {
      * @author liugang
      * @since 2020/12/28 9:43
      */
-    public static ErrorInfo deleteTemplate(String accessToken, String templateId) throws NoSuchAlgorithmException,
-        IOException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static ErrorInfo deleteTemplate(String accessToken, String templateId) throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/template/del_private_template?access_token=" + accessToken;
         Map<String, String> map = Maps.newHashMap();
         map.put("template_id", templateId);
@@ -96,8 +89,7 @@ public final class ChinkWeChatTemplateUtils {
      * @author liugang
      * @since 2020/12/28 9:43
      */
-    public static SendTemplateResp sendTemplate(String accessToken, Template template) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static SendTemplateResp sendTemplate(String accessToken, Template template) throws Exception {
         Map<String, Object> map = Maps.newHashMap();
         String url = "https://api.weixin.qq.com/cgi-bin/message/template/send?access_token=" + accessToken;
         map.put("touser", template.getOpenId());

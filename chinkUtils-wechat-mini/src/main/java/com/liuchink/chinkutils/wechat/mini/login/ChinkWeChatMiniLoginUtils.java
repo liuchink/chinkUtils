@@ -44,8 +44,7 @@ public class ChinkWeChatMiniLoginUtils {
      * @since 2020/10/27 16:08
      */
     public static WeChatMiniJsCode2SessionResp createJsCode2Session(String appId, String appSecret, String code)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException, InvocationTargetException, NoSuchMethodException {
+        throws Exception, InvocationTargetException, NoSuchMethodException {
         String url = "https://api.weixin.qq.com/sns/jscode2session?appid=" + appId + "&secret=" + appSecret
             + "&js_code=" + code + "&grant_type=authorization_code";
         WeChatMiniJsCode2SessionResp weChatMiniJsCode2SessionResp = ChinkWeChatMiniSendRequestUtils
@@ -69,8 +68,7 @@ public class ChinkWeChatMiniLoginUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatCommonResp checkSession(String accessToken, String openId, String signature) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatCommonResp checkSession(String accessToken, String openId, String signature) throws Exception {
         return checkSession(accessToken, openId, signature, "hmac_sha256");
     }
 
@@ -91,8 +89,7 @@ public class ChinkWeChatMiniLoginUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp checkSession(String accessToken, String openId, String signature, String sigMethod)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        throws Exception {
         String encodedOpenId = URLEncoder.encode(openId, StandardCharsets.UTF_8.name());
         String encodedSignature = URLEncoder.encode(signature, StandardCharsets.UTF_8.name());
         String encodedSigMethod = URLEncoder.encode(sigMethod, StandardCharsets.UTF_8.name());
@@ -117,8 +114,7 @@ public class ChinkWeChatMiniLoginUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp checkSession(String accessToken, WeChatCheckSessionReq weChatCheckSessionReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        throws Exception {
         String sigMethod = weChatCheckSessionReq.getSigMethod();
         if (sigMethod == null || sigMethod.isEmpty()) {
             sigMethod = "hmac_sha256";
@@ -143,8 +139,7 @@ public class ChinkWeChatMiniLoginUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatResetUserSessionResp resetUserSession(String accessToken, String openId, String signature)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        throws Exception {
         return resetUserSession(accessToken, openId, signature, "hmac_sha256");
     }
 
@@ -165,8 +160,7 @@ public class ChinkWeChatMiniLoginUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatResetUserSessionResp resetUserSession(String accessToken, String openId, String signature,
-        String sigMethod) throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        String sigMethod) throws Exception {
         String encodedOpenId = URLEncoder.encode(openId, StandardCharsets.UTF_8.name());
         String encodedSignature = URLEncoder.encode(signature, StandardCharsets.UTF_8.name());
         String encodedSigMethod = URLEncoder.encode(sigMethod, StandardCharsets.UTF_8.name());
@@ -191,8 +185,7 @@ public class ChinkWeChatMiniLoginUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatResetUserSessionResp resetUserSession(String accessToken,
-        WeChatResetUserSessionReq weChatResetUserSessionReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatResetUserSessionReq weChatResetUserSessionReq) throws Exception {
         String sigMethod = weChatResetUserSessionReq.getSigMethod();
         if (sigMethod == null || sigMethod.isEmpty()) {
             sigMethod = "hmac_sha256";

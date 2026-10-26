@@ -32,8 +32,7 @@ public class ChinkWeChatCommentUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp openArticleComment(String accessToken,
-        WeChatCommentOpenArticleReq weChatCommentOpenArticleReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatCommentOpenArticleReq weChatCommentOpenArticleReq) throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/comment/open?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatCommentOpenArticleReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCommonResp.class, url, postValue,
@@ -49,8 +48,7 @@ public class ChinkWeChatCommentUtils {
      * @throws IOException ...
      */
     public static WeChatCommentListResp listComment(String accessToken, WeChatCommentListReq weChatCommentListReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/comment/list?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatCommentListReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCommentListResp.class, url, postValue,
@@ -72,8 +70,7 @@ public class ChinkWeChatCommentUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp closeArticleComment(String accessToken, WeChatCommentCloseReq weChatCommentCloseReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/comment/close?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatCommentCloseReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCommonResp.class, url, postValue,
@@ -95,8 +92,7 @@ public class ChinkWeChatCommentUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp markElectComment(String accessToken,
-        WeChatCommentMarkElectReq weChatCommentMarkElectReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatCommentMarkElectReq weChatCommentMarkElectReq) throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/comment/markelect?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatCommentMarkElectReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCommonResp.class, url, postValue,
@@ -118,8 +114,7 @@ public class ChinkWeChatCommentUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp unmarkElectComment(String accessToken,
-        WeChatCommentUnmarkElectReq weChatCommentUnmarkElectReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatCommentUnmarkElectReq weChatCommentUnmarkElectReq) throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/comment/unmarkelect?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatCommentUnmarkElectReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCommonResp.class, url, postValue,
@@ -141,8 +136,7 @@ public class ChinkWeChatCommentUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp deleteComment(String accessToken, WeChatCommentDeleteReq weChatCommentDeleteReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/comment/delete?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatCommentDeleteReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCommonResp.class, url, postValue,
@@ -164,8 +158,7 @@ public class ChinkWeChatCommentUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp replyComment(String accessToken, WeChatCommentReplyAddReq weChatCommentReplyAddReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/comment/reply/add?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatCommentReplyAddReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCommonResp.class, url, postValue,
@@ -187,8 +180,7 @@ public class ChinkWeChatCommentUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp deleteReplyComment(String accessToken,
-        WeChatCommentDeleteReplyReq weChatCommentDeleteReplyReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatCommentDeleteReplyReq weChatCommentDeleteReplyReq) throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/comment/reply/delete?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatCommentDeleteReplyReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCommonResp.class, url, postValue,

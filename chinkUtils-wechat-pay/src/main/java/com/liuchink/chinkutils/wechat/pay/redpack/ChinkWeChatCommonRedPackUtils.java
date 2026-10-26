@@ -55,9 +55,7 @@ public final class ChinkWeChatCommonRedPackUtils {
      */
 
     public static WeChatCommonRedPackResp sendCommonRedPack(WeChatCommonRedPack weChatCommonRedPack,
-        String credentialPath, String key, String mchId)
-        throws ParserConfigurationException, SAXException, IOException, UnrecoverableKeyException, CertificateException,
-        NoSuchAlgorithmException, KeyStoreException, KeyManagementException {
+        String credentialPath, String key, String mchId) throws Exception {
         // 如果客户端程序没有进行签名，由系统自动进行签名
         if (StringUtils.isBlank(weChatCommonRedPack.getSign())) {
             weChatCommonRedPack.setSign(ChinkWeChatSingnatureUtils.paySign(weChatCommonRedPack, key));
@@ -92,8 +90,7 @@ public final class ChinkWeChatCommonRedPackUtils {
      */
 
     public static WeChatFindRedPackResult findRedPack(WeChatFindRedPack weChatFindRedPack, String credentialPath,
-        String key, String mchId) throws KeyStoreException, IOException, CertificateException, NoSuchAlgorithmException,
-        UnrecoverableKeyException, KeyManagementException, ParserConfigurationException, SAXException {
+        String key, String mchId) throws Exception {
         // 如果客户端程序没有进行签名，由系统自动进行签名
         if (StringUtils.isBlank(weChatFindRedPack.getSign())) {
             weChatFindRedPack.setSign(ChinkWeChatSingnatureUtils.paySign(weChatFindRedPack, key));

@@ -9,9 +9,6 @@ import com.liuchink.chinkutils.net.ChinkOkHttpV2Utils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
 import lombok.extern.slf4j.Slf4j;
 
-import java.io.IOException;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
 import java.util.Map;
 
 /**
@@ -39,8 +36,7 @@ public class ChinkDifyUtils {
      * @author liugang
      * @since 2025/11/12 11:32
      */
-    public static FileUploadResp uploadFile(String url, String apiKey, FileUploadReq fileUploadReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException {
+    public static FileUploadResp uploadFile(String url, String apiKey, FileUploadReq fileUploadReq) throws Exception {
         Map<String, String> headerMap = Maps.newHashMap();
         headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
         Map<String, String> reqMap = Maps.newHashMap();
@@ -52,8 +48,7 @@ public class ChinkDifyUtils {
         return JSON.parseObject(httpResponse.getResult().getBody(), FileUploadResp.class);
     }
 
-    public static void filePreview(String url, String apiKey)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException {
+    public static void filePreview(String url, String apiKey) throws Exception {
         Map<String, String> headerMap = Maps.newHashMap();
         headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
         final HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpGet(url, null, headerMap, false);
@@ -73,7 +68,7 @@ public class ChinkDifyUtils {
      * @since 2025/11/12 13:45
      */
     public static StopMessageResp stopMessage(String url, String apiKey, StopMessageReq stopMessageReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException {
+        throws Exception {
         log.info("chinkOkHttpV2Utils:{}", CHINK_OKHTTP_V2_UTILS);
         Map<String, String> headerMap = Maps.newHashMap();
         headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
@@ -96,8 +91,7 @@ public class ChinkDifyUtils {
      * @author liugang
      * @since 2025/11/12 13:45
      */
-    public static FeedbacksResp feedbacks(String url, String apiKey, FeedbacksReq feedbacksReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException {
+    public static FeedbacksResp feedbacks(String url, String apiKey, FeedbacksReq feedbacksReq) throws Exception {
         Map<String, String> headerMap = Maps.newHashMap();
         headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
         String reqBody = JSON.toJSONString(feedbacksReq);
@@ -118,8 +112,7 @@ public class ChinkDifyUtils {
      * @author liugang
      * @since 2025/11/12 13:45
      */
-    public static AppFeedbacksResp appFeedbacks(String url, String apiKey)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException {
+    public static AppFeedbacksResp appFeedbacks(String url, String apiKey) throws Exception {
         Map<String, String> headerMap = Maps.newHashMap();
         headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
         log.debug("dify-appFeedbacks-req:{}", url);
@@ -139,8 +132,7 @@ public class ChinkDifyUtils {
      * @author liugang
      * @since 2025/11/12 13:45
      */
-    public static SuggestedResp suggested(String url, String apiKey)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException {
+    public static SuggestedResp suggested(String url, String apiKey) throws Exception {
         Map<String, String> headerMap = Maps.newHashMap();
         headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
         log.debug("dify-suggested-req:{}", url);
@@ -160,8 +152,7 @@ public class ChinkDifyUtils {
      * @author liugang
      * @since 2025/11/12 13:45
      */
-    public static HistoryMessageResp historyMessage(String url, String apiKey)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException {
+    public static HistoryMessageResp historyMessage(String url, String apiKey) throws Exception {
         Map<String, String> headerMap = Maps.newHashMap();
         headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
         log.debug("dify-historyMessage-req:{}", url);
@@ -181,8 +172,7 @@ public class ChinkDifyUtils {
      * @author liugang
      * @since 2025/11/12 13:45
      */
-    public static ConversationsResp conversations(String url, String apiKey)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException {
+    public static ConversationsResp conversations(String url, String apiKey) throws Exception {
         Map<String, String> headerMap = Maps.newHashMap();
         headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
         log.debug("dify-conversations-req:{}", url);
@@ -204,7 +194,7 @@ public class ChinkDifyUtils {
      * @since 2025/11/12 13:45
      */
     public static Integer deleteConversations(String url, String apiKey, DeleteConversationsReq deleteConversationsReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException {
+        throws Exception {
         Map<String, String> headerMap = Maps.newHashMap();
         headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
         String reqBody = JSON.toJSONString(deleteConversationsReq);
@@ -227,8 +217,7 @@ public class ChinkDifyUtils {
      * @since 2025/11/12 13:45
      */
     public static ConversationsNameResp nameConversations(String url, String apiKey,
-        ConversationsNameReq conversationsNameReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException {
+        ConversationsNameReq conversationsNameReq) throws Exception {
         Map<String, String> headerMap = Maps.newHashMap();
         headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
         String reqBody = JSON.toJSONString(conversationsNameReq);
@@ -249,8 +238,7 @@ public class ChinkDifyUtils {
      * @author liugang
      * @since 2025/11/12 13:45
      */
-    public static ConversationsVariablesResp variablesConversations(String url, String apiKey)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException {
+    public static ConversationsVariablesResp variablesConversations(String url, String apiKey) throws Exception {
         Map<String, String> headerMap = Maps.newHashMap();
         headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
         log.debug("dify-variablesConversations-req:{}", url);
@@ -271,8 +259,7 @@ public class ChinkDifyUtils {
      * @since 2025/11/12 13:45
      */
     public static ConversationsUpdateVariablesResp updateVariablesConversations(String url, String apiKey,
-        ConversationsUpdateVariablesReq conversationsUpdateVariablesReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException {
+        ConversationsUpdateVariablesReq conversationsUpdateVariablesReq) throws Exception {
         Map<String, String> headerMap = Maps.newHashMap();
         headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
         String reqBody = JSON.toJSONString(conversationsUpdateVariablesReq);
@@ -294,7 +281,7 @@ public class ChinkDifyUtils {
      * @since 2025/11/12 13:45
      */
     public static AudioToTextResp audioToText(String url, String apiKey, AudioToTextReq audioToTextReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException {
+        throws Exception {
         Map<String, String> headerMap = Maps.newHashMap();
         headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
         Map<String, String> reqMap = Maps.newHashMap();
@@ -306,8 +293,7 @@ public class ChinkDifyUtils {
         return JSON.parseObject(httpResponse.getResult().getBody(), AudioToTextResp.class);
     }
 
-    public static InfoResp info(String url, String apiKey)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException {
+    public static InfoResp info(String url, String apiKey) throws Exception {
         Map<String, String> headerMap = Maps.newHashMap();
         headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
         final HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpGet(url, null, headerMap, false);
@@ -315,8 +301,7 @@ public class ChinkDifyUtils {
         return JSON.parseObject(httpResponse.getResult().getBody(), InfoResp.class);
     }
 
-    public static ParametersResp parameters(String url, String apiKey)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException {
+    public static ParametersResp parameters(String url, String apiKey) throws Exception {
         Map<String, String> headerMap = Maps.newHashMap();
         headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
         final HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpGet(url, null, headerMap, false);
@@ -324,8 +309,7 @@ public class ChinkDifyUtils {
         return JSON.parseObject(httpResponse.getResult().getBody(), ParametersResp.class);
     }
 
-    public static MateResp meta(String url, String apiKey)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException {
+    public static MateResp meta(String url, String apiKey) throws Exception {
         Map<String, String> headerMap = Maps.newHashMap();
         headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
         final HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpGet(url, null, headerMap, false);
@@ -333,8 +317,7 @@ public class ChinkDifyUtils {
         return JSON.parseObject(httpResponse.getResult().getBody(), MateResp.class);
     }
 
-    public static SiteResp site(String url, String apiKey)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException {
+    public static SiteResp site(String url, String apiKey) throws Exception {
         Map<String, String> headerMap = Maps.newHashMap();
         headerMap.put(HttpHeaders.AUTHORIZATION, AUTHORIZATION_PREFIX + apiKey);
         final HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpGet(url, null, headerMap, false);

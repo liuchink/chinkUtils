@@ -31,8 +31,7 @@ public class ChinkWeChatStoreUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatGetStoreCategoryResp getStoreCategory(String accessToken) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatGetStoreCategoryResp getStoreCategory(String accessToken) throws Exception {
         String url = "https://api.weixin.qq.com/wxa/get_merchant_category?access_token=" + accessToken;
         return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatGetStoreCategoryResp.class, url,
             "chinkUtils-store-getcategory");
@@ -53,8 +52,7 @@ public class ChinkWeChatStoreUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp applyStore(String accessToken, WeChatApplyStoreReq weChatApplyStoreReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+            throws Exception {
         String url = "https://api.weixin.qq.com/wxa/apply_merchant?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatApplyStoreReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCommonResp.class, url, postValue,
@@ -75,8 +73,7 @@ public class ChinkWeChatStoreUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatGetStoreAuditInfoResp getStoreAuditInfo(String accessToken, Long auditId) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatGetStoreAuditInfoResp getStoreAuditInfo(String accessToken, Long auditId) throws Exception {
         WeChatGetStoreAuditInfoReq req = new WeChatGetStoreAuditInfoReq();
         req.setAuditId(auditId);
         return getStoreAuditInfo(accessToken, req);
@@ -97,8 +94,7 @@ public class ChinkWeChatStoreUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGetStoreAuditInfoResp getStoreAuditInfo(String accessToken,
-        WeChatGetStoreAuditInfoReq weChatGetStoreAuditInfoReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatGetStoreAuditInfoReq weChatGetStoreAuditInfoReq) throws Exception {
         String url = "https://api.weixin.qq.com/wxa/get_merchant_audit_info?access_token=" + accessToken + "&audit_id="
             + weChatGetStoreAuditInfoReq.getAuditId();
         return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatGetStoreAuditInfoResp.class, url,
@@ -120,8 +116,7 @@ public class ChinkWeChatStoreUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp modifyStore(String accessToken, WeChatModifyStoreReq weChatModifyStoreReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+            throws Exception {
         String url = "https://api.weixin.qq.com/wxa/modify_merchant?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatModifyStoreReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCommonResp.class, url, postValue,
@@ -141,8 +136,7 @@ public class ChinkWeChatStoreUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatGetDistrictListResp getDistrictList(String accessToken) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatGetDistrictListResp getDistrictList(String accessToken) throws Exception {
         String url = "https://api.weixin.qq.com/wxa/get_district?access_token=" + accessToken;
         return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatGetDistrictListResp.class, url,
             "chinkUtils-store-getdistrictlist");
@@ -163,8 +157,7 @@ public class ChinkWeChatStoreUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatSearchMapPoiResp searchMapPoi(String accessToken, WeChatSearchMapPoiReq weChatSearchMapPoiReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+            throws Exception {
         String url = "https://api.weixin.qq.com/wxa/search_map_poi?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatSearchMapPoiReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatSearchMapPoiResp.class, url, postValue,
@@ -186,8 +179,7 @@ public class ChinkWeChatStoreUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatAddStoreResp addStore(String accessToken, WeChatAddStoreReq weChatAddStoreReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+            throws Exception {
         String url = "https://api.weixin.qq.com/wxa/add_store?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatAddStoreReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatAddStoreResp.class, url, postValue,
@@ -209,8 +201,7 @@ public class ChinkWeChatStoreUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGetStoreInfoResp getStoreInfo(String accessToken, WeChatGetStoreInfoReq weChatGetStoreInfoReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+            throws Exception {
         String url = "https://api.weixin.qq.com/wxa/get_store_info?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGetStoreInfoReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGetStoreInfoResp.class, url, postValue,
@@ -232,8 +223,7 @@ public class ChinkWeChatStoreUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatGetStoreListResp getStoreList(String accessToken, WeChatGetStoreListReq weChatGetStoreListReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+            throws Exception {
         String url = "https://api.weixin.qq.com/wxa/get_store_list?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatGetStoreListReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatGetStoreListResp.class, url, postValue,
@@ -254,8 +244,7 @@ public class ChinkWeChatStoreUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatCommonResp delStore(String accessToken, WeChatDelStoreReq weChatDelStoreReq) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatCommonResp delStore(String accessToken, WeChatDelStoreReq weChatDelStoreReq) throws Exception {
         String url = "https://api.weixin.qq.com/wxa/del_store?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatDelStoreReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCommonResp.class, url, postValue,
@@ -277,8 +266,7 @@ public class ChinkWeChatStoreUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatUpdateStoreResp updateStore(String accessToken, WeChatUpdateStoreReq weChatUpdateStoreReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+            throws Exception {
         String url = "https://api.weixin.qq.com/wxa/update_store?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatUpdateStoreReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatUpdateStoreResp.class, url, postValue,
@@ -300,8 +288,7 @@ public class ChinkWeChatStoreUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCreateMapPoiResp createMapPoi(String accessToken, WeChatCreateMapPoiReq weChatCreateMapPoiReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+            throws Exception {
         String url = "https://api.weixin.qq.com/wxa/create_map_poi?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatCreateMapPoiReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCreateMapPoiResp.class, url, postValue,

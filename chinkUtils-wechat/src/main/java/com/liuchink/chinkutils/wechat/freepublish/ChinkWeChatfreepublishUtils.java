@@ -35,8 +35,7 @@ public class ChinkWeChatfreepublishUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatFreePublishBatchGetResp batchGetFreePublish(String accessToken,
-        WeChatFreePublishBatchGetReq weChatFreePublishBatchGetReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatFreePublishBatchGetReq weChatFreePublishBatchGetReq) throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/freepublish/batchget?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatFreePublishBatchGetReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatFreePublishBatchGetResp.class, url, postValue,
@@ -58,8 +57,7 @@ public class ChinkWeChatfreepublishUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp deleteFreePublish(String accessToken,
-        WeChatFreePublishDeleteReq weChatFreePublishDeleteReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatFreePublishDeleteReq weChatFreePublishDeleteReq) throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/freepublish/delete?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatFreePublishDeleteReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCommonResp.class, url, postValue,
@@ -81,8 +79,7 @@ public class ChinkWeChatfreepublishUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatFreePublishGetResp getFreePublishStatus(String accessToken,
-        WeChatFreePublishGetReq weChatFreePublishGetReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatFreePublishGetReq weChatFreePublishGetReq) throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/freepublish/get?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatFreePublishGetReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatFreePublishGetResp.class, url, postValue,
@@ -104,8 +101,7 @@ public class ChinkWeChatfreepublishUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatFreePublishGetArticleResp getFreePublishArticle(String accessToken,
-        WeChatFreePublishGetArticleReq weChatFreePublishGetArticleReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatFreePublishGetArticleReq weChatFreePublishGetArticleReq) throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/freepublish/getarticle?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatFreePublishGetArticleReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatFreePublishGetArticleResp.class, url, postValue,
@@ -127,8 +123,7 @@ public class ChinkWeChatfreepublishUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatFreePublishSubmitResp submitFreePublish(String accessToken,
-        WeChatFreePublishSubmitReq weChatFreePublishSubmitReq) throws IOException, NoSuchAlgorithmException,
-        KeyManagementException, InstantiationException, IllegalAccessException {
+        WeChatFreePublishSubmitReq weChatFreePublishSubmitReq) throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/freepublish/submit?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatFreePublishSubmitReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatFreePublishSubmitResp.class, url, postValue,

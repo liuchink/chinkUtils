@@ -34,7 +34,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.junit.Test;
 
 import java.io.File;
-import java.io.IOException;
 import java.net.UnknownHostException;
 import java.nio.charset.StandardCharsets;
 import java.security.KeyManagementException;
@@ -123,7 +122,7 @@ public class MyTest {
     }
 
     @Test
-    public void test8() throws InterruptedException, IOException, NoSuchAlgorithmException, KeyManagementException {
+    public void test8() throws Exception {
         String url = "http://127.0.0.1:44000/chinkframe-server-aggregation/aggregation/sms/checkSmsValidateCode";
         Map<String, String> paraMap = Maps.newHashMap();
         paraMap.put("phone", "18646006388");
@@ -275,7 +274,7 @@ public class MyTest {
     }
 
     @Test
-    public void test23() throws NoSuchAlgorithmException, IOException, KeyManagementException {
+    public void test23() throws Exception {
         String url =
             "http://10.64.9.17:48097/farmland-quality/file/2025/11/03/微信图片_20251103102643_27_280_20251103102903A001.jpg";
         ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();

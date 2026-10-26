@@ -18,8 +18,7 @@ import java.security.NoSuchAlgorithmException;
 public class ChinkWeChatMiniUserUtilsTest {
 
     @Test
-    public void getPluginOpenPid() throws IOException, NoSuchAlgorithmException, KeyManagementException,
-        InstantiationException, IllegalAccessException, InvocationTargetException, NoSuchMethodException {
+    public void getPluginOpenPid() throws Exception, InvocationTargetException, NoSuchMethodException {
         String accessToken = ChinkWeChatMiniAccessTokenUtilsTest.accessToken;
         final WeChatMiniGetPluginOpenPidResp weChatMiniGetPluginOpenPidResp =
             ChinkWeChatMiniUserUtils.getPluginOpenPid(accessToken, "123");

@@ -46,8 +46,7 @@ public class ChinkWeChatMiniSendRequestUtils {
      * @since 2020/10/27 16:08
      */
     public static <T extends WeChatCommonResp> T sendPostRequest(Class<T> resultClass, String url, String postValue,
-        String methodName) throws NoSuchAlgorithmException, IOException, KeyManagementException, IllegalAccessException,
-        InstantiationException, InvocationTargetException, NoSuchMethodException {
+        String methodName) throws Exception, InvocationTargetException, NoSuchMethodException {
         log.debug("{}->-req：{},{}", methodName, url, postValue);
         HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpPost(url, postValue, false);
         log.debug("{}->-resp：{}，code：{}", methodName, httpResponse.getResult().getBody(),
@@ -71,8 +70,7 @@ public class ChinkWeChatMiniSendRequestUtils {
      * @since 2020/10/27 16:08
      */
     public static <T extends WeChatCommonResp> T sendGetRequest(Class<T> resultClass, String url, String methodName)
-        throws NoSuchAlgorithmException, IOException, KeyManagementException, IllegalAccessException,
-        InstantiationException, InvocationTargetException, NoSuchMethodException {
+        throws Exception, InvocationTargetException, NoSuchMethodException {
         log.debug("{}->-req：{}", methodName, url);
         HttpResponse httpResponse = CHINK_OKHTTP_V2_UTILS.doHttpGet(url, false);
         log.debug("{}->-resp：{},code：{}", methodName, httpResponse.getResult().getBody(),

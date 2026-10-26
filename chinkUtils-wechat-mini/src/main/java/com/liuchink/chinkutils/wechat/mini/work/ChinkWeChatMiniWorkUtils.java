@@ -33,8 +33,7 @@ public class ChinkWeChatMiniWorkUtils {
      * @author liugang
      * @since 2026/8/27 8:35
      */
-    public static WeChatGetKfWorkBoundResp getKfWorkBound(String accessToken) throws IOException,
-        NoSuchAlgorithmException, KeyManagementException, InstantiationException, IllegalAccessException {
+    public static WeChatGetKfWorkBoundResp getKfWorkBound(String accessToken) throws Exception {
         String url = "https://api.weixin.qq.com/customservice/work/get?access_token=" + accessToken;
         return ChinkWeChatSendRequestUtils.sendGetRequest(WeChatGetKfWorkBoundResp.class, url,
             "chinkUtils-customservice-work-get");
@@ -55,8 +54,7 @@ public class ChinkWeChatMiniWorkUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp bindKfWork(String accessToken, WeChatBindKfWorkReq weChatBindKfWorkReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        throws Exception {
         String url = "https://api.weixin.qq.com/customservice/work/bind?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatBindKfWorkReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCommonResp.class, url, postValue,
@@ -78,8 +76,7 @@ public class ChinkWeChatMiniWorkUtils {
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp unbindKfWork(String accessToken, WeChatUnbindKfWorkReq weChatUnbindKfWorkReq)
-        throws IOException, NoSuchAlgorithmException, KeyManagementException, InstantiationException,
-        IllegalAccessException {
+        throws Exception {
         String url = "https://api.weixin.qq.com/customservice/work/unbind?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonString(weChatUnbindKfWorkReq);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatCommonResp.class, url, postValue,

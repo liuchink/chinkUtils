@@ -13,7 +13,6 @@ import com.liuchink.chinkutils.xml.ChinkXmlUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.dom4j.Document;
-import org.dom4j.DocumentException;
 import org.dom4j.DocumentHelper;
 import org.dom4j.Element;
 import org.xml.sax.SAXException;
@@ -21,10 +20,7 @@ import org.xml.sax.SAXException;
 import javax.xml.parsers.ParserConfigurationException;
 import java.io.IOException;
 import java.security.KeyManagementException;
-import java.security.KeyStoreException;
 import java.security.NoSuchAlgorithmException;
-import java.security.UnrecoverableKeyException;
-import java.security.cert.CertificateException;
 import java.util.List;
 
 /**
@@ -57,8 +53,7 @@ public final class ChinkWeChatJsApiApplyRefundUtils {
      */
     public static WeChatApplyRefundResp applyRefund(WeChatApplyRefund weChatApplyRefund, String credentialPath,
         String key, String mchId)
-        throws ParserConfigurationException, SAXException, IOException, UnrecoverableKeyException, CertificateException,
-        NoSuchAlgorithmException, KeyStoreException, KeyManagementException, DocumentException {
+            throws Exception {
         // 如果客户端程序没有传入 随机字符串，由系统自动添加
         if (StringUtils.isBlank(weChatApplyRefund.getNonceStr())) {
             weChatApplyRefund.setNonceStr(String.valueOf(ChinkDateValueUtils.getTimeStampByMilliSecond()));

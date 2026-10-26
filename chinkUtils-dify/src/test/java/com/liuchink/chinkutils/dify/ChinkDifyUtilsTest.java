@@ -8,9 +8,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.junit.Test;
 
 import java.io.File;
-import java.io.IOException;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
 
 /**
  * @author liugang
@@ -22,7 +19,7 @@ public class ChinkDifyUtilsTest {
     private static final String API_KEY = "app-gPmfjtEDn861hAopm1jdR1jg";
 
     @Test
-    public void uploadFile() throws IOException, NoSuchAlgorithmException, KeyManagementException {
+    public void uploadFile() throws Exception {
         FileUploadReq fileUploadReq = new FileUploadReq();
         File file = new File("E:\\迅雷下载\\log.mp3");
         fileUploadReq.setFile(file);
@@ -32,12 +29,12 @@ public class ChinkDifyUtilsTest {
     }
 
     @Test
-    public void filePreview() throws IOException, NoSuchAlgorithmException, KeyManagementException {
+    public void filePreview() throws Exception {
         ChinkDifyUtils.filePreview(URL + "/files/4a658638-f0f2-483e-a90a-c3706530ffa9/preview", API_KEY);
     }
 
     @Test
-    public void stopMessage() throws IOException, NoSuchAlgorithmException, KeyManagementException {
+    public void stopMessage() throws Exception {
         StopMessageReq stopMessageReq = new StopMessageReq();
         stopMessageReq.setUser("12345");
         final StopMessageResp stopMessageResp = ChinkDifyUtils
