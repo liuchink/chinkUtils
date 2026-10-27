@@ -24,6 +24,7 @@ import java.security.*;
 import java.util.Arrays;
 import java.util.Map;
 import java.util.Objects;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -34,36 +35,21 @@ import java.util.concurrent.TimeUnit;
  */
 @Slf4j
 public class ChinkOkHttpV2Utils {
-
     private static final OkHttpClient BASE_CLIENT =
         new OkHttpClient.Builder().connectionPool(new ConnectionPool(32, 5, TimeUnit.MINUTES)).build();
-
     private static final TrustAllManager TRUST_ALL_MANAGER = new TrustAllManager();
-    private static final SSLSocketFactory TRUST_ALL_SSL_FACTORY;
     private static final HostnameVerifier TRUST_ALL_HOSTNAME_VERIFIER = (hostname, session) -> true;
-
-    static {
-        try {
-            SSLContext sc = SSLContext.getInstance("TLS");
-            sc.init(null, new TrustManager[] {TRUST_ALL_MANAGER}, new SecureRandom());
-            TRUST_ALL_SSL_FACTORY = sc.getSocketFactory();
-        } catch (Exception e) {
-            throw new ExceptionInInitializerError("Failed to initialize TrustAll SSL context: " + e.getMessage());
-        }
-    }
-
+    private static volatile SSLSocketFactory trustAllSslFactory;
     private static final int CALL_TIMEOUT_OFFSET = 10000;
     private static final String USER_AGENT_UPLOAD = "chinkUtils File Upload";
-
-    // ================== 实例属性 ==================
-
     private final int connTimeout;
     private final int readTimeout;
     private final int writeTimeout;
     private final int callTimeout;
     private final HttpProxy httpProxy;
-
-    // ================== 构造函数重构 ==================
+    private final boolean trustAll;
+    private final OkHttpClient client;
+    private final ConcurrentHashMap<String, OkHttpClient> sslClientCache = new ConcurrentHashMap<>();
 
     public ChinkOkHttpV2Utils() {
         this(10000, null);
@@ -73,32 +59,41 @@ public class ChinkOkHttpV2Utils {
         this(10000, httpProxy);
     }
 
-    /**
-     * 修复：只传 connTimeout 时，让 read/write 也等于它，避免默认 120 秒的深坑
-     */
+    public ChinkOkHttpV2Utils(int connTimeout, boolean trustAll) {
+        this(connTimeout, connTimeout, connTimeout, connTimeout + CALL_TIMEOUT_OFFSET, null, trustAll);
+    }
+
+    public ChinkOkHttpV2Utils(int connTimeout, HttpProxy httpProxy, boolean trustAll) {
+        this(connTimeout, connTimeout, connTimeout, connTimeout + CALL_TIMEOUT_OFFSET, httpProxy, trustAll);
+    }
+
     public ChinkOkHttpV2Utils(int connTimeout, HttpProxy httpProxy) {
-        this(connTimeout, connTimeout, connTimeout, connTimeout + CALL_TIMEOUT_OFFSET, httpProxy);
+        this(connTimeout, connTimeout, connTimeout, connTimeout + CALL_TIMEOUT_OFFSET, httpProxy, false);
     }
 
     public ChinkOkHttpV2Utils(int connTimeout, int readTimeout, HttpProxy httpProxy) {
-        this(connTimeout, readTimeout, readTimeout, connTimeout + readTimeout + CALL_TIMEOUT_OFFSET, httpProxy);
+        this(connTimeout, readTimeout, readTimeout, connTimeout + readTimeout + CALL_TIMEOUT_OFFSET, httpProxy, false);
     }
 
     public ChinkOkHttpV2Utils(int connTimeout, int readTimeout, int writeTimeout, HttpProxy httpProxy) {
         this(connTimeout, readTimeout, writeTimeout, connTimeout + readTimeout + writeTimeout + CALL_TIMEOUT_OFFSET,
-            httpProxy);
+            httpProxy, false);
     }
 
-    /**
-     * 最终构造器，所有构造器都汇聚到这里
-     */
     public ChinkOkHttpV2Utils(int connTimeout, int readTimeout, int writeTimeout, int callTimeout,
         HttpProxy httpProxy) {
+        this(connTimeout, readTimeout, writeTimeout, callTimeout, httpProxy, false);
+    }
+
+    public ChinkOkHttpV2Utils(int connTimeout, int readTimeout, int writeTimeout, int callTimeout, HttpProxy httpProxy,
+        boolean trustAll) {
         this.connTimeout = connTimeout;
         this.readTimeout = readTimeout;
         this.writeTimeout = writeTimeout;
         this.callTimeout = callTimeout;
         this.httpProxy = httpProxy;
+        this.trustAll = trustAll;
+        this.client = buildClient();
     }
 
     // ================== HTTP 请求方法（保持原样，逻辑不变） ==================
@@ -207,7 +202,7 @@ public class ChinkOkHttpV2Utils {
 
     private Response sendPostRequestWithSsl(String url, String postBody, int timeOut, MediaType mediaType,
         Map<String, String> header, String credentialPath, String password) throws Exception {
-        OkHttpClient client = initOkHttpClientWithSsl(timeOut, credentialPath, password);
+        OkHttpClient client = getSslClient(timeOut, credentialPath, password);
         Request.Builder requestBuild = new Request.Builder();
         if (header != null) {
             for (Map.Entry<String, String> stringEntry : header.entrySet()) {
@@ -369,7 +364,7 @@ public class ChinkOkHttpV2Utils {
         OkHttpClient client = getOkHttpClient();
         MultipartBody.Builder builder = new MultipartBody.Builder().setType(MultipartBody.FORM);
         for (File fileTemp : file) {
-            builder.addFormDataPart(fileFieldName, fileName,
+            builder.addFormDataPart(fileFieldName, fileTemp.getName(),
                 RequestBody.create(fileTemp, ChinkHttpMediaType.APPLICATION_OCTET_STREAM));
         }
         if (additionalParams != null) {
@@ -409,37 +404,62 @@ public class ChinkOkHttpV2Utils {
         return parseResponse(client.newCall(request).execute(), isByte);
     }
 
-    // ================== 核心底层通信重构 ==================
-
     public HttpResponse parseResponse(Response response, boolean isByte) throws IOException {
-        HttpResponse httpResponse = new HttpResponse();
-        if (response != null) {
-            httpResponse.getStatus().setCode(response.code());
-            httpResponse.getStatus().setMessage(response.message());
-            httpResponse.getStatus().setHeaders(response.headers());
-            try (ResponseBody responseBody = response.body()) {
-                if (responseBody != null) {
-                    if (isByte) {
-                        httpResponse.getResult().setBodyByte(responseBody.bytes());
-                    } else {
-                        httpResponse.getResult().setBody(responseBody.string());
-                    }
+        if (response == null) {
+            return new HttpResponse();
+        }
+        try (Response r = response) {
+            HttpResponse httpResponse = new HttpResponse();
+            httpResponse.getStatus().setCode(r.code());
+            httpResponse.getStatus().setMessage(r.message());
+            httpResponse.getStatus().setHeaders(r.headers());
+            ResponseBody body = r.body();
+            if (body != null) {
+                if (isByte) {
+                    httpResponse.getResult().setBodyByte(body.bytes());
+                } else {
+                    httpResponse.getResult().setBody(body.string());
                 }
             }
+            return httpResponse;
         }
-        return httpResponse;
     }
 
+    @SuppressWarnings("RedundantThrows")
     public OkHttpClient getOkHttpClient()
         throws NoSuchAlgorithmException, KeyManagementException, UnknownHostException {
+        return client;
+    }
+
+    @SuppressWarnings("RedundantThrows")
+    public OkHttpClient getNewOkHttpClient()
+        throws NoSuchAlgorithmException, KeyManagementException, UnknownHostException {
+        return getOkHttpClient();
+    }
+
+    public void clearSslCache() {
+        sslClientCache.clear();
+    }
+
+    private OkHttpClient buildClient() {
         OkHttpClient.Builder builder = BASE_CLIENT.newBuilder().connectTimeout(connTimeout, TimeUnit.MILLISECONDS)
-            .callTimeout(callTimeout, TimeUnit.MILLISECONDS).readTimeout(readTimeout, TimeUnit.MILLISECONDS)
-            .writeTimeout(writeTimeout, TimeUnit.MILLISECONDS)
-            .sslSocketFactory(TRUST_ALL_SSL_FACTORY, TRUST_ALL_MANAGER).hostnameVerifier(TRUST_ALL_HOSTNAME_VERIFIER)
-            .retryOnConnectionFailure(true);
+            .readTimeout(readTimeout, TimeUnit.MILLISECONDS).writeTimeout(writeTimeout, TimeUnit.MILLISECONDS)
+            .callTimeout(callTimeout, TimeUnit.MILLISECONDS).retryOnConnectionFailure(true);
+
+        if (trustAll) {
+            builder.sslSocketFactory(initTrustAllFactory(), TRUST_ALL_MANAGER)
+                .hostnameVerifier(TRUST_ALL_HOSTNAME_VERIFIER);
+        }
+
         if (httpProxy != null) {
-            InetAddress inetAddress = InetAddress.getByName(httpProxy.getHostName());
-            builder.proxy(new Proxy(Proxy.Type.HTTP, new InetSocketAddress(inetAddress, httpProxy.getPort())));
+            InetSocketAddress address;
+            try {
+                InetAddress inetAddress = InetAddress.getByName(httpProxy.getHostName());
+                address = new InetSocketAddress(inetAddress, httpProxy.getPort());
+            } catch (UnknownHostException e) {
+                throw new IllegalStateException("Cannot resolve proxy host: " + httpProxy.getHostName(), e);
+            }
+            builder.proxy(new Proxy(Proxy.Type.HTTP, address));
             if (httpProxy.getUserName() != null && !httpProxy.getUserName().isEmpty()) {
                 builder.proxyAuthenticator((route, response) -> {
                     String credential = Credentials.basic(httpProxy.getUserName(), httpProxy.getPassword());
@@ -450,18 +470,38 @@ public class ChinkOkHttpV2Utils {
         return builder.build();
     }
 
-    public OkHttpClient getNewOkHttpClient()
-        throws NoSuchAlgorithmException, KeyManagementException, UnknownHostException {
-        return getOkHttpClient();
+    private static SSLSocketFactory initTrustAllFactory() {
+        if (trustAllSslFactory == null) {
+            synchronized (ChinkOkHttpV2Utils.class) {
+                if (trustAllSslFactory == null) {
+                    try {
+                        SSLContext sc = SSLContext.getInstance("TLS");
+                        sc.init(null, new TrustManager[] {TRUST_ALL_MANAGER}, new SecureRandom());
+                        trustAllSslFactory = sc.getSocketFactory();
+                    } catch (Exception e) {
+                        throw new IllegalStateException("Failed to init TrustAll SSL context: " + e.getMessage(), e);
+                    }
+                }
+            }
+        }
+        return trustAllSslFactory;
     }
 
-    /**
-     * 修复了 SSL 证书请求时 timeUnit 的单位 Bug
-     */
+    private OkHttpClient getSslClient(int timeout, String credentialPath, String password) throws Exception {
+        String cacheKey = credentialPath + "|" + Integer.toHexString(Objects.hashCode(password));
+        return sslClientCache.computeIfAbsent(cacheKey, k -> {
+            try {
+                return initOkHttpClientWithSsl(timeout, credentialPath, password);
+            } catch (Exception e) {
+                throw new IllegalStateException("Failed to init SSL client for " + credentialPath, e);
+            }
+        });
+    }
+
     private OkHttpClient initOkHttpClientWithSsl(int connTimeout, String credentialPath, String password)
         throws Exception {
         OkHttpClient.Builder builder = BASE_CLIENT.newBuilder().connectTimeout(connTimeout, TimeUnit.MILLISECONDS) // 原代码写成了
-                                                                                                                   // SECONDS
+            // SECONDS
             .readTimeout(readTimeout, TimeUnit.MILLISECONDS).callTimeout(callTimeout, TimeUnit.MILLISECONDS)
             .writeTimeout(writeTimeout, TimeUnit.MILLISECONDS)
             .sslSocketFactory(Objects.requireNonNull(getSocketFactory(credentialPath, password)), getX509TrustManager())
