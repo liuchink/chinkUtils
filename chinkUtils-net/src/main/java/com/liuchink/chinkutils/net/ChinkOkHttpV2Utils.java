@@ -4,6 +4,7 @@ import cn.hutool.core.convert.Convert;
 import cn.hutool.core.util.StrUtil;
 import com.liuchink.chinkutils.net.bean.HttpProxy;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
+import com.liuchink.chinkutils.net.bean.Timeout;
 import com.liuchink.chinkutils.net.bean.TrustAllManager;
 import com.liuchink.chinkutils.string.ChinkStringUtils;
 import lombok.extern.slf4j.Slf4j;
@@ -50,6 +51,7 @@ public class ChinkOkHttpV2Utils {
     private final boolean trustAll;
     private final OkHttpClient client;
     private final ConcurrentHashMap<String, OkHttpClient> sslClientCache = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<Timeout, OkHttpClient> timeoutClientCache = new ConcurrentHashMap<>();
 
     public ChinkOkHttpV2Utils() {
         this(10000, null);
@@ -96,24 +98,41 @@ public class ChinkOkHttpV2Utils {
         this.client = buildClient();
     }
 
-    // ================== HTTP 请求方法（保持原样，逻辑不变） ==================
-
     public HttpResponse doHttpGet(String url, boolean isByte) throws Exception {
-        return parseResponse(sendGetRequest(url, null, null), isByte);
+        return doHttpGet(url, isByte, null);
+    }
+
+    public HttpResponse doHttpGet(String url, boolean isByte, Timeout timeout) throws Exception {
+        return parseResponse(sendGetRequest(url, null, null, timeout), isByte);
     }
 
     public HttpResponse doHttpGet(String url, Map<String, Object> params, boolean isByte) throws Exception {
-        return parseResponse(sendGetRequest(url, params, null), isByte);
+        return doHttpGet(url, params, isByte, null);
+    }
+
+    public HttpResponse doHttpGet(String url, Map<String, Object> params, boolean isByte, Timeout timeout)
+        throws Exception {
+        return parseResponse(sendGetRequest(url, params, null, timeout), isByte);
     }
 
     public HttpResponse doHttpGet(String url, Map<String, Object> params, Map<String, String> header, boolean isByte)
         throws Exception {
-        return parseResponse(sendGetRequest(url, params, header), isByte);
+        return doHttpGet(url, params, header, isByte, null);
+    }
+
+    public HttpResponse doHttpGet(String url, Map<String, Object> params, Map<String, String> header, boolean isByte,
+        Timeout timeout) throws Exception {
+        return parseResponse(sendGetRequest(url, params, header, timeout), isByte);
     }
 
     private Response sendGetRequest(String url, Map<String, Object> params, Map<String, String> header)
         throws Exception {
-        final OkHttpClient client = getOkHttpClient();
+        return sendGetRequest(url, params, header, null);
+    }
+
+    private Response sendGetRequest(String url, Map<String, Object> params, Map<String, String> header, Timeout timeout)
+        throws Exception {
+        final OkHttpClient client = clientWith(timeout);
         HttpUrl.Builder urlBuilder = Objects.requireNonNull(HttpUrl.parse(url)).newBuilder();
         if (params != null && !params.isEmpty()) {
             for (Map.Entry<String, Object> entry : params.entrySet()) {
@@ -132,21 +151,40 @@ public class ChinkOkHttpV2Utils {
     }
 
     public HttpResponse doHttpPost(String url, boolean isByte) throws Exception {
-        return parseResponse(sendPostRequest(url, null, null, null), isByte);
+        return doHttpPost(url, isByte, null);
+    }
+
+    public HttpResponse doHttpPost(String url, boolean isByte, Timeout timeout) throws Exception {
+        return parseResponse(sendPostRequest(url, null, null, null, timeout), isByte);
     }
 
     public HttpResponse doHttpPost(String url, Map<String, Object> params, boolean isByte) throws Exception {
-        return parseResponse(sendPostRequest(url, params, null, null), isByte);
+        return doHttpPost(url, params, isByte, null);
+    }
+
+    public HttpResponse doHttpPost(String url, Map<String, Object> params, boolean isByte, Timeout timeout)
+        throws Exception {
+        return parseResponse(sendPostRequest(url, params, null, null, timeout), isByte);
     }
 
     public HttpResponse doHttpPost(String url, Map<String, Object> params, Map<String, String> header, boolean isByte,
         String charset) throws Exception {
-        return parseResponse(sendPostRequest(url, params, header, charset), isByte);
+        return doHttpPost(url, params, header, isByte, charset, null);
+    }
+
+    public HttpResponse doHttpPost(String url, Map<String, Object> params, Map<String, String> header, boolean isByte,
+        String charset, Timeout timeout) throws Exception {
+        return parseResponse(sendPostRequest(url, params, header, charset, timeout), isByte);
     }
 
     public Response sendPostRequest(String url, Map<String, Object> postBody, Map<String, String> header,
         String charsetName) throws Exception {
-        final OkHttpClient client = getOkHttpClient();
+        return sendPostRequest(url, postBody, header, charsetName, null);
+    }
+
+    public Response sendPostRequest(String url, Map<String, Object> postBody, Map<String, String> header,
+        String charsetName, Timeout timeout) throws Exception {
+        final OkHttpClient client = clientWith(timeout);
         FormBody.Builder builder =
             StrUtil.isBlank(charsetName) ? new FormBody.Builder() : new FormBody.Builder(Charset.forName(charsetName));
         if (postBody != null) {
@@ -166,28 +204,54 @@ public class ChinkOkHttpV2Utils {
     }
 
     public HttpResponse doHttpPost(String url, String postBody, boolean isByte) throws Exception {
-        return parseResponse(sendPostBodyRequest(url, postBody, null, ChinkHttpMediaType.APPLICATION_JSON), isByte);
+        return doHttpPost(url, postBody, isByte, null);
+    }
+
+    public HttpResponse doHttpPost(String url, String postBody, boolean isByte, Timeout timeout) throws Exception {
+        return parseResponse(sendPostBodyRequest(url, postBody, null, ChinkHttpMediaType.APPLICATION_JSON, timeout),
+            isByte);
     }
 
     public HttpResponse doHttpPost(String url, String postBody, Map<String, String> header, boolean isByte)
         throws Exception {
-        return parseResponse(sendPostBodyRequest(url, postBody, header, ChinkHttpMediaType.APPLICATION_JSON), isByte);
+        return doHttpPost(url, postBody, header, isByte, null);
+    }
+
+    public HttpResponse doHttpPost(String url, String postBody, Map<String, String> header, boolean isByte,
+        Timeout timeout) throws Exception {
+        return parseResponse(sendPostBodyRequest(url, postBody, header, ChinkHttpMediaType.APPLICATION_JSON, timeout),
+            isByte);
     }
 
     public HttpResponse doHttpPost(String url, String postBody, Map<String, String> header, MediaType mediaType,
         boolean isByte) throws Exception {
-        return parseResponse(sendPostBodyRequest(url, postBody, header, mediaType), isByte);
+        return doHttpPost(url, postBody, header, mediaType, isByte, null);
+    }
+
+    public HttpResponse doHttpPost(String url, String postBody, Map<String, String> header, MediaType mediaType,
+        boolean isByte, Timeout timeout) throws Exception {
+        return parseResponse(sendPostBodyRequest(url, postBody, header, mediaType, timeout), isByte);
     }
 
     public HttpResponse doHttpPostWithSsl(String url, String postBody, String credentialPath, String password,
         boolean isByte) throws Exception {
+        return doHttpPostWithSsl(url, postBody, credentialPath, password, isByte, null);
+    }
+
+    public HttpResponse doHttpPostWithSsl(String url, String postBody, String credentialPath, String password,
+        boolean isByte, Timeout timeout) throws Exception {
         return parseResponse(sendPostRequestWithSsl(url, postBody, connTimeout, ChinkHttpMediaType.APPLICATION_JSON,
-            null, credentialPath, password), isByte);
+            null, credentialPath, password, timeout), isByte);
     }
 
     public Response sendPostBodyRequest(String url, String postBody, Map<String, String> header, MediaType mediaType)
         throws Exception {
-        final OkHttpClient client = getOkHttpClient();
+        return sendPostBodyRequest(url, postBody, header, mediaType, null);
+    }
+
+    public Response sendPostBodyRequest(String url, String postBody, Map<String, String> header, MediaType mediaType,
+        Timeout timeout) throws Exception {
+        final OkHttpClient client = clientWith(timeout);
         Request.Builder requestBuild = new Request.Builder();
         if (header != null) {
             for (Map.Entry<String, String> stringEntry : header.entrySet()) {
@@ -202,7 +266,18 @@ public class ChinkOkHttpV2Utils {
 
     private Response sendPostRequestWithSsl(String url, String postBody, int timeOut, MediaType mediaType,
         Map<String, String> header, String credentialPath, String password) throws Exception {
+        return sendPostRequestWithSsl(url, postBody, timeOut, mediaType, header, credentialPath, password, null);
+    }
+
+    private Response sendPostRequestWithSsl(String url, String postBody, int timeOut, MediaType mediaType,
+        Map<String, String> header, String credentialPath, String password, Timeout timeout) throws Exception {
         OkHttpClient client = getSslClient(timeOut, credentialPath, password);
+        if (timeout != null) {
+            client = client.newBuilder().connectTimeout(timeout.connectMs(), TimeUnit.MILLISECONDS)
+                .readTimeout(timeout.readMs(), TimeUnit.MILLISECONDS)
+                .writeTimeout(timeout.writeMs(), TimeUnit.MILLISECONDS)
+                .callTimeout(timeout.callMs(), TimeUnit.MILLISECONDS).build();
+        }
         Request.Builder requestBuild = new Request.Builder();
         if (header != null) {
             for (Map.Entry<String, String> stringEntry : header.entrySet()) {
@@ -214,21 +289,40 @@ public class ChinkOkHttpV2Utils {
     }
 
     public HttpResponse doHttpDelete(String url, boolean isByte) throws Exception {
-        return parseResponse(sendDeleteRequest(url, null, null), isByte);
+        return doHttpDelete(url, isByte, null);
+    }
+
+    public HttpResponse doHttpDelete(String url, boolean isByte, Timeout timeout) throws Exception {
+        return parseResponse(sendDeleteRequest(url, null, null, timeout), isByte);
     }
 
     public HttpResponse doHttpDelete(String url, Map<String, Object> params, boolean isByte) throws Exception {
-        return parseResponse(sendDeleteRequest(url, params, null), isByte);
+        return doHttpDelete(url, params, isByte, null);
+    }
+
+    public HttpResponse doHttpDelete(String url, Map<String, Object> params, boolean isByte, Timeout timeout)
+        throws Exception {
+        return parseResponse(sendDeleteRequest(url, params, null, timeout), isByte);
     }
 
     public HttpResponse doHttpDelete(String url, Map<String, Object> params, Map<String, String> header, boolean isByte)
         throws Exception {
-        return parseResponse(sendDeleteRequest(url, params, header), isByte);
+        return doHttpDelete(url, params, header, isByte, null);
+    }
+
+    public HttpResponse doHttpDelete(String url, Map<String, Object> params, Map<String, String> header, boolean isByte,
+        Timeout timeout) throws Exception {
+        return parseResponse(sendDeleteRequest(url, params, header, timeout), isByte);
     }
 
     public Response sendDeleteRequest(String url, Map<String, Object> postBody, Map<String, String> header)
         throws Exception {
-        final OkHttpClient client = getOkHttpClient();
+        return sendDeleteRequest(url, postBody, header, null);
+    }
+
+    public Response sendDeleteRequest(String url, Map<String, Object> postBody, Map<String, String> header,
+        Timeout timeout) throws Exception {
+        final OkHttpClient client = clientWith(timeout);
         FormBody.Builder builder = new FormBody.Builder();
         if (postBody != null) {
             for (Map.Entry<String, Object> entry : postBody.entrySet()) {
@@ -247,22 +341,43 @@ public class ChinkOkHttpV2Utils {
     }
 
     public HttpResponse doHttpDelete(String url, String postBody, boolean isByte) throws Exception {
-        return parseResponse(sendDeleteRequest(url, postBody, null, ChinkHttpMediaType.APPLICATION_JSON), isByte);
+        return doHttpDelete(url, postBody, isByte, null);
+    }
+
+    public HttpResponse doHttpDelete(String url, String postBody, boolean isByte, Timeout timeout) throws Exception {
+        return parseResponse(sendDeleteRequest(url, postBody, null, ChinkHttpMediaType.APPLICATION_JSON, timeout),
+            isByte);
     }
 
     public HttpResponse doHttpDelete(String url, String postBody, Map<String, String> header, boolean isByte)
         throws Exception {
-        return parseResponse(sendDeleteRequest(url, postBody, header, ChinkHttpMediaType.APPLICATION_JSON), isByte);
+        return doHttpDelete(url, postBody, header, isByte, null);
+    }
+
+    public HttpResponse doHttpDelete(String url, String postBody, Map<String, String> header, boolean isByte,
+        Timeout timeout) throws Exception {
+        return parseResponse(sendDeleteRequest(url, postBody, header, ChinkHttpMediaType.APPLICATION_JSON, timeout),
+            isByte);
     }
 
     public HttpResponse doHttpDelete(String url, String postBody, Map<String, String> header, MediaType mediaType,
         boolean isByte) throws Exception {
-        return parseResponse(sendDeleteRequest(url, postBody, header, mediaType), isByte);
+        return doHttpDelete(url, postBody, header, mediaType, isByte, null);
+    }
+
+    public HttpResponse doHttpDelete(String url, String postBody, Map<String, String> header, MediaType mediaType,
+        boolean isByte, Timeout timeout) throws Exception {
+        return parseResponse(sendDeleteRequest(url, postBody, header, mediaType, timeout), isByte);
     }
 
     public Response sendDeleteRequest(String url, String postBody, Map<String, String> header, MediaType mediaType)
         throws Exception {
-        final OkHttpClient client = getOkHttpClient();
+        return sendDeleteRequest(url, postBody, header, mediaType, null);
+    }
+
+    public Response sendDeleteRequest(String url, String postBody, Map<String, String> header, MediaType mediaType,
+        Timeout timeout) throws Exception {
+        final OkHttpClient client = clientWith(timeout);
         Request.Builder requestBuild = new Request.Builder();
         if (header != null) {
             for (Map.Entry<String, String> stringEntry : header.entrySet()) {
@@ -274,21 +389,40 @@ public class ChinkOkHttpV2Utils {
     }
 
     public HttpResponse doHttpPut(String url, boolean isByte) throws Exception {
-        return parseResponse(sendPutRequest(url, null, null), isByte);
+        return doHttpPut(url, isByte, null);
+    }
+
+    public HttpResponse doHttpPut(String url, boolean isByte, Timeout timeout) throws Exception {
+        return parseResponse(sendPutRequest(url, null, null, timeout), isByte);
     }
 
     public HttpResponse doHttpPut(String url, Map<String, Object> params, boolean isByte) throws Exception {
-        return parseResponse(sendPutRequest(url, params, null), isByte);
+        return doHttpPut(url, params, isByte, null);
+    }
+
+    public HttpResponse doHttpPut(String url, Map<String, Object> params, boolean isByte, Timeout timeout)
+        throws Exception {
+        return parseResponse(sendPutRequest(url, params, null, timeout), isByte);
     }
 
     public HttpResponse doHttpPut(String url, Map<String, Object> params, Map<String, String> header, boolean isByte)
         throws Exception {
-        return parseResponse(sendPutRequest(url, params, header), isByte);
+        return doHttpPut(url, params, header, isByte, null);
+    }
+
+    public HttpResponse doHttpPut(String url, Map<String, Object> params, Map<String, String> header, boolean isByte,
+        Timeout timeout) throws Exception {
+        return parseResponse(sendPutRequest(url, params, header, timeout), isByte);
     }
 
     public Response sendPutRequest(String url, Map<String, Object> postBody, Map<String, String> header)
         throws Exception {
-        final OkHttpClient client = getOkHttpClient();
+        return sendPutRequest(url, postBody, header, null);
+    }
+
+    public Response sendPutRequest(String url, Map<String, Object> postBody, Map<String, String> header,
+        Timeout timeout) throws Exception {
+        final OkHttpClient client = clientWith(timeout);
         FormBody.Builder builder = new FormBody.Builder();
         if (postBody != null) {
             for (Map.Entry<String, Object> entry : postBody.entrySet()) {
@@ -307,22 +441,42 @@ public class ChinkOkHttpV2Utils {
     }
 
     public HttpResponse doHttpPut(String url, String postBody, boolean isByte) throws Exception {
-        return parseResponse(sendPutRequest(url, postBody, null, ChinkHttpMediaType.APPLICATION_JSON), isByte);
+        return doHttpPut(url, postBody, isByte, null);
+    }
+
+    public HttpResponse doHttpPut(String url, String postBody, boolean isByte, Timeout timeout) throws Exception {
+        return parseResponse(sendPutRequest(url, postBody, null, ChinkHttpMediaType.APPLICATION_JSON, timeout), isByte);
     }
 
     public HttpResponse doHttpPut(String url, String postBody, Map<String, String> header, boolean isByte)
         throws Exception {
-        return parseResponse(sendPutRequest(url, postBody, header, ChinkHttpMediaType.APPLICATION_JSON), isByte);
+        return doHttpPut(url, postBody, header, isByte, null);
+    }
+
+    public HttpResponse doHttpPut(String url, String postBody, Map<String, String> header, boolean isByte,
+        Timeout timeout) throws Exception {
+        return parseResponse(sendPutRequest(url, postBody, header, ChinkHttpMediaType.APPLICATION_JSON, timeout),
+            isByte);
     }
 
     public HttpResponse doHttpPut(String url, String postBody, Map<String, String> header, MediaType mediaType,
         boolean isByte) throws Exception {
-        return parseResponse(sendPutRequest(url, postBody, header, mediaType), isByte);
+        return doHttpPut(url, postBody, header, mediaType, isByte, null);
+    }
+
+    public HttpResponse doHttpPut(String url, String postBody, Map<String, String> header, MediaType mediaType,
+        boolean isByte, Timeout timeout) throws Exception {
+        return parseResponse(sendPutRequest(url, postBody, header, mediaType, timeout), isByte);
     }
 
     public Response sendPutRequest(String url, String postBody, Map<String, String> header, MediaType mediaType)
         throws Exception {
-        final OkHttpClient client = getOkHttpClient();
+        return sendPutRequest(url, postBody, header, mediaType, null);
+    }
+
+    public Response sendPutRequest(String url, String postBody, Map<String, String> header, MediaType mediaType,
+        Timeout timeout) throws Exception {
+        final OkHttpClient client = clientWith(timeout);
         Request.Builder requestBuild = new Request.Builder();
         if (header != null) {
             for (Map.Entry<String, String> stringEntry : header.entrySet()) {
@@ -335,12 +489,23 @@ public class ChinkOkHttpV2Utils {
 
     public HttpResponse uploadFile(String url, File file, String fileFieldName, Map<String, String> additionalParams,
         Map<String, String> header, boolean isByte) throws Exception {
-        return uploadFile(url, file, fileFieldName, file.getName(), additionalParams, header, isByte);
+        return uploadFile(url, file, fileFieldName, file.getName(), additionalParams, header, isByte, null);
+    }
+
+    public HttpResponse uploadFile(String url, File file, String fileFieldName, Map<String, String> additionalParams,
+        Map<String, String> header, boolean isByte, Timeout timeout) throws Exception {
+        return uploadFile(url, file, fileFieldName, file.getName(), additionalParams, header, isByte, timeout);
     }
 
     public HttpResponse uploadFile(String url, File file, String fileFieldName, String fileName,
         Map<String, String> additionalParams, Map<String, String> header, boolean isByte) throws Exception {
-        OkHttpClient client = getOkHttpClient();
+        return uploadFile(url, file, fileFieldName, fileName, additionalParams, header, isByte, null);
+    }
+
+    public HttpResponse uploadFile(String url, File file, String fileFieldName, String fileName,
+        Map<String, String> additionalParams, Map<String, String> header, boolean isByte, Timeout timeout)
+        throws Exception {
+        OkHttpClient client = clientWith(timeout);
         MultipartBody.Builder builder = new MultipartBody.Builder().setType(MultipartBody.FORM).addFormDataPart(
             fileFieldName, fileName, RequestBody.create(file, ChinkHttpMediaType.APPLICATION_OCTET_STREAM));
         if (additionalParams != null) {
@@ -354,14 +519,22 @@ public class ChinkOkHttpV2Utils {
                 requestBuild.addHeader(stringEntry.getKey(), stringEntry.getValue());
             }
         }
-        Request request =
-            requestBuild.url(url).post(builder.build()).addHeader(HttpHeaders.USER_AGENT, USER_AGENT_UPLOAD).build();
+        Request request = requestBuild.url(url).post(builder.build()).build();
+        if (request.header(HttpHeaders.USER_AGENT) == null) {
+            request = request.newBuilder().header(HttpHeaders.USER_AGENT, USER_AGENT_UPLOAD).build();
+        }
         return parseResponse(client.newCall(request).execute(), isByte);
     }
 
     public HttpResponse uploadFile(String url, File[] file, String fileFieldName, String fileName,
         Map<String, String> additionalParams, Map<String, String> header, boolean isByte) throws Exception {
-        OkHttpClient client = getOkHttpClient();
+        return uploadFile(url, file, fileFieldName, fileName, additionalParams, header, isByte, null);
+    }
+
+    public HttpResponse uploadFile(String url, File[] file, String fileFieldName, String fileName,
+        Map<String, String> additionalParams, Map<String, String> header, boolean isByte, Timeout timeout)
+        throws Exception {
+        OkHttpClient client = clientWith(timeout);
         MultipartBody.Builder builder = new MultipartBody.Builder().setType(MultipartBody.FORM);
         for (File fileTemp : file) {
             builder.addFormDataPart(fileFieldName, fileTemp.getName(),
@@ -378,14 +551,22 @@ public class ChinkOkHttpV2Utils {
                 requestBuild.addHeader(stringEntry.getKey(), stringEntry.getValue());
             }
         }
-        Request request =
-            requestBuild.url(url).post(builder.build()).addHeader(HttpHeaders.USER_AGENT, USER_AGENT_UPLOAD).build();
+        Request request = requestBuild.url(url).post(builder.build()).build();
+        if (request.header(HttpHeaders.USER_AGENT) == null) {
+            request = request.newBuilder().header(HttpHeaders.USER_AGENT, USER_AGENT_UPLOAD).build();
+        }
         return parseResponse(client.newCall(request).execute(), isByte);
     }
 
     public HttpResponse uploadFileByte(String url, byte[] fileData, String fileFieldName, String fileName,
         Map<String, String> additionalParams, Map<String, String> header, boolean isByte) throws Exception {
-        OkHttpClient client = getOkHttpClient();
+        return uploadFileByte(url, fileData, fileFieldName, fileName, additionalParams, header, isByte, null);
+    }
+
+    public HttpResponse uploadFileByte(String url, byte[] fileData, String fileFieldName, String fileName,
+        Map<String, String> additionalParams, Map<String, String> header, boolean isByte, Timeout timeout)
+        throws Exception {
+        OkHttpClient client = clientWith(timeout);
         MultipartBody.Builder builder = new MultipartBody.Builder().setType(MultipartBody.FORM).addFormDataPart(
             fileFieldName, fileName, RequestBody.create(fileData, ChinkHttpMediaType.APPLICATION_OCTET_STREAM));
         if (additionalParams != null) {
@@ -399,8 +580,10 @@ public class ChinkOkHttpV2Utils {
                 requestBuild.addHeader(stringEntry.getKey(), stringEntry.getValue());
             }
         }
-        Request request =
-            requestBuild.url(url).post(builder.build()).addHeader(HttpHeaders.USER_AGENT, USER_AGENT_UPLOAD).build();
+        Request request = requestBuild.url(url).post(builder.build()).build();
+        if (request.header(HttpHeaders.USER_AGENT) == null) {
+            request = request.newBuilder().header(HttpHeaders.USER_AGENT, USER_AGENT_UPLOAD).build();
+        }
         return parseResponse(client.newCall(request).execute(), isByte);
     }
 
@@ -439,6 +622,27 @@ public class ChinkOkHttpV2Utils {
 
     public void clearSslCache() {
         sslClientCache.clear();
+    }
+
+    public void clearTimeoutCache() {
+        timeoutClientCache.clear();
+    }
+
+    public void shutdown() {
+        client.dispatcher().executorService().shutdown();
+        client.connectionPool().evictAll();
+        sslClientCache.clear();
+        timeoutClientCache.clear();
+    }
+
+    private OkHttpClient clientWith(Timeout timeout) {
+        if (timeout == null) {
+            return client;
+        }
+        return timeoutClientCache.computeIfAbsent(timeout,
+            t -> client.newBuilder().connectTimeout(t.connectMs(), TimeUnit.MILLISECONDS)
+                .readTimeout(t.readMs(), TimeUnit.MILLISECONDS).writeTimeout(t.writeMs(), TimeUnit.MILLISECONDS)
+                .callTimeout(t.callMs(), TimeUnit.MILLISECONDS).build());
     }
 
     private OkHttpClient buildClient() {
@@ -500,8 +704,7 @@ public class ChinkOkHttpV2Utils {
 
     private OkHttpClient initOkHttpClientWithSsl(int connTimeout, String credentialPath, String password)
         throws Exception {
-        OkHttpClient.Builder builder = BASE_CLIENT.newBuilder().connectTimeout(connTimeout, TimeUnit.MILLISECONDS) // 原代码写成了
-            // SECONDS
+        OkHttpClient.Builder builder = BASE_CLIENT.newBuilder().connectTimeout(connTimeout, TimeUnit.MILLISECONDS)
             .readTimeout(readTimeout, TimeUnit.MILLISECONDS).callTimeout(callTimeout, TimeUnit.MILLISECONDS)
             .writeTimeout(writeTimeout, TimeUnit.MILLISECONDS)
             .sslSocketFactory(Objects.requireNonNull(getSocketFactory(credentialPath, password)), getX509TrustManager())

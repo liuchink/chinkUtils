@@ -11,6 +11,8 @@
 
 ### ⚡ 性能优化
 
+- 优化ChinkOkHttpV2Utils连接时间传参
+
 ### 🐛 Bug 修复
 
 ---

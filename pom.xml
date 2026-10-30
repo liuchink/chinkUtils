@@ -7,7 +7,7 @@
     <groupId>com.github.liuchink.chinkutils</groupId>
     <artifactId>chinkUtils</artifactId>
     <packaging>pom</packaging>
-    <version>0.0.20.RELEASE</version>
+    <version>0.0.21-SNAPSHOT</version>
     <name>chinkUtils</name>
     <description>提供简单、常用的Java工具，对于一些常用组件进行的二次封装</description>
     <url>https://gitee.com/liuchink/chink-toolkit.git</url>
