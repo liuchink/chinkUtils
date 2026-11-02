@@ -624,17 +624,6 @@ public class ChinkOkHttpV2Utils {
         sslClientCache.clear();
     }
 
-    public void clearTimeoutCache() {
-        timeoutClientCache.clear();
-    }
-
-    public void shutdown() {
-        client.dispatcher().executorService().shutdown();
-        client.connectionPool().evictAll();
-        sslClientCache.clear();
-        timeoutClientCache.clear();
-    }
-
     private OkHttpClient clientWith(Timeout timeout) {
         if (timeout == null) {
             return client;

@@ -9,9 +9,9 @@
 
 ### ✨ 新增功能
 
-### ⚡ 性能优化
+- 优化ChinkOkHttpV2Utils配置时间类及相关参数传递
 
-- 优化ChinkOkHttpV2Utils连接时间传参
+### ⚡ 性能优化
 
 ### 🐛 Bug 修复
 
