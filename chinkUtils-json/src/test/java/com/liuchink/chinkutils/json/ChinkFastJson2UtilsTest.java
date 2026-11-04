@@ -20,12 +20,14 @@ public class ChinkFastJson2UtilsTest {
         My my = new My();
         log.info("{}", ChinkFastJson2Utils.toJsonString(my));
     }
+
     @Test
     public void test2() {
         My my = new My();
         my.setA("12");
-        log.info("{}", ChinkFastJson2Utils.toJsonStringByNoNull(my));
+        log.info("{}", ChinkFastJson2Utils.toJsonString(my));
     }
+
     @Data
     class My {
         private String a;

@@ -30,7 +30,7 @@ public class ChinkDateFormatUtilsTest {
 
     @Test
     public void test3() {
-        System.out.println(ChinkDateFormatUtils.toLocalDateTime(new DateTime()));
+        System.out.println(ChinkDateFormatUtils.toDateTime());
     }
 
     @Test
@@ -41,23 +41,16 @@ public class ChinkDateFormatUtilsTest {
 
     @Test
     public void test5() {
-        System.out.println(ChinkDateOperationUtils.addDays(ChinkDateFormatUtils.toDate(LocalDateTime.now()), 1)
-            .toString(ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS));
-    }
-
-    @Test
-    public void test6() {
-        String str = "2025-06-04 12:00:00";
-        // String str = "2026-01-15T13:45:30";
-        System.out.println(
-            ChinkDateFormatUtils.toLocalDateTime(str, ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS).format(
-                java.time.format.DateTimeFormatter.ofPattern(ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS)));
+        System.out
+            .println(ChinkDateOperationUtils.addDays(ChinkDateFormatUtils.toDateTime(LocalDateTime.now()).toDate(), 1)
+                .toString(ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS));
     }
 
     @Test
     public void test7() {
         long str = System.currentTimeMillis();
         // String str = "2026-01-15T13:45:30";
-        System.out.println(ChinkDateFormatUtils.toDateTime(str).toString(ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS));
+        System.out.println(
+            ChinkDateFormatUtils.toDateTime(str).toString(ChinkDateFormatUtils.DATEFORMAT_YYYY_MM_DD_HH_MM_SS));
     }
 }

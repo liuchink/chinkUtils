@@ -32,15 +32,18 @@ public class ChinkIdGenerateUtilsTest {
 
     @Test
     public void test4() {
-        //phbplfkzfybv
-        //phbplfkzfyby
-        final String toSerialCodeByConverPosition = Convert.toStr(ChinkIdGenerateUtils.toSerialCodeByBase10(ChinkIdGenerateUtils.toSerialCodeByConverPosition(368987666989686785L, 10)));
+        // phbplfkzfybv
+        // phbplfkzfyby
+        final String toSerialCodeByConverPosition = Convert.toStr(ChinkIdGenerateUtils
+            .toSerialCodeByBase10(ChinkIdGenerateUtils.toSerialCodeByConverPosition(368987666989686785L, 10)));
         System.out.println(toSerialCodeByConverPosition);
     }
+
     @Test
     public void test5() throws InterruptedException {
         System.out.println(ChinkIdGenerateUtils.mixtureOrderId());
     }
+
     @Test
     public void test6() throws InterruptedException {
         System.out.println(ChinkIdGenerateUtils.mixtureOrderId());

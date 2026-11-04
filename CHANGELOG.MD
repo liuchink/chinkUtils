@@ -13,6 +13,8 @@
 
 ### ⚡ 性能优化
 
+- 优化日期类
+- 优化ChinkFastJson2Utils，新增自定义Feature参数
 - 升级OkHttp版本
 
 ### 🐛 Bug 修复

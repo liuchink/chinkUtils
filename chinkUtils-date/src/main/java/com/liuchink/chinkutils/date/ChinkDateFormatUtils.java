@@ -1,23 +1,25 @@
 package com.liuchink.chinkutils.date;
 
-import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.time.StopWatch;
 import org.joda.time.DateTime;
-import org.joda.time.Seconds;
 import org.joda.time.format.DateTimeFormat;
 
+import java.time.Instant;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 import java.time.ZoneId;
+import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.util.Calendar;
 import java.util.Date;
 
 /**
- * 日期格式化工具类
+ * 日期工具类
  *
  * @author liugang
  * @since 2020/12/11 9:56
  */
-@Slf4j
 public class ChinkDateFormatUtils {
 
     public static final String DATEFORMAT_YYYY = "yyyy";
@@ -43,188 +45,113 @@ public class ChinkDateFormatUtils {
     public static final int MONTH_30 = 30;
     public static final int MONTH_28 = 28;
 
+    private static final DateTimeFormatter FMT_DATETIME = DateTimeFormatter.ofPattern(DATEFORMAT_YYYY_MM_DD_HH_MM_SS);
+    private static final DateTimeFormatter FMT_DATETIME_MS =
+        DateTimeFormatter.ofPattern(DATEFORMAT_YYYY_MM_DD_HH_MM_SS_SSS);
+    private static final DateTimeFormatter FMT_DATE = DateTimeFormatter.ofPattern(DATEFORMAT_YYYY_MM_DD);
+    private static final DateTimeFormatter FMT_ISO_DATETIME = DateTimeFormatter.ISO_LOCAL_DATE_TIME;
+    private static final DateTimeFormatter FMT_ISO_DATE = DateTimeFormatter.ISO_LOCAL_DATE;
+
+    private static final DateTimeFormatter[] DATETIME_PARSERS = {FMT_DATETIME, FMT_DATETIME_MS, FMT_ISO_DATETIME};
+    private static final DateTimeFormatter[] DATE_PARSERS = {FMT_DATE, FMT_ISO_DATE};
+
     private ChinkDateFormatUtils() {}
 
-    /**
-     * 将给定的日期类型转换成字符串类型
-     *
-     * @param date date
-     * @return java.lang.String 转换后的日期
-     * @author liugang
-     * @since 2020/12/11 9:56
-     */
+    public static DateTime toDateTime() {
+        return DateTime.now();
+    }
+
     public static DateTime toDateTime(Date date) {
+        if (date == null) {
+            return null;
+        }
         return new DateTime(date);
     }
 
-    /**
-     * 将给定的日期类型转换成字符串类型
-     *
-     * @param date date
-     * @return java.lang.String 转换后的日期
-     * @author liugang
-     * @since 2020/12/11 9:56
-     */
-    public static DateTime toDateTime(String date) {
-        return new DateTime(date);
+    public static DateTime toDateTime(Calendar calendar) {
+        if (calendar == null) {
+            return null;
+        }
+        return new DateTime(calendar.getTimeInMillis());
     }
 
-    /**
-     * 将给定的日期类型转换成字符串类型
-     *
-     * @param date date
-     * @return java.lang.String 转换后的日期
-     * @author liugang
-     * @since 2020/12/11 9:56
-     */
-    public static DateTime toDateTime(Long date) {
-        return new DateTime(date);
+    public static DateTime toDateTime(Long epochMilli) {
+        if (epochMilli == null) {
+            return null;
+        }
+        return new DateTime(epochMilli);
     }
 
-    /**
-     * 将给定的日期类型转换成字符串类型
-     *
-     * @param date date
-     * @return java.lang.String 转换后的日期
-     * @author liugang
-     * @since 2020/12/11 9:56
-     */
-    public static DateTime toDateTime(String date, String dateFormat) {
-        return DateTime.parse(date, DateTimeFormat.forPattern(dateFormat));
+    public static DateTime toDateTime(Instant instant) {
+        if (instant == null) {
+            return null;
+        }
+        return new DateTime(instant.toEpochMilli());
     }
 
-    /**
-     * 将给定的日期类型转换成字符串类型
-     *
-     * @param localDateTime localDateTime
-     * @return java.lang.String 转换后的日期
-     * @author liugang
-     * @since 2020/12/11 9:56
-     */
     public static DateTime toDateTime(LocalDateTime localDateTime) {
+        if (localDateTime == null) {
+            return null;
+        }
         return new DateTime(localDateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli());
     }
 
-    /**
-     * 将给定的日期类型转换成字符串类型
-     *
-     * @param localDateTime localDateTime
-     * @return java.lang.String 转换后的日期
-     * @author liugang
-     * @since 2020/12/11 9:56
-     */
-    public static Date toDate(LocalDateTime localDateTime) {
-        return Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant());
+    public static DateTime toDateTime(LocalDate localDate) {
+        if (localDate == null) {
+            return null;
+        }
+        return new DateTime(localDate.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli());
     }
 
-    /**
-     *
-     * 转换
-     *
-     * @param dateTime dateTime
-     *
-     * @return java.time.LocalDateTime
-     * @author liugang
-     * @since 2026/1/15 13:43
-     */
-    public static LocalDateTime toLocalDateTime(DateTime dateTime) {
-        return LocalDateTime.ofInstant(java.time.Instant.ofEpochMilli(dateTime.getMillis()), ZoneId.systemDefault());
+    public static DateTime toDateTime(ZonedDateTime zonedDateTime) {
+        if (zonedDateTime == null) {
+            return null;
+        }
+        return new DateTime(zonedDateTime.toInstant().toEpochMilli());
     }
 
-    /**
-     *
-     * 转换
-     *
-     * @param date date
-     *
-     * @return java.time.LocalDateTime
-     * @author liugang
-     * @since 2026/1/15 13:43
-     */
-    public static LocalDateTime toLocalDateTime(Date date) {
-        return date.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+    public static DateTime toDateTime(OffsetDateTime offsetDateTime) {
+        if (offsetDateTime == null) {
+            return null;
+        }
+        return new DateTime(offsetDateTime.toInstant().toEpochMilli());
     }
 
-    /**
-     *
-     * 转换
-     *
-     * @param date date
-     *
-     * @return java.time.LocalDateTime
-     * @author liugang
-     * @since 2026/1/15 13:43
-     */
-    public static LocalDateTime toLocalDateTime(String date, String dateFormat) {
-        return LocalDateTime.parse(date, DateTimeFormatter.ofPattern(dateFormat));
+    public static DateTime toDateTime(String date) {
+        if (date == null) {
+            return null;
+        }
+        return toDateTime(parseLocalDateTime(date));
     }
 
-    /**
-     *
-     * 转换
-     *
-     * @param date date
-     *
-     * @return java.time.LocalDateTime
-     * @author liugang
-     * @since 2026/1/15 13:43
-     */
-    public static LocalDateTime toLocalDateTime(String date) {
-        return LocalDateTime.parse(date);
+    public static DateTime toDateTime(String date, String dateFormat) {
+        if (date == null) {
+            return null;
+        }
+        return DateTime.parse(date, DateTimeFormat.forPattern(dateFormat));
     }
 
-    /**
-     *
-     * LocalDateTime格式化
-     *
-     * @param localDateTime localDateTime
-     *
-     * @return java.time.LocalDateTime
-     * @author liugang
-     * @since 2026/1/15 13:43
-     */
-    public static String formateLocalDateTime(LocalDateTime localDateTime) {
-        return DateTimeFormatter.ofPattern(DATEFORMAT_YYYY_MM_DD_HH_MM_SS).format(localDateTime);
+    public static DateTime toDateTime(String date, DateTimeFormatter formatter) {
+        if (date == null) {
+            return null;
+        }
+        return toDateTime(LocalDateTime.parse(date, formatter));
     }
 
-    /**
-     *
-     * LocalDateTime格式化
-     *
-     * @param localDateTime localDateTime
-     *
-     * @return java.time.LocalDateTime
-     * @author liugang
-     * @since 2026/1/15 13:43
-     */
-    public static String formateLocalDateTime(LocalDateTime localDateTime, String dateFormat) {
-        return DateTimeFormatter.ofPattern(dateFormat).format(localDateTime);
-    }
-
-    /**
-     * 根据给定的秒数，格式化为HH:mm:ss格式
-     *
-     * @param secondValue 秒数
-     * @return java.lang.String 格式化后的字符串
-     * @author liugang
-     * @since 2020/12/11 9:56
-     */
-    public static String formatSecond(int secondValue) {
-        Seconds seconds = Seconds.seconds(secondValue);
-        int hours = seconds.toStandardHours().getHours();
-        int minutes = seconds.toStandardMinutes().getMinutes() % ONE_MINUTE_SECOND;
-        int second = secondValue % ONE_HOUR_SECOND % ONE_MINUTE_SECOND;
-        return hours + ":" + minutes + ":" + second;
-    }
-
-    /**
-     * 简单时间计数器，没有具体功能，只是作为样例代码记录
-     */
-    private void stopWatch() {
-        StopWatch st = new StopWatch();
-        st.start();
-        // 具体业务逻辑
-        st.stop();
-        log.debug("花费时间：" + st.getTime() + "毫秒");
+    private static LocalDateTime parseLocalDateTime(String date) {
+        for (DateTimeFormatter fmt : DATETIME_PARSERS) {
+            try {
+                return LocalDateTime.parse(date, fmt);
+            } catch (DateTimeParseException ignored) {
+            }
+        }
+        for (DateTimeFormatter fmt : DATE_PARSERS) {
+            try {
+                return LocalDate.parse(date, fmt).atStartOfDay();
+            } catch (DateTimeParseException ignored) {
+            }
+        }
+        long millis = new DateTime(date).getMillis();
+        return LocalDateTime.ofInstant(Instant.ofEpochMilli(millis), ZoneId.systemDefault());
     }
 }
