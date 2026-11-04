@@ -98,7 +98,7 @@ public class ChinkWeChatMiniContentSecurityUtils {
      */
     private static String upload(String url, InputStream inputStream) {
         RequestBody fileBody =
-            RequestBody.create(IoUtil.readBytes(inputStream), MediaType.parse("application/octet-stream"));
+            RequestBody.create(Objects.requireNonNull(MediaType.parse("application/octet-stream")), IoUtil.readBytes(inputStream));
         MultipartBody.Builder builder = new MultipartBody.Builder().setType(MultipartBody.FORM).addFormDataPart("media",
             IdUtil.fastSimpleUUID(), fileBody);
         RequestBody requestBody = builder.build();

@@ -2,6 +2,7 @@ package com.liuchink.chinkutils.wechat.material;
 
 import cn.hutool.core.io.IoUtil;
 import cn.hutool.core.text.CharSequenceUtil;
+import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson2.JSON;
 import com.google.common.collect.Maps;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
@@ -168,7 +169,7 @@ public class ChinkWeChatMaterialUtils {
         String url = "https://api.weixin.qq.com/cgi-bin/material/add_material?access_token=" + accessToken + "&type="
             + weChatMaterialType;
         String result;
-        if (StringUtils.containsAny(weChatMaterialType.name(), "image", "voice", "thumb")) {
+        if (StrUtil.containsAny(weChatMaterialType.name(), "image", "voice", "thumb")) {
             log.debug("chinkUtils-wechat-material-uploadMaterialOther-req：{}", url);
             result = upload(url, file, null);
             log.debug("chinkUtils-wechat-material-uploadMaterialOther-resp：{}", result);
@@ -218,7 +219,7 @@ public class ChinkWeChatMaterialUtils {
      * @since 2020/12/28 9:43
      */
     public static WeChatMaterialResp uploadMaterialMpNews(String accessToken, List<WeChatMaterialArticle> listArticle)
-            throws Exception {
+        throws Exception {
         Map<String, List<WeChatMaterialArticle>> articlesMap = Maps.newHashMap();
         String url = "https://api.weixin.qq.com/cgi-bin/material/add_news?access_token=" + accessToken;
         articlesMap.put("articles", listArticle);
@@ -316,7 +317,7 @@ public class ChinkWeChatMaterialUtils {
      * @since 2020/12/28 9:43
      */
     public static WeChatMaterialListResp getMaterialList(String accessToken, WeChatMaterialList weChatMaterialList)
-            throws Exception {
+        throws Exception {
         String url = "https://api.weixin.qq.com/cgi-bin/material/batchget_material?access_token=" + accessToken;
         String postValue = ChinkFastJson2Utils.toJsonStringByNoNull(weChatMaterialList);
         return ChinkWeChatSendRequestUtils.sendPostRequest(WeChatMaterialListResp.class, url, postValue,
@@ -361,7 +362,7 @@ public class ChinkWeChatMaterialUtils {
             .writeTimeout(TIMEOUT, TimeUnit.SECONDS).readTimeout(TIMEOUT, TimeUnit.SECONDS).build();
         Request request;
         if (StringUtils.isNotBlank(params)) {
-            RequestBody body = RequestBody.create(params, ChinkHttpMediaType.APPLICATION_X_WWW_FORM_URLENCODED);
+            RequestBody body = RequestBody.create(ChinkHttpMediaType.APPLICATION_X_WWW_FORM_URLENCODED, params);
             request = new Request.Builder().url(url).post(body).build();
         } else {
             request = new Request.Builder().url(url).get().build();
@@ -426,7 +427,8 @@ public class ChinkWeChatMaterialUtils {
      * @since 2020/12/28 9:43
      */
     private static String upload(String url, File file, String params) throws IOException {
-        RequestBody fileBody = RequestBody.create(file, MediaType.parse("application/octet-stream"));
+        RequestBody fileBody =
+            RequestBody.create(Objects.requireNonNull(MediaType.parse("application/octet-stream")), file);
         MultipartBody.Builder builder =
             new MultipartBody.Builder().setType(MultipartBody.FORM).addFormDataPart("media", file.getName(), fileBody);
         if (StringUtils.isNotBlank(params)) {

@@ -259,8 +259,7 @@ public class ChinkOkHttpV2Utils {
             }
         }
         postBody = ChinkStringUtils.blankToDefault(postBody, "");
-        // 注意：OkHttp 4.x 建议使用 RequestBody.create(String, MediaType) 替代旧方法
-        Request request = requestBuild.url(url).post(RequestBody.create(postBody, mediaType)).build();
+        Request request = requestBuild.url(url).post(RequestBody.create(mediaType, postBody)).build();
         return client.newCall(request).execute();
     }
 
@@ -285,7 +284,7 @@ public class ChinkOkHttpV2Utils {
             }
         }
         postBody = ChinkStringUtils.blankToDefault(postBody, "");
-        return client.newCall(requestBuild.url(url).post(RequestBody.create(postBody, mediaType)).build()).execute();
+        return client.newCall(requestBuild.url(url).post(RequestBody.create(mediaType, postBody)).build()).execute();
     }
 
     public HttpResponse doHttpDelete(String url, boolean isByte) throws Exception {
@@ -385,7 +384,7 @@ public class ChinkOkHttpV2Utils {
             }
         }
         postBody = ChinkStringUtils.blankToDefault(postBody, "");
-        return client.newCall(requestBuild.url(url).delete(RequestBody.create(postBody, mediaType)).build()).execute();
+        return client.newCall(requestBuild.url(url).delete(RequestBody.create(mediaType, postBody)).build()).execute();
     }
 
     public HttpResponse doHttpPut(String url, boolean isByte) throws Exception {
@@ -484,7 +483,7 @@ public class ChinkOkHttpV2Utils {
             }
         }
         postBody = ChinkStringUtils.blankToDefault(postBody, "");
-        return client.newCall(requestBuild.url(url).put(RequestBody.create(postBody, mediaType)).build()).execute();
+        return client.newCall(requestBuild.url(url).put(RequestBody.create(mediaType, postBody)).build()).execute();
     }
 
     public HttpResponse uploadFile(String url, File file, String fileFieldName, Map<String, String> additionalParams,
@@ -507,7 +506,7 @@ public class ChinkOkHttpV2Utils {
         throws Exception {
         OkHttpClient client = clientWith(timeout);
         MultipartBody.Builder builder = new MultipartBody.Builder().setType(MultipartBody.FORM).addFormDataPart(
-            fileFieldName, fileName, RequestBody.create(file, ChinkHttpMediaType.APPLICATION_OCTET_STREAM));
+            fileFieldName, fileName, RequestBody.create(ChinkHttpMediaType.APPLICATION_OCTET_STREAM, file));
         if (additionalParams != null) {
             for (Map.Entry<String, String> entry : additionalParams.entrySet()) {
                 builder.addFormDataPart(entry.getKey(), entry.getValue());
@@ -538,7 +537,7 @@ public class ChinkOkHttpV2Utils {
         MultipartBody.Builder builder = new MultipartBody.Builder().setType(MultipartBody.FORM);
         for (File fileTemp : file) {
             builder.addFormDataPart(fileFieldName, fileTemp.getName(),
-                RequestBody.create(fileTemp, ChinkHttpMediaType.APPLICATION_OCTET_STREAM));
+                RequestBody.create(ChinkHttpMediaType.APPLICATION_OCTET_STREAM, fileTemp));
         }
         if (additionalParams != null) {
             for (Map.Entry<String, String> entry : additionalParams.entrySet()) {
@@ -568,7 +567,7 @@ public class ChinkOkHttpV2Utils {
         throws Exception {
         OkHttpClient client = clientWith(timeout);
         MultipartBody.Builder builder = new MultipartBody.Builder().setType(MultipartBody.FORM).addFormDataPart(
-            fileFieldName, fileName, RequestBody.create(fileData, ChinkHttpMediaType.APPLICATION_OCTET_STREAM));
+            fileFieldName, fileName, RequestBody.create(ChinkHttpMediaType.APPLICATION_OCTET_STREAM, fileData));
         if (additionalParams != null) {
             for (Map.Entry<String, String> entry : additionalParams.entrySet()) {
                 builder.addFormDataPart(entry.getKey(), entry.getValue());
