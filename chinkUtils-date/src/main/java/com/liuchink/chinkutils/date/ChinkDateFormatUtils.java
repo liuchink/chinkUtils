@@ -137,6 +137,92 @@ public class ChinkDateFormatUtils {
         }
         return toDateTime(LocalDateTime.parse(date, formatter));
     }
+    // ==================== toLocalDateTime ====================
+
+    public static LocalDateTime toLocalDateTime() {
+        return LocalDateTime.now();
+    }
+
+    public static LocalDateTime toLocalDateTime(Date date) {
+        if (date == null) {
+            return null;
+        }
+        return LocalDateTime.ofInstant(date.toInstant(), ZoneId.systemDefault());
+    }
+
+    public static LocalDateTime toLocalDateTime(Calendar calendar) {
+        if (calendar == null) {
+            return null;
+        }
+        return LocalDateTime.ofInstant(calendar.toInstant(), ZoneId.systemDefault());
+    }
+
+    public static LocalDateTime toLocalDateTime(Long epochMilli) {
+        if (epochMilli == null) {
+            return null;
+        }
+        return LocalDateTime.ofInstant(Instant.ofEpochMilli(epochMilli), ZoneId.systemDefault());
+    }
+
+    public static LocalDateTime toLocalDateTime(Instant instant) {
+        if (instant == null) {
+            return null;
+        }
+        return LocalDateTime.ofInstant(instant, ZoneId.systemDefault());
+    }
+
+    public static LocalDateTime toLocalDateTime(LocalDateTime localDateTime) {
+        return localDateTime;
+    }
+
+    public static LocalDateTime toLocalDateTime(LocalDate localDate) {
+        if (localDate == null) {
+            return null;
+        }
+        return localDate.atStartOfDay();
+    }
+
+    public static LocalDateTime toLocalDateTime(ZonedDateTime zonedDateTime) {
+        if (zonedDateTime == null) {
+            return null;
+        }
+        return LocalDateTime.ofInstant(zonedDateTime.toInstant(), ZoneId.systemDefault());
+    }
+
+    public static LocalDateTime toLocalDateTime(OffsetDateTime offsetDateTime) {
+        if (offsetDateTime == null) {
+            return null;
+        }
+        return LocalDateTime.ofInstant(offsetDateTime.toInstant(), ZoneId.systemDefault());
+    }
+
+    public static LocalDateTime toLocalDateTime(DateTime dateTime) {
+        if (dateTime == null) {
+            return null;
+        }
+        return LocalDateTime.ofInstant(Instant.ofEpochMilli(dateTime.getMillis()), ZoneId.systemDefault());
+    }
+
+    public static LocalDateTime toLocalDateTime(String date) {
+        if (date == null) {
+            return null;
+        }
+        return parseLocalDateTime(date);
+    }
+
+    public static LocalDateTime toLocalDateTime(String date, String dateFormat) {
+        if (date == null) {
+            return null;
+        }
+        return toLocalDateTime(toDateTime(date, dateFormat));
+    }
+
+    public static LocalDateTime toLocalDateTime(String date, DateTimeFormatter formatter) {
+        if (date == null) {
+            return null;
+        }
+        return LocalDateTime.parse(date, formatter);
+    }
 
     private static LocalDateTime parseLocalDateTime(String date) {
         for (DateTimeFormatter fmt : DATETIME_PARSERS) {

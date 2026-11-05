@@ -13,7 +13,7 @@ import org.junit.Test;
  * @since 2026/7/6 15:48
  */
 @Slf4j
-public class ChinkWeChatPayCashCouponsUtilTest {
+public class ChinkWeChatPayCashCouponsUtilsTest {
     String merchantId = "1114786443";
     String privateKeyPath = "c://1114786443_20260706_cert//apiclient_key.pem";
     String publicKeyPath = "c://1114786443_20260706_cert//pub_key.pem";
@@ -30,7 +30,7 @@ public class ChinkWeChatPayCashCouponsUtilTest {
         queryStockRequest.setStockId("22947752");
         queryStockRequest.setStockCreatorMchid("1114786443");
         final WechatPayV3Resp<Stock> stockWechatPayV3Resp =
-            ChinkWeChatPayCashCouponsUtil.queryStock(config, queryStockRequest);
+            ChinkWeChatPayCashCouponsUtils.queryStock(config, queryStockRequest);
         log.debug("{}", stockWechatPayV3Resp);
     }
 }

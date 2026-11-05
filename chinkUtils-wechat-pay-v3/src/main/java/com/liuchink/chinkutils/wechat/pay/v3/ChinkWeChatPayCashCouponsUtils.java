@@ -15,8 +15,8 @@ import java.util.function.Supplier;
  * @since 2026/6/12 14:33
  */
 @Slf4j
-public class ChinkWeChatPayCashCouponsUtil {
-    private ChinkWeChatPayCashCouponsUtil() {
+public class ChinkWeChatPayCashCouponsUtils {
+    private ChinkWeChatPayCashCouponsUtils() {
 
     }
 

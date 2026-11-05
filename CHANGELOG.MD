@@ -9,11 +9,12 @@
 
 ### ✨ 新增功能
 
-- 优化ChinkOkHttpV2Utils配置时间类及相关参数传递
+- 新增微信支付回调验签及解密类
 
 ### ⚡ 性能优化
 
 - 优化日期类
+- 优化ChinkOkHttpV2Utils配置时间类及相关参数传递
 - 优化ChinkFastJson2Utils，新增自定义Feature参数
 - 升级OkHttp版本
 
