@@ -7,7 +7,7 @@
     <groupId>com.github.liuchink.chinkutils</groupId>
     <artifactId>chinkUtils</artifactId>
     <packaging>pom</packaging>
-    <version>0.0.21.RELEASE</version>
+    <version>0.0.22-SNAPSHOT</version>
     <name>chinkUtils</name>
     <description>提供简单、常用的Java工具，对于一些常用组件进行的二次封装</description>
     <url>https://gitee.com/liuchink/chink-toolkit.git</url>
@@ -316,8 +316,8 @@
                 <artifactId>versions-maven-plugin</artifactId>
                 <version>2.8.1</version>
                 <configuration>
-                    <!--                    <newVersion>0.0.21-SNAPSHOT</newVersion>-->
-                    <newVersion>0.0.21.RELEASE</newVersion>
+                    <newVersion>0.0.22-SNAPSHOT</newVersion>
+                    <!--                    <newVersion>0.0.21.RELEASE</newVersion>-->
                 </configuration>
             </plugin>
             <plugin>
@@ -339,30 +339,30 @@
                     </execution>
                 </executions>
             </plugin>
-            <!--            <plugin>-->
-            <!--                <groupId>org.sonatype.central</groupId>-->
-            <!--                <artifactId>central-publishing-maven-plugin</artifactId>-->
-            <!--                <version>0.12.0</version>-->
-            <!--                <extensions>true</extensions>-->
-            <!--                <configuration>-->
-            <!--                    <publishingServerId>central</publishingServerId>-->
-            <!--                    <autoPublish>true</autoPublish>-->
-            <!--                    &lt;!&ndash;-->
-            <!--                    <waitUntil>published</waitUntil>-->
-            <!--                    &ndash;&gt;-->
-            <!--                </configuration>-->
-            <!--            </plugin>-->
             <plugin>
-                <groupId>io.github.mavenplugins</groupId>
+                <groupId>org.sonatype.central</groupId>
                 <artifactId>central-publishing-maven-plugin</artifactId>
-                <version>1.3.1</version>
+                <version>0.12.0</version>
                 <extensions>true</extensions>
                 <configuration>
                     <publishingServerId>central</publishingServerId>
-                    <waitMaxTime>3600</waitMaxTime>
-                    <autoPublish>false</autoPublish>
+                    <autoPublish>true</autoPublish>
+                    <!--
+                    <waitUntil>published</waitUntil>
+                    -->
                 </configuration>
             </plugin>
+            <!--            <plugin>-->
+            <!--                <groupId>io.github.mavenplugins</groupId>-->
+            <!--                <artifactId>central-publishing-maven-plugin</artifactId>-->
+            <!--                <version>1.3.1</version>-->
+            <!--                <extensions>true</extensions>-->
+            <!--                <configuration>-->
+            <!--                    <publishingServerId>central</publishingServerId>-->
+            <!--                    <waitMaxTime>3600</waitMaxTime>-->
+            <!--                    <autoPublish>false</autoPublish>-->
+            <!--                </configuration>-->
+            <!--            </plugin>-->
         </plugins>
     </build>
     <distributionManagement>
