@@ -9,7 +9,11 @@
 
 ### ✨ 新增功能
 
+- 新增ChinkOkHttpV3Utils工具类
+
 ### ⚡ 性能优化
+
+- ChinkOkHttpV2Utils超时配置收敛为场景常量与统一工厂，移除冗余重载
 
 ### 🐛 Bug 修复
 

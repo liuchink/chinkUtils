@@ -2,6 +2,7 @@ package com.liuchink.chinkutils.net;
 
 import com.google.common.collect.Maps;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
+import com.liuchink.chinkutils.net.bean.Timeout;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.Test;
 
@@ -25,6 +26,9 @@ public class ChinkOkHttpV2UtilsTest {
         Map<String, String> headMap = Maps.newHashMap();
         headMap.put("Authorization", "Bearer app-gPmfjtEDn861hAopm1jdR1jg");
         final HttpResponse httpResponse = chinkOkHttpV2Utils.uploadFile(url, file, "file", null, headMap, false);
+        Timeout.Scene scene = Timeout.Scene.valueOf("API");
+        chinkOkHttpV2Utils.doHttpPost("ur", false, Timeout.of(scene));
+        chinkOkHttpV2Utils.doHttpPost("ur", false, Timeout.API);
         log.info("httpResponse: {}", httpResponse.getResult().getBody());
     }
 

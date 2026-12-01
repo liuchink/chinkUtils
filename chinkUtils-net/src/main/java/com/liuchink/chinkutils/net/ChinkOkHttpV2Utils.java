@@ -34,6 +34,7 @@ import java.util.concurrent.TimeUnit;
  * @author liugang
  * @since 2020/10/27 16:08
  */
+@Deprecated
 @Slf4j
 public class ChinkOkHttpV2Utils {
     private static final OkHttpClient BASE_CLIENT =
@@ -41,7 +42,6 @@ public class ChinkOkHttpV2Utils {
     private static final TrustAllManager TRUST_ALL_MANAGER = new TrustAllManager();
     private static final HostnameVerifier TRUST_ALL_HOSTNAME_VERIFIER = (hostname, session) -> true;
     private static volatile SSLSocketFactory trustAllSslFactory;
-    private static final int CALL_TIMEOUT_OFFSET = 10000;
     private static final String USER_AGENT_UPLOAD = "chinkUtils File Upload";
     private final int connTimeout;
     private final int readTimeout;
@@ -62,24 +62,25 @@ public class ChinkOkHttpV2Utils {
     }
 
     public ChinkOkHttpV2Utils(int connTimeout, boolean trustAll) {
-        this(connTimeout, connTimeout, connTimeout, connTimeout + CALL_TIMEOUT_OFFSET, null, trustAll);
+        this(connTimeout, connTimeout, connTimeout, connTimeout + Timeout.CALL_TIMEOUT_OFFSET, null, trustAll);
     }
 
     public ChinkOkHttpV2Utils(int connTimeout, HttpProxy httpProxy, boolean trustAll) {
-        this(connTimeout, connTimeout, connTimeout, connTimeout + CALL_TIMEOUT_OFFSET, httpProxy, trustAll);
+        this(connTimeout, connTimeout, connTimeout, connTimeout + Timeout.CALL_TIMEOUT_OFFSET, httpProxy, trustAll);
     }
 
     public ChinkOkHttpV2Utils(int connTimeout, HttpProxy httpProxy) {
-        this(connTimeout, connTimeout, connTimeout, connTimeout + CALL_TIMEOUT_OFFSET, httpProxy, false);
+        this(connTimeout, connTimeout, connTimeout, connTimeout + Timeout.CALL_TIMEOUT_OFFSET, httpProxy, false);
     }
 
     public ChinkOkHttpV2Utils(int connTimeout, int readTimeout, HttpProxy httpProxy) {
-        this(connTimeout, readTimeout, readTimeout, connTimeout + readTimeout + CALL_TIMEOUT_OFFSET, httpProxy, false);
+        this(connTimeout, readTimeout, readTimeout, connTimeout + readTimeout + Timeout.CALL_TIMEOUT_OFFSET, httpProxy,
+            false);
     }
 
     public ChinkOkHttpV2Utils(int connTimeout, int readTimeout, int writeTimeout, HttpProxy httpProxy) {
-        this(connTimeout, readTimeout, writeTimeout, connTimeout + readTimeout + writeTimeout + CALL_TIMEOUT_OFFSET,
-            httpProxy, false);
+        this(connTimeout, readTimeout, writeTimeout,
+            connTimeout + readTimeout + writeTimeout + Timeout.CALL_TIMEOUT_OFFSET, httpProxy, false);
     }
 
     public ChinkOkHttpV2Utils(int connTimeout, int readTimeout, int writeTimeout, int callTimeout,
@@ -97,6 +98,8 @@ public class ChinkOkHttpV2Utils {
         this.trustAll = trustAll;
         this.client = buildClient();
     }
+
+    // ==================== GET ====================
 
     public HttpResponse doHttpGet(String url, boolean isByte) throws Exception {
         return doHttpGet(url, isByte, null);
@@ -149,6 +152,8 @@ public class ChinkOkHttpV2Utils {
         }
         return client.newCall(requestBuilder.url(urlBuilder.build()).build()).execute();
     }
+
+    // ==================== POST (form / json) ====================
 
     public HttpResponse doHttpPost(String url, boolean isByte) throws Exception {
         return doHttpPost(url, isByte, null);
@@ -233,17 +238,6 @@ public class ChinkOkHttpV2Utils {
         return parseResponse(sendPostBodyRequest(url, postBody, header, mediaType, timeout), isByte);
     }
 
-    public HttpResponse doHttpPostWithSsl(String url, String postBody, String credentialPath, String password,
-        boolean isByte) throws Exception {
-        return doHttpPostWithSsl(url, postBody, credentialPath, password, isByte, null);
-    }
-
-    public HttpResponse doHttpPostWithSsl(String url, String postBody, String credentialPath, String password,
-        boolean isByte, Timeout timeout) throws Exception {
-        return parseResponse(sendPostRequestWithSsl(url, postBody, connTimeout, ChinkHttpMediaType.APPLICATION_JSON,
-            null, credentialPath, password, timeout), isByte);
-    }
-
     public Response sendPostBodyRequest(String url, String postBody, Map<String, String> header, MediaType mediaType)
         throws Exception {
         return sendPostBodyRequest(url, postBody, header, mediaType, null);
@@ -263,9 +257,17 @@ public class ChinkOkHttpV2Utils {
         return client.newCall(request).execute();
     }
 
-    private Response sendPostRequestWithSsl(String url, String postBody, int timeOut, MediaType mediaType,
-        Map<String, String> header, String credentialPath, String password) throws Exception {
-        return sendPostRequestWithSsl(url, postBody, timeOut, mediaType, header, credentialPath, password, null);
+    // ==================== POST with SSL ====================
+
+    public HttpResponse doHttpPostWithSsl(String url, String postBody, String credentialPath, String password,
+        boolean isByte) throws Exception {
+        return doHttpPostWithSsl(url, postBody, credentialPath, password, isByte, null);
+    }
+
+    public HttpResponse doHttpPostWithSsl(String url, String postBody, String credentialPath, String password,
+        boolean isByte, Timeout timeout) throws Exception {
+        return parseResponse(sendPostRequestWithSsl(url, postBody, connTimeout, ChinkHttpMediaType.APPLICATION_JSON,
+            null, credentialPath, password, timeout), isByte);
     }
 
     private Response sendPostRequestWithSsl(String url, String postBody, int timeOut, MediaType mediaType,
@@ -286,6 +288,8 @@ public class ChinkOkHttpV2Utils {
         postBody = ChinkStringUtils.blankToDefault(postBody, "");
         return client.newCall(requestBuild.url(url).post(RequestBody.create(mediaType, postBody)).build()).execute();
     }
+
+    // ==================== DELETE ====================
 
     public HttpResponse doHttpDelete(String url, boolean isByte) throws Exception {
         return doHttpDelete(url, isByte, null);
@@ -387,6 +391,8 @@ public class ChinkOkHttpV2Utils {
         return client.newCall(requestBuild.url(url).delete(RequestBody.create(mediaType, postBody)).build()).execute();
     }
 
+    // ==================== PUT ====================
+
     public HttpResponse doHttpPut(String url, boolean isByte) throws Exception {
         return doHttpPut(url, isByte, null);
     }
@@ -485,6 +491,8 @@ public class ChinkOkHttpV2Utils {
         postBody = ChinkStringUtils.blankToDefault(postBody, "");
         return client.newCall(requestBuild.url(url).put(RequestBody.create(mediaType, postBody)).build()).execute();
     }
+
+    // ==================== UPLOAD ====================
 
     public HttpResponse uploadFile(String url, File file, String fileFieldName, Map<String, String> additionalParams,
         Map<String, String> header, boolean isByte) throws Exception {
@@ -586,6 +594,8 @@ public class ChinkOkHttpV2Utils {
         return parseResponse(client.newCall(request).execute(), isByte);
     }
 
+    // ==================== 响应解析 ====================
+
     public HttpResponse parseResponse(Response response, boolean isByte) throws IOException {
         if (response == null) {
             return new HttpResponse();
@@ -606,6 +616,8 @@ public class ChinkOkHttpV2Utils {
             return httpResponse;
         }
     }
+
+    // ==================== client 获取 / 缓存 ====================
 
     @SuppressWarnings("RedundantThrows")
     public OkHttpClient getOkHttpClient()
