@@ -10,7 +10,7 @@
     <version>1.0.0.RELEASE</version>
     <name>chinkUtils</name>
     <description>提供简单、常用的Java工具，对于一些常用组件进行的二次封装</description>
-    <url>https://gitee.com/liuchink/chink-toolkit.git</url>
+    <url>https://github.com/liuchink/chinkUtils.git</url>
     <modules>
         <module>chinkUtils-baidu</module>
         <module>chinkUtils-net</module>
@@ -218,7 +218,8 @@
         </developer>
     </developers>
     <scm>
-        <url>https://gitee.com/liuchink/chink-toolkit.git</url>
+        <url>https://github.com/liuchink/chinkUtils.git</url>
+        <connection>scm:git:https://github.com/liuchink/chinkUtils.git</connection>
     </scm>
     <build>
         <plugins>
