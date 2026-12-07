@@ -7,7 +7,7 @@
     <groupId>com.github.liuchink.chinkutils</groupId>
     <artifactId>chinkUtils</artifactId>
     <packaging>pom</packaging>
-    <version>1.0.0.RELEASE</version>
+    <version>1.0.1-SNAPSHOT</version>
     <name>chinkUtils</name>
     <description>提供简单、常用的Java工具，对于一些常用组件进行的二次封装</description>
     <url>https://github.com/liuchink/chinkUtils.git</url>
@@ -318,8 +318,8 @@
                 <artifactId>versions-maven-plugin</artifactId>
                 <version>2.16.2</version>
                 <configuration>
-                    <!--                    <newVersion>1.0.0-SNAPSHOT</newVersion>-->
-                    <newVersion>1.0.0.RELEASE</newVersion>
+                    <newVersion>1.0.1-SNAPSHOT</newVersion>
+                    <!--                    <newVersion>1.0.0.RELEASE</newVersion>-->
                 </configuration>
             </plugin>
             <plugin>
