@@ -1,22 +1,20 @@
 package com.liuchink.chinkutils.wechat.pay.callback;
 
-import java.io.IOException;
-import java.security.InvalidKeyException;
-import java.security.NoSuchAlgorithmException;
+import com.liuchink.chinkutils.wechat.pay.callback.bean.WeChatRefundNotificationResp;
+import com.liuchink.chinkutils.xml.ChinkXmlUtils;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.codec.digest.DigestUtils;
 
 import javax.crypto.BadPaddingException;
 import javax.crypto.Cipher;
 import javax.crypto.IllegalBlockSizeException;
 import javax.crypto.NoSuchPaddingException;
 import javax.crypto.spec.SecretKeySpec;
-
-import org.apache.commons.codec.digest.DigestUtils;
-
-import com.liuchink.chinkutils.wechat.pay.callback.bean.WeChatRefundNotificationResp;
-import com.liuchink.chinkutils.xml.ChinkXmlUtils;
-
-import lombok.extern.slf4j.Slf4j;
-import sun.misc.BASE64Decoder;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.security.InvalidKeyException;
+import java.security.NoSuchAlgorithmException;
+import java.util.Base64;
 
 /**
  * 微信支付-退款结果通知解析工具
@@ -88,7 +86,9 @@ public final class ChinkWeChatJsApiRefundNotificationUtils {
         NoSuchAlgorithmException, InvalidKeyException, IOException, BadPaddingException, IllegalBlockSizeException {
         Cipher cipher;
         cipher = Cipher.getInstance(ALGORITHM_STR);
-        cipher.init(Cipher.DECRYPT_MODE, new SecretKeySpec(DigestUtils.md5Hex(key).getBytes(), ALGORITHM));
-        return new String(cipher.doFinal(new BASE64Decoder().decodeBuffer(xml)));
+        cipher.init(Cipher.DECRYPT_MODE,
+            new SecretKeySpec(DigestUtils.md5Hex(key).getBytes(StandardCharsets.UTF_8), ALGORITHM));
+        byte[] decoded = Base64.getMimeDecoder().decode(xml);
+        return new String(cipher.doFinal(decoded), StandardCharsets.UTF_8);
     }
 }
