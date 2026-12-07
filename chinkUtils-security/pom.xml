@@ -10,5 +10,5 @@
     </parent>
 
     <artifactId>chinkUtils-security</artifactId>
-
+    <name>chinkUtils-security</name>
 </project>
