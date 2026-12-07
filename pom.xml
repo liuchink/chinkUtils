@@ -12,26 +12,7 @@
     <description>提供简单、常用的Java工具，对于一些常用组件进行的二次封装</description>
     <url>https://github.com/liuchink/chinkUtils.git</url>
     <modules>
-        <module>chinkUtils-baidu</module>
-        <module>chinkUtils-net</module>
-        <module>chinkUtils-date</module>
-        <module>chinkUtils-json</module>
-        <module>chinkUtils-map</module>
-        <module>chinkUtils-random</module>
-        <module>chinkUtils-string</module>
-        <module>chinkUtils-wechat</module>
-        <module>chinkUtils-xml</module>
-        <module>chinkUtils-wechat-mini</module>
-        <module>chinkUtils-wechat-pay</module>
         <module>chinkUtils-all</module>
-        <module>chinkUtils-system</module>
-        <module>chinkUtils-dingtalk</module>
-        <module>chinkUtils-alipay</module>
-        <module>chinkUtils-qr-code</module>
-        <module>chinkUtils-aliyun</module>
-        <module>chinkUtils-tianditu</module>
-        <module>chinkUtils-wechat-pay-v3</module>
-        <module>chinkUtils-security</module>
     </modules>
 
     <properties>

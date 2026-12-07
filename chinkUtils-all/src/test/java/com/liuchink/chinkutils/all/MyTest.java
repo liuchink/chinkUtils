@@ -26,7 +26,7 @@ import com.liuchink.chinkutils.date.ChinkDateFormatUtils;
 import com.liuchink.chinkutils.date.ChinkDateOperationUtils;
 import com.liuchink.chinkutils.date.ChinkDateValueUtils;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
-import com.liuchink.chinkutils.net.ChinkOkHttpV2Utils;
+import com.liuchink.chinkutils.net.ChinkOkHttpV3Utils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
 import com.liuchink.chinkutils.random.ChinkIdGenerateUtils;
 import com.wechat.pay.java.core.util.PemUtil;
@@ -34,10 +34,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.junit.Test;
 
 import java.io.File;
-import java.net.UnknownHostException;
 import java.nio.charset.StandardCharsets;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
 import java.security.PrivateKey;
 import java.security.PublicKey;
 import java.util.*;
@@ -127,9 +124,8 @@ public class MyTest {
         Map<String, String> paraMap = Maps.newHashMap();
         paraMap.put("phone", "18646006388");
         paraMap.put("code", "1234");
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
-        final HttpResponse httpResponse =
-            chinkOkHttpV2Utils.doHttpPost(url, ChinkFastJson2Utils.toJsonString(paraMap), false);
+        ChinkOkHttpV3Utils chinkOkHttpV3Utils = new ChinkOkHttpV3Utils();
+        final HttpResponse httpResponse = chinkOkHttpV3Utils.postJson(url, ChinkFastJson2Utils.toJsonString(paraMap));
         log.info("{}", httpResponse);
     }
 
@@ -277,21 +273,9 @@ public class MyTest {
     public void test23() throws Exception {
         String url =
             "http://10.64.9.17:48097/farmland-quality/file/2025/11/03/微信图片_20251103102643_27_280_20251103102903A001.jpg";
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
-        final HttpResponse httpResponse = chinkOkHttpV2Utils.doHttpGet(url, true);
+        ChinkOkHttpV3Utils chinkOkHttpV3Utils = new ChinkOkHttpV3Utils();
+        final HttpResponse httpResponse = chinkOkHttpV3Utils.get(url);
         log.info("xxxxx:{}", Base64.encode(httpResponse.getResult().getBodyByte()));
-    }
-
-    @Test
-    public void test24() throws UnknownHostException, NoSuchAlgorithmException, KeyManagementException {
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils = new ChinkOkHttpV2Utils();
-        log.info("chinkOkHttpV2Utils:{}", chinkOkHttpV2Utils);
-        log.info("chinkOkHttpV2Utils:{}", chinkOkHttpV2Utils.getOkHttpClient());
-        log.info("chinkOkHttpV2Utils:{}", chinkOkHttpV2Utils.getNewOkHttpClient());
-        ChinkOkHttpV2Utils chinkOkHttpV2Utils1 = new ChinkOkHttpV2Utils();
-        log.info("chinkOkHttpV2Utils1:{}", chinkOkHttpV2Utils1);
-        log.info("chinkOkHttpV2Utils1:{}", chinkOkHttpV2Utils.getOkHttpClient());
-        log.info("chinkOkHttpV2Utils1:{}", chinkOkHttpV2Utils.getNewOkHttpClient());
     }
 
     @Test
