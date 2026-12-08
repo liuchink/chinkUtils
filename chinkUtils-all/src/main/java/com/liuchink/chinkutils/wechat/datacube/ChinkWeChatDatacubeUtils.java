@@ -10,7 +10,7 @@ import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
 
 /**
- * @author liugang
+ * @author liuchink
  * @since 2026/8/27 8:31
  */
 @Slf4j
@@ -28,7 +28,7 @@ public class ChinkWeChatDatacubeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetUserSummaryResp getUserSummary(String accessToken,
@@ -50,7 +50,7 @@ public class ChinkWeChatDatacubeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetUserCumulateResp getUserCumulate(String accessToken,
@@ -72,7 +72,7 @@ public class ChinkWeChatDatacubeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetArticleSummaryResp getArticleSummary(String accessToken,
@@ -94,7 +94,7 @@ public class ChinkWeChatDatacubeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetUserReadHourResp getUserReadHour(String accessToken,
@@ -116,7 +116,7 @@ public class ChinkWeChatDatacubeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetUserShareHourResp getUserShareHour(String accessToken,
@@ -138,7 +138,7 @@ public class ChinkWeChatDatacubeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetUserReadResp getUserRead(String accessToken, WeChatGetUserReadReq weChatGetUserReadReq)
@@ -163,7 +163,7 @@ public class ChinkWeChatDatacubeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetArticleTotalResp getArticleTotal(String accessToken,
@@ -188,7 +188,7 @@ public class ChinkWeChatDatacubeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetUserShareResp getUserShare(String accessToken, WeChatGetUserShareReq weChatGetUserShareReq)
@@ -213,7 +213,7 @@ public class ChinkWeChatDatacubeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetArticleReadResp getArticleRead(String accessToken,
@@ -238,7 +238,7 @@ public class ChinkWeChatDatacubeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetArticleShareResp getArticleShare(String accessToken,
@@ -266,7 +266,7 @@ public class ChinkWeChatDatacubeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetBizSummaryResp getBizSummary(String accessToken,
@@ -297,7 +297,7 @@ public class ChinkWeChatDatacubeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetArticleTotalDetailResp getArticleTotalDetail(String accessToken,
@@ -325,7 +325,7 @@ public class ChinkWeChatDatacubeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetUpstreamMsgResp getUpstreamMsg(String accessToken,
@@ -353,7 +353,7 @@ public class ChinkWeChatDatacubeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetUpstreamMsgMonthResp getUpstreamMsgMonth(String accessToken,
@@ -381,7 +381,7 @@ public class ChinkWeChatDatacubeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetUpstreamMsgDistWeekResp getUpstreamMsgDistWeek(String accessToken,
@@ -409,7 +409,7 @@ public class ChinkWeChatDatacubeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetUpstreamMsgDistMonthResp getUpstreamMsgDistMonth(String accessToken,
@@ -437,7 +437,7 @@ public class ChinkWeChatDatacubeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetUpstreamMsgHourResp getUpstreamMsgHour(String accessToken,
@@ -465,7 +465,7 @@ public class ChinkWeChatDatacubeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetUpstreamMsgWeekResp getUpstreamMsgWeek(String accessToken,
@@ -493,7 +493,7 @@ public class ChinkWeChatDatacubeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetUpstreamMsgDistResp getUpstreamMsgDist(String accessToken,
@@ -521,7 +521,7 @@ public class ChinkWeChatDatacubeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetInterfaceSummaryResp getInterfaceSummary(String accessToken,
@@ -549,7 +549,7 @@ public class ChinkWeChatDatacubeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetInterfaceSummaryHourResp getInterfaceSummaryHour(String accessToken,

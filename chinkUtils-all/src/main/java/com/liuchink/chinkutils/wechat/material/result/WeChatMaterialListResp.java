@@ -11,7 +11,7 @@ import lombok.EqualsAndHashCode;
 import lombok.ToString;
 
 /**
- * @author liugang
+ * @author liuchink
  * @since 2019/4/26 9:20
  */
 @EqualsAndHashCode(callSuper = true)

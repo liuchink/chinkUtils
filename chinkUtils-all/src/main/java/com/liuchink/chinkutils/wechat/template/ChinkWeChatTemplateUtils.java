@@ -19,7 +19,7 @@ import java.util.Map;
 /**
  * 微信模板消息类
  *
- * @author liugang
+ * @author liuchink
  * @since 2020/12/28 9:43 2017/12/3 10:22
  */
 @Slf4j
@@ -35,7 +35,7 @@ public final class ChinkWeChatTemplateUtils {
      * @param accessToken accessToken
      * @param templateIdShort templateIdShort
      * @return com.liuchink.chinkutils.wechat.error.bean.ErrorInfo
-     * @author liugang
+     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static TemplateIdResp getTemplateId(String accessToken, String templateIdShort)
@@ -53,7 +53,7 @@ public final class ChinkWeChatTemplateUtils {
      *
      * @param accessToken accessToken
      * @return com.liuchink.chinkutils.wechat.template.result.TemplateIdResult
-     * @author liugang
+     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static TemplateListResp getTemplateList(String accessToken) throws Exception {
@@ -67,7 +67,7 @@ public final class ChinkWeChatTemplateUtils {
      *
      * @param accessToken accessToken
      * @return com.liuchink.chinkutils.wechat.template.result.TemplateIdResult
-     * @author liugang
+     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static ErrorInfo deleteTemplate(String accessToken, String templateId) throws Exception {
@@ -86,7 +86,7 @@ public final class ChinkWeChatTemplateUtils {
      * @param accessToken accessToken
      * @param template template
      * @return com.liuchink.chinkutils.wechat.template.result.SendTemplateResult
-     * @author liugang
+     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static SendTemplateResp sendTemplate(String accessToken, Template template) throws Exception {

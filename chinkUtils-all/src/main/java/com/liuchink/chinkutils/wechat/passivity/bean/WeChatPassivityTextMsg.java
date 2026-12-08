@@ -9,7 +9,7 @@ import lombok.ToString;
 /**
  * 文本消息
  *
- * @author liugang
+ * @author liuchink
  * @since 2018/6/2711:47
  */
 @Data

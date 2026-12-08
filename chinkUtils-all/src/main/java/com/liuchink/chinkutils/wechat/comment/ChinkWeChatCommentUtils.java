@@ -11,7 +11,7 @@ import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
 
 /**
- * @author liugang
+ * @author liuchink
  * @since 2026/8/27 8:31
  */
 @Slf4j
@@ -28,7 +28,7 @@ public class ChinkWeChatCommentUtils {
      * @param weChatCommentOpenArticleReq weChatCommentOpenArticleReq
      *
      * @return com.liuchink.chinkutils.wechat.bean.common.WeChatCommonResp
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp openArticleComment(String accessToken,
@@ -66,7 +66,7 @@ public class ChinkWeChatCommentUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp closeArticleComment(String accessToken, WeChatCommentCloseReq weChatCommentCloseReq)
@@ -88,7 +88,7 @@ public class ChinkWeChatCommentUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp markElectComment(String accessToken,
@@ -110,7 +110,7 @@ public class ChinkWeChatCommentUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp unmarkElectComment(String accessToken,
@@ -132,7 +132,7 @@ public class ChinkWeChatCommentUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp deleteComment(String accessToken, WeChatCommentDeleteReq weChatCommentDeleteReq)
@@ -154,7 +154,7 @@ public class ChinkWeChatCommentUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp replyComment(String accessToken, WeChatCommentReplyAddReq weChatCommentReplyAddReq)
@@ -176,7 +176,7 @@ public class ChinkWeChatCommentUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp deleteReplyComment(String accessToken,

@@ -15,7 +15,7 @@ import java.security.NoSuchAlgorithmException;
 /**
  * 微信粉丝工具类
  *
- * @author liugang
+ * @author liuchink
  * @since 2020/12/28 9:43 2018/1/4 13:24
  */
 @Slf4j
@@ -34,7 +34,7 @@ public final class ChinkWeChatFansInfoUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp batchUnblacklist(String accessToken,
@@ -56,7 +56,7 @@ public final class ChinkWeChatFansInfoUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetBlacklistResp getBlacklist(String accessToken, WeChatGetBlacklistReq weChatGetBlacklistReq)
@@ -78,7 +78,7 @@ public final class ChinkWeChatFansInfoUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatUserInfoResp getUserInfo(String accessToken, String openId) throws Exception {
@@ -97,7 +97,7 @@ public final class ChinkWeChatFansInfoUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatUserInfoResp getUserInfo(String accessToken, String openId, String lang) throws Exception {
@@ -118,7 +118,7 @@ public final class ChinkWeChatFansInfoUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatBatchGetUserInfoResp batchGetUserInfo(String accessToken,
@@ -139,7 +139,7 @@ public final class ChinkWeChatFansInfoUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetFansResp getFans(String accessToken) throws Exception {
@@ -157,7 +157,7 @@ public final class ChinkWeChatFansInfoUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetFansResp getFans(String accessToken, String nextOpenId) throws Exception {
@@ -181,7 +181,7 @@ public final class ChinkWeChatFansInfoUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp batchBlacklist(String accessToken, WeChatBatchBlacklistReq weChatBatchBlacklistReq)
@@ -203,7 +203,7 @@ public final class ChinkWeChatFansInfoUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp updateRemark(String accessToken, WeChatUpdateRemarkReq weChatUpdateRemarkReq)
@@ -225,7 +225,7 @@ public final class ChinkWeChatFansInfoUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatChangeOpenIdResp changeOpenId(String accessToken, WeChatChangeOpenIdReq weChatChangeOpenIdReq)

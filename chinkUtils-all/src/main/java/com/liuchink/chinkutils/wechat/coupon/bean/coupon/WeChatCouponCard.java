@@ -10,7 +10,7 @@ import lombok.Data;
 /**
  * 卡券信息-card结构
  *
- * @author liugang
+ * @author liuchink
  * @since 2018/6/2516:17
  */
 @Data

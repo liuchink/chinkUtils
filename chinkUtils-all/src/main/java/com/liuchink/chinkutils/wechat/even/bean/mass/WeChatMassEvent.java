@@ -10,7 +10,7 @@ import lombok.ToString;
 /**
  * 群发事件解析
  *
- * @author liugang
+ * @author liuchink
  * @since 2017/5/28 22:51
  */
 @EqualsAndHashCode(callSuper = true)

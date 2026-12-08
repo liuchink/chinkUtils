@@ -23,7 +23,7 @@ import java.util.Map;
 /**
  * 微信卡券
  *
- * @author liugang
+ * @author liuchink
  * @since 2018/6/25 16:22
  */
 @Slf4j
@@ -41,7 +41,7 @@ public class ChinkWeChatCouponUtils {
      * @throws IllegalAccessException IllegalAccessException
      * @throws InstantiationException InstantiationException
      * @return com.liuchink.chinkutils.wechat.coupon.result.CouponImageResult
-     * @author liugang
+     * @author liuchink
      * @since 2019/6/26 13:32
      */
     public static CouponImageResp uploadCouponImage(String accessToken, File file)
@@ -64,7 +64,7 @@ public class ChinkWeChatCouponUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.chinkutils.wechat.coupon.result.CreateCouponResult
-     * @author liugang
+     * @author liuchink
      * @since 2018/6/25 16:24
      */
     public static CreateCouponResp createCoupon(String accessToken, WeChatCoupon weChatCoupon) throws Exception {
@@ -86,7 +86,7 @@ public class ChinkWeChatCouponUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.chinkutils.wechat.error.bean.WeChatErrorInfo
-     * @author liugang
+     * @author liuchink
      * @since 2018/7/17 10:16
      */
     public static ErrorInfo setPayCell(String accessToken, String cardId, boolean isOpen) throws Exception {
@@ -114,7 +114,7 @@ public class ChinkWeChatCouponUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.chinkutils.wechat.error.bean.WeChatErrorInfo
-     * @author liugang
+     * @author liuchink
      * @since 2018/7/17 10:16
      */
     public static ErrorInfo selfConsumeCell(String accessToken, String cardId, boolean isOpen, boolean needVerifyCod,
@@ -142,7 +142,7 @@ public class ChinkWeChatCouponUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.chinkutils.wechat.coupon.result.QrCodeResult
-     * @author liugang
+     * @author liuchink
      * @since 2018/6/29 11:11
      */
     public static QrCodeResp createQrCode(String accessToken, QrCode qrCode) throws Exception {
@@ -164,7 +164,7 @@ public class ChinkWeChatCouponUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.chinkutils.wechat.coupon.result.ImportCodeResult
-     * @author liugang
+     * @author liuchink
      * @since 2019/6/29 16:00
      */
     public static ImportCodeResp importCode(String accessToken, String cardId, List<String> listCode) throws Exception {
@@ -188,7 +188,7 @@ public class ChinkWeChatCouponUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.chinkutils.wechat.coupon.result.FindImportCodeResult
-     * @author liugang
+     * @author liuchink
      * @since 2019/6/29 16:00
      */
     public static FindImportCodeResp findImportCode(String accessToken, String cardId) throws Exception {
@@ -212,7 +212,7 @@ public class ChinkWeChatCouponUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.chinkutils.wechat.coupon.result.CheckImportCodeResult
-     * @author liugang
+     * @author liuchink
      * @since 2019/6/29 16:00
      */
     public static CheckImportCodeResp checkImportCode(String accessToken, String cardId, List<String> listCode)
@@ -237,7 +237,7 @@ public class ChinkWeChatCouponUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.chinkutils.wechat.error.bean.WeChatErrorInfo
-     * @author liugang
+     * @author liuchink
      * @since 2018/7/17 11:37
      */
     public static ErrorInfo sendMpNews(String accessToken, String cardId) throws Exception {
@@ -262,7 +262,7 @@ public class ChinkWeChatCouponUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.chinkutils.wechat.error.bean.WeChatErrorInfo
-     * @author liugang
+     * @author liuchink
      * @since 2018/7/17 11:52
      */
     public static ErrorInfo testwhitelist(String accessToken, List<String> listOpenId, List<String> userId)
@@ -290,7 +290,7 @@ public class ChinkWeChatCouponUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.chinkutils.wechat.coupon.result.FindCouponCodeResult
-     * @author liugang
+     * @author liuchink
      * @since 2019/6/30 13:24
      */
     public static FindCouponCodeResp findCouponCode(String accessToken, String cardId, String code,
@@ -317,7 +317,7 @@ public class ChinkWeChatCouponUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.chinkutils.wechat.coupon.result.DestroyCouponCodeResult
-     * @author liugang
+     * @author liuchink
      * @since 2019/6/30 13:30
      */
     public static DestroyCouponCodeResp destoryCouponCode(String accessToken, String cardId, String code)
@@ -343,7 +343,7 @@ public class ChinkWeChatCouponUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.chinkutils.wechat.coupon.result.GetUserCouponResult
-     * @author liugang
+     * @author liuchink
      * @since 2019/7/1 20:30
      */
     public static GetUserCouponResp getUserCoupon(String accessToken, String cardId, String openId) throws Exception {
@@ -367,7 +367,7 @@ public class ChinkWeChatCouponUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.chinkutils.wechat.coupon.result.CouponDetailResult
-     * @author liugang
+     * @author liuchink
      * @since 2019/7/1 20:35
      */
     public static CouponDetailResp getCouponDetail(String accessToken, String cardId) throws Exception {
@@ -392,7 +392,7 @@ public class ChinkWeChatCouponUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.chinkutils.wechat.coupon.result.BatchCouponListResult
-     * @author liugang
+     * @author liuchink
      * @since 2019/7/1 20:43
      */
     public static BatchCouponListResp batchCouponList(String accessToken, int offset, int count,
@@ -417,7 +417,7 @@ public class ChinkWeChatCouponUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.chinkutils.wechat.coupon.result.UpdateCouponResult
-     * @author liugang
+     * @author liuchink
      * @since 2018/7/24 9:20
      */
     public static UpdateCouponResp updateCoupon(String accessToken, WeChatCoupon weChatCoupon) throws Exception {
@@ -440,7 +440,7 @@ public class ChinkWeChatCouponUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.chinkutils.wechat.error.bean.WeChatErrorInfo
-     * @author liugang
+     * @author liuchink
      * @since 2019/7/1 20:55
      */
     public static ErrorInfo modifyCouponStock(String accessToken, String cardId, int increaseStockValue,
@@ -469,7 +469,7 @@ public class ChinkWeChatCouponUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.chinkutils.wechat.error.bean.WeChatErrorInfo
-     * @author liugang
+     * @author liuchink
      * @since 2019/7/1 20:57
      */
     public static ErrorInfo modifyCouponCode(String accessToken, String code, String cardId, String newCode)
@@ -496,7 +496,7 @@ public class ChinkWeChatCouponUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.chinkutils.wechat.error.bean.WeChatErrorInfo
-     * @author liugang
+     * @author liuchink
      * @since 2018/7/24 9:32
      */
     public static ErrorInfo deleteCoupon(String accessToken, String cardId) throws Exception {
@@ -522,7 +522,7 @@ public class ChinkWeChatCouponUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.chinkutils.wechat.error.bean.WeChatErrorInfo
-     * @author liugang
+     * @author liuchink
      * @since 2019/7/1 20:59
      */
     public static ErrorInfo unavailableCoupon(String accessToken, String code, String cardId, String reason)
@@ -551,7 +551,7 @@ public class ChinkWeChatCouponUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.chinkutils.wechat.coupon.result.StatisticsCouponResult
-     * @author liugang
+     * @author liuchink
      * @since 2019/7/1 21:12
      */
     public static StatisticsCouponResp statisticsCoupon(String accessToken, String beginDate, String endDate,
@@ -576,7 +576,7 @@ public class ChinkWeChatCouponUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.chinkutils.wechat.coupon.bean.category.CategoryResult
-     * @author liugang
+     * @author liuchink
      * @since 2018/7/19 17:21
      */
     public static CategoryResp getApplyProtocol(String accessToken) throws Exception {

@@ -6,7 +6,7 @@ import com.google.common.collect.Lists;
 import java.util.List;
 
 /**
- * @author liugang
+ * @author liuchink
  * @since 2024/01/08 15:57
  */
 public class MyWordDeny implements IWordDeny {

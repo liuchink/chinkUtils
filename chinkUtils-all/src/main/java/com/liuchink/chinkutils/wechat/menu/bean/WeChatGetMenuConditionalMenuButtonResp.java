@@ -9,7 +9,7 @@ import java.util.List;
 /**
  * 微信菜单返回结果集
  *
- * @author liugang
+ * @author liuchink
  * @since 2018/1/3 10:12
  */
 @Data

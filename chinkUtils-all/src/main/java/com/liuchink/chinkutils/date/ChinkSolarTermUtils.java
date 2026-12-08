@@ -9,7 +9,7 @@ import java.util.TimeZone;
 /**
  * 24节气
  *
- * @author liugang
+ * @author liuchink
  * @since 2023/2/20 16:36
  */
 public class ChinkSolarTermUtils {

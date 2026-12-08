@@ -10,7 +10,7 @@ import lombok.ToString;
 /**
  * 券点流水详情事件
  *
- * @author liugang
+ * @author liuchink
  * @since 2019/4/24 22:33
  */
 @EqualsAndHashCode(callSuper = true)

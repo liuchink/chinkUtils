@@ -9,7 +9,7 @@ import com.alibaba.fastjson2.filter.Filter;
 /**
  * JSON 工具类
  *
- * @author liugang
+ * @author liuchink
  */
 public class ChinkFastJson2Utils {
     private ChinkFastJson2Utils() {}

@@ -7,7 +7,7 @@ import lombok.Data;
 /**
  *
  *
- * @author liugang
+ * @author liuchink
  * @since 2017/5/28 22:51
  */
 @Data

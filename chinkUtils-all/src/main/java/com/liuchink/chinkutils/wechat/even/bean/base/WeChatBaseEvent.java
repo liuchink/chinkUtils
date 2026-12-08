@@ -7,7 +7,7 @@ import lombok.Data;
 /**
  * 微信事件解析基础实体，所有事件实体都继承此实体
  *
- * @author liugang
+ * @author liuchink
  * @since 2019/4/24 22:42
  */
 @Data

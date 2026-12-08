@@ -7,7 +7,7 @@ import lombok.Data;
 /**
  * 被动消息回复基础类
  *
- * @author liugang
+ * @author liuchink
  * @since 2019/4/25 8:49
  */
 @Data

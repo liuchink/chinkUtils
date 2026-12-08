@@ -24,7 +24,7 @@ import java.util.Map;
 /**
  * 二维码
  *
- * @author liugang
+ * @author liuchink
  * @since 2022/11/10 15:17
  */
 @Slf4j
@@ -54,7 +54,7 @@ public class ChinkQrCodeUtils {
      * @param text text
      * @param height height
      * @param width width
-     * @author liugang
+     * @author liuchink
      * @since 2022/11/10 15:36
      */
     public static ByteArrayOutputStream encodeLogoQrCode(String logoPath, String text, int width, int height) {
@@ -93,7 +93,7 @@ public class ChinkQrCodeUtils {
      * @param filePath filePath
      * @param logoPath logoPath
      * @param text text
-     * @author liugang
+     * @author liuchink
      * @since 2022/11/10 15:36
      */
     public static void encodeLogoQrCode(String filePath, String logoPath, String text) {
@@ -109,7 +109,7 @@ public class ChinkQrCodeUtils {
      * @param text text
      * @param width width
      * @param height height
-     * @author liugang
+     * @author liuchink
      * @since 2022/11/10 15:36
      */
     public static void encodeLogoQrCode(String filePath, String logoPath, String text, int width, int height) {
@@ -146,7 +146,7 @@ public class ChinkQrCodeUtils {
      *
      * @param filePath filePath
      * @param text text
-     * @author liugang
+     * @author liuchink
      * @since 2022/11/10 15:36
      */
     public static void encodeQrCode(String filePath, String text) {
@@ -161,7 +161,7 @@ public class ChinkQrCodeUtils {
      * @param text text
      * @param width width
      * @param height height
-     * @author liugang
+     * @author liuchink
      * @since 2022/11/10 15:36
      */
     public static void encodeQrCode(String filePath, String text, int width, int height) {
@@ -192,7 +192,7 @@ public class ChinkQrCodeUtils {
      * 生成二维码
      *
      * @param text text
-     * @author liugang
+     * @author liuchink
      * @since 2022/11/10 15:36
      */
     public static ByteArrayOutputStream encodeQrCode(String text) {
@@ -206,7 +206,7 @@ public class ChinkQrCodeUtils {
      * @param text text
      * @param width width
      * @param height height
-     * @author liugang
+     * @author liuchink
      * @since 2022/11/10 15:36
      */
     public static ByteArrayOutputStream encodeQrCode(String text, int width, int height) {
@@ -239,7 +239,7 @@ public class ChinkQrCodeUtils {
      * @param logoFile logoFile
      *
      * @return java.awt.image.BufferedImage
-     * @author liugang
+     * @author liuchink
      * @since 2022/11/14 10:58
      */
     private static BufferedImage logoMatrix(BufferedImage matrixImage, File logoFile) throws IOException {

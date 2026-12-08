@@ -18,7 +18,7 @@ import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
 
 /**
- * @author liugang
+ * @author liuchink
  * @since 2026/8/27 8:31
  */
 @Slf4j
@@ -36,7 +36,7 @@ public class ChinkWeChatAiUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatTranslateContentResp translateContent(String accessToken, String content) throws Exception {
@@ -56,7 +56,7 @@ public class ChinkWeChatAiUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatTranslateContentResp translateContent(String accessToken, String content, String lfrom,
@@ -88,7 +88,7 @@ public class ChinkWeChatAiUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp addVoiceToRecoForText(String accessToken, String voiceId, String filePath)
@@ -108,7 +108,7 @@ public class ChinkWeChatAiUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp addVoiceToRecoForText(String accessToken, String voiceId, File file)
@@ -130,7 +130,7 @@ public class ChinkWeChatAiUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp addVoiceToRecoForText(String accessToken, String voiceId, String format, String lang,
@@ -152,7 +152,7 @@ public class ChinkWeChatAiUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp addVoiceToRecoForText(String accessToken, String voiceId, String format, String lang,
@@ -179,7 +179,7 @@ public class ChinkWeChatAiUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatQueryRecoResultForTextResp queryRecoResultForText(String accessToken, String voiceId)
@@ -199,7 +199,7 @@ public class ChinkWeChatAiUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatQueryRecoResultForTextResp queryRecoResultForText(String accessToken, String voiceId,

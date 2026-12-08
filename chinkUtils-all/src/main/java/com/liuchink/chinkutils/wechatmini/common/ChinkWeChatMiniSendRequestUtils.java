@@ -18,7 +18,7 @@ import java.security.NoSuchAlgorithmException;
 /**
  * 微信发送请求
  *
- * @author liugang
+ * @author liuchink
  * @since 2020/10/27 16:08 2019/6/29 23:22
  */
 @Slf4j
@@ -42,7 +42,7 @@ public class ChinkWeChatMiniSendRequestUtils {
      * @throws IllegalAccessException IllegalAccessException
      * @throws InstantiationException InstantiationException
      * @return T
-     * @author liugang
+     * @author liuchink
      * @since 2020/10/27 16:08
      */
     public static <T extends WeChatCommonResp> T sendPostRequest(Class<T> resultClass, String url, String postValue,
@@ -66,7 +66,7 @@ public class ChinkWeChatMiniSendRequestUtils {
      * @throws IllegalAccessException IllegalAccessException
      * @throws InstantiationException InstantiationException
      * @return T
-     * @author liugang
+     * @author liuchink
      * @since 2020/10/27 16:08
      */
     public static <T extends WeChatCommonResp> T sendGetRequest(Class<T> resultClass, String url, String methodName)
@@ -86,7 +86,7 @@ public class ChinkWeChatMiniSendRequestUtils {
      * @throws IllegalAccessException IllegalAccessException
      * @throws InstantiationException InstantiationException
      * @return T
-     * @author liugang
+     * @author liuchink
      * @since 2020/10/27 16:08
      */
     public static <T extends WeChatCommonResp> T parseResult(Class<T> resultClass, String resultStr)

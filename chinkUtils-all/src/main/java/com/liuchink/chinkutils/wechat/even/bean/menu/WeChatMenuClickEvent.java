@@ -7,7 +7,7 @@ import lombok.ToString;
 /**
  * 点击菜单拉取消息事件解析实体
  *
- * @author liugang
+ * @author liuchink
  * @since 2017/5/28 22:51
  */
 @EqualsAndHashCode(callSuper = true)

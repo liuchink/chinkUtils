@@ -16,7 +16,7 @@ import java.util.Map;
 /**
  * 拼音工具包
  *
- * @author liugang
+ * @author liuchink
  * @since 2019/4/17 11:37
  */
 @Slf4j
@@ -31,7 +31,7 @@ public class ChinkPinYinUtils {
      * @param chinese chinese
      * @throws BadHanyuPinyinOutputFormatCombination BadHanyuPinyinOutputFormatCombination
      * @return java.lang.String
-     * @author liugang
+     * @author liuchink
      * @since 2019/4/24 15:10
      */
     public static String toPinyin(String chinese) throws BadHanyuPinyinOutputFormatCombination {
@@ -45,7 +45,7 @@ public class ChinkPinYinUtils {
      * @param onlyFirst onlyFirst
      * @throws BadHanyuPinyinOutputFormatCombination BadHanyuPinyinOutputFormatCombination
      * @return java.lang.String
-     * @author liugang
+     * @author liuchink
      * @since 2019/4/17 12:52
      */
     public static String toPinyin(String chinese, boolean onlyFirst) throws BadHanyuPinyinOutputFormatCombination {

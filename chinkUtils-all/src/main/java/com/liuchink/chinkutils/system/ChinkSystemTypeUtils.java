@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.function.BooleanSupplier;
 
 /**
- * @author liugang
+ * @author liuchink
  * @since 2022/2/22 16:45
  */
 public class ChinkSystemTypeUtils {
@@ -50,7 +50,7 @@ public class ChinkSystemTypeUtils {
      * 系统判断
      *
      * @return boolean
-     * @author liugang
+     * @author liuchink
      * @since 2022/2/22 17:09
      */
     public static boolean isLinux() {
@@ -62,7 +62,7 @@ public class ChinkSystemTypeUtils {
      * 系统判断
      *
      * @return boolean
-     * @author liugang
+     * @author liuchink
      * @since 2022/2/22 17:09
      */
     public static boolean isMac() {
@@ -74,7 +74,7 @@ public class ChinkSystemTypeUtils {
      * 系统判断
      *
      * @return boolean
-     * @author liugang
+     * @author liuchink
      * @since 2022/2/22 17:09
      */
     public static boolean isMacX() {
@@ -86,7 +86,7 @@ public class ChinkSystemTypeUtils {
      * 系统判断
      *
      * @return boolean
-     * @author liugang
+     * @author liuchink
      * @since 2022/2/22 17:09
      */
     public static boolean isWindows() {
@@ -98,7 +98,7 @@ public class ChinkSystemTypeUtils {
      * 系统判断
      *
      * @return boolean
-     * @author liugang
+     * @author liuchink
      * @since 2022/2/22 17:09
      */
     public static boolean isOs2() {
@@ -110,7 +110,7 @@ public class ChinkSystemTypeUtils {
      * 系统判断
      *
      * @return boolean
-     * @author liugang
+     * @author liuchink
      * @since 2022/2/22 17:09
      */
     public static boolean isSolaris() {
@@ -122,7 +122,7 @@ public class ChinkSystemTypeUtils {
      * 系统判断
      *
      * @return boolean
-     * @author liugang
+     * @author liuchink
      * @since 2022/2/22 17:09
      */
     public static boolean isSunOs() {
@@ -134,7 +134,7 @@ public class ChinkSystemTypeUtils {
      * 系统判断
      *
      * @return boolean
-     * @author liugang
+     * @author liuchink
      * @since 2022/2/22 17:09
      */
     public static boolean isMpeiX() {
@@ -146,7 +146,7 @@ public class ChinkSystemTypeUtils {
      * 系统判断
      *
      * @return boolean
-     * @author liugang
+     * @author liuchink
      * @since 2022/2/22 17:09
      */
     public static boolean isHpUx() {
@@ -158,7 +158,7 @@ public class ChinkSystemTypeUtils {
      * 系统判断
      *
      * @return boolean
-     * @author liugang
+     * @author liuchink
      * @since 2022/2/22 17:09
      */
     public static boolean isAix() {
@@ -170,7 +170,7 @@ public class ChinkSystemTypeUtils {
      * 系统判断
      *
      * @return boolean
-     * @author liugang
+     * @author liuchink
      * @since 2022/2/22 17:09
      */
     public static boolean isOs390() {
@@ -182,7 +182,7 @@ public class ChinkSystemTypeUtils {
      * 系统判断
      *
      * @return boolean
-     * @author liugang
+     * @author liuchink
      * @since 2022/2/22 17:09
      */
     public static boolean isFreeBsd() {
@@ -194,7 +194,7 @@ public class ChinkSystemTypeUtils {
      * 系统判断
      *
      * @return boolean
-     * @author liugang
+     * @author liuchink
      * @since 2022/2/22 17:09
      */
     public static boolean isIrix() {
@@ -206,7 +206,7 @@ public class ChinkSystemTypeUtils {
      * 系统判断
      *
      * @return boolean
-     * @author liugang
+     * @author liuchink
      * @since 2022/2/22 17:09
      */
     public static boolean isDigitalUnix() {
@@ -218,7 +218,7 @@ public class ChinkSystemTypeUtils {
      * 系统判断
      *
      * @return boolean
-     * @author liugang
+     * @author liuchink
      * @since 2022/2/22 17:09
      */
     public static boolean isNetWare() {
@@ -230,7 +230,7 @@ public class ChinkSystemTypeUtils {
      * 系统判断
      *
      * @return boolean
-     * @author liugang
+     * @author liuchink
      * @since 2022/2/22 17:09
      */
     public static boolean isOsf1() {
@@ -242,7 +242,7 @@ public class ChinkSystemTypeUtils {
      * 系统判断
      *
      * @return boolean
-     * @author liugang
+     * @author liuchink
      * @since 2022/2/22 17:09
      */
     public static boolean isOpenVms() {
@@ -254,7 +254,7 @@ public class ChinkSystemTypeUtils {
      * 获取系统名称
      *
      * @return com.liuchink.chinkutils.system.SystemType
-     * @author liugang
+     * @author liuchink
      * @since 2022/2/22 17:10
      */
     public static SystemType getOsName() {

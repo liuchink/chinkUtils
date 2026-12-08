@@ -1,7 +1,7 @@
 package com.liuchink.chinkutils.system;
 
 /**
- * @author liugang
+ * @author liuchink
  * @since 2022/2/22 16:47
  */
 public enum SystemType {

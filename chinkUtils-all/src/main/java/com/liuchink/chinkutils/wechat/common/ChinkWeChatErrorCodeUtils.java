@@ -9,7 +9,7 @@ import lombok.extern.slf4j.Slf4j;
 /**
  * 微信错误码对照表
  *
- * @author liugang
+ * @author liuchink
  * @since 2017/12/21 16:32
  */
 @Slf4j

@@ -8,7 +8,7 @@ import lombok.Data;
 /**
  * 会员卡信息
  *
- * @author liugang
+ * @author liuchink
  * @since 2018/7/17 19:51
  */
 @Data

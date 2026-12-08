@@ -3,7 +3,7 @@ package com.liuchink.chinkutils.wechat.material.bean;
 /**
  * 媒体类型
  *
- * @author liugang
+ * @author liuchink
  * @since  2019/4/27 12:16
  */
 public enum WeChatMaterialType {

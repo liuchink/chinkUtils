@@ -10,7 +10,7 @@ import lombok.extern.slf4j.Slf4j;
 /**
  * 微信回调地址token验证
  *
- * @author liugang
+ * @author liuchink
  * @since 2020/12/28 9:43 2018/1/4 14:58
  */
 @Slf4j
@@ -31,7 +31,7 @@ public class ChinkWeChatCallBackTokenUtils {
 	 * @throws NoSuchAlgorithmException
 	 *             NoSuchAlgorithmException
 	 * @return java.lang.String
-	 * @author liugang
+	 * @author liuchink
 	 * @since 2020/12/28 9:43
 	 */
 

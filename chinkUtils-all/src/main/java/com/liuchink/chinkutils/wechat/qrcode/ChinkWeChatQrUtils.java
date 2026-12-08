@@ -16,7 +16,7 @@ import java.util.Map;
 /**
  * 微信短连接生成类
  *
- * @author liugang
+ * @author liuchink
  * @since 2020/12/28 9:43 2018/1/4 14:54
  */
 @Slf4j
@@ -37,7 +37,7 @@ public class ChinkWeChatQrUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.chinkutils.wechat.qrcode.bean.WeChatQrResult
-     * @author liugang
+     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static WeChatQrResp getWeChatParamQr(String accessToken, WeChatQr weChatQr) throws Exception {
@@ -58,7 +58,7 @@ public class ChinkWeChatQrUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.chinkutils.qrcode.bean.ShortUrlResult
-     * @author liugang
+     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static WeChatShortUrlResp getWeChatShortUrl(String accessToken, String url) throws Exception {

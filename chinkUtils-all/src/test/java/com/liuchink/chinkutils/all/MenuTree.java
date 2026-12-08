@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * @author liugang
+ * @author liuchink
  * @since 2023/2/23 8:47
  */
 public class MenuTree {

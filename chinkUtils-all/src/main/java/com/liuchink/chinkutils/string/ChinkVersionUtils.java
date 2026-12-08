@@ -1,7 +1,7 @@
 package com.liuchink.chinkutils.string;
 
 /**
- * @author liugang
+ * @author liuchink
  * @since 2024/04/24 16:14
  */
 public class ChinkVersionUtils {

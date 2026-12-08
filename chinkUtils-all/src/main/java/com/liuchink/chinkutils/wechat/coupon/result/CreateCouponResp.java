@@ -11,7 +11,7 @@ import lombok.ToString;
 /**
  * 创建卡券返回结果
  *
- * @author liugang
+ * @author liuchink
  * @since  2019/6/29 22:48
  */
 @EqualsAndHashCode(callSuper = true)

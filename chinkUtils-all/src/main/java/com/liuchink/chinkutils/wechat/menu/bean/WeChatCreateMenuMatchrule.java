@@ -8,7 +8,7 @@ import lombok.Data;
 /**
  * 个性化菜单
  *
- * @author liugang
+ * @author liuchink
  * @since 2018/1/3 10:48
  */
 @Data

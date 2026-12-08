@@ -10,7 +10,7 @@ import lombok.ToString;
 /**
  * 卡券获取
  *
- * @author liugang
+ * @author liuchink
  * @since 2019/4/24 22:33
  */
 @EqualsAndHashCode(callSuper = true)

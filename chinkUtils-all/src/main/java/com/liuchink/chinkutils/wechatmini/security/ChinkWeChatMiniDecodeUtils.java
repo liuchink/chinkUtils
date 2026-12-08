@@ -20,7 +20,7 @@ import java.security.spec.InvalidParameterSpecException;
 /**
  * 微信小程序解密
  *
- * @author liugang
+ * @author liuchink
  * @since 2018/7/19 13:12
  */
 @Slf4j
@@ -51,7 +51,7 @@ public class ChinkWeChatMiniDecodeUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.hcutils.wechat.mini.security.bean.WeChatMiniUserInfo
-     * @author liugang
+     * @author liuchink
      * @since 2020/10/27 16:08
      */
     public static WeChatMiniUserInfoResp decrypt(String data, String key, String iv, String encodingFormat)

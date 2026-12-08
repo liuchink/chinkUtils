@@ -10,7 +10,7 @@ import lombok.Data;
 /**
  * 现金券
  *
- * @author liugang
+ * @author liuchink
  * @since 2018/6/2516:18
  */
 @Data

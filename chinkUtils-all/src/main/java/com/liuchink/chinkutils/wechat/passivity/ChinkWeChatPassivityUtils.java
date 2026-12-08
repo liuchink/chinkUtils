@@ -7,7 +7,7 @@ import lombok.extern.slf4j.Slf4j;
 /**
  * 微信被动消息回复
  *
- * @author liugang
+ * @author liuchink
  * @since 2020/12/28 9:43 2019/4/25 8:47
  */
 @Slf4j
@@ -22,7 +22,7 @@ public final class ChinkWeChatPassivityUtils {
      *
      * @param bean bean
      * @return com.liuchink.chinkutils.wechat.error.bean.ErrorInfo
-     * @author liugang
+     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static String writerEvent(Object bean) {

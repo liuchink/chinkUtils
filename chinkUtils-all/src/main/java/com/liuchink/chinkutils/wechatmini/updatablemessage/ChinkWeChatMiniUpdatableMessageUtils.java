@@ -15,7 +15,7 @@ import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
 
 /**
- * @author liugang
+ * @author liuchink
  * @since 2026/8/27 8:31
  */
 @Slf4j
@@ -33,7 +33,7 @@ public class ChinkWeChatMiniUpdatableMessageUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatMiniCreateActivityIdResp createActivityIdByOpenId(String accessToken, String openId)
@@ -52,7 +52,7 @@ public class ChinkWeChatMiniUpdatableMessageUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatMiniCreateActivityIdResp createActivityIdByUnionId(String accessToken, String unionId)
@@ -72,7 +72,7 @@ public class ChinkWeChatMiniUpdatableMessageUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatMiniCreateActivityIdResp createActivityId(String accessToken, String openId, String unionId)
@@ -103,7 +103,7 @@ public class ChinkWeChatMiniUpdatableMessageUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp setUpdatableMsg(String accessToken,
@@ -125,7 +125,7 @@ public class ChinkWeChatMiniUpdatableMessageUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp setChatToolMsg(String accessToken,

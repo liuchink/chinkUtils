@@ -12,7 +12,7 @@ import java.util.Map;
 /**
  * 用户
  *
- * @author liugang
+ * @author liuchink
  * @since 2018/1/4 13:28
  */
 @Slf4j
@@ -28,7 +28,7 @@ public class ChinkWeChatMiniUserUtils {
      * @param code code
      *
      * @return com.liuchink.hcutils.wechat.mini.auth.bean.GetPluginOpenPidResp
-     * @author liugang
+     * @author liuchink
      * @since 2021/12/28 13:07
      */
     public static WeChatMiniGetPluginOpenPidResp getPluginOpenPid(String accessToken, String code)
@@ -48,7 +48,7 @@ public class ChinkWeChatMiniUserUtils {
      * @param encryptedMsgHash encryptedMsgHash
      *
      * @return com.liuchink.hcutils.wechat.mini.auth.bean.CheckEncryptedDataResp
-     * @author liugang
+     * @author liuchink
      * @since 2021/12/28 11:08
      */
     public static WeChatMiniCheckEncryptedDataResp checkEncryptedData(String accessToken, String encryptedMsgHash)
@@ -66,7 +66,7 @@ public class ChinkWeChatMiniUserUtils {
      * @param openid openid
      *
      * @return com.liuchink.hcutils.wechat.mini.auth.bean.GetPaidUnionIdResp
-     * @author liugang
+     * @author liuchink
      * @since 2021/12/28 11:12
      */
     public static WeChatMiniGetPaidUnionIdResp getPaidUnionId(String accessToken, String openid)
@@ -83,7 +83,7 @@ public class ChinkWeChatMiniUserUtils {
      * @param weChatMiniGetUserEncryptKey getUserEncryptKeyReq
      *
      * @return com.liuchink.chinkutils.wechat.mini.auth.bean.GetUserEncryptKeyResp
-     * @author liugang
+     * @author liuchink
      * @since 2022/12/5 10:21
      */
     public static WeChatMiniGetUserEncryptKeyResp
@@ -104,7 +104,7 @@ public class ChinkWeChatMiniUserUtils {
      * @param code code
      *
      * @return com.liuchink.hcutils.wechat.mini.auth.bean.CheckEncryptedDataResp
-     * @author liugang
+     * @author liuchink
      * @since 2021/12/28 11:08
      */
     public static WeChatMiniGetUserPhoneNumberResp getUserPhoneNumber(String accessToken, String code)

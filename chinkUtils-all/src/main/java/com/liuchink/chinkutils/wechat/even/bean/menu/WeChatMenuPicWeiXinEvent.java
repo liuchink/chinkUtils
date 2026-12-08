@@ -9,7 +9,7 @@ import lombok.ToString;
 /**
  * 弹出微信相册发图器的事件推送
  *
- * @author liugang
+ * @author liuchink
  * @since 2017/5/28 22:51
  */
 @EqualsAndHashCode(callSuper = true)

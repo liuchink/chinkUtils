@@ -11,7 +11,7 @@ import lombok.ToString;
 /**
  * 获得模板ID返回结果
  *
- * @author liugang
+ * @author liuchink
  * @since 2019/3/5 10:12
  */
 @EqualsAndHashCode(callSuper = true)

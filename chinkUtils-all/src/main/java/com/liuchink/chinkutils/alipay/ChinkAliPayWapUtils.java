@@ -35,7 +35,7 @@ public class ChinkAliPayWapUtils {
      * @param alipayTradeWapPayModel alipayTradeWapPayModel
      *
      * @return java.lang.String
-     * @author liugang
+     * @author liuchink
      * @since 2025/3/5 8:39
      */
     @Deprecated
@@ -59,7 +59,7 @@ public class ChinkAliPayWapUtils {
      * @param alipayTradeWapPayModel alipayTradeWapPayModel
      *
      * @return java.lang.String
-     * @author liugang
+     * @author liuchink
      * @since 2025/3/5 8:39
      */
     @Deprecated
@@ -76,7 +76,7 @@ public class ChinkAliPayWapUtils {
      *
      * @param alipayConfigReq alipayConfigReq
      * @return java.lang.String
-     * @author liugang
+     * @author liuchink
      * @since 2025/3/5 8:51
      */
     @Deprecated
@@ -105,7 +105,7 @@ public class ChinkAliPayWapUtils {
      * @param alipayConfigReq alipayConfigReq
      * @param alipayTradeQueryModel alipayTradeQueryModel
      * @return java.lang.String
-     * @author liugang
+     * @author liuchink
      * @since 2025/3/5 8:55
      */
     @Deprecated

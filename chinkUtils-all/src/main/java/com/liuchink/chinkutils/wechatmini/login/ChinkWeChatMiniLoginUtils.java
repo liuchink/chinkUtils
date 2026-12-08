@@ -20,7 +20,7 @@ import java.util.Date;
 /**
  * 登录凭证校验
  *
- * @author liugang
+ * @author liuchink
  * @since 2018/1/4 13:28
  */
 @Slf4j
@@ -40,7 +40,7 @@ public class ChinkWeChatMiniLoginUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.hcutils.wechat.login.bean.JsCode2SessionResp
-     * @author liugang
+     * @author liuchink
      * @since 2020/10/27 16:08
      */
     public static WeChatMiniJsCode2SessionResp createJsCode2Session(String appId, String appSecret, String code)
@@ -65,7 +65,7 @@ public class ChinkWeChatMiniLoginUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp checkSession(String accessToken, String openId, String signature) throws Exception {
@@ -85,7 +85,7 @@ public class ChinkWeChatMiniLoginUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp checkSession(String accessToken, String openId, String signature, String sigMethod)
@@ -110,7 +110,7 @@ public class ChinkWeChatMiniLoginUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp checkSession(String accessToken, WeChatCheckSessionReq weChatCheckSessionReq)
@@ -135,7 +135,7 @@ public class ChinkWeChatMiniLoginUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatResetUserSessionResp resetUserSession(String accessToken, String openId, String signature)
@@ -156,7 +156,7 @@ public class ChinkWeChatMiniLoginUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatResetUserSessionResp resetUserSession(String accessToken, String openId, String signature,
@@ -181,7 +181,7 @@ public class ChinkWeChatMiniLoginUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatResetUserSessionResp resetUserSession(String accessToken,

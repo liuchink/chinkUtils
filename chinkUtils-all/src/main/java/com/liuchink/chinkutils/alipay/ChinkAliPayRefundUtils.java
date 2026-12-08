@@ -29,7 +29,7 @@ public class ChinkAliPayRefundUtils {
      * @param alipayTradeRefundModel alipayTradeRefundModel
      *
      * @return java.lang.String
-     * @author liugang
+     * @author liuchink
      * @since 2025/3/5 8:51
      */
     @Deprecated
@@ -51,7 +51,7 @@ public class ChinkAliPayRefundUtils {
      * @param alipayConfigReq alipayConfigReq
      * @param alipayTradeFastpayRefundQueryModel alipayTradeFastpayRefundQueryModel
      * @return java.lang.String
-     * @author liugang
+     * @author liuchink
      * @since 2025/3/5 8:52
      */
     @Deprecated

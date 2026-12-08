@@ -17,7 +17,7 @@ import java.util.Map;
 /**
  * 微信accessToken工具类
  *
- * @author liugang
+ * @author liuchink
  * @since 2018/1/4 13:28
  */
 @Slf4j
@@ -36,7 +36,7 @@ public class ChinkWeChatAccessTokenUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return java.lang.String
-     * @author liugang
+     * @author liuchink
      * @since 2020/11/16 15:45
      */
 
@@ -74,7 +74,7 @@ public class ChinkWeChatAccessTokenUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.chinkutils.wechat.login.bean.AccessTokenResponse
-     * @author liugang
+     * @author liuchink
      * @since 2020/11/16 15:45
      */
     public static WeChatApiTicketResp createApiTicket(String accessToken) throws Exception {
@@ -95,7 +95,7 @@ public class ChinkWeChatAccessTokenUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return java.lang.String
-     * @author liugang
+     * @author liuchink
      * @since 2020/11/16 15:45
      */
 

@@ -14,7 +14,7 @@ import lombok.Data;
 /**
  * 卡券高级信息
  *
- * @author liugang
+ * @author liuchink
  * @since 2018/7/17 9:17
  */
 @Data

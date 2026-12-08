@@ -6,7 +6,7 @@ import java.security.cert.X509Certificate;
 import javax.net.ssl.X509TrustManager;
 
 /**
- * @author liugang
+ * @author liuchink
  * @since
  */
 public class TrustAllManager implements X509TrustManager {

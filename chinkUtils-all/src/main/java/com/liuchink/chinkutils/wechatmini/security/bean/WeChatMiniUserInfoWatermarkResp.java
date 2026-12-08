@@ -8,7 +8,7 @@ import lombok.Data;
 /**
  * 小程序用户信息加密
  *
- * @author liugang
+ * @author liuchink
  * @since 2018/7/19 13:28
  */
 @Data

@@ -8,7 +8,7 @@ import lombok.Data;
 /**
  * 微信卡券信息
  *
- * @author liugang
+ * @author liuchink
  * @since 2018/6/2516:11
  */
 @Data

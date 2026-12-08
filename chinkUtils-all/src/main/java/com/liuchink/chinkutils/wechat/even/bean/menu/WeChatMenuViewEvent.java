@@ -9,7 +9,7 @@ import lombok.ToString;
 /**
  * 点击菜单跳转链接时的事件推送
  *
- * @author liugang
+ * @author liuchink
  * @since 2017/5/28 22:51
  */
 @EqualsAndHashCode(callSuper = true)

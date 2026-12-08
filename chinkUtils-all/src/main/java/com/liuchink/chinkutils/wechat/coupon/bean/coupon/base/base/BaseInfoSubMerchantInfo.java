@@ -6,7 +6,7 @@ import com.alibaba.fastjson2.annotation.JSONField;
 import lombok.Data;
 
 /**
- * @author liugang
+ * @author liuchink
  * @since 2018/7/23 16:35
  */
 @Data

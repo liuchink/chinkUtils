@@ -8,7 +8,7 @@ import lombok.Data;
 /**
  * 卡券基本信息-使用日期，有效期的信息
  *
- * @author liugang
+ * @author liuchink
  * @since 2018/6/2516:03
  */
 @Data

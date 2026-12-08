@@ -16,7 +16,7 @@ import lombok.extern.slf4j.Slf4j;
 /**
  * 微信accessToken工具类
  *
- * @author liugang
+ * @author liuchink
  * @since 2018/1/4 13:28
  */
 @Slf4j
@@ -35,7 +35,7 @@ public class ChinkWeChatMiniAccessTokenUtils {
      * @throws KeyManagementException KeyManagementException
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
-     * @author liugang
+     * @author liuchink
      * @since 2020/11/16 15:45
      */
 
@@ -59,7 +59,7 @@ public class ChinkWeChatMiniAccessTokenUtils {
      * @throws KeyManagementException KeyManagementException
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
-     * @author liugang
+     * @author liuchink
      * @since 2020/11/16 15:45
      */
     public static WeChatAccessTokenResp createStableAccessToken(String appId, String appSecret, boolean forceRefresh)
@@ -88,7 +88,7 @@ public class ChinkWeChatMiniAccessTokenUtils {
      * @throws KeyManagementException KeyManagementException
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
-     * @author liugang
+     * @author liuchink
      * @since 2020/11/16 15:45
      */
     public static WeChatAccessTokenResp createStableAccessToken(String appId, String appSecret) throws Exception {

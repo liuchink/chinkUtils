@@ -22,7 +22,7 @@ import java.util.Map;
 /**
  * 二维码
  *
- * @author liugang
+ * @author liuchink
  * @since 2022/11/10 15:17
  */
 @Slf4j

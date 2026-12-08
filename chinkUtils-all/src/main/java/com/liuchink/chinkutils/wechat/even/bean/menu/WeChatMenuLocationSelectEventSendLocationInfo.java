@@ -9,7 +9,7 @@ import lombok.ToString;
 /**
  * 弹出地理位置选择器的事件推送
  *
- * @author liugang
+ * @author liuchink
  * @since 2017/5/28 22:51
  */
 @EqualsAndHashCode(callSuper = true)

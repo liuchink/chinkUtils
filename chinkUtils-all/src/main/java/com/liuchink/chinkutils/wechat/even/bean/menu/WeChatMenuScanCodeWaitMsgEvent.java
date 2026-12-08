@@ -9,7 +9,7 @@ import lombok.ToString;
 /**
  * 扫码推事件且弹出“消息接收中”提示框的事件推送
  *
- * @author liugang
+ * @author liuchink
  * @since 2017/5/28 22:51
  */
 @EqualsAndHashCode(callSuper = true)

@@ -7,7 +7,7 @@ import lombok.Data;
 import java.util.List;
 
 /**
- * @author liugang
+ * @author liuchink
  * @since 2018/1/7 21:45
  */
 @Data

@@ -9,7 +9,7 @@ import lombok.EqualsAndHashCode;
 import lombok.ToString;
 
 /**
- * @author liugang
+ * @author liuchink
  * @since 2019/7/1 20:42
  */
 @EqualsAndHashCode(callSuper = true)

@@ -8,7 +8,7 @@ import lombok.Data;
 /**
  * 卡券高级信息-使用门槛（条件）字段
  *
- * @author liugang
+ * @author liuchink
  * @since 2018/7/17 9:21
  */
 @Data

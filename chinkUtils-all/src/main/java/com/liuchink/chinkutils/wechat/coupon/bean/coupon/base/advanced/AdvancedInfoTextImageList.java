@@ -8,7 +8,7 @@ import lombok.Data;
 /**
  * 卡券高级信息-图文列表，显示在详情内页
  *
- * @author liugang
+ * @author liuchink
  * @since 2018/7/17 9:28
  */
 @Data

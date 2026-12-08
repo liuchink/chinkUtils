@@ -11,7 +11,7 @@ import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
 
 /**
- * @author liugang
+ * @author liuchink
  * @since 2026/8/27 8:31
  */
 @Slf4j
@@ -31,7 +31,7 @@ public class ChinkWeChatfreepublishUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatFreePublishBatchGetResp batchGetFreePublish(String accessToken,
@@ -53,7 +53,7 @@ public class ChinkWeChatfreepublishUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp deleteFreePublish(String accessToken,
@@ -75,7 +75,7 @@ public class ChinkWeChatfreepublishUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatFreePublishGetResp getFreePublishStatus(String accessToken,
@@ -97,7 +97,7 @@ public class ChinkWeChatfreepublishUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatFreePublishGetArticleResp getFreePublishArticle(String accessToken,
@@ -119,7 +119,7 @@ public class ChinkWeChatfreepublishUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatFreePublishSubmitResp submitFreePublish(String accessToken,

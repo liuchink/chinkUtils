@@ -5,7 +5,7 @@ import okhttp3.MediaType;
 /**
  * MediaType 常量类（遵循 HTTP MediaType 规范） 分类说明： 1. 文本类型：携带 charset=utf-8（符合规范） 2. 二进制类型：不携带 charset（图片/音视频/压缩包/Office/流类型等）
  *
- * @author liugang
+ * @author liuchink
  * @since 2019/8/15 20:13
  */
 public final class ChinkHttpMediaType {

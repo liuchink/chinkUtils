@@ -7,7 +7,7 @@ import lombok.Data;
 /**
  * 扫码推事件的事件推送
  *
- * @author liugang
+ * @author liuchink
  * @since 2017/5/28 22:51
  */
 @Data

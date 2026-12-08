@@ -3,7 +3,7 @@ package com.liuchink.chinkutils.net.bean;
 import lombok.Data;
 
 /**
- * @author liugang
+ * @author liuchink
  * @since 2020/10/27 16:08
  */
 @Data

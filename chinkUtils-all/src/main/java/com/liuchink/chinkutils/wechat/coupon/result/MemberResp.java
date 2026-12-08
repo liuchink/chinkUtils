@@ -11,7 +11,7 @@ import lombok.ToString;
 /**
  * 微信会员返回结果
  *
- * @author liugang
+ * @author liuchink
  * @since 2018/1/4 13:09
  */
 @EqualsAndHashCode(callSuper = true)

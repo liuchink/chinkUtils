@@ -11,7 +11,7 @@ import lombok.ToString;
 /**
  * 惠券二维码返回
  *
- * @author liugang
+ * @author liuchink
  * @since 2018/6/29 10:45
  */
 @EqualsAndHashCode(callSuper = true)

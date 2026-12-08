@@ -10,7 +10,7 @@ import lombok.Data;
 /**
  * 图文消息（点击跳转到图文消息页面）
  *
- * @author liugang
+ * @author liuchink
  * @since 2018/9/6 15:00
  */
 @Data

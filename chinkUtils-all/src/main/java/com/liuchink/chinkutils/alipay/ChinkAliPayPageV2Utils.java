@@ -31,7 +31,7 @@ public class ChinkAliPayPageV2Utils {
      * @param alipayTradePagePayModel alipayTradePagePayModel
      *
      * @return java.lang.String
-     * @author liugang
+     * @author liuchink
      * @since 2025/3/5 8:39
      */
     public AlipayTradePagePayResponse alipayTradePagePay(AlipayClient alipayClient,
@@ -53,7 +53,7 @@ public class ChinkAliPayPageV2Utils {
      * @param alipayTradePagePayModel alipayTradePagePayModel
      *
      * @return java.lang.String
-     * @author liugang
+     * @author liuchink
      * @since 2025/3/5 8:39
      */
     public AlipayTradePagePayResponse alipayTradePagePay(AlipayClient alipayClient,
@@ -68,7 +68,7 @@ public class ChinkAliPayPageV2Utils {
      * 订单关闭
      *
      * @return java.lang.String
-     * @author liugang
+     * @author liuchink
      * @since 2025/3/5 8:51
      */
     public AlipayTradeCloseResponse alipayTradeClose(AlipayClient alipayClient,
@@ -94,7 +94,7 @@ public class ChinkAliPayPageV2Utils {
      *
      * @param alipayTradeQueryModel alipayTradeQueryModel
      * @return java.lang.String
-     * @author liugang
+     * @author liuchink
      * @since 2025/3/5 8:55
      */
     public AlipayTradeQueryResponse alipayTradeQuery(AlipayClient alipayClient,

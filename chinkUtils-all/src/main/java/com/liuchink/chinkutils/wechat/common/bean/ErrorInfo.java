@@ -8,7 +8,7 @@ import lombok.Data;
 /**
  * 微信返回的错误信息对象
  *
- * @author liugang
+ * @author liuchink
  * @since 2018/1/4 13:09
  */
 @Data

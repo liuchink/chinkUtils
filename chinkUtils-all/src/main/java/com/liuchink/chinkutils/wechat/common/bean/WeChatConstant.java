@@ -3,7 +3,7 @@ package com.liuchink.chinkutils.wechat.common.bean;
 /**
  * 常量结合
  *
- * @author liugang
+ * @author liuchink
  * @since 2019/3/7 8:56
  */
 public final class WeChatConstant {

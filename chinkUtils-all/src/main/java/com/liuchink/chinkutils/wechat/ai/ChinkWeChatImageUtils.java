@@ -15,7 +15,7 @@ import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
 
 /**
- * @author liugang
+ * @author liuchink
  * @since 2026/8/27 8:31
  */
 @Slf4j
@@ -35,7 +35,7 @@ public class ChinkWeChatImageUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatImgAiCropResp imgAiCropByUrl(String accessToken, String imgUrl) throws Exception {
@@ -54,7 +54,7 @@ public class ChinkWeChatImageUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatImgAiCropResp imgAiCropByUrl(String accessToken, String imgUrl, String ratios)
@@ -79,7 +79,7 @@ public class ChinkWeChatImageUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatImgAiCropResp imgAiCropByFile(String accessToken, String filePath) throws Exception {
@@ -97,7 +97,7 @@ public class ChinkWeChatImageUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatImgAiCropResp imgAiCropByFile(String accessToken, File file) throws Exception {
@@ -116,7 +116,7 @@ public class ChinkWeChatImageUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatImgAiCropResp imgAiCropByFile(String accessToken, String filePath, String ratios)
@@ -136,7 +136,7 @@ public class ChinkWeChatImageUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatImgAiCropResp imgAiCropByFile(String accessToken, File file, String ratios) throws Exception {
@@ -155,7 +155,7 @@ public class ChinkWeChatImageUtils {
      * @throws KeyManagementException       密钥管理异常
      * @throws InstantiationException       实例化异常
      * @throws IllegalAccessException       非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatImgQrCodeResp imgQrCodeByUrl(String accessToken, String imgUrl)
@@ -178,7 +178,7 @@ public class ChinkWeChatImageUtils {
      * @throws KeyManagementException       密钥管理异常
      * @throws InstantiationException       实例化异常
      * @throws IllegalAccessException       非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatImgQrCodeResp imgQrCodeByFile(String accessToken, String filePath)
@@ -198,7 +198,7 @@ public class ChinkWeChatImageUtils {
      * @throws KeyManagementException       密钥管理异常
      * @throws InstantiationException       实例化异常
      * @throws IllegalAccessException       非法访问异常
-     * @author liugang
+     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatImgQrCodeResp imgQrCodeByFile(String accessToken, File file)

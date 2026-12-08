@@ -12,7 +12,7 @@ import lombok.ToString;
 /**
  * AccessTokenResult
  *
- * @author liugang
+ * @author liuchink
  * @since 2018/1/4 14:58
  */
 @EqualsAndHashCode(callSuper = true)

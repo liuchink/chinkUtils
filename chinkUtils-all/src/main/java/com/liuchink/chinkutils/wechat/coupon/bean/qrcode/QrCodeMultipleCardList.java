@@ -8,7 +8,7 @@ import lombok.Data;
 /**
  * 惠券领取二维码
  *
- * @author liugang
+ * @author liuchink
  * @since 2019/6/29 13:35
  */
 @Data

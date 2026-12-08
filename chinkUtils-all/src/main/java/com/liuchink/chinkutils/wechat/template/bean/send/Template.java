@@ -5,7 +5,7 @@ import lombok.Data;
 /**
  * 微信模板消息
  *
- * @author liugang
+ * @author liuchink
  * @since 2018/1/4 14:59
  */
 @Data

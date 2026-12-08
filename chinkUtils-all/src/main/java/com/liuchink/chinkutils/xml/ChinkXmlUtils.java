@@ -31,7 +31,7 @@ import java.util.TreeMap;
 /**
  * xml工具类
  *
- * @author liugang
+ * @author liuchink
  * @since 2019/7/11 15:36
  */
 public class ChinkXmlUtils {
@@ -47,7 +47,7 @@ public class ChinkXmlUtils {
      * @throws ParserConfigurationException ParserConfigurationException
      * @throws IOException IOException
      * @throws SAXException SAXException
-     * @author liugang
+     * @author liuchink
      * @since 2017-09-01 16:56
      */
 
@@ -82,7 +82,7 @@ public class ChinkXmlUtils {
      * @return 转换后的map
      * @throws DocumentException DocumentException
      * @throws IOException IOException
-     * @author liugang
+     * @author liuchink
      * @since 2017-09-01 16:56
      */
 
@@ -110,7 +110,7 @@ public class ChinkXmlUtils {
      *
      * @param map map
      * @return java.lang.String
-     * @author liugang
+     * @author liuchink
      * @since 2017-09-07 9:34
      */
 
@@ -133,7 +133,7 @@ public class ChinkXmlUtils {
      * @param toXmlBean toXmlBean
      * @param father father
      * @return java.lang.String
-     * @author liugang
+     * @author liuchink
      * @since 2019/9/9 14:52
      */
     public static String beanToXml(String father, Object toXmlBean) {
@@ -168,7 +168,7 @@ public class ChinkXmlUtils {
      *
      * @param toXmlBean toXmlBean
      * @return java.lang.String
-     * @author liugang
+     * @author liuchink
      * @since 2019/4/16 21:43
      */
     public static String beanToXml(Object toXmlBean) {
@@ -181,7 +181,7 @@ public class ChinkXmlUtils {
      * @param xml xml
      * @param <T> clazz
      * @return T
-     * @author liugang
+     * @author liuchink
      * @since 2019/4/16 21:43
      */
     public static <T> T xmlToBean(String xml, Class<T> clazz) {
@@ -194,7 +194,7 @@ public class ChinkXmlUtils {
      * @param xml xml
      * @param <T> clazz
      * @return T
-     * @author liugang
+     * @author liuchink
      * @since 2019/4/16 21:43
      */
     public static <T> T xmlToBean(String father, String xml, Class<T> clazz) {

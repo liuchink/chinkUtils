@@ -10,7 +10,7 @@ import lombok.Data;
 /**
  * 优惠券
  *
- * @author liugang
+ * @author liuchink
  * @since 2018/7/17 10:02
  */
 @Data

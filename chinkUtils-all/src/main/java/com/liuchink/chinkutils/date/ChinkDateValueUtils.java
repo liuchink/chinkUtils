@@ -12,7 +12,7 @@ import java.util.Date;
 /**
  * 日期时间工具类-获取日期时间值
  *
- * @author liugang
+ * @author liuchink
  * @since 2020/12/11 9:56
  */
 public class ChinkDateValueUtils {

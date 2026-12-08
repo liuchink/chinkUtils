@@ -11,7 +11,7 @@ import lombok.ToString;
 /**
  * 微信素材返回结果集-临时素材
  *
- * @author liugang
+ * @author liuchink
  * @since 2017/12/22 13:23
  */
 @EqualsAndHashCode(callSuper = true)

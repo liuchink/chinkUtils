@@ -23,7 +23,7 @@ import java.time.Duration;
  * <p>
  * 构造器是私有的，所有实例都从静态方法出来，负数和溢出校验不会被绕过。
  *
- * @author liugang
+ * @author liuchink
  */
 @Value
 @Accessors(fluent = true)

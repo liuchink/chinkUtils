@@ -20,7 +20,7 @@ import lombok.extern.slf4j.Slf4j;
 /**
  * 微信签名工具类
  *
- * @author liugang
+ * @author liuchink
  * @since 2020/12/28 9:43 2018/1/4 11:39
  */
 @Slf4j
@@ -36,7 +36,7 @@ public final class ChinkWeChatSingnatureUtils {
      * @param timestamp 时间戳
      * @param url 访问地址
      * @return java.lang.String
-     * @author liugang
+     * @author liuchink
      * @since 2020/12/28 9:43
      */
 
@@ -57,7 +57,7 @@ public final class ChinkWeChatSingnatureUtils {
      * @param openid openid
      * @param timeStamp timeStamp
      * @return java.lang.String
-     * @author liugang
+     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static String couponSign(String apiTicket, String cardId, String code, String nonceStr, String openid,
@@ -88,7 +88,7 @@ public final class ChinkWeChatSingnatureUtils {
      * @param prepayId prepayId
      * @param timeStamp timeStamp
      * @return java.lang.String
-     * @author liugang
+     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static String jsApiPayJsSdkSign(String appId, String timeStamp, String nonceStr, String prepayId,
@@ -107,7 +107,7 @@ public final class ChinkWeChatSingnatureUtils {
      * @throws SAXException SAXException
      * @throws ParserConfigurationException ParserConfigurationException
      * @return java.lang.String
-     * @author liugang
+     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static String paySign(String xml, String key)
@@ -124,7 +124,7 @@ public final class ChinkWeChatSingnatureUtils {
      * @throws SAXException SAXException
      * @throws ParserConfigurationException ParserConfigurationException
      * @return java.lang.String
-     * @author liugang
+     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static String paySign(Object object, String key)
@@ -139,7 +139,7 @@ public final class ChinkWeChatSingnatureUtils {
      * @param map 参数内容
      * @param key 商户KEY
      * @return java.lang.String
-     * @author liugang
+     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static String paySign(Map<String, String> map, String key) {
