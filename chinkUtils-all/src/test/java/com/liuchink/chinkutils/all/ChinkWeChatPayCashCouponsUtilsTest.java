@@ -115,7 +115,33 @@ public class ChinkWeChatPayCashCouponsUtilsTest {
     }
 
     @Test
-    public void test11() throws Exception {
+    public void sendCoupon() throws Exception {
+        MerchantReq merchantReq = new MerchantReq();
+        merchantReq.setMchid(MCHID).setCertificateSerialNo(CERT_SERIAL_NO).setWechatPrivateKey(PRIVATE_KEY_PATH)
+            .setWechatpayPublicKey(WECHAT_PAY_PUBLIC_KEY_PATH).setWechatpayPublicKeyId(WECHAT_PAY_PUBLIC_KEY_ID);
+        SendCouponReq sendCouponReq = new SendCouponReq();
+        sendCouponReq.setStockId("23292287");
+        sendCouponReq.setStockCreatorMchid(MCHID);
+        final SendCouponResp sendCouponResp = ChinkWeChatPayCashCouponsUtils.sendCoupon(merchantReq, sendCouponReq);
+        log.debug("sendCoupon:{}", sendCouponResp);
+    }
+
+    @Test
+    public void detailCoupon() throws Exception {
+        MerchantReq merchantReq = new MerchantReq();
+        merchantReq.setMchid(MCHID).setCertificateSerialNo(CERT_SERIAL_NO).setWechatPrivateKey(PRIVATE_KEY_PATH)
+            .setWechatpayPublicKey(WECHAT_PAY_PUBLIC_KEY_PATH).setWechatpayPublicKeyId(WECHAT_PAY_PUBLIC_KEY_ID);
+        DetailCouponReq detailCouponReq = new DetailCouponReq();
+        detailCouponReq.setCouponId("23292287");
+        detailCouponReq.setAppid("23292287");
+        detailCouponReq.setOpenid("23292287");
+        final DetailCouponResp detailCouponResp =
+            ChinkWeChatPayCashCouponsUtils.detailCoupon(merchantReq, detailCouponReq);
+        log.debug("detailCoupon:{}", detailCouponResp);
+    }
+
+    @Test
+    public void queryCallback() throws Exception {
         MerchantReq merchantReq = new MerchantReq();
         merchantReq.setMchid(MCHID).setCertificateSerialNo(CERT_SERIAL_NO).setWechatPrivateKey(PRIVATE_KEY_PATH)
             .setWechatpayPublicKey(WECHAT_PAY_PUBLIC_KEY_PATH).setWechatpayPublicKeyId(WECHAT_PAY_PUBLIC_KEY_ID);
@@ -123,7 +149,7 @@ public class ChinkWeChatPayCashCouponsUtilsTest {
     }
 
     @Test
-    public void test21() throws Exception {
+    public void setCallback() throws Exception {
         MerchantReq merchantReq = new MerchantReq();
         merchantReq.setMchid(MCHID).setCertificateSerialNo(CERT_SERIAL_NO).setWechatPrivateKey(PRIVATE_KEY_PATH)
             .setWechatpayPublicKey(WECHAT_PAY_PUBLIC_KEY_PATH).setWechatpayPublicKeyId(WECHAT_PAY_PUBLIC_KEY_ID);
@@ -135,7 +161,7 @@ public class ChinkWeChatPayCashCouponsUtilsTest {
     }
 
     @Test
-    public void test31() throws Exception {
+    public void queryUserCoupons() throws Exception {
         MerchantReq merchantReq = new MerchantReq();
         merchantReq.setMchid(MCHID).setCertificateSerialNo(CERT_SERIAL_NO).setWechatPrivateKey(PRIVATE_KEY_PATH)
             .setWechatpayPublicKey(WECHAT_PAY_PUBLIC_KEY_PATH).setWechatpayPublicKeyId(WECHAT_PAY_PUBLIC_KEY_ID);

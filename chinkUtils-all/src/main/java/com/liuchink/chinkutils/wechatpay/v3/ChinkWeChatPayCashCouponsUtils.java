@@ -304,16 +304,88 @@ public class ChinkWeChatPayCashCouponsUtils {
             merchantReq.getCertificateSerialNo(), merchantPrivateKey, method, uri, reqBody);
         ChinkOkHttpV3Utils.Options options = ChinkOkHttpV3Utils.Options.builder().header("Authorization", authorization)
             .header("Accept", "application/json").build();
-        log.debug("itemsCouponStockReq-req:url:{},body:{}", HOST + uri, reqBody);
+        log.debug("itemsCouponStock-req:url:{},body:{}", HOST + uri, reqBody);
         final HttpResponse httpResponse = CHINK_OKHTTP_V3_UTILS.get(HOST + uri, options);
         String respBody = httpResponse.getResult().getBody();
-        log.debug("itemsCouponStockReq-resp:{}", respBody);
+        log.debug("itemsCouponStock-resp:{}", respBody);
         WXPayUtility.validateResponse(merchantReq.getWechatpayPublicKeyId(), wechatPublicKey,
             httpResponse.getStatus().getHeaders(), respBody);
         final ItemsCouponStockResp itemsCouponStockResp =
             JSON.parseObject(httpResponse.getResult().getBody(), new TypeReference<>() {});
         itemsCouponStockResp.setHttpStatusCode(httpResponse.getStatus().getCode());
         return itemsCouponStockResp;
+    }
+
+    /**
+     *
+     * 发送卡券
+     *
+     * @param merchantReq merchantReq
+     * @param sendCouponReq sendCouponReq
+     *
+     * @return com.liuchink.chinkutils.wechatpay.v3.bean.SendCouponResp
+     * @author liuchink
+     * @since 2026/12/8 17:16
+     */
+    public static SendCouponResp sendCoupon(MerchantReq merchantReq, SendCouponReq sendCouponReq) throws Exception {
+        PrivateKey merchantPrivateKey = WXPayUtility.loadPrivateKeyFromPath(merchantReq.getWechatPrivateKey());
+        PublicKey wechatPublicKey = WXPayUtility.loadPublicKeyFromPath(merchantReq.getWechatpayPublicKey());
+        String method = "POST";
+        String reqBody = ChinkFastJson2Utils.toJsonStringByNoNull(sendCouponReq);
+        String uri = "/v3/marketing/favor/users/" + sendCouponReq.getOpenid() + "/coupons";
+        String authorization = WXPayUtility.buildAuthorization(merchantReq.getMchid(),
+            merchantReq.getCertificateSerialNo(), merchantPrivateKey, method, uri, reqBody);
+        ChinkOkHttpV3Utils.Options options = ChinkOkHttpV3Utils.Options.builder().header("Authorization", authorization)
+            .header("Accept", "application/json").header("Content-Type", "application/json").build();
+        log.debug("sendCoupon-req:url:{},body:{}", HOST + uri, reqBody);
+        final HttpResponse httpResponse = CHINK_OKHTTP_V3_UTILS.postJson(HOST + uri, reqBody, options);
+        String respBody = httpResponse.getResult().getBody();
+        log.debug("sendCoupon-resp:{}", respBody);
+        WXPayUtility.validateResponse(merchantReq.getWechatpayPublicKeyId(), wechatPublicKey,
+            httpResponse.getStatus().getHeaders(), respBody);
+        final SendCouponResp sendCouponResp =
+            JSON.parseObject(httpResponse.getResult().getBody(), new TypeReference<>() {});
+        sendCouponResp.setHttpStatusCode(httpResponse.getStatus().getCode());
+        return sendCouponResp;
+    }
+
+    /**
+     *
+     * 查询代金券详情
+     *
+     * @param merchantReq merchantReq
+     * @param detailCouponReq detailCouponReq
+     *
+     * @return com.liuchink.chinkutils.wechatpay.v3.bean.DetailCouponResp
+     * @author liuchink
+     * @since 2026/12/8 17:27
+     */
+    public static DetailCouponResp detailCoupon(MerchantReq merchantReq, DetailCouponReq detailCouponReq)
+        throws Exception {
+        JSONObject jsonObject = JSON.parseObject(JSON.toJSONString(detailCouponReq));
+        Map<String, Object> mapParams = new HashMap<>(jsonObject);
+        mapParams.remove("openid");
+        mapParams.remove("coupon_id");
+        PrivateKey merchantPrivateKey = WXPayUtility.loadPrivateKeyFromPath(merchantReq.getWechatPrivateKey());
+        PublicKey wechatPublicKey = WXPayUtility.loadPublicKeyFromPath(merchantReq.getWechatpayPublicKey());
+        String method = "GET";
+        String reqBody = "";
+        String uri = "/v3/marketing/favor/users/" + detailCouponReq.getOpenid() + "/coupons/"
+            + detailCouponReq.getCouponId() + "?" + WXPayUtility.urlEncode(mapParams);
+        String authorization = WXPayUtility.buildAuthorization(merchantReq.getMchid(),
+            merchantReq.getCertificateSerialNo(), merchantPrivateKey, method, uri, reqBody);
+        ChinkOkHttpV3Utils.Options options = ChinkOkHttpV3Utils.Options.builder().header("Authorization", authorization)
+            .header("Accept", "application/json").build();
+        log.debug("detailCoupon-req:url:{},body:{}", HOST + uri, reqBody);
+        final HttpResponse httpResponse = CHINK_OKHTTP_V3_UTILS.get(HOST + uri, options);
+        String respBody = httpResponse.getResult().getBody();
+        log.debug("detailCoupon-resp:{}", respBody);
+        WXPayUtility.validateResponse(merchantReq.getWechatpayPublicKeyId(), wechatPublicKey,
+            httpResponse.getStatus().getHeaders(), respBody);
+        final DetailCouponResp detailCouponResp =
+            JSON.parseObject(httpResponse.getResult().getBody(), new TypeReference<>() {});
+        detailCouponResp.setHttpStatusCode(httpResponse.getStatus().getCode());
+        return detailCouponResp;
     }
 
     /**
