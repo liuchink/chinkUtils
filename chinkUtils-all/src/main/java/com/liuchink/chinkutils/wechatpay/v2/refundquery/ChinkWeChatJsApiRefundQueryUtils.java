@@ -46,7 +46,6 @@ public final class ChinkWeChatJsApiRefundQueryUtils {
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws KeyManagementException KeyManagementException
      * @return java.lang.String
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static WeChatRefundQueryResp refundQuery(WeChatRefundQuery weChatRefundQuery, String key) throws Exception {

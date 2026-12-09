@@ -24,8 +24,7 @@ public class ChinkWechatPayAppV3Utils {
      *
      * @param config config
      * @param prepayRequest prepayRequest
-     * @return com.liuchink.chinkutils.wechatpay.sdk.bean.WechatPayV3Resp<com.wechat.pay.java.service.payments.app.model.PrepayWithRequestPaymentResponse>
-     * @author liuchink
+     * @return com.liuchink.chinkutils.wechatpay.sdk.bean.WechatPayV3Resp
      * @since 2025/1/13 16:56
      */
     public static WechatPayV3Resp<PrepayWithRequestPaymentResponse> prepayWithRequestPayment(Config config,
@@ -40,8 +39,7 @@ public class ChinkWechatPayAppV3Utils {
      *
      * @param config config
      * @param queryOrderByOutTradeNoRequest queryOrderByOutTradeNoRequest
-     * @return com.liuchink.chinkutils.wechatpay.sdk.bean.WechatPayV3Resp<com.wechat.pay.java.service.payments.model.Transaction>
-     * @author liuchink
+     * @return com.liuchink.chinkutils.wechatpay.sdk.bean.WechatPayV3Resp
      * @since 2025/1/13 16:56
      */
     public static WechatPayV3Resp<Transaction> queryOrderByOutTradeNo(Config config,
@@ -56,8 +54,7 @@ public class ChinkWechatPayAppV3Utils {
      *
      * @param config config
      * @param queryOrderByIdRequest queryOrderByOutTradeNoRequest
-     * @return com.liuchink.chinkutils.wechatpay.sdk.bean.WechatPayV3Resp<com.wechat.pay.java.service.payments.model.Transaction>
-     * @author liuchink
+     * @return com.liuchink.chinkutils.wechatpay.sdk.bean.WechatPayV3Resp
      * @since 2025/1/13 16:56
      */
     public static WechatPayV3Resp<Transaction> queryOrderById(Config config,
@@ -72,8 +69,7 @@ public class ChinkWechatPayAppV3Utils {
      *
      * @param config config
      * @param closeOrderRequest closeOrderRequest
-     * @return com.liuchink.chinkutils.wechatpay.sdk.bean.WechatPayV3Resp<java.lang.String>
-     * @author liuchink
+     * @return com.liuchink.chinkutils.wechatpay.sdk.bean.WechatPayV3Resp
      * @since 2025/1/13 17:00
      */
     public static WechatPayV3Resp<String> closeOrder(Config config, CloseOrderRequest closeOrderRequest) {

@@ -51,7 +51,6 @@ public class ChinkWeChatMiniDecodeUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.hcutils.wechat.mini.security.bean.WeChatMiniUserInfo
-     * @author liuchink
      * @since 2020/10/27 16:08
      */
     public static WeChatMiniUserInfoResp decrypt(String data, String key, String iv, String encodingFormat)

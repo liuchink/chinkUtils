@@ -22,7 +22,6 @@ public final class ChinkWeChatPassivityUtils {
      *
      * @param bean bean
      * @return com.liuchink.chinkutils.wechat.error.bean.ErrorInfo
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static String writerEvent(Object bean) {

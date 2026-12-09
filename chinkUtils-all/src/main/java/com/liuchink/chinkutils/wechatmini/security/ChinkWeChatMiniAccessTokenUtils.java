@@ -35,7 +35,6 @@ public class ChinkWeChatMiniAccessTokenUtils {
      * @throws KeyManagementException KeyManagementException
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
-     * @author liuchink
      * @since 2020/11/16 15:45
      */
 
@@ -59,7 +58,6 @@ public class ChinkWeChatMiniAccessTokenUtils {
      * @throws KeyManagementException KeyManagementException
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
-     * @author liuchink
      * @since 2020/11/16 15:45
      */
     public static WeChatAccessTokenResp createStableAccessToken(String appId, String appSecret, boolean forceRefresh)
@@ -88,7 +86,6 @@ public class ChinkWeChatMiniAccessTokenUtils {
      * @throws KeyManagementException KeyManagementException
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
-     * @author liuchink
      * @since 2020/11/16 15:45
      */
     public static WeChatAccessTokenResp createStableAccessToken(String appId, String appSecret) throws Exception {

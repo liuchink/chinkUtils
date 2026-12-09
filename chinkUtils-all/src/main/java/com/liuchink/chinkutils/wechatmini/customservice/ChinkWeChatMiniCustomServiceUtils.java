@@ -37,7 +37,6 @@ public class ChinkWeChatMiniCustomServiceUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp addKfAccount(String accessToken, WeChatAddKfAccountReq weChatAddKfAccountReq)
@@ -58,7 +57,6 @@ public class ChinkWeChatMiniCustomServiceUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetKfListResp getKfList(String accessToken) throws Exception {
@@ -76,7 +74,6 @@ public class ChinkWeChatMiniCustomServiceUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetKfListResp getKfList(String accessToken, WeChatGetKfListReq weChatGetKfListReq)
@@ -102,7 +99,6 @@ public class ChinkWeChatMiniCustomServiceUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetOnlineKfListResp getOnlineKfList(String accessToken) throws Exception {
@@ -120,7 +116,6 @@ public class ChinkWeChatMiniCustomServiceUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetOnlineKfListResp getOnlineKfList(String accessToken,
@@ -148,7 +143,6 @@ public class ChinkWeChatMiniCustomServiceUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp deleteKfAccount(String accessToken,
@@ -170,7 +164,6 @@ public class ChinkWeChatMiniCustomServiceUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp sendCustomMsg(String accessToken, WeChatSendCustomMsgReq weChatSendCustomMsgReq)
@@ -192,7 +185,6 @@ public class ChinkWeChatMiniCustomServiceUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp setTyping(String accessToken, WeChatSetTypingReq weChatSetTypingReq)
@@ -215,7 +207,6 @@ public class ChinkWeChatMiniCustomServiceUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp setKfAdmin(String accessToken, String kfOpenId) throws Exception {
@@ -235,7 +226,6 @@ public class ChinkWeChatMiniCustomServiceUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp setKfAdmin(String accessToken, WeChatSetKfAdminReq weChatSetKfAdminReq)
@@ -263,7 +253,6 @@ public class ChinkWeChatMiniCustomServiceUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp cancelKfAdmin(String accessToken, String kfOpenId) throws Exception {
@@ -283,7 +272,6 @@ public class ChinkWeChatMiniCustomServiceUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp cancelKfAdmin(String accessToken, WeChatCancelKfAdminReq weChatCancelKfAdminReq)
@@ -311,7 +299,6 @@ public class ChinkWeChatMiniCustomServiceUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatRegisterBusinessResp registerBusiness(String accessToken,
@@ -333,7 +320,6 @@ public class ChinkWeChatMiniCustomServiceUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatUpdateBusinessResp updateBusiness(String accessToken,
@@ -355,7 +341,6 @@ public class ChinkWeChatMiniCustomServiceUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetBusinessResp getBusinessById(String accessToken, String businessId) throws Exception {
@@ -375,7 +360,6 @@ public class ChinkWeChatMiniCustomServiceUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetBusinessResp getBusinessByAccount(String accessToken, String accountName) throws Exception {

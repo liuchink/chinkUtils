@@ -32,7 +32,6 @@ public final class ChinkWeChatMassSendUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp deleteMassMsg(String accessToken, WeChatDeleteMassMsgReq weChatDeleteMassMsgReq)
@@ -53,7 +52,6 @@ public final class ChinkWeChatMassSendUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetSpeedResp getSpeed(String accessToken) throws Exception {
@@ -73,7 +71,6 @@ public final class ChinkWeChatMassSendUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetMassMsgStatusResp getMassMsgStatus(String accessToken,
@@ -95,7 +92,6 @@ public final class ChinkWeChatMassSendUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp previewMassMsg(String accessToken, WeChatMassPreviewReq weChatMassPreviewReq)
@@ -117,7 +113,6 @@ public final class ChinkWeChatMassSendUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatMassSendAllResp sendAll(String accessToken, WeChatMassSendAllReq weChatMassSendAllReq)
@@ -139,7 +134,6 @@ public final class ChinkWeChatMassSendUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp setSpeed(String accessToken, WeChatSetSpeedReq weChatSetSpeedReq) throws Exception {
@@ -160,7 +154,6 @@ public final class ChinkWeChatMassSendUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp sendTemplateSubscribe(String accessToken,
@@ -181,7 +174,6 @@ public final class ChinkWeChatMassSendUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetCurrentAutoreplyInfoResp getCurrentAutoreplyInfo(String accessToken) throws Exception {

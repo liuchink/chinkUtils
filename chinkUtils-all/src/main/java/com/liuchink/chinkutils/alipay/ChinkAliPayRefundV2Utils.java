@@ -25,7 +25,6 @@ public class ChinkAliPayRefundV2Utils {
      * @param alipayTradeRefundModel alipayTradeRefundModel
      *
      * @return java.lang.String
-     * @author liuchink
      * @since 2025/3/5 8:51
      */
     public AlipayTradeRefundResponse alipayTradeRefund(AlipayClient alipayClient,
@@ -44,7 +43,6 @@ public class ChinkAliPayRefundV2Utils {
      *
      * @param alipayTradeFastpayRefundQueryModel alipayTradeFastpayRefundQueryModel
      * @return java.lang.String
-     * @author liuchink
      * @since 2025/3/5 8:52
      */
     public AlipayTradeFastpayRefundQueryResponse alipayTradeFastpayRefundQuery(AlipayClient alipayClient,

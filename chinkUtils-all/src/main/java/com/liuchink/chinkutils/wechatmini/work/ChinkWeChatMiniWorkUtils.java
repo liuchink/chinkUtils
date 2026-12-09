@@ -30,7 +30,6 @@ public class ChinkWeChatMiniWorkUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetKfWorkBoundResp getKfWorkBound(String accessToken) throws Exception {
@@ -50,7 +49,6 @@ public class ChinkWeChatMiniWorkUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp bindKfWork(String accessToken, WeChatBindKfWorkReq weChatBindKfWorkReq)
@@ -72,7 +70,6 @@ public class ChinkWeChatMiniWorkUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp unbindKfWork(String accessToken, WeChatUnbindKfWorkReq weChatUnbindKfWorkReq)

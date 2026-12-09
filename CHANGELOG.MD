@@ -13,6 +13,8 @@
 
 ### ⚡ 性能优化
 
+- ChinkOkHttpV3Utils增加response和request对象的返回
+
 ### 🐛 Bug 修复
 
 ---

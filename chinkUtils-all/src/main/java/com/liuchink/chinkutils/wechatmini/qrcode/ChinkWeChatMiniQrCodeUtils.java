@@ -37,7 +37,6 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetWxaCodeResp getWxaCode(String accessToken, String path) throws Exception {
@@ -57,7 +56,6 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetWxaCodeResp getWxaCode(String accessToken, WeChatGetWxaCodeReq weChatGetWxaCodeReq)
@@ -139,7 +137,6 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static boolean getWxaCodeAndSave(String accessToken, String path, String filePath) throws Exception {
@@ -164,7 +161,6 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetUnlimitedQRCodeResp getUnlimitedQRCode(String accessToken, String scene) throws Exception {
@@ -184,7 +180,6 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetUnlimitedQRCodeResp getUnlimitedQRCode(String accessToken,
@@ -265,7 +260,6 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static boolean getUnlimitedQRCodeAndSave(String accessToken, String scene, String filePath)
@@ -291,7 +285,6 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCreateQRCodeResp createQRCode(String accessToken, String path) throws Exception {
@@ -311,7 +304,6 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCreateQRCodeResp createQRCode(String accessToken, WeChatCreateQRCodeReq weChatCreateQRCodeReq)
@@ -392,7 +384,6 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static boolean createQRCodeAndSave(String accessToken, String path, String filePath) throws Exception {
@@ -417,7 +408,6 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatQuerySchemeResp queryScheme(String accessToken, String scheme) throws Exception {
@@ -437,7 +427,6 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatQuerySchemeResp querySchemeQuota(String accessToken) throws Exception {
@@ -457,7 +446,6 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatQuerySchemeResp queryScheme(String accessToken, WeChatQuerySchemeReq weChatQuerySchemeReq)
@@ -479,7 +467,6 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGenerateSchemeResp generateScheme(String accessToken, String path) throws Exception {
@@ -503,7 +490,6 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGenerateSchemeResp generateScheme(String accessToken, String path, String query,
@@ -528,7 +514,6 @@ public class ChinkWeChatMiniQrCodeUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGenerateSchemeResp generateScheme(String accessToken,

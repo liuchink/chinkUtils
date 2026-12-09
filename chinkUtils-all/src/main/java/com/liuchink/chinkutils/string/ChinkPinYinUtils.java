@@ -31,7 +31,6 @@ public class ChinkPinYinUtils {
      * @param chinese chinese
      * @throws BadHanyuPinyinOutputFormatCombination BadHanyuPinyinOutputFormatCombination
      * @return java.lang.String
-     * @author liuchink
      * @since 2019/4/24 15:10
      */
     public static String toPinyin(String chinese) throws BadHanyuPinyinOutputFormatCombination {
@@ -45,7 +44,6 @@ public class ChinkPinYinUtils {
      * @param onlyFirst onlyFirst
      * @throws BadHanyuPinyinOutputFormatCombination BadHanyuPinyinOutputFormatCombination
      * @return java.lang.String
-     * @author liuchink
      * @since 2019/4/17 12:52
      */
     public static String toPinyin(String chinese, boolean onlyFirst) throws BadHanyuPinyinOutputFormatCombination {

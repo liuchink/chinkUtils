@@ -28,8 +28,7 @@ public class ChinkWeChatPayCashCouponsUtils {
      * @param config config
      * @param queryCallbackRequest queryCallbackRequest
      *
-     * @return com.liuchink.chinkutils.wechatpay.sdk.bean.WechatPayV3Resp<com.wechat.pay.java.service.cashcoupons.model.Callback>
-     * @author liuchink
+     * @return com.liuchink.chinkutils.wechatpay.sdk.bean.WechatPayV3Resp
      * @since 2026/6/15 8:33
      */
     public static WechatPayV3Resp<Callback> queryCallback(Config config, QueryCallbackRequest queryCallbackRequest) {
@@ -45,8 +44,7 @@ public class ChinkWeChatPayCashCouponsUtils {
      * @param config config
      * @param setCallbackRequest setCallbackRequest
      *
-     * @return com.liuchink.chinkutils.wechatpay.sdk.bean.WechatPayV3Resp<com.wechat.pay.java.service.cashcoupons.model.Callback>
-     * @author liuchink
+     * @return com.liuchink.chinkutils.wechatpay.sdk.bean.WechatPayV3Resp
      * @since 2026/6/15 8:33
      */
     public static WechatPayV3Resp<SetCallbackResponse> setCallback(Config config,
@@ -63,8 +61,7 @@ public class ChinkWeChatPayCashCouponsUtils {
      * @param config config
      * @param listCouponsByFilterRequest setCallbackRequest
      *
-     * @return com.liuchink.chinkutils.wechatpay.sdk.bean.WechatPayV3Resp<com.wechat.pay.java.service.cashcoupons.model.Callback>
-     * @author liuchink
+     * @return com.liuchink.chinkutils.wechatpay.sdk.bean.WechatPayV3Resp
      * @since 2026/6/15 8:33
      */
     public static WechatPayV3Resp<CouponCollection> listCouponsByFilter(Config config,
@@ -81,8 +78,7 @@ public class ChinkWeChatPayCashCouponsUtils {
      * @param config config
      * @param sendCouponRequest setCallbackRequest
      *
-     * @return com.liuchink.chinkutils.wechatpay.sdk.bean.WechatPayV3Resp<com.wechat.pay.java.service.cashcoupons.model.Callback>
-     * @author liuchink
+     * @return com.liuchink.chinkutils.wechatpay.sdk.bean.WechatPayV3Resp
      * @since 2026/6/15 8:33
      */
     public static WechatPayV3Resp<SendCouponResponse> sendCoupon(Config config, SendCouponRequest sendCouponRequest) {
@@ -97,8 +93,7 @@ public class ChinkWeChatPayCashCouponsUtils {
      * @param config config
      * @param queryCouponRequest setCallbackRequest
      *
-     * @return com.liuchink.chinkutils.wechatpay.sdk.bean.WechatPayV3Resp<com.wechat.pay.java.service.cashcoupons.model.Callback>
-     * @author liuchink
+     * @return com.liuchink.chinkutils.wechatpay.sdk.bean.WechatPayV3Resp
      * @since 2026/6/15 8:33
      */
     public static WechatPayV3Resp<Coupon> queryCoupon(Config config, QueryCouponRequest queryCouponRequest) {
@@ -112,7 +107,6 @@ public class ChinkWeChatPayCashCouponsUtils {
      *
      * @param config 微信支付配置
      * @return 统一响应体
-     * @author liuchink
      * @since 2026/6/15
      */
     public static WechatPayV3Resp<CreateCouponStockResponse> createCouponStock(Config config,
@@ -128,7 +122,6 @@ public class ChinkWeChatPayCashCouponsUtils {
      * @param config 微信配置
      * @param listAvailableMerchantsRequest 请求参数
      * @return 统一响应体
-     * @author liuchink
      * @since 2026/6/15
      */
     public static WechatPayV3Resp<AvailableMerchantCollection> listAvailableMerchants(Config config,
@@ -144,7 +137,6 @@ public class ChinkWeChatPayCashCouponsUtils {
      * @param config 微信配置
      * @param listAvailableSingleitemsRequest 请求参数
      * @return 统一响应体
-     * @author liuchink
      * @since 2026/6/15
      */
     public static WechatPayV3Resp<AvailableSingleitemCollection> listAvailableSingleitems(Config config,
@@ -160,7 +152,6 @@ public class ChinkWeChatPayCashCouponsUtils {
      * @param config 微信配置
      * @param listStocksRequest 请求参数
      * @return 统一响应体
-     * @author liuchink
      * @since 2026/6/15
      */
     public static WechatPayV3Resp<StockCollection> listStocks(Config config, ListStocksRequest listStocksRequest) {
@@ -174,7 +165,6 @@ public class ChinkWeChatPayCashCouponsUtils {
      * @param config 微信配置
      * @param pauseStockRequest 请求参数
      * @return 统一响应体
-     * @author liuchink
      * @since 2026/6/15
      */
     public static WechatPayV3Resp<PauseStockResponse> pauseStock(Config config, PauseStockRequest pauseStockRequest) {
@@ -188,7 +178,6 @@ public class ChinkWeChatPayCashCouponsUtils {
      * @param config 微信配置
      * @param queryStockRequest 请求参数
      * @return 统一响应体
-     * @author liuchink
      * @since 2026/6/15
      */
     public static WechatPayV3Resp<Stock> queryStock(Config config, QueryStockRequest queryStockRequest) {
@@ -202,7 +191,6 @@ public class ChinkWeChatPayCashCouponsUtils {
      * @param config 微信配置
      * @param refundFlowRequest 请求参数
      * @return 统一响应体
-     * @author liuchink
      * @since 2026/6/15
      */
     public static WechatPayV3Resp<RefundFlowResponse> refundFlow(Config config, RefundFlowRequest refundFlowRequest) {
@@ -216,7 +204,6 @@ public class ChinkWeChatPayCashCouponsUtils {
      * @param config 微信配置
      * @param restartStockRequest 请求参数
      * @return 统一响应体
-     * @author liuchink
      * @since 2026/6/15
      */
     public static WechatPayV3Resp<RestartStockResponse> restartStock(Config config,
@@ -232,7 +219,6 @@ public class ChinkWeChatPayCashCouponsUtils {
      * @param config 微信配置
      * @param startStockRequest 请求参数
      * @return 统一响应体
-     * @author liuchink
      * @since 2026/6/15
      */
     public static WechatPayV3Resp<StartStockResponse> startStock(Config config, StartStockRequest startStockRequest) {
@@ -246,7 +232,6 @@ public class ChinkWeChatPayCashCouponsUtils {
      * @param config 微信配置
      * @param stopStockRequest 请求参数
      * @return 统一响应体
-     * @author liuchink
      * @since 2026/6/15
      */
     public static WechatPayV3Resp<StopStockResponse> stopStock(Config config, StopStockRequest stopStockRequest) {
@@ -260,7 +245,6 @@ public class ChinkWeChatPayCashCouponsUtils {
      * @param config 微信配置
      * @param useFlowRequest 请求参数
      * @return 统一响应体
-     * @author liuchink
      * @since 2026/6/15
      */
     public static WechatPayV3Resp<UseFlowResponse> useFlow(Config config, UseFlowRequest useFlowRequest) {

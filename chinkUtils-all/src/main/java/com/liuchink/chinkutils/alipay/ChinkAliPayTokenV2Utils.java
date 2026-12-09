@@ -25,7 +25,6 @@ public class ChinkAliPayTokenV2Utils {
      * @param code code
      *
      * @return com.alipay.api.response.AlipaySystemOauthTokenResponse
-     * @author liuchink
      * @since 2022/5/31 10:18
      */
     @Deprecated

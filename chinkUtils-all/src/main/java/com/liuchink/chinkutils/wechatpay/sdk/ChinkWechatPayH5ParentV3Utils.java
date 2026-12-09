@@ -25,7 +25,6 @@ public class ChinkWechatPayH5ParentV3Utils {
      * @param config 微信支付配置
      * @param prepayRequest 预支付请求参数
      * @return 预支付响应结果
-     * @author liuchink
      * @since 2025/1/13 16:56
      */
     public static WechatPayV3Resp<PrepayResponse> prepayWithRequestPayment(Config config, PrepayRequest prepayRequest) {
@@ -39,7 +38,6 @@ public class ChinkWechatPayH5ParentV3Utils {
      * @param config 微信支付配置
      * @param queryOrderByOutTradeNoRequest 订单查询请求参数（商户订单号）
      * @return 订单交易信息
-     * @author liuchink
      * @since 2025/1/13 16:56
      */
     public static WechatPayV3Resp<Transaction> queryOrderByOutTradeNo(Config config,
@@ -55,7 +53,6 @@ public class ChinkWechatPayH5ParentV3Utils {
      * @param config 微信支付配置
      * @param queryOrderByIdRequest 订单查询请求参数（微信订单号）
      * @return 订单交易信息
-     * @author liuchink
      * @since 2025/1/13 16:56
      */
     public static WechatPayV3Resp<Transaction> queryOrderById(Config config,
@@ -71,7 +68,6 @@ public class ChinkWechatPayH5ParentV3Utils {
      * @param config 微信支付配置
      * @param closeOrderRequest 关闭订单请求参数
      * @return 关闭结果（成功返回空字符串，失败返回异常信息）
-     * @author liuchink
      * @since 2025/1/13 17:00
      */
     public static WechatPayV3Resp<String> closeOrder(Config config, CloseOrderRequest closeOrderRequest) {

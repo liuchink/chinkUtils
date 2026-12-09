@@ -23,7 +23,6 @@ public class ChinkWeChatMiniUniformMessageUtils {
      * @param accessToken accessToken
      * @param weChatMiniSendUniformMessageReq WeChatMiniSendUniformMessageReq
      *            com.liuchink.hcutils.wechat.mini.uniformmessage.bean.SendResult
-     * @author liuchink
      * @since 2021/12/28 13:07
      */
     public WeChatMiniSendUniformMessageResp sendUniformMessage(String accessToken,
@@ -42,7 +41,6 @@ public class ChinkWeChatMiniUniformMessageUtils {
      *
      * @param accessToken accessToken
      * @param weChatMiniSendReq weChatMiniSendReq com.liuchink.hcutils.wechat.mini.uniformmessage.bean.SendResult
-     * @author liuchink
      * @since 2021/12/28 13:07
      */
     public WeChatSendMessageResp sendMessage(String accessToken, WeChatSendMessageReq weChatMiniSendReq)

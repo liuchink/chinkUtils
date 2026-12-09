@@ -52,7 +52,6 @@ public final class ChinkWeChatJsApiRefundNotificationUtils {
      * @throws BadPaddingException BadPaddingException
      * @throws IllegalBlockSizeException IllegalBlockSizeException
      * @return com.Chinkutils.weixin.pay.bean.RefundNotificationResult
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static WeChatRefundNotificationResp resultParse(String xml, String key) throws NoSuchPaddingException,
@@ -78,7 +77,6 @@ public final class ChinkWeChatJsApiRefundNotificationUtils {
      * @throws InvalidKeyException InvalidKeyException
      * @throws IllegalBlockSizeException IllegalBlockSizeException
      * @return java.lang.String
-     * @author liuchink
      * @since 2020/12/28 9:43 2017-08-29 14:39
      */
 

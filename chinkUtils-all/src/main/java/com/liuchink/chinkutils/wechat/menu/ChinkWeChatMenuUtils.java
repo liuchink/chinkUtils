@@ -28,7 +28,6 @@ public final class ChinkWeChatMenuUtils {
      * @param accessToken accessToken
      * @param listWeChatCreateMenuButtonReq 微信菜单集合
      * @return java.lang.String
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static WeChatCommonResp create(String accessToken,
@@ -61,7 +60,6 @@ public final class ChinkWeChatMenuUtils {
      *
      * @param accessToken accessToken
      * @return com.liuchink.chinkutils.menu.bean.WeChatMenuResult
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
 
@@ -78,7 +76,6 @@ public final class ChinkWeChatMenuUtils {
      * @param accessToken accessToken
      *
      * @return com.liuchink.chinkutils.wechat.bean.menu.WeChatCurrentSelfMenuResp
-     * @author liuchink
      * @since 2026/8/26 9:56
      */
     public static WeChatGetMenuResp getMenu(String accessToken) throws Exception {
@@ -92,7 +89,6 @@ public final class ChinkWeChatMenuUtils {
      *
      * @param accessToken accessToken
      * @return com.liuchink.chinkutils.error.bean.ErrorInfo
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
 
@@ -110,7 +106,6 @@ public final class ChinkWeChatMenuUtils {
      * @param listWeChatCreateMenuButtonReq listWeChatMenuButtonReq
      * @param weChatCreateMenuMatchrule weChatMenuIndividual
      * @return com.liuchink.chinkutils.menu.bean.WeChatMenuResult
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static WeChatCreateIndividualMenuResp createIndividualMenu(String accessToken,
@@ -131,7 +126,6 @@ public final class ChinkWeChatMenuUtils {
      * @param accessToken accessToken
      * @param menuId menuId
      * @return com.liuchink.chinkutils.menu.bean.WeChatMenuResult
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static WeChatCommonResp deleteIndividualMenu(String accessToken, String menuId) throws Exception {
@@ -149,7 +143,6 @@ public final class ChinkWeChatMenuUtils {
      * @param accessToken accessToken
      * @param userId userId
      * @return com.liuchink.chinkutils.wechat.menu.result.WeChatTestMenuResult
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static WeChatTestMenuResp testIndividualMenu(String accessToken, String userId) throws Exception {

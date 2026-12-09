@@ -33,7 +33,6 @@ public class ChinkWeChatMiniSubscribeMessageUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp deleteTemplate(String accessToken,
@@ -54,7 +53,6 @@ public class ChinkWeChatMiniSubscribeMessageUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatMiniGetCategoryResp getCategory(String accessToken) throws Exception {
@@ -74,7 +72,6 @@ public class ChinkWeChatMiniSubscribeMessageUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatMiniGetPubTemplateKeywordsResp getPubTemplateKeywords(String accessToken, String tid)
@@ -95,7 +92,6 @@ public class ChinkWeChatMiniSubscribeMessageUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatMiniGetPubTemplateKeywordsResp getPubTemplateKeywords(String accessToken,
@@ -117,7 +113,6 @@ public class ChinkWeChatMiniSubscribeMessageUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatMiniGetPubTemplateTitlesResp getPubTemplateTitles(String accessToken, String ids)
@@ -138,7 +133,6 @@ public class ChinkWeChatMiniSubscribeMessageUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatMiniGetPubTemplateTitlesResp getPubTemplateTitles(String accessToken, String ids, Integer start,
@@ -161,7 +155,6 @@ public class ChinkWeChatMiniSubscribeMessageUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatMiniGetPubTemplateTitlesResp getPubTemplateTitles(String accessToken,
@@ -185,7 +178,6 @@ public class ChinkWeChatMiniSubscribeMessageUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatMiniGetTemplateResp getTemplate(String accessToken) throws Exception {
@@ -207,7 +199,6 @@ public class ChinkWeChatMiniSubscribeMessageUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp sendSubscribeMessage(String accessToken, String toUser, String templateId,
@@ -229,7 +220,6 @@ public class ChinkWeChatMiniSubscribeMessageUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp sendSubscribeMessage(String accessToken, String toUser, String templateId,
@@ -253,7 +243,6 @@ public class ChinkWeChatMiniSubscribeMessageUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp sendSubscribeMessage(String accessToken, String toUser, String templateId,
@@ -280,7 +269,6 @@ public class ChinkWeChatMiniSubscribeMessageUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp sendSubscribeMessage(String accessToken,
@@ -302,7 +290,6 @@ public class ChinkWeChatMiniSubscribeMessageUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatMiniAddTemplateResp addTemplate(String accessToken,
@@ -324,7 +311,6 @@ public class ChinkWeChatMiniSubscribeMessageUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp setUserNotify(String accessToken,

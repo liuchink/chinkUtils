@@ -36,7 +36,6 @@ public class ChinkWeChatAccessTokenUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return java.lang.String
-     * @author liuchink
      * @since 2020/11/16 15:45
      */
 
@@ -74,7 +73,6 @@ public class ChinkWeChatAccessTokenUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.chinkutils.wechat.login.bean.AccessTokenResponse
-     * @author liuchink
      * @since 2020/11/16 15:45
      */
     public static WeChatApiTicketResp createApiTicket(String accessToken) throws Exception {
@@ -95,7 +93,6 @@ public class ChinkWeChatAccessTokenUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return java.lang.String
-     * @author liuchink
      * @since 2020/11/16 15:45
      */
 

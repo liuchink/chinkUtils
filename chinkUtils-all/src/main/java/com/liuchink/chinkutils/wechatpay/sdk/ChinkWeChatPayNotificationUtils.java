@@ -21,7 +21,6 @@ public class ChinkWeChatPayNotificationUtils {
      * @param tClass tClass
      *
      * @return org.apache.poi.ss.formula.functions.T
-     * @author liuchink
      * @since 2026/11/4 16:57
      */
     public static <T> T parse(NotificationConfig notificationConfig, RequestParam requestParam, Class<T> tClass) {

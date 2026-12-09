@@ -39,7 +39,6 @@ public class ChinkWeChatMiniContentSecurityUtils {
      * @param inputStream inputStream
      * @throws IOException IOException
      * @return com.liuchink.hcutils.wechat.mini.common.bean.ErrorInfo
-     * @author liuchink
      * @since 2020/10/27 16:08 2019/9/11 11:41
      */
     public static ErrorInfo imgSecCheck(String accessToken, InputStream inputStream) throws IOException {
@@ -56,7 +55,6 @@ public class ChinkWeChatMiniContentSecurityUtils {
      * @param accessToken accessToken
      * @throws IOException IOException
      * @return com.liuchink.hcutils.wechat.mini.common.bean.ErrorInfo
-     * @author liuchink
      * @since 2020/10/27 16:08 2019/9/11 11:42
      */
     public static ErrorInfo imgSecCheck(String accessToken, File file) throws IOException {
@@ -75,7 +73,6 @@ public class ChinkWeChatMiniContentSecurityUtils {
      * @throws IOException IOException
      * @throws KeyManagementException KeyManagementException
      * @return com.liuchink.hcutils.wechat.mini.common.bean.ErrorInfo
-     * @author liuchink
      * @since 2020/10/27 16:08 2019/9/11 13:16
      */
     public static ErrorInfo msgSecCheck(String accessToken, String content) throws Exception {
@@ -92,7 +89,6 @@ public class ChinkWeChatMiniContentSecurityUtils {
      * @param url url
      * @param inputStream inputStream
      * @return java.lang.String
-     * @author liuchink
      * @since 2020/10/27 16:08
      */
     private static String upload(String url, InputStream inputStream) {
@@ -110,7 +106,6 @@ public class ChinkWeChatMiniContentSecurityUtils {
      *
      * @param request request
      * @return java.lang.String
-     * @author liuchink
      * @since 2020/10/27 16:08
      */
     private static String exec(Request request) {

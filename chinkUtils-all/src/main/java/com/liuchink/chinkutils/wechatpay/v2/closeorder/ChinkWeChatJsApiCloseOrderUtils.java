@@ -39,7 +39,6 @@ public final class ChinkWeChatJsApiCloseOrderUtils {
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws KeyManagementException KeyManagementException
      * @return com.liuchink.hcutils.wechat.pay.jsapi.closeorder.bean.WeChatCloseOrderResp
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static WeChatCloseOrderResp closeOrder(WeChatCloseOrder weChatCloseOrder, String key) throws Exception {

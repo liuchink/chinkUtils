@@ -1,5 +1,6 @@
 package com.liuchink.chinkutils.xml;
 
+
 import com.thoughtworks.xstream.XStream;
 import com.thoughtworks.xstream.core.util.QuickWriter;
 import com.thoughtworks.xstream.io.HierarchicalStreamWriter;
@@ -12,8 +13,8 @@ import com.thoughtworks.xstream.security.AnyTypePermission;
 import org.apache.commons.lang3.StringUtils;
 import org.dom4j.Document;
 import org.dom4j.DocumentException;
-import org.dom4j.DocumentHelper;
 import org.dom4j.Element;
+import org.dom4j.io.SAXReader;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 import org.xml.sax.SAXException;
@@ -22,9 +23,11 @@ import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
-import java.io.*;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.Writer;
 import java.nio.charset.StandardCharsets;
-import java.util.Iterator;
 import java.util.Map;
 import java.util.TreeMap;
 
@@ -47,12 +50,10 @@ public class ChinkXmlUtils {
      * @throws ParserConfigurationException ParserConfigurationException
      * @throws IOException IOException
      * @throws SAXException SAXException
-     * @author liuchink
-     * @since 2017-09-01 16:56
      */
 
     public static Map<String, String> simpleXmlToMap(String xml)
-        throws ParserConfigurationException, IOException, SAXException {
+            throws ParserConfigurationException, IOException, SAXException {
         Map<String, String> data = new TreeMap<>();
         DocumentBuilderFactory documentBuilderFactory = DocumentBuilderFactory.newInstance();
         documentBuilderFactory.setFeature("http://xml.org/sax/features/external-general-entities", false);
@@ -82,25 +83,21 @@ public class ChinkXmlUtils {
      * @return 转换后的map
      * @throws DocumentException DocumentException
      * @throws IOException IOException
-     * @author liuchink
-     * @since 2017-09-01 16:56
      */
 
-    public static Map<String, String> simpleXmlToMap(InputStream xml) throws IOException, DocumentException {
+    public static Map<String, String> simpleXmlToMap(InputStream xml) throws IOException, DocumentException, SAXException {
         Map<String, String> params = new TreeMap<>();
-        BufferedReader reader = new BufferedReader(new InputStreamReader(xml));
-        StringBuilder sb = new StringBuilder();
-        String line;
-        while ((line = reader.readLine()) != null) {
-            sb.append(line);
-        }
-        if (StringUtils.isNotBlank(sb.toString())) {
-            Document doc = DocumentHelper.parseText(sb.toString());
-            Element root = doc.getRootElement();
-            for (Iterator<Element> iterator = root.elementIterator(); iterator.hasNext();) {
-                Element e = iterator.next();
-                params.put(e.getName(), e.getText());
-            }
+        SAXReader reader = new SAXReader();
+        // XXE 防护：禁用外部实体与 DTD 声明
+        reader.setFeature("http://xml.org/sax/features/external-general-entities", false);
+        reader.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+        reader.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+        reader.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
+        Document doc = reader.read(xml);
+        Element root = doc.getRootElement();
+        // dom4j 2.x 的 elements() 返回 List<Element>，遍历无 unchecked 警告
+        for (Element e : root.elements()) {
+            params.put(e.getName(), e.getTextTrim());
         }
         return params;
     }
@@ -110,8 +107,6 @@ public class ChinkXmlUtils {
      *
      * @param map map
      * @return java.lang.String
-     * @author liuchink
-     * @since 2017-09-07 9:34
      */
 
     public static String simpleMapToXml(Map<String, String> map) {
@@ -120,7 +115,7 @@ public class ChinkXmlUtils {
         for (Map.Entry<String, String> entry : map.entrySet()) {
             if (StringUtils.isNotBlank(entry.getValue())) {
                 builder.append("<").append(entry.getKey()).append(">").append("<![CDATA[").append(entry.getValue())
-                    .append("]]>").append("</").append(entry.getKey()).append(">");
+                        .append("]]>").append("</").append(entry.getKey()).append(">");
             }
         }
         builder.append("</xml>");
@@ -133,8 +128,6 @@ public class ChinkXmlUtils {
      * @param toXmlBean toXmlBean
      * @param father father
      * @return java.lang.String
-     * @author liuchink
-     * @since 2019/9/9 14:52
      */
     public static String beanToXml(String father, Object toXmlBean) {
         XStream xStream = new XStream(new XppDriver(new NoNameCoder()) {
@@ -168,8 +161,6 @@ public class ChinkXmlUtils {
      *
      * @param toXmlBean toXmlBean
      * @return java.lang.String
-     * @author liuchink
-     * @since 2019/4/16 21:43
      */
     public static String beanToXml(Object toXmlBean) {
         return beanToXml("xml", toXmlBean);
@@ -181,8 +172,6 @@ public class ChinkXmlUtils {
      * @param xml xml
      * @param <T> clazz
      * @return T
-     * @author liuchink
-     * @since 2019/4/16 21:43
      */
     public static <T> T xmlToBean(String xml, Class<T> clazz) {
         return xmlToBean("xml", xml, clazz);
@@ -194,8 +183,6 @@ public class ChinkXmlUtils {
      * @param xml xml
      * @param <T> clazz
      * @return T
-     * @author liuchink
-     * @since 2019/4/16 21:43
      */
     public static <T> T xmlToBean(String father, String xml, Class<T> clazz) {
         XStream xStream = new XStream(new DomDriver("UTF-8")) {

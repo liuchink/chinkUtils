@@ -42,7 +42,6 @@ public class ChinkWeChatMiniSendRequestUtils {
      * @throws IllegalAccessException IllegalAccessException
      * @throws InstantiationException InstantiationException
      * @return T
-     * @author liuchink
      * @since 2020/10/27 16:08
      */
     public static <T extends WeChatCommonResp> T sendPostRequest(Class<T> resultClass, String url, String postValue,
@@ -66,7 +65,6 @@ public class ChinkWeChatMiniSendRequestUtils {
      * @throws IllegalAccessException IllegalAccessException
      * @throws InstantiationException InstantiationException
      * @return T
-     * @author liuchink
      * @since 2020/10/27 16:08
      */
     public static <T extends WeChatCommonResp> T sendGetRequest(Class<T> resultClass, String url, String methodName)
@@ -86,7 +84,6 @@ public class ChinkWeChatMiniSendRequestUtils {
      * @throws IllegalAccessException IllegalAccessException
      * @throws InstantiationException InstantiationException
      * @return T
-     * @author liuchink
      * @since 2020/10/27 16:08
      */
     public static <T extends WeChatCommonResp> T parseResult(Class<T> resultClass, String resultStr)

@@ -45,7 +45,6 @@ public final class ChinkWeChatJsApiUnifiedorderUtils {
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws KeyManagementException KeyManagementException
      * @return com.liuchink.hcutils.wechat.pay.jsapi.unifiedorder.bean.WeChatUnifiedorderResp
-     * @author liuchink
      * @since 2020/12/28 9:38
      */
     public static WeChatUnifiedorderResp unifiedorder(WeChatUnifiedorderReq weChatUnifiedorderReq, String key)

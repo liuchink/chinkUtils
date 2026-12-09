@@ -25,7 +25,6 @@ public class ChinkStringUtils {
 	 * @param defaultStr
 	 *            defaultStr
 	 * @return java.lang.String
-	 * @author liuchink
 	 * @since 2017/12/27 15:22
 	 */
 	public static String blankToDefault(String str, String defaultStr) {
@@ -40,7 +39,6 @@ public class ChinkStringUtils {
 	 * @param defaultNumber
 	 *            defaultNumber
 	 * @return java.lang.Integer
-	 * @author liuchink
 	 * @since 2017/12/27 15:22
 	 */
 	public static Integer blankToDefault(Integer number,
@@ -56,7 +54,6 @@ public class ChinkStringUtils {
 	 * @param number
 	 *            number
 	 * @return java.lang.Integer
-	 * @author liuchink
 	 * @since 2019/10/15 20:32
 	 */
 	public static Integer blankToDefaultWithZero(Integer number,
@@ -76,7 +73,6 @@ public class ChinkStringUtils {
 	 * @param defaultNumber
 	 *            defaultNumber
 	 * @return java.lang.Long
-	 * @author liuchink
 	 * @since 2017/12/27 15:22
 	 */
 	public static Long blankToDefault(Long number, Long defaultNumber) {
@@ -91,7 +87,6 @@ public class ChinkStringUtils {
 	 * @param number
 	 *            number
 	 * @return java.lang.Integer
-	 * @author liuchink
 	 * @since 2019/10/15 20:32
 	 */
 	public static Long blankToDefaultWithZero(Long number, Long defaultNumber) {
@@ -110,7 +105,6 @@ public class ChinkStringUtils {
 	 * @param defaultNumber
 	 *            defaultNumber
 	 * @return java.lang.Double
-	 * @author liuchink
 	 * @since 2017/12/27 15:22
 	 */
 	public static Double blankToDefault(Double number, Double defaultNumber) {
@@ -125,7 +119,6 @@ public class ChinkStringUtils {
 	 * @param number
 	 *            number
 	 * @return java.lang.Integer
-	 * @author liuchink
 	 * @since 2019/10/15 20:32
 	 */
 	public static Double blankToDefaultWithZero(Double number,
@@ -145,7 +138,6 @@ public class ChinkStringUtils {
 	 * @param defaultNumber
 	 *            defaultNumber
 	 * @return java.lang.Double
-	 * @author liuchink
 	 * @since 2017/12/27 15:22
 	 */
 	public static Float blankToDefault(Float number, Float defaultNumber) {
@@ -160,7 +152,6 @@ public class ChinkStringUtils {
 	 * @param number
 	 *            number
 	 * @return java.lang.Integer
-	 * @author liuchink
 	 * @since 2019/10/15 20:32
 	 */
 	public static Float blankToDefaultWithZero(Float number,
@@ -180,7 +171,6 @@ public class ChinkStringUtils {
 	 * @param defaultCharacter
 	 *            defaultCharacter
 	 * @return java.lang.Double
-	 * @author liuchink
 	 * @since 2017/12/27 15:22
 	 */
 	public static Character blankToDefault(Character character,

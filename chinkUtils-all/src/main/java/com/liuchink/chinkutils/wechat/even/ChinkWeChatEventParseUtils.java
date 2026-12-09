@@ -20,7 +20,6 @@ public class ChinkWeChatEventParseUtils {
      *
      * @param xml xml
      * @return com.liuchink.chinkutils.wechat.even.bean.TextEvent
-     * @author liuchink
      * @since 2019/4/24 22:10
      */
     public static <T extends WeChatBaseEvent> T parseEvent(String xml, Class<T> tClass) {

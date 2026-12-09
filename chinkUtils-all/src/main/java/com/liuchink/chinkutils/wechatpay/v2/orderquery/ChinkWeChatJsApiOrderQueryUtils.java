@@ -46,7 +46,6 @@ public final class ChinkWeChatJsApiOrderQueryUtils {
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws KeyManagementException KeyManagementException
      * @return WxOrderQueryResult
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static WeChatOrderQueryResp query(WeChatOrderQuery weChatOrderQuery, String key) throws Exception {

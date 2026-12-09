@@ -31,7 +31,6 @@ public class ChinkWeChatCallBackTokenUtils {
 	 * @throws NoSuchAlgorithmException
 	 *             NoSuchAlgorithmException
 	 * @return java.lang.String
-	 * @author liuchink
 	 * @since 2020/12/28 9:43
 	 */
 

@@ -16,6 +16,7 @@ import java.net.InetSocketAddress;
 import java.net.Proxy;
 import java.net.UnknownHostException;
 import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.security.KeyStore;
 import java.security.KeyStoreException;
 import java.security.NoSuchAlgorithmException;
@@ -28,7 +29,7 @@ import java.util.concurrent.TimeUnit;
 public class ChinkOkHttpV3Utils {
 
     private static final OkHttpClient BASE_CLIENT =
-        new OkHttpClient.Builder().connectionPool(new ConnectionPool(32, 5, TimeUnit.MINUTES)).build();
+            new OkHttpClient.Builder().connectionPool(new ConnectionPool(32, 5, TimeUnit.MINUTES)).build();
     private static final TrustAllManager TRUST_ALL_MANAGER = new TrustAllManager();
     private static final HostnameVerifier TRUST_ALL_HOSTNAME_VERIFIER = (hostname, session) -> true;
     private static volatile SSLSocketFactory trustAllSslFactory;
@@ -67,21 +68,21 @@ public class ChinkOkHttpV3Utils {
 
     public ChinkOkHttpV3Utils(int connTimeout, int readTimeout, HttpProxy httpProxy) {
         this(connTimeout, readTimeout, readTimeout, connTimeout + readTimeout + Timeout.CALL_TIMEOUT_OFFSET, httpProxy,
-            false);
+                false);
     }
 
     public ChinkOkHttpV3Utils(int connTimeout, int readTimeout, int writeTimeout, HttpProxy httpProxy) {
         this(connTimeout, readTimeout, writeTimeout,
-            connTimeout + readTimeout + writeTimeout + Timeout.CALL_TIMEOUT_OFFSET, httpProxy, false);
+                connTimeout + readTimeout + writeTimeout + Timeout.CALL_TIMEOUT_OFFSET, httpProxy, false);
     }
 
     public ChinkOkHttpV3Utils(int connTimeout, int readTimeout, int writeTimeout, int callTimeout,
-        HttpProxy httpProxy) {
+                              HttpProxy httpProxy) {
         this(connTimeout, readTimeout, writeTimeout, callTimeout, httpProxy, false);
     }
 
     public ChinkOkHttpV3Utils(int connTimeout, int readTimeout, int writeTimeout, int callTimeout, HttpProxy httpProxy,
-        boolean trustAll) {
+                              boolean trustAll) {
         this.connTimeout = connTimeout;
         this.readTimeout = readTimeout;
         this.writeTimeout = writeTimeout;
@@ -90,8 +91,6 @@ public class ChinkOkHttpV3Utils {
         this.trustAll = trustAll;
         this.client = buildClient();
     }
-
-    // ==================== GET ====================
 
     public HttpResponse get(String url) throws Exception {
         return get(url, null, Options.defaults());
@@ -117,8 +116,6 @@ public class ChinkOkHttpV3Utils {
         }
         return execute(new Request.Builder().url(ub.build()).get(), opts);
     }
-
-    // ==================== POST ====================
 
     public HttpResponse postForm(String url, Map<String, Object> form) throws Exception {
         return postForm(url, form, Options.defaults());
@@ -155,8 +152,6 @@ public class ChinkOkHttpV3Utils {
         return execute(new Request.Builder().url(url).post(body == null ? EMPTY_BODY : body), opts);
     }
 
-    // ==================== PUT ====================
-
     public HttpResponse putForm(String url, Map<String, Object> form) throws Exception {
         return putForm(url, form, Options.defaults());
     }
@@ -191,8 +186,6 @@ public class ChinkOkHttpV3Utils {
         Options opts = orDefault(options);
         return execute(new Request.Builder().url(url).put(body == null ? EMPTY_BODY : body), opts);
     }
-
-    // ==================== DELETE ====================
 
     public HttpResponse delete(String url) throws Exception {
         return delete(url, Options.defaults());
@@ -235,20 +228,16 @@ public class ChinkOkHttpV3Utils {
         return execute(body == null ? rb.delete() : rb.delete(body), opts);
     }
 
-    // ==================== 双向证书 POST ====================
-
     public HttpResponse postWithSsl(String url, String json, String credentialPath, String password) throws Exception {
         return postWithSsl(url, json, credentialPath, password, Options.defaults());
     }
 
     public HttpResponse postWithSsl(String url, String json, String credentialPath, String password, Options options)
-        throws Exception {
+            throws Exception {
         Options opts = orDefault(options);
         OkHttpClient sslClient = withTimeout(getSslClient(credentialPath, password), opts.timeout);
         return executeWith(sslClient, new Request.Builder().url(url).post(rawBody(json, opts)), opts);
     }
-
-    // ==================== 上传 ====================
 
     public HttpResponse upload(String url, File file, String field) throws Exception {
         return upload(url, file, field, file.getName(), Options.defaults());
@@ -261,8 +250,8 @@ public class ChinkOkHttpV3Utils {
     public HttpResponse upload(String url, File file, String field, String fileName, Options options) throws Exception {
         Options opts = orDefault(options);
         MultipartBody body = multipart(opts)
-            .addFormDataPart(field, fileName, RequestBody.create(ChinkHttpMediaType.APPLICATION_OCTET_STREAM, file))
-            .build();
+                .addFormDataPart(field, fileName, RequestBody.create(ChinkHttpMediaType.APPLICATION_OCTET_STREAM, file))
+                .build();
         return execute(new Request.Builder().url(url).post(body), opts);
     }
 
@@ -284,15 +273,13 @@ public class ChinkOkHttpV3Utils {
     }
 
     public HttpResponse upload(String url, byte[] data, String field, String fileName, Options options)
-        throws Exception {
+            throws Exception {
         Options opts = orDefault(options);
         MultipartBody body = multipart(opts)
-            .addFormDataPart(field, fileName, RequestBody.create(ChinkHttpMediaType.APPLICATION_OCTET_STREAM, data))
-            .build();
+                .addFormDataPart(field, fileName, RequestBody.create(ChinkHttpMediaType.APPLICATION_OCTET_STREAM, data))
+                .build();
         return execute(new Request.Builder().url(url).post(body), opts);
     }
-
-    // ==================== 通用执行 ====================
 
     public HttpResponse execute(Request.Builder rb, Options options) throws Exception {
         Options opts = orDefault(options);
@@ -308,14 +295,23 @@ public class ChinkOkHttpV3Utils {
             result.getStatus().setCode(r.code());
             result.getStatus().setMessage(r.message());
             result.getStatus().setHeaders(r.headers());
-            ResponseBody body = r.body();
-            if (body != null) {
-                if (responseType == ResponseType.BYTES) {
-                    result.getResult().setBodyByte(body.bytes());
-                } else {
-                    result.getResult().setBody(body.string());
-                }
+            result.getStatus().setRequest(r.request());
+
+            ResponseBody originalBody = r.body();
+            byte[] bytes = originalBody == null ? new byte[0] : originalBody.bytes();
+            MediaType contentType = originalBody == null ? null : originalBody.contentType();
+
+            if (responseType == ResponseType.BYTES) {
+                result.getResult().setBodyByte(bytes);
+            } else {
+                result.getResult().setBody(new String(bytes, StandardCharsets.UTF_8));
             }
+
+            Response standIn = r.newBuilder()
+                    .body(ResponseBody.create(contentType, bytes))
+                    .build();
+            result.getStatus().setResponse(standIn);
+
             return result;
         }
     }
@@ -327,8 +323,6 @@ public class ChinkOkHttpV3Utils {
     public void clearSslCache() {
         sslClientCache.clear();
     }
-
-    // ==================== 内部实现 ====================
 
     private HttpResponse executeWith(OkHttpClient targetClient, Request.Builder rb, Options opts) throws Exception {
         opts.headers.forEach(rb::addHeader);
@@ -345,18 +339,18 @@ public class ChinkOkHttpV3Utils {
         }
         if (base == client) {
             return timeoutClientCache.computeIfAbsent(timeout,
-                t -> client.newBuilder().connectTimeout(t.connectMs(), TimeUnit.MILLISECONDS)
-                    .readTimeout(t.readMs(), TimeUnit.MILLISECONDS).writeTimeout(t.writeMs(), TimeUnit.MILLISECONDS)
-                    .callTimeout(t.callMs(), TimeUnit.MILLISECONDS).build());
+                    t -> client.newBuilder().connectTimeout(t.connectMs(), TimeUnit.MILLISECONDS)
+                            .readTimeout(t.readMs(), TimeUnit.MILLISECONDS).writeTimeout(t.writeMs(), TimeUnit.MILLISECONDS)
+                            .callTimeout(t.callMs(), TimeUnit.MILLISECONDS).build());
         }
         return base.newBuilder().connectTimeout(timeout.connectMs(), TimeUnit.MILLISECONDS)
-            .readTimeout(timeout.readMs(), TimeUnit.MILLISECONDS).writeTimeout(timeout.writeMs(), TimeUnit.MILLISECONDS)
-            .callTimeout(timeout.callMs(), TimeUnit.MILLISECONDS).build();
+                .readTimeout(timeout.readMs(), TimeUnit.MILLISECONDS).writeTimeout(timeout.writeMs(), TimeUnit.MILLISECONDS)
+                .callTimeout(timeout.callMs(), TimeUnit.MILLISECONDS).build();
     }
 
     private static RequestBody formBody(Map<String, Object> form, Options opts) {
         FormBody.Builder b = StrUtil.isBlank(opts.charset) ? new FormBody.Builder()
-            : new FormBody.Builder(Charset.forName(opts.charset));
+                : new FormBody.Builder(Charset.forName(opts.charset));
         if (form != null) {
             form.forEach((k, v) -> {
                 if (v != null) {
@@ -384,11 +378,11 @@ public class ChinkOkHttpV3Utils {
 
     private OkHttpClient buildClient() {
         OkHttpClient.Builder builder = BASE_CLIENT.newBuilder().connectTimeout(connTimeout, TimeUnit.MILLISECONDS)
-            .readTimeout(readTimeout, TimeUnit.MILLISECONDS).writeTimeout(writeTimeout, TimeUnit.MILLISECONDS)
-            .callTimeout(callTimeout, TimeUnit.MILLISECONDS).retryOnConnectionFailure(true);
+                .readTimeout(readTimeout, TimeUnit.MILLISECONDS).writeTimeout(writeTimeout, TimeUnit.MILLISECONDS)
+                .callTimeout(callTimeout, TimeUnit.MILLISECONDS).retryOnConnectionFailure(true);
         if (trustAll) {
             builder.sslSocketFactory(initTrustAllFactory(), TRUST_ALL_MANAGER)
-                .hostnameVerifier(TRUST_ALL_HOSTNAME_VERIFIER);
+                    .hostnameVerifier(TRUST_ALL_HOSTNAME_VERIFIER);
         }
         applyProxy(builder);
         return builder.build();
@@ -407,8 +401,8 @@ public class ChinkOkHttpV3Utils {
         builder.proxy(new Proxy(Proxy.Type.HTTP, address));
         if (httpProxy.getUserName() != null && !httpProxy.getUserName().isEmpty()) {
             builder.proxyAuthenticator((route, response) -> response.request().newBuilder()
-                .header("Proxy-Authorization", Credentials.basic(httpProxy.getUserName(), httpProxy.getPassword()))
-                .build());
+                    .header("Proxy-Authorization", Credentials.basic(httpProxy.getUserName(), httpProxy.getPassword()))
+                    .build());
         }
     }
 
@@ -442,10 +436,10 @@ public class ChinkOkHttpV3Utils {
 
     private OkHttpClient buildSslClient(String credentialPath, String password) throws Exception {
         OkHttpClient.Builder builder = BASE_CLIENT.newBuilder().connectTimeout(connTimeout, TimeUnit.MILLISECONDS)
-            .readTimeout(readTimeout, TimeUnit.MILLISECONDS).writeTimeout(writeTimeout, TimeUnit.MILLISECONDS)
-            .callTimeout(callTimeout, TimeUnit.MILLISECONDS)
-            .sslSocketFactory(Objects.requireNonNull(socketFactory(credentialPath, password)), x509TrustManager())
-            .retryOnConnectionFailure(true).hostnameVerifier((hostname, session) -> true);
+                .readTimeout(readTimeout, TimeUnit.MILLISECONDS).writeTimeout(writeTimeout, TimeUnit.MILLISECONDS)
+                .callTimeout(callTimeout, TimeUnit.MILLISECONDS)
+                .sslSocketFactory(Objects.requireNonNull(socketFactory(credentialPath, password)), x509TrustManager())
+                .retryOnConnectionFailure(true).hostnameVerifier((hostname, session) -> true);
         applyProxy(builder);
         return builder.build();
     }
@@ -467,8 +461,6 @@ public class ChinkOkHttpV3Utils {
         }
         return (X509TrustManager)tms[0];
     }
-
-    // ==================== 辅助类型 ====================
 
     public enum ResponseType {
         STRING, BYTES

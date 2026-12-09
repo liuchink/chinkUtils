@@ -37,7 +37,6 @@ public class ChinkWeChatQrUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.chinkutils.wechat.qrcode.bean.WeChatQrResult
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static WeChatQrResp getWeChatParamQr(String accessToken, WeChatQr weChatQr) throws Exception {
@@ -58,7 +57,6 @@ public class ChinkWeChatQrUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.chinkutils.qrcode.bean.ShortUrlResult
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static WeChatShortUrlResp getWeChatShortUrl(String accessToken, String url) throws Exception {

@@ -48,7 +48,6 @@ public final class ChinkWeChatJsApiApplyRefundUtils {
      * @throws NoSuchAlgorithmException NoSuchAlgorithmException
      * @throws KeyManagementException KeyManagementException
      * @return WxApplyRefundResult
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static WeChatApplyRefundResp applyRefund(WeChatApplyRefund weChatApplyRefund, String credentialPath,

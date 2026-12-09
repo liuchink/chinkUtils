@@ -32,7 +32,6 @@ public final class ChinkWeChatTagUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatUserTagGetResp getTagFans(String accessToken, WeChatUserTagGetReq weChatUserTagGetReq)
@@ -53,7 +52,6 @@ public final class ChinkWeChatTagUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetTagsResp getTags(String accessToken) throws Exception {
@@ -72,7 +70,6 @@ public final class ChinkWeChatTagUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCreateTagResp createTag(String accessToken, WeChatCreateTagReq weChatCreateTagReq)
@@ -94,7 +91,6 @@ public final class ChinkWeChatTagUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp updateTag(String accessToken, WeChatUpdateTagReq weChatUpdateTagReq)
@@ -116,7 +112,6 @@ public final class ChinkWeChatTagUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp deleteTag(String accessToken, WeChatDeleteTagReq weChatDeleteTagReq)
@@ -138,7 +133,6 @@ public final class ChinkWeChatTagUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp batchUntagging(String accessToken, WeChatBatchUntaggingReq weChatBatchUntaggingReq)
@@ -160,7 +154,6 @@ public final class ChinkWeChatTagUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp batchTagging(String accessToken, WeChatBatchTaggingReq weChatBatchTaggingReq)
@@ -182,7 +175,6 @@ public final class ChinkWeChatTagUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetTagIdListResp getTagIdList(String accessToken, WeChatGetTagIdListReq weChatGetTagIdListReq)

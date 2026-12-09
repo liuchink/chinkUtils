@@ -30,7 +30,6 @@ public class ChinkAliPayPrecreateV2Utils {
      * @param alipayTradePrecreateModel alipayTradeAppPayModel
      *
      * @return java.lang.String
-     * @author liuchink
      * @since 2025/3/5 8:39
      */
     public AlipayTradePrecreateResponse alipayTradePrecreate(AlipayClient alipayClient,
@@ -51,7 +50,6 @@ public class ChinkAliPayPrecreateV2Utils {
      * 订单关闭
      *
      * @return java.lang.String
-     * @author liuchink
      * @since 2025/3/5 8:51
      */
     public AlipayTradeCloseResponse alipayTradeClose(AlipayClient alipayClient,
@@ -78,7 +76,6 @@ public class ChinkAliPayPrecreateV2Utils {
      *
      * @param alipayTradeQueryModel alipayTradeQueryModel
      * @return java.lang.String
-     * @author liuchink
      * @since 2025/3/5 8:55
      */
     public AlipayTradeQueryResponse alipayTradeQuery(AlipayClient alipayClient,

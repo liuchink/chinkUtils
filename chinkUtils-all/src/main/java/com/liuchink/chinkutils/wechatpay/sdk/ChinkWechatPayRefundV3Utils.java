@@ -26,7 +26,6 @@ public class ChinkWechatPayRefundV3Utils {
      * @param config 微信支付配置
      * @param createRequest 退款创建请求参数
      * @return 统一响应体
-     * @author liuchink
      * @since 2025/1/13 17:19
      */
     public static WechatPayV3Resp<Refund> refundCreate(Config config, CreateRequest createRequest) {
@@ -40,7 +39,6 @@ public class ChinkWechatPayRefundV3Utils {
      * @param config 微信支付配置
      * @param queryByOutRefundNoRequest 外部退款单号查询请求参数
      * @return 统一响应体
-     * @author liuchink
      * @since 2025/1/13 17:19
      */
     public static WechatPayV3Resp<Refund> queryByOutRefundNo(Config config,

@@ -35,7 +35,6 @@ public final class ChinkWeChatTemplateUtils {
      * @param accessToken accessToken
      * @param templateIdShort templateIdShort
      * @return com.liuchink.chinkutils.wechat.error.bean.ErrorInfo
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static TemplateIdResp getTemplateId(String accessToken, String templateIdShort)
@@ -53,7 +52,6 @@ public final class ChinkWeChatTemplateUtils {
      *
      * @param accessToken accessToken
      * @return com.liuchink.chinkutils.wechat.template.result.TemplateIdResult
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static TemplateListResp getTemplateList(String accessToken) throws Exception {
@@ -67,7 +65,6 @@ public final class ChinkWeChatTemplateUtils {
      *
      * @param accessToken accessToken
      * @return com.liuchink.chinkutils.wechat.template.result.TemplateIdResult
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static ErrorInfo deleteTemplate(String accessToken, String templateId) throws Exception {
@@ -86,7 +83,6 @@ public final class ChinkWeChatTemplateUtils {
      * @param accessToken accessToken
      * @param template template
      * @return com.liuchink.chinkutils.wechat.template.result.SendTemplateResult
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static SendTemplateResp sendTemplate(String accessToken, Template template) throws Exception {

@@ -10,6 +10,7 @@ import com.liuchink.chinkutils.wechat.common.bean.WeChatConstant;
 import lombok.extern.slf4j.Slf4j;
 
 import java.io.IOException;
+import java.lang.reflect.InvocationTargetException;
 import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
 
@@ -40,7 +41,6 @@ public class ChinkWeChatSendRequestUtils {
      * @throws IllegalAccessException IllegalAccessException
      * @throws InstantiationException InstantiationException
      * @return T
-     * @author liuchink
      * @since 2019/3/8 9:02
      */
     public static <T extends WeChatCommonResp> T sendPostRequest(Class<T> resultClass, String url, String postValue,
@@ -64,7 +64,6 @@ public class ChinkWeChatSendRequestUtils {
      * @throws IllegalAccessException IllegalAccessException
      * @throws InstantiationException InstantiationException
      * @return T
-     * @author liuchink
      * @since 2019/3/8 9:02
      */
     public static <T extends WeChatCommonResp> T sendGetRequest(Class<T> resultClass, String url, String methodName)
@@ -84,12 +83,11 @@ public class ChinkWeChatSendRequestUtils {
      * @throws IllegalAccessException IllegalAccessException
      * @throws InstantiationException InstantiationException
      * @return T
-     * @author liuchink
      * @since 2019/7/1 15:51
      */
     public static <T extends WeChatCommonResp> T parseResult(Class<T> resultClass, String resultStr)
-        throws IllegalAccessException, InstantiationException {
-        T result = resultClass.newInstance();
+        throws IllegalAccessException, InstantiationException, NoSuchMethodException, InvocationTargetException {
+        T result = resultClass.getDeclaredConstructor().newInstance();
         ErrorInfo errorInfo = JSON.parseObject(resultStr, ErrorInfo.class);
         if (WeChatConstant.SUCCESS_STRING_0.equals(errorInfo.getErrCode())) {
             result = JSON.parseObject(resultStr, resultClass);

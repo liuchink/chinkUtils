@@ -22,6 +22,7 @@ import okhttp3.*;
 import org.apache.commons.lang3.StringUtils;
 
 import java.io.*;
+import java.lang.reflect.InvocationTargetException;
 import java.nio.file.Files;
 import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
@@ -53,12 +54,12 @@ public class ChinkWeChatMaterialUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return java.lang.String
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
 
     public static WeChatMaterialTempResp uploadMaterialTemp(String accessToken, WeChatMaterialType weChatMaterialType,
-        File file) throws InstantiationException, IllegalAccessException, IOException {
+        File file) throws InstantiationException, IllegalAccessException, IOException, InvocationTargetException,
+        NoSuchMethodException {
         String url = "https://api.weixin.qq.com/cgi-bin/media/upload?access_token=" + accessToken + "&type="
             + weChatMaterialType;
         log.debug("chinkUtils-wechat-material-uploadMaterialTemp-req：{}", url);
@@ -75,11 +76,10 @@ public class ChinkWeChatMaterialUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return java.lang.String
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
-    public static WeChatMaterialUrlResp uploadImageForUrl(String accessToken, File file)
-        throws InstantiationException, IllegalAccessException, IOException {
+    public static WeChatMaterialUrlResp uploadImageForUrl(String accessToken, File file) throws InstantiationException,
+        IllegalAccessException, IOException, InvocationTargetException, NoSuchMethodException {
         String url = "https://api.weixin.qq.com/cgi-bin/media/uploadimg?access_token=" + accessToken;
         String result = upload(url, file, null);
         return ChinkWeChatSendRequestUtils.parseResult(WeChatMaterialUrlResp.class, result);
@@ -97,7 +97,6 @@ public class ChinkWeChatMaterialUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.chinkutils.wechat.material.result.WeChatMaterialResult
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static WeChatMaterialTempResp uploadMaterialMpNewsForSendMsg(String accessToken,
@@ -119,7 +118,6 @@ public class ChinkWeChatMaterialUtils {
      * @param mediaId mediaId
      * @throws FileNotFoundException FileNotFoundException
      * @return com.liuchink.chinkutils.wechat.result.material.WeChatMaterialMediaFile
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static WeChatMaterialMediaFile downloadMaterialTemp(String accessToken, String mediaId,
@@ -159,13 +157,12 @@ public class ChinkWeChatMaterialUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return java.lang.String
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
 
     public static WeChatMaterialResp uploadMaterialOther(String accessToken, WeChatMaterialType weChatMaterialType,
-        File file, String title, String introduction)
-        throws InstantiationException, IllegalAccessException, IOException {
+        File file, String title, String introduction) throws InstantiationException, IllegalAccessException,
+        IOException, InvocationTargetException, NoSuchMethodException {
         String url = "https://api.weixin.qq.com/cgi-bin/material/add_material?access_token=" + accessToken + "&type="
             + weChatMaterialType;
         String result;
@@ -195,12 +192,12 @@ public class ChinkWeChatMaterialUtils {
      * @throws IllegalAccessException IllegalAccessException
      * @throws InstantiationException InstantiationException
      * @return java.lang.String
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
 
     public static WeChatMaterialResp uploadMaterialOther(String accessToken, WeChatMaterialType weChatMaterialType,
-        File file) throws IllegalAccessException, InstantiationException, IOException {
+        File file) throws IllegalAccessException, InstantiationException, IOException, InvocationTargetException,
+        NoSuchMethodException {
         return uploadMaterialOther(accessToken, weChatMaterialType, file, null, null);
     }
 
@@ -215,7 +212,6 @@ public class ChinkWeChatMaterialUtils {
      * @throws KeyManagementException KeyManagementException
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static WeChatMaterialResp uploadMaterialMpNews(String accessToken, List<WeChatMaterialArticle> listArticle)
@@ -237,7 +233,6 @@ public class ChinkWeChatMaterialUtils {
      * @param mediaId mediaId
      * @throws IOException IOException
      * @return com.liuchink.chinkutils.wechat.result.material.WeChatMaterialMediaFile
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static WeChatMaterialMediaFile downloadMaterial(String accessToken, String mediaId,
@@ -269,7 +264,6 @@ public class ChinkWeChatMaterialUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.chinkutils.material.bean.WeChatMaterialResult
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
 
@@ -293,7 +287,6 @@ public class ChinkWeChatMaterialUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.chinkutils.wechat.material.result.WeChatMaterialResult
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static WeChatMaterialCountResp getMaterialCount(String accessToken) throws Exception {
@@ -313,7 +306,6 @@ public class ChinkWeChatMaterialUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return java.lang.String
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static WeChatMaterialListResp getMaterialList(String accessToken, WeChatMaterialList weChatMaterialList)
@@ -335,7 +327,6 @@ public class ChinkWeChatMaterialUtils {
      * @throws InstantiationException InstantiationException
      * @throws IllegalAccessException IllegalAccessException
      * @return com.liuchink.chinkutils.wechat.error.bean.ErrorInfo
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static ErrorInfo updateMaterialMpNews(String accessToken,
@@ -353,7 +344,6 @@ public class ChinkWeChatMaterialUtils {
      *
      * @param url url
      * @return com.liuchink.chinkutils.wechat.result.material.WeChatMaterialMediaFile
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
     private static WeChatMaterialMediaFile download(String url, WeChatMaterialType weChatMaterialType, String params)
@@ -423,7 +413,6 @@ public class ChinkWeChatMaterialUtils {
      * @param params params
      * @param file file
      * @return java.lang.String
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
     private static String upload(String url, File file, String params) throws IOException {
@@ -444,7 +433,6 @@ public class ChinkWeChatMaterialUtils {
      *
      * @param request request
      * @return java.lang.String
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
     private static String exec(Request request) throws IOException {

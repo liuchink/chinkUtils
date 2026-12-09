@@ -36,7 +36,6 @@ public class ChinkWeChatMemberUtils {
      * @param accessToken accessToken
      * @param memberCard memberCard
      * @return com.liuchink.chinkutils.wechat.coupon.result.MemberResult
-     * @author liuchink
      * @since 2018/7/17 20:23
      */
     public static MemberResp createMember(String accessToken, MemberCard memberCard) throws Exception {
@@ -52,7 +51,6 @@ public class ChinkWeChatMemberUtils {
      * @param accessToken accessToken
      * @param activateMember activateMember
      * @return com.liuchink.chinkutils.wechat.bean.common.ErrorInfo
-     * @author liuchink
      * @since 2019/7/1 21:49
      */
     public static ErrorInfo activateMember(String accessToken, ActivateMember activateMember) throws Exception {
@@ -69,7 +67,6 @@ public class ChinkWeChatMemberUtils {
      * @param accessToken accessToken
      * @param activateMemberOpenCardField activateMemberOpenCardField
      * @return java.lang.String
-     * @author liuchink
      * @since 2018/7/31 13:40
      */
     public static ErrorInfo setCreateMemberField(String accessToken,
@@ -88,7 +85,6 @@ public class ChinkWeChatMemberUtils {
      * @param code code
      * @param cardId cardId
      * @return com.liuchink.chinkutils.wechat.coupon.result.MemberInfoResult
-     * @author liuchink
      * @since 2019/7/2 9:58
      */
     public static MemberInfoResp getMemberInfo(String accessToken, String cardId, String code) throws Exception {
@@ -108,7 +104,6 @@ public class ChinkWeChatMemberUtils {
      * @param cardId cardId
      * @param memberCard memberCard
      * @return com.liuchink.chinkutils.wechat.coupon.result.MemberResult
-     * @author liuchink
      * @since 2018/8/13 9:54
      */
     public static MemberResp updateMemer(String accessToken, String cardId, MemberCard memberCard) throws Exception {
@@ -127,7 +122,6 @@ public class ChinkWeChatMemberUtils {
      * @param accessToken accessToken
      * @param memberRecommend memberRecommend
      * @return com.liuchink.chinkutils.wechat.bean.common.ErrorInfo
-     * @author liuchink
      * @since 2019/7/2 10:22
      */
     public static ErrorInfo setRecommend(String accessToken, MemberRecommend memberRecommend) throws Exception {
@@ -144,7 +138,6 @@ public class ChinkWeChatMemberUtils {
      * @param accessToken accessToken
      * @param memberPayCoupon memberPayCoupon
      * @return com.liuchink.chinkutils.wechat.coupon.result.MemberPayCouponResult
-     * @author liuchink
      * @since 2019/7/2 10:38
      */
     public static MemberPayCouponResp setPayCoupon(String accessToken, MemberPayCoupon memberPayCoupon)
@@ -161,7 +154,6 @@ public class ChinkWeChatMemberUtils {
      * @param accessToken accessToken
      * @param ruleId ruleId
      * @return com.liuchink.chinkutils.wechat.bean.common.ErrorInfo
-     * @author liuchink
      * @since 2019/7/2 11:50
      */
     public static ErrorInfo deletePayCoupon(String accessToken, String ruleId) throws Exception {
@@ -180,7 +172,6 @@ public class ChinkWeChatMemberUtils {
      * @param accessToken accessToken
      * @param decryptStr decryptStr
      * @return com.liuchink.chinkutils.wechat.coupon.result.MemberResult
-     * @author liuchink
      * @since 2018/8/1 13:46
      */
     public static MemberResp decrypt(String accessToken, String decryptStr) throws Exception {
@@ -199,7 +190,6 @@ public class ChinkWeChatMemberUtils {
      * @param cardId cardId
      * @param outerStr outerStr
      * @return com.liuchink.chinkutils.wechat.coupon.result.MemberResult
-     * @author liuchink
      * @since 2018/7/18 14:58
      */
     public static MemberResp getAppletCreateParams(String accessToken, String cardId, String outerStr)

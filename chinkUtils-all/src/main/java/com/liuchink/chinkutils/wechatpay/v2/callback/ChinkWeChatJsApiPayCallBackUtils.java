@@ -31,7 +31,6 @@ public final class ChinkWeChatJsApiPayCallBackUtils {
      * @param xml xml
      * @throws DocumentException DocumentException
      * @return com.liuchink.hcutils.pay.bean.WxPayCallBackResult
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
     public static WeChatPayCallBackResp resultParse(String xml) throws DocumentException {

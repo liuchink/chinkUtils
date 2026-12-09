@@ -34,7 +34,6 @@ public class ChinkWeChatOcrUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatMenuOcrResp menuOcrByUrl(String accessToken, String imgUrl) throws Exception {
@@ -55,7 +54,6 @@ public class ChinkWeChatOcrUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatMenuOcrResp menuOcrByFile(String accessToken, String filePath) throws Exception {
@@ -73,7 +71,6 @@ public class ChinkWeChatOcrUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatMenuOcrResp menuOcrByFile(String accessToken, File file) throws Exception {
@@ -92,7 +89,6 @@ public class ChinkWeChatOcrUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommOcrResp commOcrByUrl(String accessToken, String imgUrl) throws Exception {
@@ -112,7 +108,6 @@ public class ChinkWeChatOcrUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommOcrResp commOcrByFile(String accessToken, String filePath) throws Exception {
@@ -130,7 +125,6 @@ public class ChinkWeChatOcrUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommOcrResp commOcrByFile(String accessToken, File file) throws Exception {
@@ -149,7 +143,6 @@ public class ChinkWeChatOcrUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatDrivingOcrResp drivingOcrByUrl(String accessToken, String imgUrl) throws Exception {
@@ -171,7 +164,6 @@ public class ChinkWeChatOcrUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatDrivingOcrResp drivingOcrByFile(String accessToken, String filePath) throws Exception {
@@ -189,7 +181,6 @@ public class ChinkWeChatOcrUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatDrivingOcrResp drivingOcrByFile(String accessToken, File file) throws Exception {
@@ -208,7 +199,6 @@ public class ChinkWeChatOcrUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatBankcardOcrResp bankcardOcrByUrl(String accessToken, String imgUrl) throws Exception {
@@ -230,7 +220,6 @@ public class ChinkWeChatOcrUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatBankcardOcrResp bankcardOcrByFile(String accessToken, String filePath) throws Exception {
@@ -248,7 +237,6 @@ public class ChinkWeChatOcrUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 非法访问异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatBankcardOcrResp bankcardOcrByFile(String accessToken, File file) throws Exception {
@@ -267,7 +255,6 @@ public class ChinkWeChatOcrUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatBizLicenseOcrResp bizLicenseOcrByUrl(String accessToken, String imgUrl) throws Exception {
@@ -289,7 +276,6 @@ public class ChinkWeChatOcrUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatBizLicenseOcrResp bizLicenseOcrByFile(String accessToken, String filePath) throws Exception {
@@ -307,7 +293,6 @@ public class ChinkWeChatOcrUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatBizLicenseOcrResp bizLicenseOcrByFile(String accessToken, File file) throws Exception {
@@ -326,7 +311,6 @@ public class ChinkWeChatOcrUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatDrivingLicenseOcrResp drivingLicenseOcrByUrl(String accessToken, String imgUrl)
@@ -349,7 +333,6 @@ public class ChinkWeChatOcrUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatDrivingLicenseOcrResp drivingLicenseOcrByFile(String accessToken, String filePath)
@@ -368,7 +351,6 @@ public class ChinkWeChatOcrUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatDrivingLicenseOcrResp drivingLicenseOcrByFile(String accessToken, File file) throws Exception {
@@ -388,7 +370,6 @@ public class ChinkWeChatOcrUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatIdcardOcrResp idcardOcrByUrl(String accessToken, String imgUrl) throws Exception {
@@ -410,7 +391,6 @@ public class ChinkWeChatOcrUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatIdcardOcrResp idcardOcrByFile(String accessToken, String filePath) throws Exception {
@@ -428,7 +408,6 @@ public class ChinkWeChatOcrUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatIdcardOcrResp idcardOcrByFile(String accessToken, File file) throws Exception {

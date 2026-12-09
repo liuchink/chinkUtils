@@ -28,7 +28,6 @@ public class ChinkWeChatStoreUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetStoreCategoryResp getStoreCategory(String accessToken) throws Exception {
@@ -48,7 +47,6 @@ public class ChinkWeChatStoreUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp applyStore(String accessToken, WeChatApplyStoreReq weChatApplyStoreReq)
@@ -70,7 +68,6 @@ public class ChinkWeChatStoreUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetStoreAuditInfoResp getStoreAuditInfo(String accessToken, Long auditId) throws Exception {
@@ -90,7 +87,6 @@ public class ChinkWeChatStoreUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetStoreAuditInfoResp getStoreAuditInfo(String accessToken,
@@ -112,7 +108,6 @@ public class ChinkWeChatStoreUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp modifyStore(String accessToken, WeChatModifyStoreReq weChatModifyStoreReq)
@@ -133,7 +128,6 @@ public class ChinkWeChatStoreUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetDistrictListResp getDistrictList(String accessToken) throws Exception {
@@ -153,7 +147,6 @@ public class ChinkWeChatStoreUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatSearchMapPoiResp searchMapPoi(String accessToken, WeChatSearchMapPoiReq weChatSearchMapPoiReq)
@@ -175,7 +168,6 @@ public class ChinkWeChatStoreUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatAddStoreResp addStore(String accessToken, WeChatAddStoreReq weChatAddStoreReq)
@@ -197,7 +189,6 @@ public class ChinkWeChatStoreUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetStoreInfoResp getStoreInfo(String accessToken, WeChatGetStoreInfoReq weChatGetStoreInfoReq)
@@ -219,7 +210,6 @@ public class ChinkWeChatStoreUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatGetStoreListResp getStoreList(String accessToken, WeChatGetStoreListReq weChatGetStoreListReq)
@@ -241,7 +231,6 @@ public class ChinkWeChatStoreUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCommonResp delStore(String accessToken, WeChatDelStoreReq weChatDelStoreReq) throws Exception {
@@ -262,7 +251,6 @@ public class ChinkWeChatStoreUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatUpdateStoreResp updateStore(String accessToken, WeChatUpdateStoreReq weChatUpdateStoreReq)
@@ -284,7 +272,6 @@ public class ChinkWeChatStoreUtils {
      * @throws KeyManagementException 密钥管理异常
      * @throws InstantiationException 实例化异常
      * @throws IllegalAccessException 非法访问异常
-     * @author liuchink
      * @since 2026/8/27 8:35
      */
     public static WeChatCreateMapPoiResp createMapPoi(String accessToken, WeChatCreateMapPoiReq weChatCreateMapPoiReq)

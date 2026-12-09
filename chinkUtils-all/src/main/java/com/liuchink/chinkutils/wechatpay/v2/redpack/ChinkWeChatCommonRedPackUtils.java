@@ -50,7 +50,6 @@ public final class ChinkWeChatCommonRedPackUtils {
      * @throws KeyStoreException KeyStoreException
      * @throws KeyManagementException KeyManagementException
      * @return com.liuchink.hcutils.wechat.redpack.bean.WeChatCommonRedPackResp
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
 
@@ -84,7 +83,6 @@ public final class ChinkWeChatCommonRedPackUtils {
      * @throws KeyStoreException KeyStoreException
      * @throws KeyManagementException KeyManagementException
      * @return com.iceutils.weixin.redpack.bean.FindRedPackResult
-     * @author liuchink
      * @since 2020/12/28 9:43
      */
 
