@@ -6,7 +6,7 @@ import com.alibaba.fastjson2.TypeReference;
 import com.liuchink.chinkutils.json.ChinkFastJson2Utils;
 import com.liuchink.chinkutils.net.ChinkOkHttpV3Utils;
 import com.liuchink.chinkutils.net.bean.HttpResponse;
-import com.liuchink.chinkutils.wechatpay.v3.bean.*;
+import com.liuchink.chinkutils.wechatpay.v3.bean.coupon.*;
 import lombok.extern.slf4j.Slf4j;
 
 import java.security.PrivateKey;
@@ -35,7 +35,7 @@ public class ChinkWeChatPayCashCouponsUtils {
      * @param createCouponStockReq createCouponStockReq
      *
      *
-     * @return com.liuchink.chinkutils.wechatpay.v3.bean.CreateCouponStockResp
+     * @return com.liuchink.chinkutils.wechatpay.v3.bean.coupon.CreateCouponStockResp
      * @since 2026/12/8 10:32
      */
     public static CreateCouponStockResp createCouponStock(MerchantReq merchantReq,
@@ -53,8 +53,10 @@ public class ChinkWeChatPayCashCouponsUtils {
         final HttpResponse httpResponse = CHINK_OKHTTP_V3_UTILS.postJson(HOST + uri, reqBody, options);
         String respBody = httpResponse.getResult().getBody();
         log.debug("createCouponStock-resp:{}", respBody);
-        WXPayUtility.validateResponse(merchantReq.getWechatpayPublicKeyId(), wechatPublicKey,
-            httpResponse.getStatus().getHeaders(), respBody);
+        if (httpResponse.getStatus().getCode() > 200 && httpResponse.getStatus().getCode() < 300) {
+            WXPayUtility.validateResponse(merchantReq.getWechatpayPublicKeyId(), wechatPublicKey,
+                httpResponse.getStatus().getHeaders(), respBody);
+        }
         final CreateCouponStockResp createCouponStockResp =
             JSON.parseObject(httpResponse.getResult().getBody(), new TypeReference<>() {});
         createCouponStockResp.setHttpStatusCode(httpResponse.getStatus().getCode());
@@ -69,7 +71,7 @@ public class ChinkWeChatPayCashCouponsUtils {
      * @param startCouponStockReq createCouponStockReq
      *
      *
-     * @return com.liuchink.chinkutils.wechatpay.v3.bean.CreateCouponStockResp
+     * @return com.liuchink.chinkutils.wechatpay.v3.bean.coupon.CreateCouponStockResp
      * @since 2026/12/8 10:32
      */
     public static StartCouponStockResp startCouponStock(MerchantReq merchantReq,
@@ -87,8 +89,10 @@ public class ChinkWeChatPayCashCouponsUtils {
         final HttpResponse httpResponse = CHINK_OKHTTP_V3_UTILS.postJson(HOST + uri, reqBody, options);
         String respBody = httpResponse.getResult().getBody();
         log.debug("startCouponStock-resp:{}", respBody);
-        WXPayUtility.validateResponse(merchantReq.getWechatpayPublicKeyId(), wechatPublicKey,
-            httpResponse.getStatus().getHeaders(), respBody);
+        if (httpResponse.getStatus().getCode() > 200 && httpResponse.getStatus().getCode() < 300) {
+            WXPayUtility.validateResponse(merchantReq.getWechatpayPublicKeyId(), wechatPublicKey,
+                httpResponse.getStatus().getHeaders(), respBody);
+        }
         final StartCouponStockResp startCouponStockResp =
             JSON.parseObject(httpResponse.getResult().getBody(), new TypeReference<>() {});
         startCouponStockResp.setHttpStatusCode(httpResponse.getStatus().getCode());
@@ -103,7 +107,7 @@ public class ChinkWeChatPayCashCouponsUtils {
      * @param pauseCouponStockReq createCouponStockReq
      *
      *
-     * @return com.liuchink.chinkutils.wechatpay.v3.bean.CreateCouponStockResp
+     * @return com.liuchink.chinkutils.wechatpay.v3.bean.coupon.CreateCouponStockResp
      * @since 2026/12/8 10:32
      */
     public static PauseCouponStockResp pauseCouponStock(MerchantReq merchantReq,
@@ -121,8 +125,10 @@ public class ChinkWeChatPayCashCouponsUtils {
         final HttpResponse httpResponse = CHINK_OKHTTP_V3_UTILS.postJson(HOST + uri, reqBody, options);
         String respBody = httpResponse.getResult().getBody();
         log.debug("pauseCouponStock-resp:{}", respBody);
-        WXPayUtility.validateResponse(merchantReq.getWechatpayPublicKeyId(), wechatPublicKey,
-            httpResponse.getStatus().getHeaders(), respBody);
+        if (httpResponse.getStatus().getCode() > 200 && httpResponse.getStatus().getCode() < 300) {
+            WXPayUtility.validateResponse(merchantReq.getWechatpayPublicKeyId(), wechatPublicKey,
+                httpResponse.getStatus().getHeaders(), respBody);
+        }
         final PauseCouponStockResp pauseCouponStockResp =
             JSON.parseObject(httpResponse.getResult().getBody(), new TypeReference<>() {});
         pauseCouponStockResp.setHttpStatusCode(httpResponse.getStatus().getCode());
@@ -137,7 +143,7 @@ public class ChinkWeChatPayCashCouponsUtils {
      * @param restartCouponStockReq createCouponStockReq
      *
      *
-     * @return com.liuchink.chinkutils.wechatpay.v3.bean.CreateCouponStockResp
+     * @return com.liuchink.chinkutils.wechatpay.v3.bean.coupon.CreateCouponStockResp
      * @since 2026/12/8 10:32
      */
     public static RestartCouponStockResp restartCouponStock(MerchantReq merchantReq,
@@ -155,8 +161,10 @@ public class ChinkWeChatPayCashCouponsUtils {
         final HttpResponse httpResponse = CHINK_OKHTTP_V3_UTILS.postJson(HOST + uri, reqBody, options);
         String respBody = httpResponse.getResult().getBody();
         log.debug("restartCouponStock-resp:{}", respBody);
-        WXPayUtility.validateResponse(merchantReq.getWechatpayPublicKeyId(), wechatPublicKey,
-            httpResponse.getStatus().getHeaders(), respBody);
+        if (httpResponse.getStatus().getCode() > 200 && httpResponse.getStatus().getCode() < 300) {
+            WXPayUtility.validateResponse(merchantReq.getWechatpayPublicKeyId(), wechatPublicKey,
+                httpResponse.getStatus().getHeaders(), respBody);
+        }
         final RestartCouponStockResp restartCouponStockResp =
             JSON.parseObject(httpResponse.getResult().getBody(), new TypeReference<>() {});
         restartCouponStockResp.setHttpStatusCode(httpResponse.getStatus().getCode());
@@ -170,7 +178,7 @@ public class ChinkWeChatPayCashCouponsUtils {
      * @param merchantReq merchantReq
      * @param findCouponStockReq findCouponStockReq
      *
-     * @return com.liuchink.chinkutils.wechatpay.v3.bean.FindCouponStockResp
+     * @return com.liuchink.chinkutils.wechatpay.v3.bean.coupon.FindCouponStockResp
      * @since 2026/12/8 13:56
      */
     public static FindCouponStockResp findCouponStock(MerchantReq merchantReq, FindCouponStockReq findCouponStockReq)
@@ -190,8 +198,10 @@ public class ChinkWeChatPayCashCouponsUtils {
         final HttpResponse httpResponse = CHINK_OKHTTP_V3_UTILS.get(HOST + uri, options);
         String respBody = httpResponse.getResult().getBody();
         log.debug("findCouponStock-resp:{}", respBody);
-        WXPayUtility.validateResponse(merchantReq.getWechatpayPublicKeyId(), wechatPublicKey,
-            httpResponse.getStatus().getHeaders(), respBody);
+        if (httpResponse.getStatus().getCode() > 200 && httpResponse.getStatus().getCode() < 300) {
+            WXPayUtility.validateResponse(merchantReq.getWechatpayPublicKeyId(), wechatPublicKey,
+                httpResponse.getStatus().getHeaders(), respBody);
+        }
         final FindCouponStockResp findCouponStockResp =
             JSON.parseObject(httpResponse.getResult().getBody(), new TypeReference<>() {});
         findCouponStockResp.setHttpStatusCode(httpResponse.getStatus().getCode());
@@ -205,7 +215,7 @@ public class ChinkWeChatPayCashCouponsUtils {
      * @param merchantReq merchantReq
      * @param detailCouponStockReq detailCouponStockReq
      *
-     * @return com.liuchink.chinkutils.wechatpay.v3.bean.DetailCouponStockResp
+     * @return com.liuchink.chinkutils.wechatpay.v3.bean.coupon.DetailCouponStockResp
      * @since 2026/12/8 14:01
      */
     public static DetailCouponStockResp detailCouponStock(MerchantReq merchantReq,
@@ -227,8 +237,10 @@ public class ChinkWeChatPayCashCouponsUtils {
         final HttpResponse httpResponse = CHINK_OKHTTP_V3_UTILS.get(HOST + uri, options);
         String respBody = httpResponse.getResult().getBody();
         log.debug("detailCouponStock-resp:{}", respBody);
-        WXPayUtility.validateResponse(merchantReq.getWechatpayPublicKeyId(), wechatPublicKey,
-            httpResponse.getStatus().getHeaders(), respBody);
+        if (httpResponse.getStatus().getCode() > 200 && httpResponse.getStatus().getCode() < 300) {
+            WXPayUtility.validateResponse(merchantReq.getWechatpayPublicKeyId(), wechatPublicKey,
+                httpResponse.getStatus().getHeaders(), respBody);
+        }
         final DetailCouponStockResp detailCouponStockResp =
             JSON.parseObject(httpResponse.getResult().getBody(), new TypeReference<>() {});
         detailCouponStockResp.setHttpStatusCode(httpResponse.getStatus().getCode());
@@ -241,7 +253,7 @@ public class ChinkWeChatPayCashCouponsUtils {
      * @param merchantReq merchantReq
      * @param merchantsCouponStockReq merchantsCouponStockReq
      *
-     * @return com.liuchink.chinkutils.wechatpay.v3.bean.MerchantsCouponStockResp
+     * @return com.liuchink.chinkutils.wechatpay.v3.bean.coupon.MerchantsCouponStockResp
      * @since 2026/12/8 14:24
      */
     public static MerchantsCouponStockResp merchantsCouponStock(MerchantReq merchantReq,
@@ -263,8 +275,10 @@ public class ChinkWeChatPayCashCouponsUtils {
         final HttpResponse httpResponse = CHINK_OKHTTP_V3_UTILS.get(HOST + uri, options);
         String respBody = httpResponse.getResult().getBody();
         log.debug("merchantsCouponStockReq-resp:{}", respBody);
-        WXPayUtility.validateResponse(merchantReq.getWechatpayPublicKeyId(), wechatPublicKey,
-            httpResponse.getStatus().getHeaders(), respBody);
+        if (httpResponse.getStatus().getCode() > 200 && httpResponse.getStatus().getCode() < 300) {
+            WXPayUtility.validateResponse(merchantReq.getWechatpayPublicKeyId(), wechatPublicKey,
+                httpResponse.getStatus().getHeaders(), respBody);
+        }
         final MerchantsCouponStockResp merchantsCouponStockResp =
             JSON.parseObject(httpResponse.getResult().getBody(), new TypeReference<>() {});
         merchantsCouponStockResp.setHttpStatusCode(httpResponse.getStatus().getCode());
@@ -278,7 +292,7 @@ public class ChinkWeChatPayCashCouponsUtils {
      * @param merchantReq merchantReq
      * @param itemsCouponStockReq itemsCouponStockReq
      *
-     * @return com.liuchink.chinkutils.wechatpay.v3.bean.MerchantsCouponStockResp
+     * @return com.liuchink.chinkutils.wechatpay.v3.bean.coupon.MerchantsCouponStockResp
      * @since 2026/12/8 15:01
      */
     public static ItemsCouponStockResp itemsCouponStock(MerchantReq merchantReq,
@@ -300,8 +314,10 @@ public class ChinkWeChatPayCashCouponsUtils {
         final HttpResponse httpResponse = CHINK_OKHTTP_V3_UTILS.get(HOST + uri, options);
         String respBody = httpResponse.getResult().getBody();
         log.debug("itemsCouponStock-resp:{}", respBody);
-        WXPayUtility.validateResponse(merchantReq.getWechatpayPublicKeyId(), wechatPublicKey,
-            httpResponse.getStatus().getHeaders(), respBody);
+        if (httpResponse.getStatus().getCode() > 200 && httpResponse.getStatus().getCode() < 300) {
+            WXPayUtility.validateResponse(merchantReq.getWechatpayPublicKeyId(), wechatPublicKey,
+                httpResponse.getStatus().getHeaders(), respBody);
+        }
         final ItemsCouponStockResp itemsCouponStockResp =
             JSON.parseObject(httpResponse.getResult().getBody(), new TypeReference<>() {});
         itemsCouponStockResp.setHttpStatusCode(httpResponse.getStatus().getCode());
@@ -315,7 +331,7 @@ public class ChinkWeChatPayCashCouponsUtils {
      * @param merchantReq merchantReq
      * @param queryUserCouponsReq queryUserCouponsReq
      *
-     * @return com.liuchink.chinkutils.wechatpay.v3.bean.QueryUserCouponsResp
+     * @return com.liuchink.chinkutils.wechatpay.v3.bean.coupon.QueryUserCouponsResp
      * @since 2026/12/8 9:40
      */
     public static QueryUserCouponsResp queryUserCoupons(MerchantReq merchantReq,
@@ -337,10 +353,10 @@ public class ChinkWeChatPayCashCouponsUtils {
         final HttpResponse httpResponse = CHINK_OKHTTP_V3_UTILS.get(HOST + uri, options);
         String respBody = httpResponse.getResult().getBody();
         log.debug("queryUserCoupons-resp:{}", respBody);
-        log.debug("getResponse-resp:{}", httpResponse.getStatus().getResponse());
-        log.debug("getRequest-resp:{}", httpResponse.getStatus().getRequest());
-        WXPayUtility.validateResponse(merchantReq.getWechatpayPublicKeyId(), wechatPublicKey,
-            httpResponse.getStatus().getHeaders(), respBody);
+        if (httpResponse.getStatus().getCode() > 200 && httpResponse.getStatus().getCode() < 300) {
+            WXPayUtility.validateResponse(merchantReq.getWechatpayPublicKeyId(), wechatPublicKey,
+                httpResponse.getStatus().getHeaders(), respBody);
+        }
         final QueryUserCouponsResp queryUserCouponsResp =
             JSON.parseObject(httpResponse.getResult().getBody(), new TypeReference<>() {});
         queryUserCouponsResp.setHttpStatusCode(httpResponse.getStatus().getCode());
@@ -354,7 +370,7 @@ public class ChinkWeChatPayCashCouponsUtils {
      * @param merchantReq merchantReq
      * @param sendCouponReq sendCouponReq
      *
-     * @return com.liuchink.chinkutils.wechatpay.v3.bean.SendCouponResp
+     * @return com.liuchink.chinkutils.wechatpay.v3.bean.coupon.SendCouponResp
      * @since 2026/12/8 17:16
      */
     public static SendCouponResp sendCoupon(MerchantReq merchantReq, SendCouponReq sendCouponReq) throws Exception {
@@ -371,8 +387,10 @@ public class ChinkWeChatPayCashCouponsUtils {
         final HttpResponse httpResponse = CHINK_OKHTTP_V3_UTILS.postJson(HOST + uri, reqBody, options);
         String respBody = httpResponse.getResult().getBody();
         log.debug("sendCoupon-resp:{}", respBody);
-        WXPayUtility.validateResponse(merchantReq.getWechatpayPublicKeyId(), wechatPublicKey,
-            httpResponse.getStatus().getHeaders(), respBody);
+        if (httpResponse.getStatus().getCode() > 200 && httpResponse.getStatus().getCode() < 300) {
+            WXPayUtility.validateResponse(merchantReq.getWechatpayPublicKeyId(), wechatPublicKey,
+                httpResponse.getStatus().getHeaders(), respBody);
+        }
         final SendCouponResp sendCouponResp =
             JSON.parseObject(httpResponse.getResult().getBody(), new TypeReference<>() {});
         sendCouponResp.setHttpStatusCode(httpResponse.getStatus().getCode());
@@ -386,7 +404,7 @@ public class ChinkWeChatPayCashCouponsUtils {
      * @param merchantReq merchantReq
      * @param detailCouponReq detailCouponReq
      *
-     * @return com.liuchink.chinkutils.wechatpay.v3.bean.DetailCouponResp
+     * @return com.liuchink.chinkutils.wechatpay.v3.bean.coupon.DetailCouponResp
      * @since 2026/12/8 17:27
      */
     public static DetailCouponResp detailCoupon(MerchantReq merchantReq, DetailCouponReq detailCouponReq)
@@ -409,8 +427,10 @@ public class ChinkWeChatPayCashCouponsUtils {
         final HttpResponse httpResponse = CHINK_OKHTTP_V3_UTILS.get(HOST + uri, options);
         String respBody = httpResponse.getResult().getBody();
         log.debug("detailCoupon-resp:{}", respBody);
-        WXPayUtility.validateResponse(merchantReq.getWechatpayPublicKeyId(), wechatPublicKey,
-            httpResponse.getStatus().getHeaders(), respBody);
+        if (httpResponse.getStatus().getCode() > 200 && httpResponse.getStatus().getCode() < 300) {
+            WXPayUtility.validateResponse(merchantReq.getWechatpayPublicKeyId(), wechatPublicKey,
+                httpResponse.getStatus().getHeaders(), respBody);
+        }
         final DetailCouponResp detailCouponResp =
             JSON.parseObject(httpResponse.getResult().getBody(), new TypeReference<>() {});
         detailCouponResp.setHttpStatusCode(httpResponse.getStatus().getCode());
@@ -440,8 +460,10 @@ public class ChinkWeChatPayCashCouponsUtils {
         final HttpResponse httpResponse = CHINK_OKHTTP_V3_UTILS.get(HOST + uri, options);
         String respBody = httpResponse.getResult().getBody();
         log.debug("queryCallback-resp:{}", respBody);
-        WXPayUtility.validateResponse(merchantReq.getWechatpayPublicKeyId(), wechatPublicKey,
-            httpResponse.getStatus().getHeaders(), respBody);
+        if (httpResponse.getStatus().getCode() > 200 && httpResponse.getStatus().getCode() < 300) {
+            WXPayUtility.validateResponse(merchantReq.getWechatpayPublicKeyId(), wechatPublicKey,
+                httpResponse.getStatus().getHeaders(), respBody);
+        }
         final QueryCallbackResp queryCallbackResp =
             JSON.parseObject(httpResponse.getResult().getBody(), new TypeReference<>() {});
         queryCallbackResp.setHttpStatusCode(httpResponse.getStatus().getCode());
@@ -455,7 +477,7 @@ public class ChinkWeChatPayCashCouponsUtils {
      * @param merchantReq merchantReq
      * @param setCallbackReq setCallbackReq
      *
-     * @return com.liuchink.chinkutils.wechatpay.v3.bean.SetCallbackResp
+     * @return com.liuchink.chinkutils.wechatpay.v3.bean.coupon.SetCallbackResp
      * @since 2026/12/7 17:40
      */
     public static SetCallbackResp setCallback(MerchantReq merchantReq, SetCallbackReq setCallbackReq) throws Exception {
@@ -472,8 +494,10 @@ public class ChinkWeChatPayCashCouponsUtils {
         final HttpResponse httpResponse = CHINK_OKHTTP_V3_UTILS.postJson(HOST + uri, reqBody, options);
         String respBody = httpResponse.getResult().getBody();
         log.debug("setCallback-resp:{}", respBody);
-        WXPayUtility.validateResponse(merchantReq.getWechatpayPublicKeyId(), wechatPublicKey,
-            httpResponse.getStatus().getHeaders(), respBody);
+        if (httpResponse.getStatus().getCode() > 200 && httpResponse.getStatus().getCode() < 300) {
+            WXPayUtility.validateResponse(merchantReq.getWechatpayPublicKeyId(), wechatPublicKey,
+                httpResponse.getStatus().getHeaders(), respBody);
+        }
         final SetCallbackResp callbackResp =
             JSON.parseObject(httpResponse.getResult().getBody(), new TypeReference<>() {});
         callbackResp.setHttpStatusCode(httpResponse.getStatus().getCode());

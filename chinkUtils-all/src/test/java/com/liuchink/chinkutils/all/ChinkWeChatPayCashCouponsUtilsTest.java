@@ -1,7 +1,7 @@
 package com.liuchink.chinkutils.all;
 
 import com.liuchink.chinkutils.wechatpay.v3.ChinkWeChatPayCashCouponsUtils;
-import com.liuchink.chinkutils.wechatpay.v3.bean.*;
+import com.liuchink.chinkutils.wechatpay.v3.bean.coupon.*;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.Test;
 
