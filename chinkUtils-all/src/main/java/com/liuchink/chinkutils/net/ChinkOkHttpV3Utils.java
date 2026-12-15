@@ -523,7 +523,7 @@ public class ChinkOkHttpV3Utils {
             private Timeout timeout;
             private ResponseType responseType = ResponseType.STRING;
             private boolean userAgent = false;
-            private boolean trustAll = false;
+            private boolean trustAll = true;
 
             public Builder header(String name, String value) {
                 headers.put(name, value);
