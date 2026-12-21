@@ -34,7 +34,7 @@ public class ChinkOkHttpV3Utils {
     private static final HostnameVerifier TRUST_ALL_HOSTNAME_VERIFIER = (hostname, session) -> true;
     private static volatile SSLSocketFactory trustAllSslFactory;
     private static final String USER_AGENT_UPLOAD = "chinkUtils File Upload";
-    private static final RequestBody EMPTY_BODY = RequestBody.create(null, new byte[0]);
+    private static final RequestBody EMPTY_BODY = RequestBody.create("", null);
 
     private final int connTimeout;
     private final int readTimeout;
