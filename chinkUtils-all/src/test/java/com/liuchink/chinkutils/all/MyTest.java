@@ -400,4 +400,9 @@ public class MyTest {
         String origin = aes.decryptStr(encrypt);
         System.out.println("解密：" + origin);
     }
+    @Test
+    public void test34() {
+        ChinkOkHttpV3Utils.Options options = ChinkOkHttpV3Utils.Options.defaults();
+        final ChinkOkHttpV3Utils.Options build = options.toBuilder().header("123", "123").build();
+    }
 }

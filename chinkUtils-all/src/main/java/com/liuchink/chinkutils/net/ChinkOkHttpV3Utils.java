@@ -236,7 +236,7 @@ public class ChinkOkHttpV3Utils {
     public HttpResponse upload(String url, File file, String field, String fileName, Options options) throws Exception {
         Options opts = orDefault(options);
         MultipartBody body = multipart(opts)
-            .addFormDataPart(field, fileName, RequestBody.create(ChinkHttpMediaType.APPLICATION_OCTET_STREAM, file))
+            .addFormDataPart(field, fileName, RequestBody.create(file, ChinkHttpMediaType.APPLICATION_OCTET_STREAM))
             .build();
         return execute(new Request.Builder().url(url).post(body), opts);
     }
@@ -249,7 +249,7 @@ public class ChinkOkHttpV3Utils {
         Options opts = orDefault(options);
         MultipartBody.Builder b = multipart(opts);
         for (File f : files) {
-            b.addFormDataPart(field, f.getName(), RequestBody.create(ChinkHttpMediaType.APPLICATION_OCTET_STREAM, f));
+            b.addFormDataPart(field, f.getName(), RequestBody.create(f, ChinkHttpMediaType.APPLICATION_OCTET_STREAM));
         }
         return execute(new Request.Builder().url(url).post(b.build()), opts);
     }
@@ -262,7 +262,7 @@ public class ChinkOkHttpV3Utils {
         throws Exception {
         Options opts = orDefault(options);
         MultipartBody body = multipart(opts)
-            .addFormDataPart(field, fileName, RequestBody.create(ChinkHttpMediaType.APPLICATION_OCTET_STREAM, data))
+            .addFormDataPart(field, fileName, RequestBody.create(data, ChinkHttpMediaType.APPLICATION_OCTET_STREAM))
             .build();
         return execute(new Request.Builder().url(url).post(body), opts);
     }
@@ -285,8 +285,8 @@ public class ChinkOkHttpV3Utils {
             result.getStatus().setRequest(r.request());
 
             ResponseBody originalBody = r.body();
-            byte[] bytes = originalBody == null ? new byte[0] : originalBody.bytes();
-            MediaType contentType = originalBody == null ? null : originalBody.contentType();
+            byte[] bytes = originalBody.bytes();
+            MediaType contentType = originalBody.contentType();
 
             if (responseType == ResponseType.BYTES) {
                 result.getResult().setBodyByte(bytes);
@@ -294,7 +294,7 @@ public class ChinkOkHttpV3Utils {
                 result.getResult().setBody(new String(bytes, StandardCharsets.UTF_8));
             }
 
-            Response standIn = r.newBuilder().body(ResponseBody.create(contentType, bytes)).build();
+            Response standIn = r.newBuilder().body(ResponseBody.create(bytes, contentType)).build();
             result.getStatus().setResponse(standIn);
 
             return result;
@@ -354,7 +354,7 @@ public class ChinkOkHttpV3Utils {
 
     private static RequestBody rawBody(String content, Options opts) {
         MediaType mt = opts.mediaType != null ? opts.mediaType : ChinkHttpMediaType.APPLICATION_JSON;
-        return RequestBody.create(mt, StrUtil.nullToEmpty(content));
+        return RequestBody.create(StrUtil.nullToEmpty(content), mt);
     }
 
     private static MultipartBody.Builder multipart(Options opts) {
@@ -502,6 +502,7 @@ public class ChinkOkHttpV3Utils {
             return new Builder();
         }
 
+        // 可以复制原有信息，同时再新增新的内容，减少重复
         public Builder toBuilder() {
             Builder b = new Builder();
             b.headers.putAll(headers);
